@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-11-28
-**Generated:** 2026-11-28T13:06:17.877106Z
+**Generated:** 2026-11-28T18:21:40.360368Z
 **Date of Issue:** November 2026
 **Analysis Period:** November 2026
-**Source:** [SentryDigest](https://sentrydigest.ricomanifesto.com/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6aa3772c928b39c0d4166e9c99152acee2fa7524/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-11-28](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/)
 **Articles Analyzed:** 30
 **GRC-Relevant Articles:** 29
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation of a highly critical Drupal core vulnerability and a reported two-factor authentication bypass in the pCloud Pass password manager represent the most immediate control assurance challenges this period. Both findings indicate that widely used authentication and content management controls can be defeated despite layered defenses, requiring owners to verify emergency patching, credential monitoring, and third-party identity provider assurances. [Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation](https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html); [pCloud confirms password manager hack after suspicious login alerts](https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/)
+Actively exploited vulnerabilities in Drupal and Cacti, combined with a supply chain compromise of legitimate Windows utilities, demonstrate that patching cadence and software provenance controls are under sustained pressure. Control owners must prioritize asset visibility for internet-facing applications and verify the integrity of approved software distribution channels. [Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation](https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html); [Q-Dir and DesktopOK Windows utilities compromised to push Python RAT](https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/); [Unpatched Cacti zero-day with public PoC gives remote code execution](https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/)
 
-Additional pressure comes from a confirmed medical data breach at Boston Scientific, a public proof-of-concept for unauthenticated remote code execution in the Cacti monitoring platform, a reported breach of the US Air Force Cloud One platform, and systemic vulnerabilities in national visa and immigration systems. Together these events demand accelerated vulnerability remediation, cloud tenancy risk reviews, and supplier assurance validation for identity-critical services. [New Boston Scientific data breach exposes personal, medical info](https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/); [Unpatched Cacti zero-day with public PoC gives remote code execution](https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/); [US Air Force cloud platform reportedly hacked in latest federal breach](https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/); ['God Mode' Flaws Could Wreak Border-Control Havoc](https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc)
+The College Board breach via unauthorized password changes, the reported intrusion into a federal cloud platform, and the persistence of unmanaged virtual machines reveal gaps in authentication coverage, cloud monitoring, and resource lifecycle governance. Identity, detection, and change owners should jointly review access reset mechanisms, cloud telemetry completeness, and decommissioning enforcement. [College Board confirms data breach after unauthorized password changes](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/); [US Air Force cloud platform reportedly hacked in latest federal breach](https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/); [Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs](https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Drupal core vulnerability actively exploited in the wild
+### highly critical security flaw enables active exploitation
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Active exploitation of a highly critical Drupal core flaw weakens assurance that web content management systems are patched before attackers weaponize them. The accountable owner should confirm that all Drupal instances are inventoried, emergency patches applied, and compensating controls validated for any unpatched installations.
+**Why it matters:** The actively exploited Drupal flaw weakens assurance that internet-facing web applications are patched before attackers leverage public exploits. The vulnerability owner should confirm that all Drupal instances are inventoried, patched, or protected by compensating controls.
 
-**Source evidence:** “Drupal has warned of a new "highly critical" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 &#40;CVSS score: N/A&#41;, has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…” [Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation](https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html)
+**Source evidence:** “Drupal has warned of a new "highly critical" security flaw impacting Drupal core that it said has been exploited in the wild.” [Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation](https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -40,39 +40,25 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### pCloud Pass 2FA bypass allows unknown device connections
+### Q-Dir and DesktopOK Windows utilities deliver trojanized installers
 
-**Review priority:** High · Access management · Owner: Identity and access owner
+**Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Reported bypass of two-factor authentication in a password manager exposes credential vaults and weakens identity assurance for all dependent accounts. The accountable owner should confirm whether pCloud Pass is used in the environment, review authentication logs for anomalous device enrollments, and verify that privileged credential stores have independent monitoring.
+**Why it matters:** The compromise of legitimate software distribution channels exposes organizations to supply chain malware without typical indicators. The supplier risk owner should review approved utility sources, verify installer integrity checks, and assess dependency on these tools.
 
-**Source evidence:** “The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication &#40;2FA&#41; enabled…” [pCloud confirms password manager hack after suspicious login alerts](https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/)
+**Source evidence:** “Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…” [Q-Dir and DesktopOK Windows utilities compromised to push Python RAT](https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/)
 
-**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
-**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Boston Scientific breach exposes personal and medical information
-
-**Review priority:** High · Data protection · Owner: Data and privacy owners
-
-**Why it matters:** A confirmed breach at a medical technology firm triggers regulatory notification obligations and indicates potential gaps in protecting regulated health data. The accountable owner should confirm whether the organization processes data with Boston Scientific, request the breach scope and data categories affected, and verify that third-party risk assessments cover medical-device supply chain partners.
-
-**Source evidence:** “Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm…” [New Boston Scientific data breach exposes personal, medical info](https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/)
-
-**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
-
-**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
-
-### Cacti zero-day with public PoC enables unauthenticated remote code execution
+### Cacti network monitoring platform exposes unauthenticated command execution
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Public proof-of-concept code for an unauthenticated RCE in a widely deployed monitoring tool dramatically increases exploitation likelihood before patches exist. The accountable owner should confirm whether Cacti is deployed, isolate or disable instances if patching is not immediate, and validate network segmentation limits lateral movement from monitoring servers.
+**Why it matters:** The public zero-day with exploit code increases the likelihood of automated attacks against monitoring infrastructure. The vulnerability owner should identify all Cacti deployments, assess exposure, and apply mitigations or isolate affected systems.
 
 **Source evidence:** “A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…” [Unpatched Cacti zero-day with public PoC gives remote code execution](https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/)
 
@@ -82,27 +68,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### US Air Force Cloud One platform reportedly breached in federal attack wave
+### unexpected password changes indicate account takeover
 
-**Review priority:** Medium · Governance and accountability · Owner: Risk and control owners
+**Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** A breach of a military cloud platform amid a broader federal campaign challenges assumptions about cloud tenancy isolation and shared responsibility models. The accountable owner should confirm whether similar cloud platforms are used, review cloud security posture management coverage, and verify that incident response plans address compromise of managed infrastructure services.
+**Why it matters:** The breach via unexpected password changes indicates that authentication controls may not prevent account takeover. The identity and access owner should verify that password reset mechanisms, multi-factor authentication, and account monitoring cover all registration portals.
 
-**Source evidence:** “Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…” [US Air Force cloud platform reportedly hacked in latest federal breach](https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/)
-
-**Evidence to request:** The affected assumption, accountable owner and a recorded decision to act or accept risk.
-
-**Decision trigger:** If an assumption no longer holds, record an accountable decision to change the control or accept the resulting uncertainty.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)
-
-### Border-control visa systems vulnerable to disruption across multiple nations
-
-**Review priority:** Medium · Access management · Owner: Identity and access owner
-
-**Why it matters:** Vulnerabilities in government-facing identity and entry systems expose citizen data and critical border processes to manipulation. The accountable owner should confirm whether the organization relies on similar public-facing identity verification services, review supplier assurance for authentication and authorization controls, and verify that business continuity plans cover identity-provider outages.
-
-**Source evidence:** “Attackers could have disrupted traveler entry into Nigeria, Ethiopia, Zambia, Sri Lanka, Fiji, and Ghana via several vulnerabilities in their online visa and immigration systems.” ['God Mode' Flaws Could Wreak Border-Control Havoc](https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc)
+**Source evidence:** “College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…” [College Board confirms data breach after unauthorized password changes](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/)
 
 **Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
@@ -110,10 +82,40 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
+### US Air Force's Cloud One computing platform suffers reported breach
+
+**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
+
+**Why it matters:** The reported breach of a federal cloud platform suggests that cloud tenant monitoring may not detect sophisticated intrusions. The detection owner should validate that cloud telemetry covers control-plane anomalies and that alert routing reaches incident responders.
+
+**Source evidence:** “Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…” [US Air Force cloud platform reportedly hacked in latest federal breach](https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/)
+
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
+
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
+
+### Forgotten virtual machines create security blind spots
+
+**Review priority:** Medium · Change management · Owner: Change and service owners
+
+**Why it matters:** The presence of forgotten VMs and excessive permissions indicates gaps in resource lifecycle controls and change validation. The change owner should confirm that asset decommissioning processes are enforced and that access reviews cover all virtual infrastructure.
+
+**Source evidence:** “Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks…” [Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs](https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/)
+
+**Evidence to request:** Change approval, rollout coverage, post-change validation and rollback ownership.
+
+**Decision trigger:** If validation or recovery evidence is missing, resolve that gap before relying on the change.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.32 (change management); NIST CSF 2.0 PR.PS (platform security)
+
 ## Source Highlights
 
 - [New NFS2ROOT Linux flaw can let attackers gain root privileges](https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0f84e2352a98)
 - [Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation](https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-61e3be14c2b6)
+- [College Board confirms data breach after unauthorized password changes](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0682af214998)
+- [Q-Dir and DesktopOK Windows utilities compromised to push Python RAT](https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-f8b6c594d05d)
 - [pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts](https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-98be6a877e81)
 - [pCloud confirms password manager hack after suspicious login alerts](https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-dfa374b10167)
 - [New Boston Scientific data breach exposes personal, medical info](https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0d3b0b5ebdba)
@@ -122,5 +124,3 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 - [Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks](https://www.darkreading.com/cyber-risk/matters-india-cybersecurity-pre-series-ai-data-risks) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-cc6b1f3c94a6)
 - [US Air Force cloud platform reportedly hacked in latest federal breach](https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0b5d82f7ad3e)
 - [Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs](https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-dc95b561cad3)
-- [Malwarebytes Antivirus: Get 50% off during Black Friday 2026](https://www.bleepingcomputer.com/news/security/malwarebytes-antivirus-get-50-percent-off-during-black-friday-2026/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-24b01fe057d6)
-- ['God Mode' Flaws Could Wreak Border-Control Havoc](https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-716dc2a9a70d)
