@@ -5902,6 +5902,12 @@
       "run_id": "46175089931",
       "source_revision": "ad5e8ad208c1fae8df9c7de17c95314360eee4ec",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:ad5e8ad208c1fae8df9c7de17c95314360eee4ec",
+      "at": "2026-11-28T18:18:18.576Z",
+      "run_id": "46175089931",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
