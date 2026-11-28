@@ -5908,6 +5908,13 @@
       "at": "2026-11-28T18:18:18.576Z",
       "run_id": "46175089931",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:ad5e8ad208c1fae8df9c7de17c95314360eee4ec",
+      "at": "2026-11-28T18:18:21.223Z",
+      "handle": "report_20261128_181820_510",
+      "run_id": "46175089931",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
