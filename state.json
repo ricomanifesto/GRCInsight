@@ -6008,6 +6008,12 @@
       "run_id": "46294399333",
       "source_revision": "299900a39064b21330202294800ba9698767a0e2",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:299900a39064b21330202294800ba9698767a0e2",
+      "at": "2026-11-29T18:17:56.699Z",
+      "run_id": "46294399333",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
