@@ -4,15 +4,15 @@
   "report_plan": {
     "control_implications": [
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
         "evidence_origin": "summary",
-        "focus": "Drupal core",
-        "headline": "Drupal core vulnerability exposes sites to active exploitation",
+        "focus": "third-party data breach",
+        "headline": "third-party data breach exposes 3.74 million customer records",
         "priority": "high",
-        "significance": "Active exploitation of a highly critical Drupal core flaw undermines vulnerability management assurance by allowing unauthenticated site takeover. The vulnerability owner should confirm emergency patching status and compensating controls for unpatched installations.",
+        "significance": "This breach shows that third-party dependencies can circumvent internal data protection controls and expose sensitive customer information. The third-party risk owner should confirm supplier access scopes and remediation assurance for affected providers.",
         "source_ids": [
-          2
+          3
         ]
       },
       {
@@ -20,33 +20,33 @@
         "evidence_excerpt": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
         "evidence_origin": "summary",
         "focus": "account registration and financial aid application systems",
-        "headline": "account registration and financial aid application systems breach exposes unauthorized password changes",
+        "headline": "account registration and financial aid application systems compromised by unauthorized password changes",
         "priority": "high",
-        "significance": "Unauthorized password changes leading to system access indicate access management control gaps in authentication and account monitoring. The identity and access owner should verify password reset controls, multi-factor authentication coverage, and account activity logging.",
+        "significance": "Unauthorized password changes indicate potential weaknesses in authentication controls and account recovery processes. The identity and access owner should verify privileged access boundaries and session revocation capabilities for these systems.",
         "source_ids": [
-          4
+          5
         ]
       },
       {
         "control_id": "third_party_risk",
         "evidence_excerpt": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
         "evidence_origin": "summary",
-        "focus": "Q-Dir and DesktopOK Windows utilities",
-        "headline": "Q-Dir and DesktopOK Windows utilities compromise delivers trojanized installers via official channels",
+        "focus": "Official distribution channels",
+        "headline": "Official distribution channels compromised to deliver trojanized installers",
         "priority": "high",
-        "significance": "Compromise of official distribution channels for legitimate utilities demonstrates third-party risk in software supply chains. The supplier risk owner should review software acquisition verification processes and integrity validation controls for deployed utilities.",
+        "significance": "Compromise of official software distribution channels introduces malicious code into trusted supply chains. The supplier risk owner should review supplier control responsibilities and evidence of remediation assurance for affected utilities.",
         "source_ids": [
-          5
+          6
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled…",
+        "control_id": "data_protection",
+        "evidence_excerpt": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…",
         "evidence_origin": "summary",
-        "focus": "pCloud Pass password manager",
-        "headline": "pCloud Pass password manager attack bypasses two-factor authentication controls",
+        "focus": "Cross-platform password manager pCloud Pass",
+        "headline": "Cross-platform password manager pCloud Pass targeted by cyber attack",
         "priority": "high",
-        "significance": "Reported bypass of two-factor authentication on a password manager undermines access management assurance for credential storage. The identity and access owner should investigate authentication control failures and enforce additional verification for privileged vault access.",
+        "significance": "A password manager breach exposes credentials and undermines trust in credential storage solutions. The data and privacy owner should assess sensitive data access restrictions and audit logs for affected user accounts.",
         "source_ids": [
           7
         ]
@@ -56,23 +56,23 @@
         "evidence_excerpt": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
         "evidence_origin": "summary",
         "focus": "Cacti network monitoring platform",
-        "headline": "Cacti network monitoring platform zero-day enables unauthenticated remote code execution",
+        "headline": "Cacti network monitoring platform zero-day enables unauthenticated command execution",
         "priority": "high",
-        "significance": "Public disclosure of a zero-day with exploit code for a network monitoring platform elevates vulnerability management urgency due to unauthenticated remote code execution. The vulnerability owner should identify all Cacti instances and apply mitigations immediately.",
+        "significance": "An unpatched zero-day with public exploit code allows immediate remote compromise of monitoring infrastructure. The vulnerability and asset owner should identify affected deployments and verify compensating controls or patching status.",
         "source_ids": [
-          9
+          10
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…",
+        "control_id": "monitoring",
+        "evidence_excerpt": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveLotus. The activity is assessed to have comprised five intrusions in Thailand…",
         "evidence_origin": "summary",
-        "focus": "US Air Force Cloud One computing platform",
-        "headline": "US Air Force Cloud One computing platform breach extends federal agency compromise wave",
-        "priority": "high",
-        "significance": "Repeated breaches of federal cloud platforms indicate systemic vulnerability management gaps across government infrastructure. The vulnerability owner should assess cloud platform hardening and shared responsibility controls for federal systems.",
+        "focus": "Vietnam-sponsored hacking group",
+        "headline": "Vietnam-sponsored hacking group conducts espionage against government organizations",
+        "priority": "medium",
+        "significance": "Attributed espionage campaigns indicate persistent threat actors targeting strategic sectors. The detection and monitoring owner should validate telemetry coverage for known adversary tactics and ensure alert routing to investigation teams.",
         "source_ids": [
-          12
+          11
         ]
       }
     ],
@@ -80,27 +80,27 @@
       "paragraphs": [
         {
           "source_ids": [
-            2,
-            5,
-            9
+            3,
+            6
           ],
-          "text": "Active exploitation of highly critical vulnerabilities in Drupal core and Cacti network monitoring platform, combined with the supply chain compromise of Q-Dir and DesktopOK distribution channels, demonstrates that vulnerability management and third-party risk controls are not keeping pace with exploit availability. Control owners must verify emergency patching for internet-facing applications and validate software integrity verification processes."
+          "text": "Third-party data breaches and compromised software distribution channels demonstrate that supplier dependencies can bypass internal controls and expose millions of records. Control owners must verify supplier assurance evidence and monitor distribution integrity for critical utilities."
         },
         {
           "source_ids": [
-            4,
+            5,
             7,
-            12
+            10,
+            11
           ],
-          "text": "Unauthorized password changes at College Board and reported two-factor authentication bypass on pCloud Pass, alongside repeated breaches of US federal cloud platforms, reveal persistent access management gaps in credential security and cloud identity controls. Identity and access owners should review password reset workflows, multi-factor authentication resilience, and cloud platform hardening."
+          "text": "Active credential theft against account registration systems and password managers, combined with a public zero-day exploit and attributed espionage activity, require immediate review of access management, data protection, and vulnerability remediation processes. Monitoring coverage should be validated against known threat actor tactics."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-11-29T15:17:55.255975Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/3cb01cbd50dadc7aa02665803ba48e18b4ab40e6/site/feed.xml",
+  "generated_at": "2026-11-29T18:22:10.837423Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/03120d5ef153fd49d2e44fb5f8f1b8f842e185e2/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-11-29",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/",
@@ -139,6 +139,28 @@
           "origin": "content",
           "raw_text": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…",
           "text": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-cdf628ffcec0",
+      "cves": [],
+      "snippet": "New Balance Japan suffers breach exposing 3.7 million customer records New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store… New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
+          "text": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
+          "text": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…"
         }
       ],
       "effective_date_evidence": null
@@ -337,28 +359,6 @@
           "origin": "content",
           "raw_text": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.",
           "text": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
-      "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0b5d82f7ad3e",
-      "cves": [],
-      "snippet": "US Air Force cloud platform reportedly hacked in latest federal breach Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department… Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…",
-          "text": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…",
-          "text": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…"
         }
       ],
       "effective_date_evidence": null
