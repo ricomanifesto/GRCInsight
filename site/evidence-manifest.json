@@ -5,24 +5,36 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild.",
+        "evidence_excerpt": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions.",
         "evidence_origin": "summary",
-        "focus": "highly critical security flaw",
-        "headline": "highly critical security flaw enables active exploitation",
+        "focus": "Drupal core security flaw",
+        "headline": "Drupal core security flaw enables site takeover",
         "priority": "high",
-        "significance": "The actively exploited Drupal flaw weakens assurance that internet-facing web applications are patched before attackers leverage public exploits. The vulnerability owner should confirm that all Drupal instances are inventoried, patched, or protected by compensating controls.",
+        "significance": "The actively exploited Drupal core flaw weakens vulnerability management assurance because it affects internet-facing web applications. Vulnerability and asset owners should confirm affected Drupal installations are inventoried and patched or mitigated.",
         "source_ids": [
           2
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
+        "evidence_origin": "summary",
+        "focus": "Cacti network monitoring platform",
+        "headline": "Cacti network monitoring platform enables unauthenticated command execution",
+        "priority": "high",
+        "significance": "The public zero-day exploit for Cacti weakens vulnerability management because unauthenticated remote code execution is actively exploitable. Vulnerability and asset owners should identify deployed Cacti instances and apply compensating controls until patched.",
+        "source_ids": [
+          8
         ]
       },
       {
         "control_id": "access_management",
         "evidence_excerpt": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
         "evidence_origin": "summary",
-        "focus": "unexpected password changes",
-        "headline": "unexpected password changes indicate account takeover",
-        "priority": "high",
-        "significance": "The breach via unexpected password changes indicates that authentication controls may not prevent account takeover. The identity and access owner should verify that password reset mechanisms, multi-factor authentication, and account monitoring cover all registration portals.",
+        "focus": "account registration systems",
+        "headline": "account registration systems compromise student data",
+        "priority": "medium",
+        "significance": "The unauthorized password changes indicate access management controls failed to prevent account takeover. Identity and access owners should verify authentication coverage and session revocation for registration and financial aid systems.",
         "source_ids": [
           3
         ]
@@ -32,47 +44,35 @@
         "evidence_excerpt": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
         "evidence_origin": "summary",
         "focus": "Q-Dir and DesktopOK Windows utilities",
-        "headline": "Q-Dir and DesktopOK Windows utilities deliver trojanized installers",
-        "priority": "high",
-        "significance": "The compromise of legitimate software distribution channels exposes organizations to supply chain malware without typical indicators. The supplier risk owner should review approved utility sources, verify installer integrity checks, and assess dependency on these tools.",
+        "headline": "Q-Dir and DesktopOK Windows utilities distribute trojanized installers",
+        "priority": "medium",
+        "significance": "The compromise of legitimate software distribution channels extends third-party risk to trusted utilities. Supplier risk owners should review assurance evidence for Q-Dir and DesktopOK and verify remediation status.",
         "source_ids": [
           4
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
+        "control_id": "data_protection",
+        "evidence_excerpt": "Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm…",
         "evidence_origin": "summary",
-        "focus": "Cacti network monitoring platform",
-        "headline": "Cacti network monitoring platform exposes unauthenticated command execution",
-        "priority": "high",
-        "significance": "The public zero-day with exploit code increases the likelihood of automated attacks against monitoring infrastructure. The vulnerability owner should identify all Cacti deployments, assess exposure, and apply mitigations or isolate affected systems.",
+        "focus": "Boston Scientific data breach",
+        "headline": "Boston Scientific data breach exposes personal medical information",
+        "priority": "medium",
+        "significance": "The breach of personal and medical data challenges data protection controls for sensitive health information. Data and privacy owners should assess exposure scope and confirm audit logs and access restrictions for affected datasets.",
         "source_ids": [
-          8
+          7
         ]
       },
       {
-        "control_id": "monitoring",
+        "control_id": "incident_response",
         "evidence_excerpt": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…",
         "evidence_origin": "summary",
-        "focus": "US Air Force's Cloud One computing platform",
-        "headline": "US Air Force's Cloud One computing platform suffers reported breach",
+        "focus": "US Air Force Cloud One platform",
+        "headline": "US Air Force Cloud One platform suffers breach extending federal attack wave",
         "priority": "medium",
-        "significance": "The reported breach of a federal cloud platform suggests that cloud tenant monitoring may not detect sophisticated intrusions. The detection owner should validate that cloud telemetry covers control-plane anomalies and that alert routing reaches incident responders.",
+        "significance": "The reported breach of a military cloud platform tests incident response readiness across federal agencies. Incident response leads should review containment procedures and evidence retention for cloud environments.",
         "source_ids": [
           11
-        ]
-      },
-      {
-        "control_id": "change_management",
-        "evidence_excerpt": "Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks…",
-        "evidence_origin": "summary",
-        "focus": "Forgotten virtual machines",
-        "headline": "Forgotten virtual machines create security blind spots",
-        "priority": "medium",
-        "significance": "The presence of forgotten VMs and excessive permissions indicates gaps in resource lifecycle controls and change validation. The change owner should confirm that asset decommissioning processes are enforced and that access reviews cover all virtual infrastructure.",
-        "source_ids": [
-          12
         ]
       }
     ],
@@ -81,36 +81,36 @@
         {
           "source_ids": [
             2,
-            4,
-            8
+            8,
+            4
           ],
-          "text": "Actively exploited vulnerabilities in Drupal and Cacti, combined with a supply chain compromise of legitimate Windows utilities, demonstrate that patching cadence and software provenance controls are under sustained pressure. Control owners must prioritize asset visibility for internet-facing applications and verify the integrity of approved software distribution channels."
+          "text": "Actively exploited vulnerabilities in Drupal core and the Cacti monitoring platform, combined with the supply chain compromise of Q-Dir and DesktopOK utilities, elevate vulnerability and third-party risk management priorities. Control owners should verify asset inventories, patching status, and supplier assurance for affected components."
         },
         {
           "source_ids": [
             3,
-            11,
-            12
+            7,
+            11
           ],
-          "text": "The College Board breach via unauthorized password changes, the reported intrusion into a federal cloud platform, and the persistence of unmanaged virtual machines reveal gaps in authentication coverage, cloud monitoring, and resource lifecycle governance. Identity, detection, and change owners should jointly review access reset mechanisms, cloud telemetry completeness, and decommissioning enforcement."
+          "text": "Confirmed data breaches at College Board, Boston Scientific, and the US Air Force cloud platform highlight access management and incident response gaps. Identity, data protection, and incident response leads should confirm authentication coverage, sensitive data exposure assessments, and cloud containment procedures."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-11-28T18:21:40.360368Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6aa3772c928b39c0d4166e9c99152acee2fa7524/site/feed.xml",
+  "generated_at": "2026-11-29T13:08:02.550818Z",
+  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-11-28",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/",
+  "digest_issue_date": "2026-11-29",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
       "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0f84e2352a98",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0f84e2352a98",
       "cves": [
         "CVE-2026-99362"
       ],
@@ -121,7 +121,7 @@
     {
       "title": "Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation",
       "url": "https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-61e3be14c2b6",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-61e3be14c2b6",
       "cves": [
         "CVE-2026-136716",
         "CVE-2026-132165"
@@ -146,7 +146,7 @@
     {
       "title": "College Board confirms data breach after unauthorized password changes",
       "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0682af214998",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0682af214998",
       "cves": [],
       "snippet": "College Board confirms data breach after unauthorized password changes College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems… College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
       "article_evidence": [
@@ -168,7 +168,7 @@
     {
       "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
       "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-f8b6c594d05d",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-f8b6c594d05d",
       "cves": [],
       "snippet": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware… Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
       "article_evidence": [
@@ -190,7 +190,7 @@
     {
       "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
       "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-98be6a877e81",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-98be6a877e81",
       "cves": [],
       "snippet": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email… Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass o",
       "article_evidence": [
@@ -212,7 +212,7 @@
     {
       "title": "pCloud confirms password manager hack after suspicious login alerts",
       "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-dfa374b10167",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-dfa374b10167",
       "cves": [],
       "snippet": "pCloud confirms password manager hack after suspicious login alerts The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled… The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled…",
       "article_evidence": [
@@ -234,7 +234,7 @@
     {
       "title": "New Boston Scientific data breach exposes personal, medical info",
       "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0d3b0b5ebdba",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0d3b0b5ebdba",
       "cves": [],
       "snippet": "New Boston Scientific data breach exposes personal, medical info Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm… Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm…",
       "article_evidence": [
@@ -256,7 +256,7 @@
     {
       "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
       "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-9064d3864e25",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-9064d3864e25",
       "cves": [],
       "snippet": "Unpatched Cacti zero-day with public PoC gives remote code execution A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers… A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
       "article_evidence": [
@@ -278,7 +278,7 @@
     {
       "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
       "url": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-a061202fd8df",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-a061202fd8df",
       "cves": [],
       "snippet": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveLotus. The activity is assessed to have comprised five intrusions in Thailand… A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and ",
       "article_evidence": [
@@ -300,7 +300,7 @@
     {
       "title": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks",
       "url": "https://www.darkreading.com/cyber-risk/matters-india-cybersecurity-pre-series-ai-data-risks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-cc6b1f3c94a6",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-cc6b1f3c94a6",
       "cves": [],
       "snippet": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments. The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.",
       "article_evidence": [
@@ -322,7 +322,7 @@
     {
       "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
       "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-0b5d82f7ad3e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0b5d82f7ad3e",
       "cves": [],
       "snippet": "US Air Force cloud platform reportedly hacked in latest federal breach Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department… Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department…",
       "article_evidence": [
@@ -344,7 +344,7 @@
     {
       "title": "Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs",
       "url": "https://www.bleepingcomputer.com/news/security/your-firewall-isnt-enough-the-hidden-risk-of-unmanaged-vms/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-28/#reporting-dc95b561cad3",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-dc95b561cad3",
       "cves": [],
       "snippet": "Your Firewall Isn't Enough: The Hidden Risk of Unmanaged VMs Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks… Forgotten virtual machines, unpatched servers, and excessive access permissions can create security blind spots across IT infrastructure. ISPsystem explains how centralized infrastructure management, access controls, and resource lifecycle automation can help reduce these risks…",
       "article_evidence": [
