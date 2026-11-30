@@ -6090,6 +6090,13 @@
       "at": "2026-11-30T09:21:12.576Z",
       "run_id": "46389651274",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:d72941c184a801583677ff447e8f7fc7666d05ea",
+      "at": "2026-11-30T09:21:15.898Z",
+      "handle": "report_20261130_092115_154",
+      "run_id": "46389651274",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
