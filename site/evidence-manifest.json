@@ -4,27 +4,27 @@
   "report_plan": {
     "control_implications": [
       {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
-        "evidence_origin": "summary",
-        "focus": "third-party data breach",
-        "headline": "third-party data breach exposes 3.74 million customer records",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2",
+        "evidence_origin": "content",
+        "focus": "Erlang/OTP TLS client",
+        "headline": "Erlang/OTP TLS client weakens server authentication",
         "priority": "high",
-        "significance": "This breach shows that third-party dependencies can circumvent internal data protection controls and expose sensitive customer information. The third-party risk owner should confirm supplier access scopes and remediation assurance for affected providers.",
+        "significance": "The flaw allows attackers to impersonate legitimate servers despite full authentication configuration, undermining trust in encrypted communications. Vulnerability owners should confirm whether affected Erlang/OTP versions are deployed and validate patching or compensating controls.",
         "source_ids": [
-          3
+          1
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
         "evidence_origin": "summary",
-        "focus": "account registration and financial aid application systems",
-        "headline": "account registration and financial aid application systems compromised by unauthorized password changes",
+        "focus": "New Balance Japan online store",
+        "headline": "New Balance Japan online store exposes customer records",
         "priority": "high",
-        "significance": "Unauthorized password changes indicate potential weaknesses in authentication controls and account recovery processes. The identity and access owner should verify privileged access boundaries and session revocation capabilities for these systems.",
+        "significance": "A third-party breach exposed millions of customer records, highlighting supplier assurance gaps. Third-party risk owners should review the supplier's access scope and verify breach notification and remediation evidence.",
         "source_ids": [
-          5
+          3
         ]
       },
       {
@@ -32,21 +32,21 @@
         "evidence_excerpt": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
         "evidence_origin": "summary",
         "focus": "Official distribution channels",
-        "headline": "Official distribution channels compromised to deliver trojanized installers",
+        "headline": "Official distribution channels deliver trojanized installers",
         "priority": "high",
-        "significance": "Compromise of official software distribution channels introduces malicious code into trusted supply chains. The supplier risk owner should review supplier control responsibilities and evidence of remediation assurance for affected utilities.",
+        "significance": "Compromised software distribution channels bypass trust mechanisms and deliver malware directly to users. Third-party risk owners should verify software integrity controls and supplier attestation processes.",
         "source_ids": [
           6
         ]
       },
       {
-        "control_id": "data_protection",
+        "control_id": "access_management",
         "evidence_excerpt": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…",
         "evidence_origin": "summary",
-        "focus": "Cross-platform password manager pCloud Pass",
-        "headline": "Cross-platform password manager pCloud Pass targeted by cyber attack",
+        "focus": "pCloud Pass password manager",
+        "headline": "pCloud Pass password manager allows unknown device connections",
         "priority": "high",
-        "significance": "A password manager breach exposes credentials and undermines trust in credential storage solutions. The data and privacy owner should assess sensitive data access restrictions and audit logs for affected user accounts.",
+        "significance": "Attackers bypassed two-factor authentication to connect unknown devices, indicating potential authentication control failures. Access management owners should confirm MFA effectiveness and review account monitoring for anomalous device registrations.",
         "source_ids": [
           7
         ]
@@ -56,9 +56,9 @@
         "evidence_excerpt": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
         "evidence_origin": "summary",
         "focus": "Cacti network monitoring platform",
-        "headline": "Cacti network monitoring platform zero-day enables unauthenticated command execution",
+        "headline": "Cacti network monitoring platform enables unauthenticated command execution",
         "priority": "high",
-        "significance": "An unpatched zero-day with public exploit code allows immediate remote compromise of monitoring infrastructure. The vulnerability and asset owner should identify affected deployments and verify compensating controls or patching status.",
+        "significance": "An unpatched zero-day with public exploit allows unauthenticated remote code execution on monitoring infrastructure. Vulnerability owners should identify exposed Cacti instances and apply mitigations or isolate affected systems.",
         "source_ids": [
           10
         ]
@@ -68,9 +68,9 @@
         "evidence_excerpt": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveLotus. The activity is assessed to have comprised five intrusions in Thailand…",
         "evidence_origin": "summary",
         "focus": "Vietnam-sponsored hacking group",
-        "headline": "Vietnam-sponsored hacking group conducts espionage against government organizations",
+        "headline": "Vietnam-sponsored hacking group targets Southeast Asian governments",
         "priority": "medium",
-        "significance": "Attributed espionage campaigns indicate persistent threat actors targeting strategic sectors. The detection and monitoring owner should validate telemetry coverage for known adversary tactics and ensure alert routing to investigation teams.",
+        "significance": "State-sponsored espionage campaigns targeting government entities require enhanced threat detection and attribution capabilities. Monitoring owners should review detection coverage for advanced persistent threat indicators and validate incident response readiness.",
         "source_ids": [
           11
         ]
@@ -80,37 +80,60 @@
       "paragraphs": [
         {
           "source_ids": [
-            3,
-            6
+            1,
+            10
           ],
-          "text": "Third-party data breaches and compromised software distribution channels demonstrate that supplier dependencies can bypass internal controls and expose millions of records. Control owners must verify supplier assurance evidence and monitor distribution integrity for critical utilities."
+          "text": "Critical vulnerabilities in Erlang/OTP TLS and Cacti monitoring platform weaken authentication and allow unauthenticated remote code execution, demanding immediate vulnerability management action."
         },
         {
           "source_ids": [
-            5,
-            7,
-            10,
-            11
+            3,
+            6,
+            7
           ],
-          "text": "Active credential theft against account registration systems and password managers, combined with a public zero-day exploit and attributed espionage activity, require immediate review of access management, data protection, and vulnerability remediation processes. Monitoring coverage should be validated against known threat actor tactics."
+          "text": "Third-party breaches at New Balance Japan, compromised software distribution channels for Q-Dir and DesktopOK, and pCloud password manager authentication bypasses expose customer data and undermine trust in supplier controls, requiring strengthened third-party risk and access management oversight."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-11-29T18:22:10.837423Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/03120d5ef153fd49d2e44fb5f8f1b8f842e185e2/site/feed.xml",
+  "generated_at": "2026-11-30T06:34:23.125318Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c0cdf07dacfe3657aa5f42a049ea2510333b2ac6/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-11-29",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/",
+  "digest_issue_date": "2026-11-30",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
+      "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+      "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-bb42441983ef",
+      "cves": [
+        "CVE-2026-124286"
+      ],
+      "snippet": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2… A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encryp",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…",
+          "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…",
+          "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
       "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0f84e2352a98",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-0f84e2352a98",
       "cves": [
         "CVE-2026-99362"
       ],
@@ -119,34 +142,9 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation",
-      "url": "https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-61e3be14c2b6",
-      "cves": [
-        "CVE-2026-136716",
-        "CVE-2026-132165"
-      ],
-      "snippet": "Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states… Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a ",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…",
-          "text": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…",
-          "text": "Drupal has warned of a new \"highly critical\" security flaw impacting Drupal core that it said has been exploited in the wild. The vulnerability, tracked as CVE-2026-136716 (CVSS score: N/A), has been described as a case of improper checking for unusual or exceptional conditions. It also relates to CVE-2026-132165 aka Fail2Install in that it addresses remaining vulnerable installation states…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
       "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
       "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-cdf628ffcec0",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-cdf628ffcec0",
       "cves": [],
       "snippet": "New Balance Japan suffers breach exposing 3.7 million customer records New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store… New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
       "article_evidence": [
@@ -168,7 +166,7 @@
     {
       "title": "Webz.io launches self-service dark web APIs with free monthly credits",
       "url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-f5da9e15c2fe",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-f5da9e15c2fe",
       "cves": [],
       "snippet": "Webz.io launches self-service dark web APIs with free monthly credits Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing… Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing…",
       "article_evidence": [
@@ -190,7 +188,7 @@
     {
       "title": "College Board confirms data breach after unauthorized password changes",
       "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0682af214998",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-0682af214998",
       "cves": [],
       "snippet": "College Board confirms data breach after unauthorized password changes College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems… College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
       "article_evidence": [
@@ -212,7 +210,7 @@
     {
       "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
       "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-f8b6c594d05d",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-f8b6c594d05d",
       "cves": [],
       "snippet": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware… Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
       "article_evidence": [
@@ -234,7 +232,7 @@
     {
       "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
       "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-98be6a877e81",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-98be6a877e81",
       "cves": [],
       "snippet": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email… Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass o",
       "article_evidence": [
@@ -256,7 +254,7 @@
     {
       "title": "pCloud confirms password manager hack after suspicious login alerts",
       "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-dfa374b10167",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-dfa374b10167",
       "cves": [],
       "snippet": "pCloud confirms password manager hack after suspicious login alerts The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled… The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled…",
       "article_evidence": [
@@ -278,7 +276,7 @@
     {
       "title": "New Boston Scientific data breach exposes personal, medical info",
       "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-0d3b0b5ebdba",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-0d3b0b5ebdba",
       "cves": [],
       "snippet": "New Boston Scientific data breach exposes personal, medical info Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm… Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm…",
       "article_evidence": [
@@ -300,7 +298,7 @@
     {
       "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
       "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-9064d3864e25",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-9064d3864e25",
       "cves": [],
       "snippet": "Unpatched Cacti zero-day with public PoC gives remote code execution A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers… A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
       "article_evidence": [
@@ -322,7 +320,7 @@
     {
       "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
       "url": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-a061202fd8df",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-a061202fd8df",
       "cves": [],
       "snippet": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveLotus. The activity is assessed to have comprised five intrusions in Thailand… A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and ",
       "article_evidence": [
@@ -344,7 +342,7 @@
     {
       "title": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks",
       "url": "https://www.darkreading.com/cyber-risk/matters-india-cybersecurity-pre-series-ai-data-risks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-29/#reporting-cc6b1f3c94a6",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-cc6b1f3c94a6",
       "cves": [],
       "snippet": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments. The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.",
       "article_evidence": [
