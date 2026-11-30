@@ -5,60 +5,60 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2",
-        "evidence_origin": "content",
-        "focus": "Erlang/OTP TLS client",
-        "headline": "Erlang/OTP TLS client weakens server authentication",
+        "evidence_excerpt": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0.",
+        "evidence_origin": "summary",
+        "focus": "Erlang/Open Telecom Platform (OTP) TLS client",
+        "headline": "Erlang/Open Telecom Platform (OTP) TLS client weakens server authentication",
         "priority": "high",
-        "significance": "The flaw allows attackers to impersonate legitimate servers despite full authentication configuration, undermining trust in encrypted communications. Vulnerability owners should confirm whether affected Erlang/OTP versions are deployed and validate patching or compensating controls.",
+        "significance": "The flaw allows attackers to impersonate legitimate servers and intercept encrypted traffic, undermining trust in TLS communications. Vulnerability and asset owners should identify affected Erlang/OTP deployments and verify remediation or compensating controls.",
         "source_ids": [
           1
         ]
       },
       {
         "control_id": "third_party_risk",
-        "evidence_excerpt": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
+        "evidence_excerpt": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…",
         "evidence_origin": "summary",
-        "focus": "New Balance Japan online store",
-        "headline": "New Balance Japan online store exposes customer records",
+        "focus": "easyDNS AWS account",
+        "headline": "easyDNS AWS account exposes customer personal information",
         "priority": "high",
-        "significance": "A third-party breach exposed millions of customer records, highlighting supplier assurance gaps. Third-party risk owners should review the supplier's access scope and verify breach notification and remediation evidence.",
+        "significance": "The breach of a domain registrar's AWS account exposes customer personal data and AWS keys, highlighting third-party risk. Supplier risk owners should review easyDNS access scope, control responsibilities, and evidence of remediation assurance.",
         "source_ids": [
-          3
+          2
+        ]
+      },
+      {
+        "control_id": "access_management",
+        "evidence_excerpt": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
+        "evidence_origin": "summary",
+        "focus": "College Board account registration",
+        "headline": "College Board account registration exposes unauthorized password changes",
+        "priority": "medium",
+        "significance": "Unauthorized password changes indicate compromised access controls on critical systems. Identity and access owners should review privileged access, authentication coverage, and session revocation evidence for affected systems.",
+        "source_ids": [
+          6
         ]
       },
       {
         "control_id": "third_party_risk",
         "evidence_excerpt": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
         "evidence_origin": "summary",
-        "focus": "Official distribution channels",
-        "headline": "Official distribution channels deliver trojanized installers",
+        "focus": "Q-Dir and DesktopOK Windows utilities",
+        "headline": "Q-Dir and DesktopOK Windows utilities deliver trojanized installers",
         "priority": "high",
-        "significance": "Compromised software distribution channels bypass trust mechanisms and deliver malware directly to users. Third-party risk owners should verify software integrity controls and supplier attestation processes.",
-        "source_ids": [
-          6
-        ]
-      },
-      {
-        "control_id": "access_management",
-        "evidence_excerpt": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…",
-        "evidence_origin": "summary",
-        "focus": "pCloud Pass password manager",
-        "headline": "pCloud Pass password manager allows unknown device connections",
-        "priority": "high",
-        "significance": "Attackers bypassed two-factor authentication to connect unknown devices, indicating potential authentication control failures. Access management owners should confirm MFA effectiveness and review account monitoring for anomalous device registrations.",
+        "significance": "Compromised software distribution channels introduce remote access malware into user environments. Supplier risk owners should verify software supply chain integrity and review supplier assurance evidence for these utilities.",
         "source_ids": [
           7
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers…",
+        "control_id": "data_protection",
+        "evidence_excerpt": "Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm…",
         "evidence_origin": "summary",
-        "focus": "Cacti network monitoring platform",
-        "headline": "Cacti network monitoring platform enables unauthenticated command execution",
+        "focus": "Boston Scientific cyberattack",
+        "headline": "Boston Scientific cyberattack exposes personal medical information",
         "priority": "high",
-        "significance": "An unpatched zero-day with public exploit allows unauthenticated remote code execution on monitoring infrastructure. Vulnerability owners should identify exposed Cacti instances and apply mitigations or isolate affected systems.",
+        "significance": "Exposure of personal and medical data triggers regulatory obligations and patient harm. Data and privacy owners should assess data inventory, access restrictions, and audit logs for the affected systems.",
         "source_ids": [
           10
         ]
@@ -69,10 +69,10 @@
         "evidence_origin": "summary",
         "focus": "Vietnam-sponsored hacking group",
         "headline": "Vietnam-sponsored hacking group targets Southeast Asian governments",
-        "priority": "medium",
-        "significance": "State-sponsored espionage campaigns targeting government entities require enhanced threat detection and attribution capabilities. Monitoring owners should review detection coverage for advanced persistent threat indicators and validate incident response readiness.",
+        "priority": "high",
+        "significance": "Nation-state espionage campaigns targeting government entities require enhanced detection capabilities. Detection and monitoring owners should review telemetry coverage, detection tests, and alert routing for similar intrusion patterns.",
         "source_ids": [
-          11
+          12
         ]
       }
     ],
@@ -81,25 +81,26 @@
         {
           "source_ids": [
             1,
-            10
+            2,
+            7
           ],
-          "text": "Critical vulnerabilities in Erlang/OTP TLS and Cacti monitoring platform weaken authentication and allow unauthenticated remote code execution, demanding immediate vulnerability management action."
+          "text": "A critical TLS client flaw in Erlang/OTP allows server impersonation and traffic interception, while separate compromises of easyDNS AWS credentials and Q-Dir/DesktopOK distribution channels demonstrate systemic third-party and supply chain risks. These developments challenge vulnerability management and supplier assurance controls across affected technologies."
         },
         {
           "source_ids": [
-            3,
             6,
-            7
+            10,
+            12
           ],
-          "text": "Third-party breaches at New Balance Japan, compromised software distribution channels for Q-Dir and DesktopOK, and pCloud password manager authentication bypasses expose customer data and undermine trust in supplier controls, requiring strengthened third-party risk and access management oversight."
+          "text": "Unauthorized password changes at College Board, exposure of medical data at Boston Scientific, and a Vietnam-linked espionage campaign targeting Southeast Asian governments reveal weaknesses in access management, data protection, and detection capabilities. Control owners should validate authentication coverage, sensitive data controls, and monitoring for state-sponsored intrusion patterns."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-11-30T06:34:23.125318Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c0cdf07dacfe3657aa5f42a049ea2510333b2ac6/site/feed.xml",
+  "generated_at": "2026-11-30T09:23:38.934656Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/fad53bf2294e703298f414715f305a0fb3345bf7/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-11-30",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/",
@@ -113,32 +114,65 @@
       "cves": [
         "CVE-2026-124286"
       ],
-      "snippet": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2… A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encryp",
+      "snippet": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a… A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept ",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…",
-          "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…"
+          "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a…",
+          "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…",
-          "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) SSH implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a TLS 1.2…"
+          "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a…",
+          "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
-      "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-0f84e2352a98",
-      "cves": [
-        "CVE-2026-99362"
+      "title": "easyDNS data breach exposes customer personal info, AWS keys",
+      "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-79820743db7c",
+      "cves": [],
+      "snippet": "easyDNS data breach exposes customer personal info, AWS keys Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week… Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…",
+          "text": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…",
+          "text": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…"
+        }
       ],
-      "snippet": "New NFS2ROOT Linux flaw can let attackers gain root privileges ​A 12-year-old critical vulnerability in the Linux kernel's Network File System (NFS) server, tracked as CVE-2026-99362, allows remote attackers to gain root privileges… ​A 12-year-old critical vulnerability in the Linux kernel's Network File System (NFS) server, tracked as CVE-2026-99362, allows remote attackers to gain root privileges…",
-      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
+      "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-f050259bd330",
+      "cves": [],
+      "snippet": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote… Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payme",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote…",
+          "text": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote…",
+          "text": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote…"
+        }
+      ],
       "effective_date_evidence": null
     },
     {
@@ -335,28 +369,6 @@
           "origin": "content",
           "raw_text": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveLotus. The activity is assessed to have comprised five intrusions in Thailand…",
           "text": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveLotus. The activity is assessed to have comprised five intrusions in Thailand…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks",
-      "url": "https://www.darkreading.com/cyber-risk/matters-india-cybersecurity-pre-series-ai-data-risks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-cc6b1f3c94a6",
-      "cves": [],
-      "snippet": "Matters.AI Lands India’s Largest Cybersecurity Pre-Series A Round to Fight AI Data Risks The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments. The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.",
-          "text": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.",
-          "text": "The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments."
         }
       ],
       "effective_date_evidence": null
