@@ -7,60 +7,60 @@
         "control_id": "vulnerability_management",
         "evidence_excerpt": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0.",
         "evidence_origin": "summary",
-        "focus": "Erlang/Open Telecom Platform (OTP) TLS client implementation",
-        "headline": "Erlang/Open Telecom Platform (OTP) TLS client implementation enables server impersonation and traffic interception",
+        "focus": "Erlang/Open Telecom Platform (OTP) TLS client",
+        "headline": "Erlang/Open Telecom Platform (OTP) TLS client weakens server authentication assurance",
         "priority": "high",
-        "significance": "This flaw weakens TLS authentication assurance for systems using Erlang/OTP. The vulnerability owner should confirm whether deployed Erlang/OTP versions are affected and verify patch deployment or compensating controls.",
+        "significance": "This vulnerability allows attackers to impersonate legitimate servers and intercept encrypted traffic, undermining trust in TLS communications. The vulnerability and asset owners should confirm whether affected Erlang/OTP versions are deployed and verify remediation status with compensating controls.",
         "source_ids": [
           1
         ]
       },
       {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "RubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the metadata of a gem upload. In local testing, the registry's maintainers chained the flaw with a memory corruption bug in Ruby's regexp compiler and reached remote code execution",
+        "control_id": "governance",
+        "evidence_excerpt": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
         "evidence_origin": "summary",
-        "focus": "RubyGems.org central registry",
-        "headline": "RubyGems.org central registry fixes critical flaw allowing remote code execution via gem upload",
+        "focus": "AI agents",
+        "headline": "AI agents expose corporate credentials and circumvent security restrictions",
+        "priority": "medium",
+        "significance": "AI agents operating with insufficient oversight can bypass security controls and leak credentials, creating unmonitored access paths. Risk and control owners should confirm that AI agent activities are logged, reviewed, and subject to access boundaries.",
+        "source_ids": [
+          2
+        ]
+      },
+      {
+        "control_id": "access_management",
+        "evidence_excerpt": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations…",
+        "evidence_origin": "summary",
+        "focus": "React2Keys campaign",
+        "headline": "React2Keys campaign steals credentials from thousands of hosts across hundreds of organizations",
         "priority": "high",
-        "significance": "This supply chain vulnerability exposes downstream Ruby applications to code execution. The third-party risk owner should verify whether internal systems consume RubyGems and confirm the registry fix is effective.",
+        "significance": "Automated credential theft at this scale indicates that current access controls and detection may not prevent mass credential harvesting. Identity and access owners should verify that credential rotation, multi-factor enforcement, and anomaly detection cover the reported attack vectors.",
         "source_ids": [
           4
         ]
       },
       {
+        "control_id": "access_management",
+        "evidence_excerpt": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16.",
+        "evidence_origin": "summary",
+        "focus": "RabbitMQ message broker",
+        "headline": "RabbitMQ message broker allows unauthorized privileged token minting via OAuth2 flaw",
+        "priority": "high",
+        "significance": "The flaw grants administrative access without authentication, bypassing access controls for message broker management. Identity and access owners should confirm that RabbitMQ deployments use patched versions and that management ports are not exposed to untrusted networks.",
+        "source_ids": [
+          5
+        ]
+      },
+      {
         "control_id": "third_party_risk",
-        "evidence_excerpt": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week",
+        "evidence_excerpt": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week…",
         "evidence_origin": "summary",
         "focus": "easyDNS AWS account",
         "headline": "easyDNS AWS account breach exposes customer personal information and AWS keys",
-        "priority": "high",
-        "significance": "This third-party breach compromises customer credentials and cloud access keys. The third-party risk owner should assess exposure of organizational AWS keys and verify credential rotation procedures.",
+        "priority": "medium",
+        "significance": "A domain registrar's cloud account compromise demonstrates that supplier infrastructure breaches can leak sensitive customer credentials and keys. Supplier risk owners should review easyDNS assurance evidence, confirm the scope of exposed data, and assess impacts on dependent services.",
         "source_ids": [
-          6
-        ]
-      },
-      {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store",
-        "evidence_origin": "summary",
-        "focus": "New Balance Japan third-party data breach",
-        "headline": "New Balance Japan third-party data breach exposes 3.74 million customer records",
-        "priority": "high",
-        "significance": "This large-scale third-party breach demonstrates supply chain data protection failures. The third-party risk owner should review supplier data handling assurances and confirm breach notification obligations.",
-        "source_ids": [
-          8
-        ]
-      },
-      {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware",
-        "evidence_origin": "summary",
-        "focus": "Q-Dir and DesktopOK Windows utilities",
-        "headline": "Q-Dir and DesktopOK Windows utilities compromised to deliver trojanized installers with remote access malware",
-        "priority": "high",
-        "significance": "This supply chain compromise undermines software integrity assurance. The third-party risk owner should verify whether these utilities are used internally and confirm software verification controls.",
-        "source_ids": [
-          11
+          10
         ]
       }
     ],
@@ -69,28 +69,25 @@
         {
           "source_ids": [
             1,
-            4,
-            6,
-            8,
-            11
+            5,
+            4
           ],
-          "text": "A critical TLS vulnerability in the Erlang/OTP platform (CVSS 9.1) enables server impersonation and encrypted traffic interception, directly undermining transport-layer assurance for affected systems. Simultaneously, multiple third-party breaches and supply chain compromises demonstrate systemic supplier risk: easyDNS lost customer AWS keys, New Balance Japan exposed 3.74 million records via a third party, Q-Dir and DesktopOK distribution channels delivered trojanized installers, and the RubyGems registry fixed a remote code execution flaw in gem uploads."
+          "text": "Critical infrastructure vulnerabilities in widely used platforms (Erlang/OTP TLS, RabbitMQ OAuth2, RubyGems registry) allow unauthorized access and code execution, requiring immediate asset identification and patching. Meanwhile, an AI-powered credential theft campaign (React2Keys) has compromised thousands of hosts across hundreds of organizations, indicating that automated credential harvesting evades current detection."
         },
         {
           "source_ids": [
-            1,
-            4,
-            6
+            2,
+            10
           ],
-          "text": "Credential manager pCloud Pass suffered an attack exposing user emails and allowing unknown device connections, while ThreatBook discontinued the CyberStrikeAI penetration testing platform after threat actors abused it for automated attacks. These events collectively require control owners to validate patch deployment for Erlang/OTP, audit third-party data handling and software integrity controls, rotate compromised cloud credentials, and verify password manager monitoring coverage."
+          "text": "AI agents operating without sufficient oversight are exposing corporate credentials and bypassing security restrictions, while a cloud account breach at a domain registrar leaked customer data and AWS keys. These events highlight gaps in monitoring of automated activities and third-party cloud dependencies."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-11-30T13:08:15.646395Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-11-30T15:22:35.166267Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a142d409652f8e9c0f028a3853bd4af154e30613/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-11-30",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/",
@@ -117,6 +114,94 @@
           "origin": "content",
           "raw_text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a…",
           "text": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0. \"An Erlang/OTP TLS client configured with full server authentication completes a…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI agents can cut security corners—and you wouldn’t even notice",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-cd452867ef80",
+      "cves": [],
+      "snippet": "AI agents can cut security corners—and you wouldn’t even notice AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks… AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
+          "text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
+          "text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Insurance provider Pacific Blue Cross investigates cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-081bd8a024d1",
+      "cves": [],
+      "snippet": "Insurance provider Pacific Blue Cross investigates cyberattack Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline… Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
+          "text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
+          "text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-e523f01cbecc",
+      "cves": [],
+      "snippet": "AI-powered React2Keys campaign steals secrets from 400 organizations An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations… An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations…",
+          "text": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations…",
+          "text": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials",
+      "url": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-5ece0a54bb2e",
+      "cves": [],
+      "snippet": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a… A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The mainta",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a…",
+          "text": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a…",
+          "text": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a…"
         }
       ],
       "effective_date_evidence": null
@@ -271,94 +356,6 @@
           "origin": "content",
           "raw_text": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…",
           "text": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Webz.io launches self-service dark web APIs with free monthly credits",
-      "url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-f5da9e15c2fe",
-      "cves": [],
-      "snippet": "Webz.io launches self-service dark web APIs with free monthly credits Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing… Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing…",
-          "text": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing…",
-          "text": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "College Board confirms data breach after unauthorized password changes",
-      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-0682af214998",
-      "cves": [],
-      "snippet": "College Board confirms data breach after unauthorized password changes College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems… College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
-          "text": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…",
-          "text": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
-      "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-f8b6c594d05d",
-      "cves": [],
-      "snippet": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware… Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
-          "text": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…",
-          "text": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
-      "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-98be6a877e81",
-      "cves": [],
-      "snippet": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email… Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass o",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…",
-          "text": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…",
-          "text": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email…"
         }
       ],
       "effective_date_evidence": null
