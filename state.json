@@ -6441,6 +6441,15 @@
       "release_key": "2db62aabeb3dac8e559b96cb15086761661b33de9ba3727bc4875855d388e37a",
       "run_id": "46646443721",
       "stage": "completed"
+    },
+    {
+      "admission_key": "run:46653069186",
+      "at": "2026-12-01T13:07:44.197Z",
+      "binding": "none",
+      "event": "schedule",
+      "run_attempt": "1",
+      "run_id": "46653069186",
+      "stage": "admitted"
     }
   ],
   "schema_version": 1,
