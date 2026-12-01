@@ -6530,6 +6530,13 @@
       "at": "2026-12-01T18:33:39.296Z",
       "run_id": "46716100461",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:8a4b2fcd99dad6093afa719aa736be05a53c1bc0",
+      "at": "2026-12-01T18:33:41.827Z",
+      "handle": "report_20261201_183341_724",
+      "run_id": "46716100461",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
