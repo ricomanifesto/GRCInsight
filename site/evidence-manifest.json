@@ -5,74 +5,38 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026. According to WP Rocket's website, the premium caching plugin is used by more…",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
         "evidence_origin": "summary",
-        "focus": "WP Rocket caching plugin",
-        "headline": "WP Rocket caching plugin exposes unauthenticated remote code execution",
+        "focus": "Rejetto HTTP File Server (HFS)",
+        "headline": "Rejetto HTTP File Server (HFS) added to CISA Known Exploited Vulnerabilities catalog",
         "priority": "high",
-        "significance": "This actively exploited critical flaw in a widely used WordPress plugin weakens vulnerability management assurance for web-facing assets. The accountable owner should confirm affected installations are identified and patched to version 3.24.2 or later.",
-        "source_ids": [
-          1
-        ]
-      },
-      {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator…",
-        "evidence_origin": "summary",
-        "focus": "Rejetto HTTP File Server",
-        "headline": "Rejetto HTTP File Server added to CISA known exploited vulnerabilities catalog",
-        "priority": "high",
-        "significance": "CISA KEV inclusion signals active exploitation requiring immediate vulnerability management attention. The accountable owner should verify exposure of Rejetto HFS and TYPO3 instances and apply mandated remediation per binding operational directives.",
-        "source_ids": [
-          2
-        ]
-      },
-      {
-        "control_id": "access_management",
-        "evidence_excerpt": "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…",
-        "evidence_origin": "summary",
-        "focus": "Entra ID defenses",
-        "headline": "Entra ID defenses block automated telephony fraud",
-        "priority": "medium",
-        "significance": "New anti-bot controls for telephony MFA strengthen access management against automated credential attacks. The accountable owner should confirm the feature is enabled and review telephony MFA usage across the identity estate.",
+        "significance": "CISA KEV inclusion confirms active exploitation requiring immediate asset identification and remediation tracking. Vulnerability management owners should confirm affected asset inventory and patch deployment status.",
         "source_ids": [
           3
         ]
       },
       {
         "control_id": "monitoring",
-        "evidence_excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…",
+        "evidence_excerpt": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
         "evidence_origin": "summary",
-        "focus": "AI tools targeting federal agencies",
-        "headline": "AI tools targeting federal agencies prompt monitoring review",
+        "focus": "OT systems running PLCs",
+        "headline": "OT systems running PLCs targeted by Pro-Iran adversary attack platform",
         "priority": "medium",
-        "significance": "CISA warning of AI-enabled attacks on federal networks indicates evolving threat tactics that may bypass current detection. The accountable owner should assess whether monitoring coverage identifies AI-assisted intrusion patterns and update detection rules accordingly.",
-        "source_ids": [
-          5
-        ]
-      },
-      {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as…",
-        "evidence_origin": "summary",
-        "focus": "USB2Shell Linux kernel flaw",
-        "headline": "USB2Shell Linux kernel flaw allows root access via malicious USB",
-        "priority": "high",
-        "significance": "Pre-authentication root compromise via physical USB weakens endpoint vulnerability management for Linux fleets. The accountable owner should inventory affected kernel versions, verify September fixes are deployed, and assess physical port controls.",
+        "significance": "Escalation from defacement to operational control of industrial systems demands enhanced OT monitoring coverage. Monitoring owners should verify PLC communication telemetry and anomaly detection rules.",
         "source_ids": [
           8
         ]
       },
       {
-        "control_id": "incident_response",
-        "evidence_excerpt": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister…",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026.",
         "evidence_origin": "summary",
-        "focus": "New Export Controls Online (NEXCOL)",
-        "headline": "New Export Controls Online (NEXCOL) breached via suspected AI tools",
+        "focus": "WP Rocket caching plugin",
+        "headline": "WP Rocket caching plugin actively exploited via unauthenticated remote code execution",
         "priority": "high",
-        "significance": "Confirmed breach of a sensitive government permit system with suspected AI assistance tests incident response readiness for critical infrastructure. The accountable owner should review containment timelines, evidence preservation, and AI-threat detection capabilities in response plans.",
+        "significance": "Active exploitation of widely used WordPress plugin requires immediate version verification and patching. Vulnerability management owners should confirm plugin inventory and remediation completion across web assets.",
         "source_ids": [
-          10
+          2
         ]
       }
     ],
@@ -80,33 +44,55 @@
       "paragraphs": [
         {
           "source_ids": [
-            1,
-            2,
-            8
+            3
           ],
-          "text": "Active exploitation of critical vulnerabilities in widely deployed software including the WP Rocket WordPress plugin, Rejetto HTTP File Server, and the Linux kernel USB2Shell flaw demands immediate vulnerability management action across web, file server, and endpoint estates. CISA Known Exploited Vulnerabilities catalog additions confirm ongoing threat actor activity against these components. Control owners must verify asset inventories, patch deployment, and compensating controls for each affected technology."
+          "text": "CISA added Rejetto HFS and TYPO3 vulnerabilities to its Known Exploited Vulnerabilities catalog and ordered federal agencies to emergency-patch HFS servers, confirming active exploitation of network file servers that requires immediate vulnerability management and change control review."
         },
         {
           "source_ids": [
             3,
-            5,
-            10
+            8,
+            2
           ],
-          "text": "Identity and detection controls face evolving threats from AI-assisted attacks targeting federal networks and a confirmed breach of Canada's military export permit system, while Microsoft rolls out Entra ID anti-bot defenses for telephony MFA. These developments require monitoring coverage updates for AI-enabled intrusion patterns, incident response validation for critical systems, and confirmation of new MFA protection adoption. Control owners should assess detection rule gaps, response plan adequacy, and identity protection feature deployment."
+          "text": "A Docker Sandboxes flaw allows malicious third-party agent updates to exfiltrate API keys despite isolation controls, while AI voice cloning undermines service desk identity verification, expanding third-party risk and access management exposure."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-01T13:14:44.800214Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-12-01T18:40:35.84254Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7754b712f18d2b96b08e6f2bb467f3ac4b328514/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-01",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-8fa00f315dca",
+      "cves": [
+        "CVE-2026-97631"
+      ],
+      "snippet": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab… AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old b",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+          "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+          "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
       "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
@@ -156,221 +142,199 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft rolls out Entra ID MFA checks to block automated fraud",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-entra-id-gets-mfa-anti-bot-checks-to-block-automated-fraud/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-7e47f8e33ee4",
+      "title": "Canada says AI-driven attack breached its export permit system",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-65ee5a5b0935",
       "cves": [],
-      "snippet": "Microsoft rolls out Entra ID MFA checks to block automated fraud Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)… Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…",
+      "snippet": "Canada says AI-driven attack breached its export permit system Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools… Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…",
-          "text": "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…"
+          "raw_text": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…",
+          "text": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…",
-          "text": "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…"
+          "raw_text": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…",
+          "text": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control",
-      "url": "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-df5b3d4ba44f",
+      "title": "Anthropic cryptography disclosure draws backlash after RSA panic",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-27900be5c06e",
       "cves": [],
-      "snippet": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: maintaining high detection standards, meeting SLAs, retaining skilled analysts, and protecting profit margins in an increasingly competitive market. Hiring more… Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: ma",
+      "snippet": "Anthropic cryptography disclosure draws backlash after RSA panic Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption… Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: maintaining high detection standards, meeting SLAs, retaining skilled analysts, and protecting profit margins in an increasingly competitive market. Hiring more…",
-          "text": "Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: maintaining high detection standards, meeting SLAs, retaining skilled analysts, and protecting profit margins in an increasingly competitive market. Hiring more…"
+          "raw_text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
+          "text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: maintaining high detection standards, meeting SLAs, retaining skilled analysts, and protecting profit margins in an increasingly competitive market. Hiring more…",
-          "text": "Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: maintaining high detection standards, meeting SLAs, retaining skilled analysts, and protecting profit margins in an increasingly competitive market. Hiring more…"
+          "raw_text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
+          "text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "CISA warns of hackers using AI tools to target federal agencies",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-33ee4ab8eb0b",
+      "title": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
+      "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-c703e7c4e607",
       "cves": [],
-      "snippet": "CISA warns of hackers using AI tools to target federal agencies The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks… The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…",
+      "snippet": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at… Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operati",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…",
-          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…"
+          "raw_text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…",
+          "text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…",
-          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…"
+          "raw_text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…",
+          "text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
-      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-956b0d2e2aec",
+      "title": "Google lets users opt out of AI training on Search activity without disabling Search history",
+      "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-0c8e0099839e",
       "cves": [],
-      "snippet": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside… ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests publish",
+      "snippet": "Google lets users opt out of AI training on Search activity without disabling Search history Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely… Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside…",
-          "text": "ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside…"
+          "raw_text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
+          "text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside…",
-          "text": "ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside…"
+          "raw_text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
+          "text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Political Prisoners",
-      "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-cab8c362c90d",
+      "title": "Pro-Iran Adversary Builds Attack Platform to Target US Water Systems",
+      "url": "https://www.darkreading.com/threat-intelligence/iran-adversary-attack-us-water-systems",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-64c0dc4f74a3",
       "cves": [],
-      "snippet": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Political Prisoners Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab, and Qurium's DIE Project, the malware has been distributed via spear-phishing attacks to family members and… Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital",
+      "snippet": "Pro-Iran Adversary Builds Attack Platform to Target US Water Systems CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors. CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab, and Qurium's DIE Project, the malware has been distributed via spear-phishing attacks to family members and…",
-          "text": "Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab, and Qurium's DIE Project, the malware has been distributed via spear-phishing attacks to family members and…"
+          "raw_text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
+          "text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors."
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab, and Qurium's DIE Project, the malware has been distributed via spear-phishing attacks to family members and…",
-          "text": "Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab, and Qurium's DIE Project, the malware has been distributed via spear-phishing attacks to family members and…"
+          "raw_text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
+          "text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
-      "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-60f5397ddda8",
+      "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
+      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-a1aca16857ec",
       "cves": [],
-      "snippet": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as… A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubb",
+      "snippet": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs… A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval fr",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as…",
-          "text": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as…"
+          "raw_text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…",
+          "text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as…",
-          "text": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as…"
+          "raw_text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…",
+          "text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Xerox replacing UK printer QR labels after old domain serves porn",
-      "url": "https://www.bleepingcomputer.com/news/security/xerox-replacing-uk-printer-qr-labels-after-old-domain-serves-porn/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-eb26be830a7f",
+      "title": "Why the Service Desk Must Rethink Identity Verification",
+      "url": "https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-74e08bd55c78",
       "cves": [],
-      "snippet": "Xerox replacing UK printer QR labels after old domain serves porn Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out… Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out…",
+      "snippet": "Why the Service Desk Must Rethink Identity Verification AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks… AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out…",
-          "text": "Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out…"
+          "raw_text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…",
+          "text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out…",
-          "text": "Xerox is replacing printer service labels in the UK after QR codes linked to an expired legacy domain now displaying adult content. The company says certain devices are affected and is advising customers not to use the QR codes while replacement labels are rolled out…"
+          "raw_text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…",
+          "text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
-      "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-32213a0307af",
+      "title": "Japan's largest power company JERA hacked, operations unaffected",
+      "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-1802fe1b5386",
       "cves": [],
-      "snippet": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister… A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. ",
+      "snippet": "Japan's largest power company JERA hacked, operations unaffected JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data… JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister…",
-          "text": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister…"
+          "raw_text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…",
+          "text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister…",
-          "text": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister…"
+          "raw_text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…",
+          "text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Google to Let Users Stop AI Training on Their Data Without Losing Search History",
-      "url": "https://thehackernews.com/2026/12/google-to-let-users-stop-ai-training-on.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-667033c32740",
+      "title": "CISA orders federal agencies to patch HFS servers by Thursday",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-fed00cf74f22",
       "cves": [],
-      "snippet": "Google to Let Users Stop AI Training on Their Data Without Losing Search History Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search… Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their",
+      "snippet": "CISA orders federal agencies to patch HFS servers by Thursday The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild… The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search…",
-          "text": "Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search…"
+          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…",
+          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search…",
-          "text": "Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical",
-      "url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-5f77d822e913",
-      "cves": [],
-      "snippet": "Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yesterday. The two schemes are the standards meant to keep data safe from future quantum computers. An independent group of 21 cryptographers who assessed the results found no… A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yester",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yesterday. The two schemes are the standards meant to keep data safe from future quantum computers. An independent group of 21 cryptographers who assessed the results found no…",
-          "text": "A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yesterday. The two schemes are the standards meant to keep data safe from future quantum computers. An independent group of 21 cryptographers who assessed the results found no…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yesterday. The two schemes are the standards meant to keep data safe from future quantum computers. An independent group of 21 cryptographers who assessed the results found no…",
-          "text": "A quantum algorithm found by Anthropic's unreleased Claude models can, in theory, solve some of the math problems behind ML-KEM and ML-DSA faster than any previously known method as key sizes grow, the company said yesterday. The two schemes are the standards meant to keep data safe from future quantum computers. An independent group of 21 cryptographers who assessed the results found no…"
+          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…",
+          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…"
         }
       ],
       "effective_date_evidence": null
