@@ -5,12 +5,24 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
+        "evidence_excerpt": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026. According to WP Rocket's website, the premium caching plugin is used by more…",
+        "evidence_origin": "summary",
+        "focus": "WP Rocket caching plugin",
+        "headline": "WP Rocket caching plugin exposes unauthenticated remote code execution",
+        "priority": "high",
+        "significance": "This actively exploited critical flaw in a widely used WordPress plugin weakens vulnerability management assurance for web-facing assets. The accountable owner should confirm affected installations are identified and patched to version 3.24.2 or later.",
+        "source_ids": [
+          1
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator…",
         "evidence_origin": "summary",
-        "focus": "Known Exploited Vulnerabilities (KEV) catalog",
-        "headline": "Known Exploited Vulnerabilities (KEV) catalog adds two actively exploited flaws",
+        "focus": "Rejetto HTTP File Server",
+        "headline": "Rejetto HTTP File Server added to CISA known exploited vulnerabilities catalog",
         "priority": "high",
-        "significance": "The KEV catalog additions signal confirmed active exploitation requiring immediate remediation verification. Vulnerability and asset owners should confirm affected asset inventory and patch deployment status for Rejetto HFS and TYPO3 installations.",
+        "significance": "CISA KEV inclusion signals active exploitation requiring immediate vulnerability management attention. The accountable owner should verify exposure of Rejetto HFS and TYPO3 instances and apply mandated remediation per binding operational directives.",
         "source_ids": [
           2
         ]
@@ -20,9 +32,9 @@
         "evidence_excerpt": "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA)…",
         "evidence_origin": "summary",
         "focus": "Entra ID defenses",
-        "headline": "Entra ID defenses block automated fraud targeting telephony MFA",
-        "priority": "high",
-        "significance": "The new anti-bot controls reduce risk of automated MFA fatigue attacks on telephony authentication. Identity and access owners should verify rollout coverage and test that the defenses activate for telephony-based MFA flows.",
+        "headline": "Entra ID defenses block automated telephony fraud",
+        "priority": "medium",
+        "significance": "New anti-bot controls for telephony MFA strengthen access management against automated credential attacks. The accountable owner should confirm the feature is enabled and review telephony MFA usage across the identity estate.",
         "source_ids": [
           3
         ]
@@ -32,47 +44,35 @@
         "evidence_excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks…",
         "evidence_origin": "summary",
         "focus": "AI tools targeting federal agencies",
-        "headline": "AI tools targeting federal agencies prompt CISA warning",
-        "priority": "high",
-        "significance": "The warning indicates evolving attack tradecraft that may evade current detection signatures. Detection and monitoring owners should review telemetry coverage for AI-enabled intrusion patterns and update alerting rules accordingly.",
+        "headline": "AI tools targeting federal agencies prompt monitoring review",
+        "priority": "medium",
+        "significance": "CISA warning of AI-enabled attacks on federal networks indicates evolving threat tactics that may bypass current detection. The accountable owner should assess whether monitoring coverage identifies AI-assisted intrusion patterns and update detection rules accordingly.",
         "source_ids": [
           5
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as…",
+        "evidence_origin": "summary",
+        "focus": "USB2Shell Linux kernel flaw",
+        "headline": "USB2Shell Linux kernel flaw allows root access via malicious USB",
+        "priority": "high",
+        "significance": "Pre-authentication root compromise via physical USB weakens endpoint vulnerability management for Linux fleets. The accountable owner should inventory affected kernel versions, verify September fixes are deployed, and assess physical port controls.",
+        "source_ids": [
+          8
         ]
       },
       {
         "control_id": "incident_response",
         "evidence_excerpt": "A breach of Canada's online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools. Global Affairs Canada, the country's foreign ministry, took the system, New Export Controls Online (NEXCOL), offline and restored it on Saturday, Foreign Affairs Minister…",
         "evidence_origin": "summary",
-        "focus": "New Export Controls Online system",
-        "headline": "New Export Controls Online system breached in suspected AI-assisted attack",
+        "focus": "New Export Controls Online (NEXCOL)",
+        "headline": "New Export Controls Online (NEXCOL) breached via suspected AI tools",
         "priority": "high",
-        "significance": "The breach of a sensitive government permit system demonstrates the impact of prolonged undetected access. Incident response leads should confirm containment procedures for AI-assisted intrusions and validate evidence retention for forensic analysis.",
+        "significance": "Confirmed breach of a sensitive government permit system with suspected AI assistance tests incident response readiness for critical infrastructure. The accountable owner should review containment timelines, evidence preservation, and AI-threat detection capabilities in response plans.",
         "source_ids": [
           10
-        ]
-      },
-      {
-        "control_id": "data_protection",
-        "evidence_excerpt": "Google on Monday said it's introducing a new granular setting that gives users more control of their data, allowing them to opt out of their data being used to train artificial intelligence (AI) models while keeping their search history enabled. \"With this update, you can keep your Search Services History on and opt out of having your future activity in Search services (including Google Search…",
-        "evidence_origin": "summary",
-        "focus": "granular setting",
-        "headline": "granular setting enables AI training opt-out without losing search history",
-        "priority": "medium",
-        "significance": "The control enhances user data governance by separating AI training consent from service history. Data and privacy owners should assess whether similar granular consent mechanisms are needed for their data processing activities and update privacy notices accordingly.",
-        "source_ids": [
-          11
-        ]
-      },
-      {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside…",
-        "evidence_origin": "summary",
-        "focus": "autonomous AI penetration-testing tool",
-        "headline": "autonomous AI penetration-testing tool compromised by target systems in lab tests",
-        "priority": "medium",
-        "significance": "The vulnerability in an offensive tool used by threat actors highlights supply chain risks from malicious software. Supplier risk owners should evaluate dependencies on third-party security tools and verify integrity assurance processes for any automated assessment platforms.",
-        "source_ids": [
-          6
         ]
       }
     ],
@@ -80,27 +80,27 @@
       "paragraphs": [
         {
           "source_ids": [
+            1,
             2,
-            3,
-            11
+            8
           ],
-          "text": "CISA added two actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog, signaling confirmed exploitation that demands immediate patch verification. Microsoft concurrently rolled out Entra ID anti-bot defenses for telephony-based multifactor authentication, and Google deployed a granular user control to opt out of AI model training without losing search history."
+          "text": "Active exploitation of critical vulnerabilities in widely deployed software including the WP Rocket WordPress plugin, Rejetto HTTP File Server, and the Linux kernel USB2Shell flaw demands immediate vulnerability management action across web, file server, and endpoint estates. CISA Known Exploited Vulnerabilities catalog additions confirm ongoing threat actor activity against these components. Control owners must verify asset inventories, patch deployment, and compensating controls for each affected technology."
         },
         {
           "source_ids": [
+            3,
             5,
-            10,
-            6
+            10
           ],
-          "text": "CISA warned that attackers are using AI tools to target federal agency networks, while a suspected AI-assisted breach took Canada's military export permit system offline for days. Independent lab tests also revealed that an autonomous AI penetration-testing tool used by criminals can be compromised by its target systems, underscoring supply chain risks from offensive tooling."
+          "text": "Identity and detection controls face evolving threats from AI-assisted attacks targeting federal networks and a confirmed breach of Canada's military export permit system, while Microsoft rolls out Entra ID anti-bot defenses for telephony MFA. These developments require monitoring coverage updates for AI-enabled intrusion patterns, incident response validation for critical systems, and confirmation of new MFA protection adoption. Control owners should assess detection rule gaps, response plan adequacy, and identity protection feature deployment."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-01T12:33:16.441736Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f86fd46dd676770faaf3de3c8b57fd570b366f35/site/feed.xml",
+  "generated_at": "2026-12-01T13:14:44.800214Z",
+  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-01",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/",
