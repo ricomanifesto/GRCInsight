@@ -6393,6 +6393,16 @@
       "handle": "report_20261201_092113_166",
       "run_id": "46615533542",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:5d9e19dbac9f26fb2709a24a201ace1f91a28e06",
+      "at": "2026-12-01T09:25:01.346Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "4b5a6a1be9051d0150c5ce2625542b5a2320f8c93a1a4128f4092e7a090398b4",
+      "outcome": "published",
+      "release_key": "f27a4b3638d726e61bbbc61b718ce61f43f6991b6705f3422c8adc06fdbbe6ee",
+      "run_id": "46615533542",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
