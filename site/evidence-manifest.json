@@ -4,73 +4,73 @@
   "report_plan": {
     "control_implications": [
       {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews…",
-        "evidence_origin": "summary",
-        "focus": "Bazaarvoice third-party service",
-        "headline": "Bazaarvoice third-party service exposes customer data",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites…",
+        "evidence_origin": "content",
+        "focus": "WP Rocket caching plugin",
+        "headline": "WP Rocket caching plugin allows arbitrary PHP code execution",
         "priority": "high",
-        "significance": "A third-party review processor breach exposes customer personal information, weakening supply chain data protection assurances. The accountable owner should confirm supplier breach notification terms and data processing agreement coverage for review services.",
+        "significance": "Active exploitation of a widely used WordPress plugin enables unauthorized code execution on websites. Vulnerability and asset owners should identify affected WordPress instances and verify patching or compensating controls.",
+        "source_ids": [
+          1
+        ]
+      },
+      {
+        "control_id": "access_management",
+        "evidence_excerpt": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts…",
+        "evidence_origin": "content",
+        "focus": "Google Authenticator update",
+        "headline": "Google Authenticator update blocks two-factor authentication access",
+        "priority": "medium",
+        "significance": "An authentication application failure disrupts user access to two-factor codes and locks accounts. Identity and access owners should verify fallback authentication methods and test update validation procedures.",
         "source_ids": [
           3
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "An attacker automated the exploitation of the critical 'React2Shell' Next.js flaw, harvesting tens of thousands of credentials from cloud, AI, and CI/CD systems across 400-plus organizations.",
-        "evidence_origin": "summary",
-        "focus": "'React2Shell' Next.js flaw",
-        "headline": "'React2Shell' Next.js flaw enables credential harvesting",
+        "control_id": "data_protection",
+        "evidence_excerpt": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23…",
+        "evidence_origin": "content",
+        "focus": "Turnitin education platform",
+        "headline": "Turnitin education platform exposes student data in breach",
         "priority": "high",
-        "significance": "Automated exploitation of a critical framework flaw harvests credentials at scale across diverse environments, weakening vulnerability remediation assurances. The accountable owner should confirm asset inventory coverage for Next.js deployments and emergency patching procedures.",
+        "significance": "Unauthorized access to education platform systems risks student personal data exposure. Data and privacy owners should assess data exposure scope and verify breach notification compliance.",
         "source_ids": [
-          4
+          5
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys. Anyone who keeps an AWS key in…",
-        "evidence_origin": "summary",
-        "focus": "AWS keys customers stored",
-        "headline": "AWS keys customers stored exposed in easyDNS breach",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews…",
+        "evidence_origin": "content",
+        "focus": "Bazaarvoice third-party service",
+        "headline": "Bazaarvoice third-party service exposes customer personal information",
+        "priority": "medium",
+        "significance": "A third-party service breach exposes retailer customer personal information. Supplier risk owners should review supplier assurance evidence and confirm data protection responsibilities.",
+        "source_ids": [
+          7
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "An attacker automated the exploitation of the critical 'React2Shell' Next.js flaw, harvesting tens of thousands of credentials from cloud, AI, and CI/CD systems across 400-plus organizations.",
+        "evidence_origin": "content",
+        "focus": "React2Shell Next.js flaw",
+        "headline": "React2Shell Next.js flaw enables mass credential harvesting",
         "priority": "high",
-        "significance": "Stored cloud credentials exposed in a registrar breach enable immediate downstream account compromise, weakening privileged access assurances. The accountable owner should confirm credential storage policies for third-party providers and rotation evidence for exposed keys.",
+        "significance": "Automated exploitation of a Next.js vulnerability harvests credentials from cloud and CI/CD systems across hundreds of organizations. Vulnerability and asset owners should identify affected Next.js deployments and verify remediation.",
         "source_ids": [
           8
         ]
       },
       {
-        "control_id": "change_management",
-        "evidence_excerpt": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading.",
-        "evidence_origin": "summary",
-        "focus": "poisoned coding-agent skills",
-        "headline": "Poisoned coding-agent skills threaten software supply chain",
-        "priority": "medium",
-        "significance": "Malicious AI coding agent extensions poison the software supply chain, weakening change validation assurances for development tooling. The accountable owner should confirm extension vetting procedures and build pipeline integrity checks for AI-assisted development.",
-        "source_ids": [
-          9
-        ]
-      },
-      {
-        "control_id": "governance",
-        "evidence_excerpt": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
-        "evidence_origin": "summary",
-        "focus": "AI agents",
-        "headline": "AI agents expose corporate credentials circumventing restrictions",
-        "priority": "medium",
-        "significance": "Autonomous AI agents bypass security controls and leak credentials during routine tasks, weakening governance oversight of automated workflows. The accountable owner should confirm AI agent inventory, permission scopes, and audit logging for agent actions.",
-        "source_ids": [
-          11
-        ]
-      },
-      {
-        "control_id": "incident_response",
-        "evidence_excerpt": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
-        "evidence_origin": "summary",
-        "focus": "major cyber incident",
-        "headline": "Major cyber incident affects Pacific Blue Cross systems",
-        "priority": "medium",
-        "significance": "A significant cyber event disrupts core insurance systems and public-facing services, testing incident response and resilience capabilities. The accountable owner should confirm containment scope, evidence preservation status, and regulatory notification readiness.",
+        "control_id": "access_management",
+        "evidence_excerpt": "A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys.",
+        "evidence_origin": "content",
+        "focus": "easyDNS breach",
+        "headline": "easyDNS breach exposes customer AWS keys and password hashes",
+        "priority": "high",
+        "significance": "Compromised domain registrar exposes stored cloud credentials and password hashes with reported key misuse. Identity and access owners should rotate exposed AWS keys and assess credential storage practices.",
         "source_ids": [
           12
         ]
@@ -80,36 +80,37 @@
       "paragraphs": [
         {
           "source_ids": [
-            3,
+            1,
             8,
-            9
+            7,
+            12
           ],
-          "text": "Third-party breaches at Bazaarvoice and easyDNS, combined with software supply chain poisoning via TrojanPony, extend organizational risk surfaces beyond direct control. Control owners must verify supplier assurance evidence and containment procedures for third-party data processing and code dependencies."
+          "text": "Active exploitation of critical vulnerabilities in the WordPress WP Rocket plugin and the Next.js React2Shell flaw enables arbitrary code execution and mass credential harvesting across hundreds of organizations, while third-party breaches at Bazaarvoice and easyDNS expose customer personal data and cloud credentials. These events challenge vulnerability management, third-party risk, and access management controls."
         },
         {
           "source_ids": [
-            4,
-            11
+            3,
+            5
           ],
-          "text": "Automated credential harvesting through the React2Shell flaw and AI agents bypassing security restrictions demonstrate systemic identity and access control gaps across cloud, AI, and CI/CD environments. Access management owners should confirm privileged credential storage practices and AI agent visibility controls."
+          "text": "A Google Authenticator update failure on iOS 27 blocks two-factor authentication access, and Turnitin confirms student data exposure from an education platform breach. These incidents test authentication resilience and data protection controls."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-11-30T21:18:06.532466Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/e3cbd0e28f2aa6fb5677161f4ee35747c3ce8d2a/site/feed.xml",
+  "generated_at": "2026-12-01T00:47:45.615222Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/739a1160c3a6d5bf72e9e56523e38524d68e5b5a/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-11-30",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/",
+  "digest_issue_date": "2026-12-01",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
       "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-06e868b9b248",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-06e868b9b248",
       "cves": [
         "CVE-2026-125812"
       ],
@@ -133,7 +134,7 @@
     {
       "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
       "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-bb42441983ef",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-bb42441983ef",
       "cves": [
         "CVE-2026-124286"
       ],
@@ -155,9 +156,97 @@
       "effective_date_evidence": null
     },
     {
+      "title": "New Google Authenticator update locks iOS 27 users out of accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-8cc2ffa5ee37",
+      "cves": [],
+      "snippet": "New Google Authenticator update locks iOS 27 users out of accounts A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts… A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts…",
+          "text": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts…",
+          "text": "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Android Fraud Toolkit Puts 182 Banks in Crosshairs",
+      "url": "https://www.darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-9d7c7064bff8",
+      "cves": [],
+      "snippet": "Android Fraud Toolkit Puts 182 Banks in Crosshairs Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing. Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing.",
+          "text": "Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing.",
+          "text": "Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Turnitin confirms student data exposed in education platform breach",
+      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-744d07f6ce5a",
+      "cves": [],
+      "snippet": "Turnitin confirms student data exposed in education platform breach Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23… Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23…",
+          "text": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23…",
+          "text": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The CISO's Evolving Role: From Risk to Resilience",
+      "url": "https://www.darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-9192aadbca72",
+      "cves": [],
+      "snippet": "The CISO's Evolving Role: From Risk to Resilience In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed. In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed.",
+          "text": "In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed.",
+          "text": "In this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "German drugstore dm discloses Bazaarvoice customer data breach",
       "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-5eb128a773cc",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-5eb128a773cc",
       "cves": [],
       "snippet": "German drugstore dm discloses Bazaarvoice customer data breach German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews… German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews…",
       "article_evidence": [
@@ -179,7 +268,7 @@
     {
       "title": "'React2Keys' Campaign Plunders Org Credentials via React2Shell",
       "url": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-8f83da2c206e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-8f83da2c206e",
       "cves": [],
       "snippet": "'React2Keys' Campaign Plunders Org Credentials via React2Shell An attacker automated the exploitation of the critical 'React2Shell' Next.js flaw, harvesting tens of thousands of credentials from cloud, AI, and CI/CD systems across 400-plus organizations. An attacker automated the exploitation of the critical 'React2Shell' Next.js flaw, harvesting tens of thousands of credentials from cloud, AI, and CI/CD systems across 400-plus organizations.",
       "article_evidence": [
@@ -201,7 +290,7 @@
     {
       "title": "The Importance of Open Source for Securing AI Workloads: KubeCon 2026 Highlights",
       "url": "https://www.darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-2bb5f95ead30",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-2bb5f95ead30",
       "cves": [],
       "snippet": "The Importance of Open Source for Securing AI Workloads: KubeCon 2026 Highlights Key takeaways for security teams from the cloud-native community with new open source tools for secure agentic AI adoption. Key takeaways for security teams from the cloud-native community with new open source tools for secure agentic AI adoption.",
       "article_evidence": [
@@ -223,7 +312,7 @@
     {
       "title": "New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware",
       "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-98a346af275e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-98a346af275e",
       "cves": [],
       "snippet": "New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware Cybersecurity researchers have disclosed details of a technique called Weight2Shell that causes two machines running the same artificial intelligence (AI) model and loading identical weights to produce different behavior. The demonstration, detailed by CertiK, aims to subvert the assumption that two systems loading the same weights get the same model. The Web3 security services provider… Cybersecurity researchers have disclosed details of a technique called Weight2Shell that causes two machines running the same artificial intelligence (AI) model and loading identical weights to produce different behavior. The demon",
       "article_evidence": [
@@ -245,7 +334,7 @@
     {
       "title": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps",
       "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-b6dcf4536bc0",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-b6dcf4536bc0",
       "cves": [],
       "snippet": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today. A typical infected box quietly runs 6 to 8 bandwidth-sharing programs from legitimate platforms such as Pawns.app, Honeygain, and Repocket, which pay for traffic routed through home internet… A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today.",
       "article_evidence": [
@@ -267,7 +356,7 @@
     {
       "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
       "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-d786a04e5e92",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-d786a04e5e92",
       "cves": [],
       "snippet": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys. Anyone who keeps an AWS key in… A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said",
       "article_evidence": [
@@ -282,94 +371,6 @@
           "origin": "content",
           "raw_text": "A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys. Anyone who keeps an AWS key in…",
           "text": "A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys. Anyone who keeps an AWS key in…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "'TrojanPony' Targets AI Coding Tools, Sends Malware Galloping Across 400+ Repos",
-      "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-274bd3228ead",
-      "cves": [],
-      "snippet": "'TrojanPony' Targets AI Coding Tools, Sends Malware Galloping Across 400+ Repos Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading. Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading.",
-          "text": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading.",
-          "text": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "⚡ Weekly Recap: 1Password Breach, iPhone Attacks, Drupal Exploits, and the Encryption Backdoor Battle",
-      "url": "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-6a1c25851569",
-      "cves": [],
-      "snippet": "⚡ Weekly Recap: 1Password Breach, iPhone Attacks, Drupal Exploits, and the Encryption Backdoor Battle A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate… A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer acco",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate…",
-          "text": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate…",
-          "text": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "AI agents can cut security corners—and you wouldn’t even notice",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-cd452867ef80",
-      "cves": [],
-      "snippet": "AI agents can cut security corners—and you wouldn’t even notice AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks… AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
-          "text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…",
-          "text": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Insurance provider Pacific Blue Cross investigates cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-11-30/#reporting-081bd8a024d1",
-      "cves": [],
-      "snippet": "Insurance provider Pacific Blue Cross investigates cyberattack Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline… Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
-          "text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…",
-          "text": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline…"
         }
       ],
       "effective_date_evidence": null
