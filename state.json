@@ -6463,6 +6463,14 @@
       "handle": "report_20261201_130751_357",
       "run_id": "46653069186",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:46653069186",
+      "at": "2026-12-01T13:15:27.210Z",
+      "binding": "none",
+      "outcome": "published",
+      "run_id": "46653069186",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
