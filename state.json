@@ -6750,6 +6750,13 @@
       "at": "2026-12-02T15:21:25.874Z",
       "run_id": "46913491791",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:8b56bca582e483afe626ef23a46bbd36795c8f1b",
+      "at": "2026-12-02T15:21:28.995Z",
+      "handle": "report_20261202_152128_338",
+      "run_id": "46913491791",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
