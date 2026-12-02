@@ -6600,6 +6600,12 @@
       "run_id": "46780928039",
       "source_revision": "c26b15c2a254f3b2f662c1a0d64919c511ddc556",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:c26b15c2a254f3b2f662c1a0d64919c511ddc556",
+      "at": "2026-12-02T00:41:09.386Z",
+      "run_id": "46780928039",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
