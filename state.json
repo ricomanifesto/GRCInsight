@@ -6651,6 +6651,16 @@
       "handle": "report_20261202_092127_563",
       "run_id": "46850089739",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:3fd3f31c1cb2227cefe7f3e50e5d0262155413af",
+      "at": "2026-12-02T09:25:37.811Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "7eccd5083e87906fec7b7bb282575c25073df58af973f1b816cb7de79782e303",
+      "outcome": "published",
+      "release_key": "58e3bb9aab8d8c88439aeb3d4b42fe0832e12f17a508f410398153ebfdd62bcf",
+      "run_id": "46850089739",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
