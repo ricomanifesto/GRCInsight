@@ -1,0 +1,377 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "control_implications": [
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+        "evidence_origin": "content",
+        "focus": "EDK II network-boot code",
+        "headline": "EDK II network-boot code allows pre-OS code execution",
+        "priority": "high",
+        "significance": "This finding matters because a pre-OS network-boot vulnerability undermines firmware trust anchors and secure boot assurances across device fleets. The vulnerability and asset owners should confirm affected hardware inventory, patch availability, and compensating controls for unpatched systems.",
+        "source_ids": [
+          1
+        ]
+      },
+      {
+        "control_id": "access_management",
+        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+        "evidence_origin": "content",
+        "focus": "Networking Central On-Premises (COP) management platform",
+        "headline": "Networking Central On-Premises (COP) management platform exposes hardcoded credentials",
+        "priority": "high",
+        "significance": "This finding matters because hardcoded credentials in a management platform bypass authentication controls and grant persistent privileged access. The identity and access owner should verify credential rotation, privileged session monitoring, and supplier remediation evidence for deployed instances.",
+        "source_ids": [
+          2
+        ]
+      },
+      {
+        "control_id": "monitoring",
+        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the malware have targeted Android device users in Romania and the U.A.E. toward the end of September and beginning of October 2026, according to Slovak cybersecurity…",
+        "evidence_origin": "content",
+        "focus": "TZRat Android malware",
+        "headline": "TZRat Android malware streams victim screens to remote server",
+        "priority": "medium",
+        "significance": "This finding matters because screen-streaming malware targeting specific regions indicates targeted surveillance capabilities that evade standard mobile defenses. The detection and monitoring owner should confirm mobile threat telemetry coverage, app vetting controls, and regional alert routing for affected user populations.",
+        "source_ids": [
+          5
+        ]
+      },
+      {
+        "control_id": "data_protection",
+        "evidence_excerpt": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+        "evidence_origin": "content",
+        "focus": "insecure application process",
+        "headline": "insecure application process enables massive welfare fraud",
+        "priority": "high",
+        "significance": "This finding matters because an insecure application process enabled identity fraud at scale, exposing personal data and public funds. The data and privacy owners should review application-layer validation, identity proofing controls, and audit logs for the affected social security program.",
+        "source_ids": [
+          7
+        ]
+      },
+      {
+        "control_id": "incident_response",
+        "evidence_excerpt": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…",
+        "evidence_origin": "content",
+        "focus": "CyberStrikeAI platform",
+        "headline": "CyberStrikeAI platform compromises three peer servers in minutes",
+        "priority": "high",
+        "significance": "This finding matters because AI-accelerated intrusion compressed compromise to minutes, challenging containment timelines and forensic readiness. The incident response lead should validate detection latency, containment playbooks for lateral movement, and evidence preservation for AI-driven attack chains.",
+        "source_ids": [
+          8
+        ]
+      },
+      {
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+        "evidence_origin": "content",
+        "focus": "Microsoft Store",
+        "headline": "Microsoft Store distributes fake 2FA and AI apps with backdoors",
+        "priority": "medium",
+        "significance": "This finding matters because trusted app store distribution of backdoored 2FA and AI tools undermines endpoint trust and supply chain verification. The supplier risk owner should assess Microsoft Store vetting assurances, endpoint application allow-listing, and user awareness of spoofed security utilities.",
+        "source_ids": [
+          12
+        ]
+      }
+    ],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "source_ids": [
+            1,
+            2
+          ],
+          "text": "An 18-year-old UEFI flaw in EDK II network-boot code and maximum-severity hardcoded credentials in HPE's Networking Central On-Premises platform expose foundational firmware and management-layer trust anchors. These vulnerabilities allow pre-operating-system code execution and persistent privileged access, requiring immediate asset inventory and credential remediation across affected hardware and management platforms."
+        },
+        {
+          "source_ids": [
+            5,
+            7,
+            8,
+            12
+          ],
+          "text": "AI-assisted intrusion compressed ISP compromise to thirteen minutes, while Android malware streams screens in targeted campaigns, an insecure API process enabled mass welfare fraud, and backdoored security apps persisted on the Microsoft Store for months. These developments demand faster containment, stronger application-layer validation, mobile threat monitoring, and supply chain vetting for trusted distribution channels."
+        }
+      ]
+    },
+    "industry_impacts": [],
+    "regulatory_changes": []
+  },
+  "generated_at": "2026-12-02T12:29:43.145264Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/129e25d59d86f58ee36187514c715d999a755f1a/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-02",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-8fa00f315dca",
+      "cves": [
+        "CVE-2026-97631"
+      ],
+      "snippet": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab… AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old b",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+          "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+          "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "HPE warns of hardcoded credentials in Networking COP platform",
+      "url": "https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-4c12e2276a6f",
+      "cves": [],
+      "snippet": "HPE warns of hardcoded credentials in Networking COP platform Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws… Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+          "text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+          "text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI",
+      "url": "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-504e9a3f9e6c",
+      "cves": [],
+      "snippet": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they… Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using ne",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…",
+          "text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…",
+          "text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FBI warns of scammers impersonating European venture capitalists",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-095b9c24a66c",
+      "cves": [],
+      "snippet": "FBI warns of scammers impersonating European venture capitalists The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists… The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
+          "text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
+          "text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+      "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-b2659a44053d",
+      "cves": [],
+      "snippet": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the malware have targeted Android device users in Romania and the U.A.E. toward the end of September and beginning of October 2026, according to Slovak cybersecurity… Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the ma",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the malware have targeted Android device users in Romania and the U.A.E. toward the end of September and beginning of October 2026, according to Slovak cybersecurity…",
+          "text": "Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the malware have targeted Android device users in Romania and the U.A.E. toward the end of September and beginning of October 2026, according to Slovak cybersecurity…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the malware have targeted Android device users in Romania and the U.A.E. toward the end of September and beginning of October 2026, according to Slovak cybersecurity…",
+          "text": "Cybersecurity researchers have disclosed details of a new Android malware family called TZRat that's capable of taking control of infected devices and streaming the victim's screen to a remote server. Campaigns distributing the malware have targeted Android device users in Romania and the U.A.E. toward the end of September and beginning of October 2026, according to Slovak cybersecurity…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google upgrades Android security and scam protection features",
+      "url": "https://www.bleepingcomputer.com/news/google/google-upgrades-android-security-and-scam-protection-features/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-1f18dd6526a4",
+      "cves": [],
+      "snippet": "Google upgrades Android security and scam protection features Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks… Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…",
+          "text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…",
+          "text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "API Security Weaknesses Trigger Massive Welfare Fraud in South Africa",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/api-security-weaknesses-massive-welfare-fraud-south-africa",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-7e8d5eab797f",
+      "cves": [],
+      "snippet": "API Security Weaknesses Trigger Massive Welfare Fraud in South Africa Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program. Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+          "text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+          "text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-3821056ce961",
+      "cves": [],
+      "snippet": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes… Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…",
+          "text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…",
+          "text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-312bdd98ad18",
+      "cves": [],
+      "snippet": "Docker Sandboxes bug could leak AI API keys via malicious updates A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits… A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…",
+          "text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…",
+          "text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Canada Spots AI Threats to Government Networks",
+      "url": "https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-3b27b0de8c14",
+      "cves": [],
+      "snippet": "Canada Spots AI Threats to Government Networks Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries. Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries.",
+          "text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries.",
+          "text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool",
+      "url": "https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-f513367d418b",
+      "cves": [],
+      "snippet": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers. Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers.",
+          "text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers.",
+          "text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-897b564d6f16",
+      "cves": [],
+      "snippet": "Fake 2FA and AI apps on Microsoft Store hide backdoors Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November… Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+          "text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+          "text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
