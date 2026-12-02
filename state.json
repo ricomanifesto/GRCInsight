@@ -6638,6 +6638,12 @@
       "run_id": "46850089739",
       "source_revision": "3fd3f31c1cb2227cefe7f3e50e5d0262155413af",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:3fd3f31c1cb2227cefe7f3e50e5d0262155413af",
+      "at": "2026-12-02T09:21:25.217Z",
+      "run_id": "46850089739",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
