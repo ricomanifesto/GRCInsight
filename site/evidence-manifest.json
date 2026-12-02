@@ -5,26 +5,14 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads.",
         "evidence_origin": "summary",
-        "focus": "Rejetto HTTP File Server (HFS)",
-        "headline": "Rejetto HTTP File Server (HFS) added to CISA Known Exploited Vulnerabilities catalog",
+        "focus": "EDK II's network-boot code",
+        "headline": "EDK II's network-boot code weakens pre-boot assurance",
         "priority": "high",
-        "significance": "CISA KEV inclusion confirms active exploitation requiring immediate asset identification and remediation tracking. Vulnerability management owners should confirm affected asset inventory and patch deployment status.",
+        "significance": "The discovery of an 18-year-old UEFI flaw by AI models indicates that long-dormant firmware vulnerabilities can evade traditional scanning. Vulnerability and asset owners should confirm whether their firmware inventory includes EDK II implementations and verify remediation status.",
         "source_ids": [
-          3
-        ]
-      },
-      {
-        "control_id": "monitoring",
-        "evidence_excerpt": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
-        "evidence_origin": "summary",
-        "focus": "OT systems running PLCs",
-        "headline": "OT systems running PLCs targeted by Pro-Iran adversary attack platform",
-        "priority": "medium",
-        "significance": "Escalation from defacement to operational control of industrial systems demands enhanced OT monitoring coverage. Monitoring owners should verify PLC communication telemetry and anomaly detection rules.",
-        "source_ids": [
-          8
+          1
         ]
       },
       {
@@ -32,11 +20,59 @@
         "evidence_excerpt": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026.",
         "evidence_origin": "summary",
         "focus": "WP Rocket caching plugin",
-        "headline": "WP Rocket caching plugin actively exploited via unauthenticated remote code execution",
+        "headline": "WP Rocket caching plugin exposes unauthenticated remote execution",
         "priority": "high",
-        "significance": "Active exploitation of widely used WordPress plugin requires immediate version verification and patching. Vulnerability management owners should confirm plugin inventory and remediation completion across web assets.",
+        "significance": "Active exploitation of a critical WordPress plugin flaw requires immediate patching across all web assets. Vulnerability and asset owners should verify that all WP Rocket instances are updated to version 3.24.2 or later.",
         "source_ids": [
           2
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator",
+        "evidence_origin": "summary",
+        "focus": "Rejetto HTTP File Server (HFS)",
+        "headline": "Rejetto HTTP File Server (HFS) weakens patching urgency",
+        "priority": "high",
+        "significance": "CISA KEV inclusion mandates urgent remediation for federal agencies and signals high risk for all users. Vulnerability and asset owners should confirm exposure to Rejetto HFS and TYPO3 and prioritize patching.",
+        "source_ids": [
+          3
+        ]
+      },
+      {
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits",
+        "evidence_origin": "summary",
+        "focus": "Docker Sandboxes",
+        "headline": "Docker Sandboxes exposes AI API keys via supply chain",
+        "priority": "medium",
+        "significance": "A flaw in Docker Sandboxes could leak API keys through malicious third-party agent kit updates, expanding supply chain risk. Supplier risk owners should review dependencies on Docker Sandboxes and verify integrity of agent kit sources.",
+        "source_ids": [
+          4
+        ]
+      },
+      {
+        "control_id": "incident_response",
+        "evidence_excerpt": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools",
+        "evidence_origin": "summary",
+        "focus": "Department for Work and Pensions (DWP)",
+        "headline": "Department for Work and Pensions (DWP) suffers AI-powered compromise",
+        "priority": "high",
+        "significance": "An AI-powered breach of a major government department demonstrates evolving threat capabilities against high-value targets. Incident response leads should assess whether current detection and containment procedures address AI-augmented attack vectors.",
+        "source_ids": [
+          8
+        ]
+      },
+      {
+        "control_id": "data_protection",
+        "evidence_excerpt": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely",
+        "evidence_origin": "summary",
+        "focus": "AI training on Search activity",
+        "headline": "AI training on Search activity extends user opt-out control",
+        "priority": "medium",
+        "significance": "Google's new privacy control separates AI training consent from search history retention, affecting data processing governance. Data and privacy owners should evaluate whether similar granular controls are needed for internal AI systems processing user data.",
+        "source_ids": [
+          12
         ]
       }
     ],
@@ -44,35 +80,37 @@
       "paragraphs": [
         {
           "source_ids": [
+            1,
+            2,
             3
           ],
-          "text": "CISA added Rejetto HFS and TYPO3 vulnerabilities to its Known Exploited Vulnerabilities catalog and ordered federal agencies to emergency-patch HFS servers, confirming active exploitation of network file servers that requires immediate vulnerability management and change control review."
+          "text": "Critical vulnerabilities in UEFI firmware, the WP Rocket WordPress plugin, and Rejetto HTTP File Server are actively exploited or listed on the CISA Known Exploited Vulnerabilities catalog, demanding immediate asset identification and patching across the estate."
         },
         {
           "source_ids": [
-            3,
+            4,
             8,
-            2
+            12
           ],
-          "text": "A Docker Sandboxes flaw allows malicious third-party agent updates to exfiltrate API keys despite isolation controls, while AI voice cloning undermines service desk identity verification, expanding third-party risk and access management exposure."
+          "text": "Supply chain risk emerges from a Docker Sandboxes flaw that could leak AI API keys through malicious agent kit updates, while an AI-powered breach of the UK pensions department and Google's new granular opt-out for AI training signal expanded detection and data governance requirements."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-01T18:40:35.84254Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7754b712f18d2b96b08e6f2bb467f3ac4b328514/site/feed.xml",
+  "generated_at": "2026-12-02T00:44:08.138658Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6df2ad3b9bc4b62bb0750f5ae099bccca74755ef/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-01",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/",
+  "digest_issue_date": "2026-12-02",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot",
       "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-8fa00f315dca",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-8fa00f315dca",
       "cves": [
         "CVE-2026-97631"
       ],
@@ -96,7 +134,7 @@
     {
       "title": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
       "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-403dd4f2ca74",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-403dd4f2ca74",
       "cves": [
         "CVE-2026-125812"
       ],
@@ -120,7 +158,7 @@
     {
       "title": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-f8ae97dd429d",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-f8ae97dd429d",
       "cves": [
         "CVE-2026-61500"
       ],
@@ -142,9 +180,119 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-312bdd98ad18",
+      "cves": [],
+      "snippet": "Docker Sandboxes bug could leak AI API keys via malicious updates A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits… A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…",
+          "text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…",
+          "text": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Canada Spots AI Threats to Government Networks",
+      "url": "https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-3b27b0de8c14",
+      "cves": [],
+      "snippet": "Canada Spots AI Threats to Government Networks Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries. Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries.",
+          "text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries.",
+          "text": "Officials plan precautionary website shutdowns as AI-enabled attacks targeting government systems surface in Canada and other countries."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool",
+      "url": "https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-f513367d418b",
+      "cves": [],
+      "snippet": "ArtexPot Looks to Turn Tables on AI Pen Testing Tool Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers. Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers.",
+          "text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers.",
+          "text": "Researchers developed a new honeypot system designed to hijack malicious Artex agents from inside their own containers."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-897b564d6f16",
+      "cves": [],
+      "snippet": "Fake 2FA and AI apps on Microsoft Store hide backdoors Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November… Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+          "text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…",
+          "text": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "UK probes suspected AI-powered cyberattack on pensions department",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-b5845dcfd106",
+      "cves": [],
+      "snippet": "UK probes suspected AI-powered cyberattack on pensions department The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools… The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools…",
+          "text": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools…",
+          "text": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Canada says AI-driven attack breached its export permit system",
       "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-65ee5a5b0935",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-65ee5a5b0935",
       "cves": [],
       "snippet": "Canada says AI-driven attack breached its export permit system Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools… Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…",
       "article_evidence": [
@@ -166,7 +314,7 @@
     {
       "title": "Anthropic cryptography disclosure draws backlash after RSA panic",
       "url": "https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-27900be5c06e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-27900be5c06e",
       "cves": [],
       "snippet": "Anthropic cryptography disclosure draws backlash after RSA panic Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption… Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
       "article_evidence": [
@@ -188,7 +336,7 @@
     {
       "title": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
       "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-c703e7c4e607",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-c703e7c4e607",
       "cves": [],
       "snippet": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at… Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operati",
       "article_evidence": [
@@ -210,7 +358,7 @@
     {
       "title": "Google lets users opt out of AI training on Search activity without disabling Search history",
       "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-0c8e0099839e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-0c8e0099839e",
       "cves": [],
       "snippet": "Google lets users opt out of AI training on Search activity without disabling Search history Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely… Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
       "article_evidence": [
@@ -225,116 +373,6 @@
           "origin": "content",
           "raw_text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
           "text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Pro-Iran Adversary Builds Attack Platform to Target US Water Systems",
-      "url": "https://www.darkreading.com/threat-intelligence/iran-adversary-attack-us-water-systems",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-64c0dc4f74a3",
-      "cves": [],
-      "snippet": "Pro-Iran Adversary Builds Attack Platform to Target US Water Systems CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors. CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
-          "text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors.",
-          "text": "CyberAv3ngers has shifted attack operations from defacements of industrial displays to taking control of OT systems running PLCs from various vendors."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
-      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-a1aca16857ec",
-      "cves": [],
-      "snippet": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs… A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval fr",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…",
-          "text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…",
-          "text": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Why the Service Desk Must Rethink Identity Verification",
-      "url": "https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-74e08bd55c78",
-      "cves": [],
-      "snippet": "Why the Service Desk Must Rethink Identity Verification AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks… AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…",
-          "text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…",
-          "text": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Japan's largest power company JERA hacked, operations unaffected",
-      "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-1802fe1b5386",
-      "cves": [],
-      "snippet": "Japan's largest power company JERA hacked, operations unaffected JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data… JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…",
-          "text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…",
-          "text": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "CISA orders federal agencies to patch HFS servers by Thursday",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-01/#reporting-fed00cf74f22",
-      "cves": [],
-      "snippet": "CISA orders federal agencies to patch HFS servers by Thursday The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild… The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…",
-          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…",
-          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild…"
         }
       ],
       "effective_date_evidence": null

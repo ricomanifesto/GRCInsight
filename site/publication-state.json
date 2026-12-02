@@ -1,8 +1,6 @@
 {
   "schema_version": 1,
-  "outcome": "retained",
-  "attempted_at": "2026-12-01T21:29:10Z",
-  "refusal_category": "unclassified_provider_failure",
-  "report_generated_at": "2026-12-01T18:40:35.84254Z",
-  "evidence_manifest_sha256": "1c8f8856dcbcbf0ab1ba3c0bb8c430edf2d7666eb44be511b6b7719b638afded"
+  "outcome": "published",
+  "report_generated_at": "2026-12-02T00:44:08.138658Z",
+  "evidence_manifest_sha256": "08dc3d3f1bb0be8c13fd35d207ffd4d89aac5829d2bf6f4a040965013ccb9092"
 }
