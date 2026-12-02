@@ -1,0 +1,381 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "control_implications": [
+      {
+        "control_id": "access_management",
+        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information.",
+        "evidence_origin": "summary",
+        "focus": "Networking Central On-Premises (COP)",
+        "headline": "Networking Central On-Premises (COP) exposes hard-coded credentials enabling full appliance takeover",
+        "priority": "high",
+        "significance": "Hard-coded credentials in management appliances bypass privileged access controls and could grant attackers full device control. The identity and access owner should confirm that privileged account reviews and session revocation procedures cover all network management platforms.",
+        "source_ids": [
+          1
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution.",
+        "evidence_origin": "summary",
+        "focus": "Django4shell",
+        "headline": "Django4shell enables remote code execution via form validation",
+        "priority": "high",
+        "significance": "The Django framework flaw allows unauthenticated remote code execution, undermining application integrity. The vulnerability and asset owner should identify all Django deployments and verify patched versions are installed.",
+        "source_ids": [
+          2
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads.",
+        "evidence_origin": "summary",
+        "focus": "EDK II's network-boot code",
+        "headline": "EDK II's network-boot code bypasses Secure Boot allowing pre-OS code execution",
+        "priority": "high",
+        "significance": "The UEFI firmware vulnerability permits attackers to execute code before the operating system loads, evading standard endpoint controls. The vulnerability and asset owner should confirm firmware update processes cover EDK II-based platforms and verify Secure Boot configurations.",
+        "source_ids": [
+          3
+        ]
+      },
+      {
+        "control_id": "data_protection",
+        "evidence_excerpt": "pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…",
+        "evidence_origin": "summary",
+        "focus": "encrypted copies of their vault data",
+        "headline": "pCloud Pass encrypted copies of their vault data exposed in cyberattack",
+        "priority": "medium",
+        "significance": "Encrypted password vault exposure risks credential theft even if encryption holds, requiring validation of encryption implementation and breach notification compliance. The data and privacy owner should assess the scope of exposed vaults and verify encryption key management practices.",
+        "source_ids": [
+          5
+        ]
+      },
+      {
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada.",
+        "evidence_origin": "summary",
+        "focus": "ID verification kiosk market",
+        "headline": "ID verification kiosk market lacks published image handling retention policies",
+        "priority": "medium",
+        "significance": "Regulatory scrutiny of ID verification suppliers highlights gaps in third-party data handling transparency and contractual assurance. The supplier risk owner should review vendor data retention policies and ensure contractual clauses mandate breach notification and audit rights.",
+        "source_ids": [
+          7
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
+        "evidence_origin": "summary",
+        "focus": "AI penetration testing tool",
+        "headline": "AI penetration testing tool enables shell command execution via prompt injection",
+        "priority": "medium",
+        "significance": "Prompt injection in security tooling creates a supply chain risk where defensive tools become attack vectors. The vulnerability and asset owner should inventory AI-based security tools and validate input sanitization controls.",
+        "source_ids": [
+          8
+        ]
+      }
+    ],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "source_ids": [
+            1,
+            2,
+            3
+          ],
+          "text": "Critical vulnerabilities in network management, web framework, and firmware components demand urgent asset identification and patching. HPE Networking Central On-Premises contains hard-coded credentials allowing full appliance takeover, Django GeoDjango form validation permits remote code execution, and an 18-year-old UEFI flaw bypasses Secure Boot to run pre-OS code. Control owners must verify that all affected assets are inventoried, patched, or compensated with monitoring."
+        },
+        {
+          "source_ids": [
+            5,
+            7,
+            8
+          ],
+          "text": "Third-party data handling and AI tooling introduce supply chain exposure. pCloud encrypted password vaults were accessed in a breach, lawmakers are investigating ID verification vendors after 153 million driver licenses were exposed, and a prompt-injection flaw in an AI penetration testing tool turns websites into command platforms. Supplier risk and data protection owners should review vendor assurance evidence and validate AI tool input controls."
+        }
+      ]
+    },
+    "industry_impacts": [],
+    "regulatory_changes": []
+  },
+  "generated_at": "2026-12-02T18:34:28.142632Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/409d376506cab0355e44345f9df6797492349357/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-02",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-e889b72ab26e",
+      "cves": [
+        "CVE-2026-137285"
+      ],
+      "snippet": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that… Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of ",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+          "text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+          "text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-1cb738e46081",
+      "cves": [
+        "CVE-2026-124827"
+      ],
+      "snippet": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix… The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerabili",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
+          "text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
+          "text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-8fa00f315dca",
+      "cves": [
+        "CVE-2026-97631"
+      ],
+      "snippet": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab… AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old b",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+          "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
+          "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI Agents Are Turning the Open Web Into a Checkpoint Web",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-are-turning-the-open-web-into-a-checkpoint-web/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-fc8927f71553",
+      "cves": [],
+      "snippet": "AI Agents Are Turning the Open Web Into a Checkpoint Web AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the \"checkpoint web\" and why AI agents need distinct identities, permissions, and accountability… AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the \"checkpoint web\" and why AI agents need distinct identities, permissions, and accountability…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the \"checkpoint web\" and why AI agents need distinct identities, permissions, and accountability…",
+          "text": "AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the \"checkpoint web\" and why AI agents need distinct identities, permissions, and accountability…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the \"checkpoint web\" and why AI agents need distinct identities, permissions, and accountability…",
+          "text": "AI agents and automated traffic are changing the open web, with platforms increasingly requiring proof of identity to protect their services. Token Security examines the emergence of the \"checkpoint web\" and why AI agents need distinct identities, permissions, and accountability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "pCloud confirms hackers accessed encrypted password vaults",
+      "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-74a89ca21ace",
+      "cves": [],
+      "snippet": "pCloud confirms hackers accessed encrypted password vaults pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack… pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…",
+          "text": "pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…",
+          "text": "pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction",
+      "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-9d4e2a296b47",
+      "cves": [],
+      "snippet": "Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction Three security flaws fixed in Android 17 QPR2 could let an attacker run code on a device without any action from its user, according to the CVE descriptions Google wrote for them. They sit among 85 flaws the company disclosed yesterday in the quarterly release's security notes, and a device is protected once it runs QPR2 with a security patch level of 2026-12-01 or later. Two of them could be… Three security flaws fixed in Android 17 QPR2 could let an attacker run code on a device without any action from its user, according to the CVE descriptions Google wrote for them. They sit among 85 flaws the ",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Three security flaws fixed in Android 17 QPR2 could let an attacker run code on a device without any action from its user, according to the CVE descriptions Google wrote for them. They sit among 85 flaws the company disclosed yesterday in the quarterly release's security notes, and a device is protected once it runs QPR2 with a security patch level of 2026-12-01 or later. Two of them could be…",
+          "text": "Three security flaws fixed in Android 17 QPR2 could let an attacker run code on a device without any action from its user, according to the CVE descriptions Google wrote for them. They sit among 85 flaws the company disclosed yesterday in the quarterly release's security notes, and a device is protected once it runs QPR2 with a security patch level of 2026-12-01 or later. Two of them could be…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Three security flaws fixed in Android 17 QPR2 could let an attacker run code on a device without any action from its user, according to the CVE descriptions Google wrote for them. They sit among 85 flaws the company disclosed yesterday in the quarterly release's security notes, and a device is protected once it runs QPR2 with a security patch level of 2026-12-01 or later. Two of them could be…",
+          "text": "Three security flaws fixed in Android 17 QPR2 could let an attacker run code on a device without any action from its user, according to the CVE descriptions Google wrote for them. They sit among 85 flaws the company disclosed yesterday in the quarterly release's security notes, and a device is protected once it runs QPR2 with a security patch level of 2026-12-01 or later. Two of them could be…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-03939c134056",
+      "cves": [],
+      "snippet": "Lawmakers Probe Data Security at ID Verification Firms Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators. Lawmakers in the House and Senate are investigating the data security and privacy",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.",
+          "text": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.",
+          "text": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Artex Flaw Turns Websites into Platforms for Attacker Commands",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-7a33d5accc21",
+      "cves": [],
+      "snippet": "Artex Flaw Turns Websites into Platforms for Attacker Commands A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website. A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
+          "text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
+          "text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "WhatsApp blocks logins on iPhones running older iOS versions",
+      "url": "https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-7818bac7e14a",
+      "cves": [],
+      "snippet": "WhatsApp blocks logins on iPhones running older iOS versions WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices… WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…",
+          "text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…",
+          "text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "HPE warns of hardcoded credentials in Networking COP platform",
+      "url": "https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-4c12e2276a6f",
+      "cves": [],
+      "snippet": "HPE warns of hardcoded credentials in Networking COP platform Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws… Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+          "text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
+          "text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI",
+      "url": "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-504e9a3f9e6c",
+      "cves": [],
+      "snippet": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they… Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using ne",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…",
+          "text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…",
+          "text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FBI warns of scammers impersonating European venture capitalists",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-095b9c24a66c",
+      "cves": [],
+      "snippet": "FBI warns of scammers impersonating European venture capitalists The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists… The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
+          "text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
+          "text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
