@@ -5,74 +5,62 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads.",
+        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
         "evidence_origin": "summary",
-        "focus": "EDK II's network-boot code",
-        "headline": "EDK II's network-boot code weakens pre-boot assurance",
-        "priority": "high",
-        "significance": "The discovery of an 18-year-old UEFI flaw by AI models indicates that long-dormant firmware vulnerabilities can evade traditional scanning. Vulnerability and asset owners should confirm whether their firmware inventory includes EDK II implementations and verify remediation status.",
+        "focus": "EDK II network-boot code",
+        "headline": "EDK II network-boot code exposes pre-OS code execution",
+        "priority": "medium",
+        "significance": "This firmware-level vulnerability bypasses Secure Boot protections, undermining boot integrity assurances. Vulnerability and asset owners should confirm whether deployed systems use affected EDK II versions and verify remediation or compensating controls.",
         "source_ids": [
           1
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026.",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress. The vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026. According to WP Rocket's website, the premium caching plugin is used by more…",
         "evidence_origin": "summary",
         "focus": "WP Rocket caching plugin",
-        "headline": "WP Rocket caching plugin exposes unauthenticated remote execution",
+        "headline": "WP Rocket caching plugin enables unauthenticated remote code execution",
         "priority": "high",
-        "significance": "Active exploitation of a critical WordPress plugin flaw requires immediate patching across all web assets. Vulnerability and asset owners should verify that all WP Rocket instances are updated to version 3.24.2 or later.",
+        "significance": "Active exploitation of this WordPress plugin creates supply chain risk for web assets. Supplier risk owners should review dependencies on WP Rocket, verify patch deployment to version 3.24.2, and confirm supplier remediation assurance.",
         "source_ids": [
           2
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator",
+        "control_id": "monitoring",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator…",
         "evidence_origin": "summary",
-        "focus": "Rejetto HTTP File Server (HFS)",
-        "headline": "Rejetto HTTP File Server (HFS) weakens patching urgency",
+        "focus": "Rejetto HTTP File Server",
+        "headline": "Rejetto HTTP File Server added to CISA exploited vulnerabilities catalog",
         "priority": "high",
-        "significance": "CISA KEV inclusion mandates urgent remediation for federal agencies and signals high risk for all users. Vulnerability and asset owners should confirm exposure to Rejetto HFS and TYPO3 and prioritize patching.",
+        "significance": "CISA KEV inclusion signals confirmed active exploitation requiring prioritized detection. Detection and monitoring owners should verify telemetry covers Rejetto HFS activity and confirm alert routing for KEV-matched indicators.",
         "source_ids": [
           3
         ]
       },
       {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits",
-        "evidence_origin": "summary",
-        "focus": "Docker Sandboxes",
-        "headline": "Docker Sandboxes exposes AI API keys via supply chain",
-        "priority": "medium",
-        "significance": "A flaw in Docker Sandboxes could leak API keys through malicious third-party agent kit updates, expanding supply chain risk. Supplier risk owners should review dependencies on Docker Sandboxes and verify integrity of agent kit sources.",
-        "source_ids": [
-          4
-        ]
-      },
-      {
-        "control_id": "incident_response",
-        "evidence_excerpt": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools",
-        "evidence_origin": "summary",
-        "focus": "Department for Work and Pensions (DWP)",
-        "headline": "Department for Work and Pensions (DWP) suffers AI-powered compromise",
-        "priority": "high",
-        "significance": "An AI-powered breach of a major government department demonstrates evolving threat capabilities against high-value targets. Incident response leads should assess whether current detection and containment procedures address AI-augmented attack vectors.",
-        "source_ids": [
-          8
-        ]
-      },
-      {
         "control_id": "data_protection",
-        "evidence_excerpt": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely",
+        "evidence_excerpt": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
         "evidence_origin": "summary",
-        "focus": "AI training on Search activity",
-        "headline": "AI training on Search activity extends user opt-out control",
-        "priority": "medium",
-        "significance": "Google's new privacy control separates AI training consent from search history retention, affecting data processing governance. Data and privacy owners should evaluate whether similar granular controls are needed for internal AI systems processing user data.",
+        "focus": "insecure application process",
+        "headline": "insecure application process enables massive welfare fraud",
+        "priority": "high",
+        "significance": "API security weaknesses allowed large-scale identity fraud in a government benefits system. Data and privacy owners should assess whether similar application interfaces expose personal data and confirm access restrictions and audit logs.",
         "source_ids": [
-          12
+          5
+        ]
+      },
+      {
+        "control_id": "governance",
+        "evidence_excerpt": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools…",
+        "evidence_origin": "summary",
+        "focus": "Department for Work and Pensions",
+        "headline": "Department for Work and Pensions compromised by AI-powered cyberattack",
+        "priority": "high",
+        "significance": "Government pension system breach via AI tools raises accountability for public sector cyber resilience. Risk and control owners should confirm control ownership and collect evidence for risk decisions regarding AI-enabled threat assumptions.",
+        "source_ids": [
+          11
         ]
       }
     ],
@@ -80,27 +68,26 @@
       "paragraphs": [
         {
           "source_ids": [
-            1,
-            2,
-            3
+            11
           ],
-          "text": "Critical vulnerabilities in UEFI firmware, the WP Rocket WordPress plugin, and Rejetto HTTP File Server are actively exploited or listed on the CISA Known Exploited Vulnerabilities catalog, demanding immediate asset identification and patching across the estate."
+          "text": "AI-enabled attacks have compromised government systems in the UK and Canada, while an AI-native testing platform facilitated a 13-minute intrusion at an ISP, demonstrating accelerated threat actor capabilities. Control owners should verify incident response readiness for high-speed adaptive intrusions and confirm governance assumptions for public sector resilience."
         },
         {
           "source_ids": [
-            4,
-            8,
-            12
+            2,
+            3,
+            1,
+            5
           ],
-          "text": "Supply chain risk emerges from a Docker Sandboxes flaw that could leak AI API keys through malicious agent kit updates, while an AI-powered breach of the UK pensions department and Google's new granular opt-out for AI training signal expanded detection and data governance requirements."
+          "text": "Active exploitation of a WordPress plugin, CISA KEV listing for Rejetto HFS, an 18-year UEFI firmware flaw, and API security weaknesses enabling welfare fraud indicate persistent vulnerability exposure across software supply chains, boot infrastructure, and citizen-facing services. Vulnerability and asset owners must prioritize remediation of actively exploited components and verify compensating controls for legacy firmware."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-02T00:44:08.138658Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6df2ad3b9bc4b62bb0750f5ae099bccca74755ef/site/feed.xml",
+  "generated_at": "2026-12-02T09:24:44.574249Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6db39145118c4ff71c16a1e68f1b43174347f096/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-02",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/",
@@ -175,6 +162,72 @@
           "origin": "content",
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google upgrades Android security and scam protection features",
+      "url": "https://www.bleepingcomputer.com/news/google/google-upgrades-android-security-and-scam-protection-features/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-1f18dd6526a4",
+      "cves": [],
+      "snippet": "Google upgrades Android security and scam protection features Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks… Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…",
+          "text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…",
+          "text": "Google has announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "API Security Weaknesses Trigger Massive Welfare Fraud in South Africa",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/api-security-weaknesses-massive-welfare-fraud-south-africa",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-7e8d5eab797f",
+      "cves": [],
+      "snippet": "API Security Weaknesses Trigger Massive Welfare Fraud in South Africa Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program. Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+          "text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program.",
+          "text": "Fraudsters used an insecure application process to claim nearly half of all accounts for young adults on one Social Security program."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-3821056ce961",
+      "cves": [],
+      "snippet": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes… Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…",
+          "text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…",
+          "text": "Microsoft has disclosed details of a \"rapid, adaptive intrusion\" at an unspecified internet service provider (ISP) that involved the use of an artificial intelligence (AI)-native security testing platform called CyberStrikeAI. \"The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes and repeatedly adjusted credentials, tools, and routes…"
         }
       ],
       "effective_date_evidence": null
@@ -307,72 +360,6 @@
           "origin": "content",
           "raw_text": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…",
           "text": "Canada's federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Anthropic cryptography disclosure draws backlash after RSA panic",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-27900be5c06e",
-      "cves": [],
-      "snippet": "Anthropic cryptography disclosure draws backlash after RSA panic Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption… Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
-          "text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…",
-          "text": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
-      "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-c703e7c4e607",
-      "cves": [],
-      "snippet": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at… Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operati",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…",
-          "text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…",
-          "text": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Google lets users opt out of AI training on Search activity without disabling Search history",
-      "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-0c8e0099839e",
-      "cves": [],
-      "snippet": "Google lets users opt out of AI training on Search activity without disabling Search history Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely… Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
-          "text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…",
-          "text": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely…"
         }
       ],
       "effective_date_evidence": null
