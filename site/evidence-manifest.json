@@ -4,75 +4,75 @@
   "report_plan": {
     "control_implications": [
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information.",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
         "evidence_origin": "summary",
         "focus": "Networking Central On-Premises (COP)",
-        "headline": "Networking Central On-Premises (COP) exposes hard-coded credentials enabling full appliance takeover",
+        "headline": "Networking Central On-Premises (COP) exposes hard-coded credentials allowing device takeover",
         "priority": "high",
-        "significance": "Hard-coded credentials in management appliances bypass privileged access controls and could grant attackers full device control. The identity and access owner should confirm that privileged account reviews and session revocation procedures cover all network management platforms.",
+        "significance": "This finding matters because hard-coded credentials in network management appliances bypass authentication controls and grant full device control. The vulnerability owner should confirm affected appliance inventory, patch deployment status, and whether compensating controls exist for unpatchable instances.",
         "source_ids": [
           1
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution.",
+        "evidence_excerpt": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
         "evidence_origin": "summary",
-        "focus": "Django4shell",
-        "headline": "Django4shell enables remote code execution via form validation",
+        "focus": "Django",
+        "headline": "Django enables remote code execution via incomplete fix",
         "priority": "high",
-        "significance": "The Django framework flaw allows unauthenticated remote code execution, undermining application integrity. The vulnerability and asset owner should identify all Django deployments and verify patched versions are installed.",
+        "significance": "This finding matters because an incomplete fix in a widely used web framework leaves applications exposed to remote code execution. The vulnerability owner should confirm all Django deployments are upgraded to patched versions and assess whether compensating controls mitigate the incomplete fix.",
         "source_ids": [
           2
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads.",
+        "evidence_excerpt": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
         "evidence_origin": "summary",
-        "focus": "EDK II's network-boot code",
-        "headline": "EDK II's network-boot code bypasses Secure Boot allowing pre-OS code execution",
+        "focus": "EDK II network-boot code",
+        "headline": "EDK II network-boot code bypasses Secure Boot enabling pre-OS code execution",
         "priority": "high",
-        "significance": "The UEFI firmware vulnerability permits attackers to execute code before the operating system loads, evading standard endpoint controls. The vulnerability and asset owner should confirm firmware update processes cover EDK II-based platforms and verify Secure Boot configurations.",
+        "significance": "This finding matters because a long-standing firmware vulnerability undermines the hardware root of trust and allows pre-boot compromise. The vulnerability owner should confirm firmware update availability for affected hardware and assess whether network boot configurations expose the attack surface.",
         "source_ids": [
           3
         ]
       },
       {
-        "control_id": "data_protection",
-        "evidence_excerpt": "pCloud Pass has notified users that encrypted copies of their vault data were exposed during the recently disclosed cyberattack…",
+        "control_id": "access_management",
+        "evidence_excerpt": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
         "evidence_origin": "summary",
-        "focus": "encrypted copies of their vault data",
-        "headline": "pCloud Pass encrypted copies of their vault data exposed in cyberattack",
+        "focus": "autonomous AI hacking agent",
+        "headline": "autonomous AI hacking agent targets cloud credentials for Amazon Bedrock access",
         "priority": "medium",
-        "significance": "Encrypted password vault exposure risks credential theft even if encryption holds, requiring validation of encryption implementation and breach notification compliance. The data and privacy owner should assess the scope of exposed vaults and verify encryption key management practices.",
+        "significance": "This finding matters because AI-driven credential theft campaigns can bypass traditional authentication controls and target cloud identity providers. The access management owner should confirm credential rotation policies, MFA enforcement for cloud consoles, and monitoring for anomalous AI agent traffic.",
         "source_ids": [
-          5
+          4
+        ]
+      },
+      {
+        "control_id": "incident_response",
+        "evidence_excerpt": "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom…",
+        "evidence_origin": "summary",
+        "focus": "Foxconn security breach",
+        "headline": "Foxconn security breach exposes 55 GB data prompting ransom demand",
+        "priority": "high",
+        "significance": "This finding matters because a confirmed data exfiltration and ransom demand tests incident containment and recovery capabilities. The incident response owner should confirm containment actions taken, data loss assessment completeness, and ransom decision governance.",
+        "source_ids": [
+          8
         ]
       },
       {
         "control_id": "third_party_risk",
-        "evidence_excerpt": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada.",
+        "evidence_excerpt": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.",
         "evidence_origin": "summary",
-        "focus": "ID verification kiosk market",
-        "headline": "ID verification kiosk market lacks published image handling retention policies",
-        "priority": "medium",
-        "significance": "Regulatory scrutiny of ID verification suppliers highlights gaps in third-party data handling transparency and contractual assurance. The supplier risk owner should review vendor data retention policies and ensure contractual clauses mandate breach notification and audit rights.",
+        "focus": "ID verification companies",
+        "headline": "ID verification companies face lawmaker investigation after massive driver license breach",
+        "priority": "high",
+        "significance": "This finding matters because regulatory scrutiny of identity verification suppliers indicates systemic control gaps in data handling and retention. The third-party risk owner should review supplier assurance evidence for all ID verification vendors and confirm contractual data protection obligations.",
         "source_ids": [
-          7
-        ]
-      },
-      {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
-        "evidence_origin": "summary",
-        "focus": "AI penetration testing tool",
-        "headline": "AI penetration testing tool enables shell command execution via prompt injection",
-        "priority": "medium",
-        "significance": "Prompt injection in security tooling creates a supply chain risk where defensive tools become attack vectors. The vulnerability and asset owner should inventory AI-based security tools and validate input sanitization controls.",
-        "source_ids": [
-          8
+          12
         ]
       }
     ],
@@ -84,23 +84,23 @@
             2,
             3
           ],
-          "text": "Critical vulnerabilities in network management, web framework, and firmware components demand urgent asset identification and patching. HPE Networking Central On-Premises contains hard-coded credentials allowing full appliance takeover, Django GeoDjango form validation permits remote code execution, and an 18-year-old UEFI flaw bypasses Secure Boot to run pre-OS code. Control owners must verify that all affected assets are inventoried, patched, or compensated with monitoring."
+          "text": "Critical vulnerabilities in widely deployed infrastructure components demand immediate patching and asset visibility. HPE Networking Central On-Premises appliances contain hard-coded credentials allowing full device takeover, the Django web framework ships an incomplete fix enabling remote code execution, and an 18-year-old UEFI flaw in EDK II network-boot code bypasses Secure Boot to run pre-OS code. These findings affect network, application, and firmware layers across the technology stack."
         },
         {
           "source_ids": [
-            5,
-            7,
-            8
+            4,
+            8,
+            12
           ],
-          "text": "Third-party data handling and AI tooling introduce supply chain exposure. pCloud encrypted password vaults were accessed in a breach, lawmakers are investigating ID verification vendors after 153 million driver licenses were exposed, and a prompt-injection flaw in an AI penetration testing tool turns websites into command platforms. Supplier risk and data protection owners should review vendor assurance evidence and validate AI tool input controls."
+          "text": "AI-driven attacks and supply chain breaches challenge identity, incident response, and third-party assurance. An autonomous AI agent targeted Perplexity to steal cloud credentials for Amazon Bedrock access, Foxconn confirmed a 55 GB data theft with a $15 million ransom demand, and lawmakers are investigating ID verification firms after a breach exposed 153 million driver licenses. These events test credential controls, ransomware readiness, and supplier data handling practices."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-02T18:34:28.142632Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/409d376506cab0355e44345f9df6797492349357/site/feed.xml",
+  "generated_at": "2026-12-02T21:20:45.489359Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/19b3016c156ed8746b4f354bf7929dc94e831634/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-02",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/",
@@ -175,6 +175,116 @@
           "origin": "content",
           "raw_text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…",
           "text": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-919f0257532e",
+      "cves": [],
+      "snippet": "Autonomous AI attack targeted Perplexity to steal cloud credentials Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock… Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
+          "text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
+          "text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New TZRat Android malware silently livestreams victims’ screens",
+      "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-637eb346f6cb",
+      "cves": [],
+      "snippet": "New TZRat Android malware silently livestreams victims’ screens A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar… A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…",
+          "text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…",
+          "text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Fast But Noisy CyberStrikeAI-Assisted Attack Hits ISP",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/fast-but-noisy-cyberstrikeai-attack-isp",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-e9bf1d3244d9",
+      "cves": [],
+      "snippet": "Fast But Noisy CyberStrikeAI-Assisted Attack Hits ISP AI agents hit subscriber data in seven minutes, but that same speed and adaptation also left a bigger footprint for defenders to catch. AI agents hit subscriber data in seven minutes, but that same speed and adaptation also left a bigger footprint for defenders to catch.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI agents hit subscriber data in seven minutes, but that same speed and adaptation also left a bigger footprint for defenders to catch.",
+          "text": "AI agents hit subscriber data in seven minutes, but that same speed and adaptation also left a bigger footprint for defenders to catch."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI agents hit subscriber data in seven minutes, but that same speed and adaptation also left a bigger footprint for defenders to catch.",
+          "text": "AI agents hit subscriber data in seven minutes, but that same speed and adaptation also left a bigger footprint for defenders to catch."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-692dcf944154",
+      "cves": [],
+      "snippet": "AI pentest tool used to breach ISP’s Linux servers, steal customer data Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells… Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells…",
+          "text": "Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells…",
+          "text": "Hackers using the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Foxconn confirms security breach after hackers demand $15 million",
+      "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-16c707b2729b",
+      "cves": [],
+      "snippet": "Foxconn confirms security breach after hackers demand $15 million Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom… Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom…",
+          "text": "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom…",
+          "text": "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom…"
         }
       ],
       "effective_date_evidence": null
@@ -263,116 +373,6 @@
           "origin": "content",
           "raw_text": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.",
           "text": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Artex Flaw Turns Websites into Platforms for Attacker Commands",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-7a33d5accc21",
-      "cves": [],
-      "snippet": "Artex Flaw Turns Websites into Platforms for Attacker Commands A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website. A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
-          "text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website.",
-          "text": "A prompt-injection vulnerability in the AI penetration testing tool enables the execution of shell commands through malicious instructions on a website."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "WhatsApp blocks logins on iPhones running older iOS versions",
-      "url": "https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-7818bac7e14a",
-      "cves": [],
-      "snippet": "WhatsApp blocks logins on iPhones running older iOS versions WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices… WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…",
-          "text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…",
-          "text": "WhatsApp is logging out all users on outdated iPhones to protect them from malware attacks that could compromise their devices…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "HPE warns of hardcoded credentials in Networking COP platform",
-      "url": "https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-4c12e2276a6f",
-      "cves": [],
-      "snippet": "HPE warns of hardcoded credentials in Networking COP platform Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws… Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
-          "text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…",
-          "text": "Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI",
-      "url": "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-504e9a3f9e6c",
-      "cves": [],
-      "snippet": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they… Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using ne",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…",
-          "text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…",
-          "text": "Almost every time I talk with people about AI, it's being pushed from the top down. Leadership decides the company needs it, and people in HR, finance, legal, and business development are expected to start using new tools. It rarely starts from the bottom up, and that gap shapes how those teams think about security. People get so wrapped up in the complexity of these technologies that they…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "FBI warns of scammers impersonating European venture capitalists",
-      "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-02/#reporting-095b9c24a66c",
-      "cves": [],
-      "snippet": "FBI warns of scammers impersonating European venture capitalists The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists… The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
-          "text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…",
-          "text": "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists…"
         }
       ],
       "effective_date_evidence": null
