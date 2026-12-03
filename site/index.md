@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-03
-**Generated:** 2026-12-03T15:23:38.235718Z
+**Generated:** 2026-12-03T21:19:44.210549Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f9c715c98e1f51d87664c84db9aa1963322b23ab/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/71dcd914e2db170b724e08520575a21432b8711b/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-03](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/)
 **Articles Analyzed:** 30
 **GRC-Relevant Articles:** 30
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Critical vulnerabilities in vBulletin, TeamCity, HPE Networking Central, and Django with public exploits or maximum severity ratings, combined with Verizon's finding that vulnerability exploitation is now the top entry point, increase the urgency for vulnerability management programs to reduce exposure windows before patches are deployed. Owners should verify asset coverage, patch status, and compensating controls for internet-facing and build infrastructure. [Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html); [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html); [HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html); [Patches Take Weeks, Here's What to Do Until Then](https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html)
+Critical authentication bypasses in enterprise platforms and zero-click data theft in AI assistants expose identity and access control gaps. JetBrains TeamCity flaw allows unauthenticated build agent takeover; device-code phishing compromised 305 Microsoft Entra ID tenants; Microsoft 365 Copilot zero-click attacks bypass prompt injection protections. These developments weaken assurance for access management and data protection controls across cloud and on-premises environments. [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html); [Device-code phishing campaign plants rogue devices in 305 Entra tenants](https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/); [Zero-Click attacks in Microsoft 365 Copilot enabled data theft](https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/)
 
-Device code phishing campaigns planting rogue devices in Microsoft Entra ID and AI-enhanced phishing bypassing phishing-resistant MFA demonstrate that identity controls must address unauthorized device registration and social engineering at scale. Access management owners should review device registration policies, conditional access, and phishing-resistant authenticator coverage. [Device-code phishing campaign plants rogue devices in 305 Entra tenants](https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/); [How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks](https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html)
+Supply chain and infrastructure vulnerabilities escalate through malicious PyPI packages using novel DevGating technique, critical flaws in industrial CODESYS controllers, and a 21-year-old Linux kernel vulnerability bypassing IPv6 firewall rules. The PyPI campaign has operated since September 2026 across four waves; CODESYS flaw affects 26 PLC products with only 13 patched. These findings extend third-party risk and vulnerability management scope for dependent systems. [8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware](https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html); [Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password](https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html); [Critical 21-year-old Linux flaw lets hackers bypass firewall rules](https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,101 +26,101 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### critical flaw in vBulletin exposes unauthenticated remote code execution
+### on-premises versions of TeamCity bypasses authentication allowing unauthorized build agent takeover
 
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
+**Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** The public exploit for a critical vBulletin flaw weakens assurance that internet-facing forums are protected against unauthenticated remote code execution. The vulnerability management owner should confirm whether any self-hosted vBulletin instances are deployed and whether the November 19 update has been applied or compensating controls are in place.
-
-**Source evidence:** “A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…” [Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### on-premises versions of TeamCity weakens authentication controls for build agents
-
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** The authentication bypass in on-premises TeamCity weakens assurance that build pipelines are protected from unauthorized agent takeover. The vulnerability management owner should confirm whether affected TeamCity versions are in use and whether the vendor patch has been applied across all instances.
+**Why it matters:** This authentication bypass weakens access management assurance for continuous integration systems. The identity and access owner should confirm whether privileged build agent sessions are protected by additional authentication factors and whether network segmentation limits exposure to TeamCity servers.
 
 **Source evidence:** “JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. "If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…” [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html)
 
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
-### Networking Central On-Premises exposes hard-coded credentials allowing full appliance takeover
+### Microsoft Entra ID environments compromised by device-code phishing campaign
 
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
+**Review priority:** High · Monitoring and detection · Owner: Detection and monitoring owner
 
-**Why it matters:** The hard-coded credentials in HPE Networking Central On-Premises weakens assurance that network appliances are protected from full takeover and data access. The vulnerability management owner should confirm whether affected appliances are deployed and whether the security updates have been installed.
-
-**Source evidence:** “Hewlett Packard Enterprise &#40;HPE&#41; has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises &#40;COP&#41; that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 &#40;CVSS score: 10.0&#41; - A hard-coded credentials vulnerability that…” [HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### exploiting a vulnerability extends exposure window before patch deployment
-
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** Vulnerability exploitation becoming the most common entry point extends the exposure window before patches are deployed. The vulnerability management owner should confirm whether compensating controls such as virtual patching, network segmentation, and accelerated patching procedures are defined and tested for critical assets.
-
-**Source evidence:** “When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…” [Patches Take Weeks, Here's What to Do Until Then](https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### Microsoft Entra ID environments exposes rogue device registration via device code phishing
-
-**Review priority:** High · Access management · Owner: Identity and access owner
-
-**Why it matters:** The device code phishing campaign registering rogue devices in Microsoft Entra ID weakens assurance that identity infrastructure detects unauthorized device registrations. The access management owner should confirm whether device registration policies and monitoring cover this attack vector and whether affected tenants have been reviewed.
+**Why it matters:** This phishing campaign weakens monitoring and detection assurance for identity platforms. The detection and monitoring owner should verify whether device registration anomalies trigger alerts, confirm log retention for Entra ID device events, and test detection of unauthorized device enrollments.
 
 **Source evidence:** “Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…” [Device-code phishing campaign plants rogue devices in 305 Entra tenants](https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/)
 
-**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
 
-**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
 
-### phishing-resistant MFA weakens account takeover defenses through AI-driven phishing
+### Microsoft 365 Copilot bypasses prompt injection protections enabling data theft
 
-**Review priority:** High · Access management · Owner: Identity and access owner
+**Review priority:** Medium · Data protection · Owner: Data and privacy owners
 
-**Why it matters:** AI-driven phishing kits bypassing phishing-resistant MFA weakens assurance that multi-factor authentication alone prevents account takeover. The access management owner should confirm whether additional controls such as conditional access, user training, and phishing-resistant authenticators are configured and tested against these techniques.
+**Why it matters:** This zero-click vulnerability weakens data protection assurance for AI-assisted productivity tools. The data and privacy owner should assess whether Copilot access to sensitive emails is governed by data loss prevention policies, and confirm monitoring for unauthorized data extraction via prompt injection.
 
-**Source evidence:** “Having multi-factor authentication &#40;MFA&#41; in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…” [How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks](https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html)
+**Source evidence:** “Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…” [Zero-Click attacks in Microsoft 365 Copilot enabled data theft](https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/)
 
-**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
-**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
+
+### Python Package Index &#40;PyPI&#41; repository hosts malicious packages using DevGating technique
+
+**Review priority:** High · Third-party risk · Owner: Supplier risk owner
+
+**Why it matters:** This supply chain campaign extends third-party risk exposure for software development pipelines. The supplier risk owner should review dependency verification controls, confirm whether DevGating-like techniques are detectable in build processes, and assess assurance from PyPI package sources.
+
+**Source evidence:** “An "active and evolving" campaign targeting the Python Package Index &#40;PyPI&#41; repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion…” [8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware](https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html)
+
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### CODESYS Control runtime software permits unauthenticated code execution on PLCs
+
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
+
+**Why it matters:** This vulnerability weakens vulnerability management assurance for industrial control systems. The vulnerability and asset owner should identify deployed CODESYS Control versions, verify patch status for affected PLC products, and confirm compensating controls for unpatched systems.
+
+**Source evidence:** “A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers &#40;PLCs&#41; from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version…” [Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password](https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html)
+
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+
+### Linux kernel vulnerability bypasses firewall rules via IPv6 packets
+
+**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
+
+**Why it matters:** This long-standing vulnerability weakens vulnerability management assurance for network perimeter controls. The vulnerability and asset owner should identify affected Linux kernel versions in the environment, verify IPv6 firewall rule effectiveness, and prioritize patching for internet-exposed systems.
+
+**Source evidence:** “A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…” [Critical 21-year-old Linux flaw lets hackers bypass firewall rules](https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/)
+
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
 ## Source Highlights
 
 - [Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-56f63d45e10c)
 - [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-8c9e07c24d82)
-- [HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-e889b72ab26e)
-- [New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation](https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1cb738e46081)
+- [Critical vBulletin flaw lets attackers run commands without logging in](https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-f991532b4282)
+- [What We Missed: 1Password Breached Via GitHub Account](https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-440e28fa7693)
+- [Critical 21-year-old Linux flaw lets hackers bypass firewall rules](https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-bf09383e586b)
+- [Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password](https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-5aaea9ffd022)
+- [8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware](https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1d02f67ec82d)
+- [Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1ebd568fd76e)
 - [How Attackers Are Adapting ClickFix Into Longer Attack Chains](https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-456662bd5057)
 - [Device-code phishing campaign plants rogue devices in 305 Entra tenants](https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-967ac4629daa)
 - [Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension](https://thehackernews.com/2026/12/lunex-stealer-targets-european.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-9065187bebf1)
 - [Zero-Click attacks in Microsoft 365 Copilot enabled data theft](https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-466a4248edb0)
-- [How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks](https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-3f77abe57151)
-- [Patches Take Weeks, Here's What to Do Until Then](https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-51d23bbd57d3)
-- [UK announces ransomware payment ban for public sector orgs](https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-ec420abb8ae0)
-- [Microsoft: November Windows updates break Autodesk cloud sync](https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-959325803a69)

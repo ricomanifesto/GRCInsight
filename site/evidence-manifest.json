@@ -4,75 +4,75 @@
   "report_plan": {
     "control_implications": [
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…",
-        "evidence_origin": "summary",
-        "focus": "critical flaw in vBulletin",
-        "headline": "critical flaw in vBulletin exposes unauthenticated remote code execution",
-        "priority": "medium",
-        "significance": "The public exploit for a critical vBulletin flaw weakens assurance that internet-facing forums are protected against unauthenticated remote code execution. The vulnerability management owner should confirm whether any self-hosted vBulletin instances are deployed and whether the November 19 update has been applied or compensating controls are in place.",
-        "source_ids": [
-          1
-        ]
-      },
-      {
-        "control_id": "vulnerability_management",
+        "control_id": "access_management",
         "evidence_excerpt": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
         "evidence_origin": "summary",
         "focus": "on-premises versions of TeamCity",
-        "headline": "on-premises versions of TeamCity weakens authentication controls for build agents",
+        "headline": "on-premises versions of TeamCity bypasses authentication allowing unauthorized build agent takeover",
         "priority": "high",
-        "significance": "The authentication bypass in on-premises TeamCity weakens assurance that build pipelines are protected from unauthorized agent takeover. The vulnerability management owner should confirm whether affected TeamCity versions are in use and whether the vendor patch has been applied across all instances.",
+        "significance": "This authentication bypass weakens access management assurance for continuous integration systems. The identity and access owner should confirm whether privileged build agent sessions are protected by additional authentication factors and whether network segmentation limits exposure to TeamCity servers.",
         "source_ids": [
           2
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+        "evidence_excerpt": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version…",
         "evidence_origin": "summary",
-        "focus": "Networking Central On-Premises",
-        "headline": "Networking Central On-Premises exposes hard-coded credentials allowing full appliance takeover",
+        "focus": "CODESYS Control runtime software",
+        "headline": "CODESYS Control runtime software permits unauthenticated code execution on PLCs",
         "priority": "high",
-        "significance": "The hard-coded credentials in HPE Networking Central On-Premises weakens assurance that network appliances are protected from full takeover and data access. The vulnerability management owner should confirm whether affected appliances are deployed and whether the security updates have been installed.",
-        "source_ids": [
-          3
-        ]
-      },
-      {
-        "control_id": "access_management",
-        "evidence_excerpt": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…",
-        "evidence_origin": "summary",
-        "focus": "Microsoft Entra ID environments",
-        "headline": "Microsoft Entra ID environments exposes rogue device registration via device code phishing",
-        "priority": "high",
-        "significance": "The device code phishing campaign registering rogue devices in Microsoft Entra ID weakens assurance that identity infrastructure detects unauthorized device registrations. The access management owner should confirm whether device registration policies and monitoring cover this attack vector and whether affected tenants have been reviewed.",
+        "significance": "This vulnerability weakens vulnerability management assurance for industrial control systems. The vulnerability and asset owner should identify deployed CODESYS Control versions, verify patch status for affected PLC products, and confirm compensating controls for unpatched systems.",
         "source_ids": [
           6
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion…",
         "evidence_origin": "summary",
-        "focus": "phishing-resistant MFA",
-        "headline": "phishing-resistant MFA weakens account takeover defenses through AI-driven phishing",
+        "focus": "Python Package Index (PyPI) repository",
+        "headline": "Python Package Index (PyPI) repository hosts malicious packages using DevGating technique",
         "priority": "high",
-        "significance": "AI-driven phishing kits bypassing phishing-resistant MFA weakens assurance that multi-factor authentication alone prevents account takeover. The access management owner should confirm whether additional controls such as conditional access, user training, and phishing-resistant authenticators are configured and tested against these techniques.",
+        "significance": "This supply chain campaign extends third-party risk exposure for software development pipelines. The supplier risk owner should review dependency verification controls, confirm whether DevGating-like techniques are detectable in build processes, and assess assurance from PyPI package sources.",
         "source_ids": [
-          9
+          7
+        ]
+      },
+      {
+        "control_id": "monitoring",
+        "evidence_excerpt": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…",
+        "evidence_origin": "summary",
+        "focus": "Microsoft Entra ID environments",
+        "headline": "Microsoft Entra ID environments compromised by device-code phishing campaign",
+        "priority": "high",
+        "significance": "This phishing campaign weakens monitoring and detection assurance for identity platforms. The detection and monitoring owner should verify whether device registration anomalies trigger alerts, confirm log retention for Entra ID device events, and test detection of unauthorized device enrollments.",
+        "source_ids": [
+          10
+        ]
+      },
+      {
+        "control_id": "data_protection",
+        "evidence_excerpt": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…",
+        "evidence_origin": "summary",
+        "focus": "Microsoft 365 Copilot",
+        "headline": "Microsoft 365 Copilot bypasses prompt injection protections enabling data theft",
+        "priority": "medium",
+        "significance": "This zero-click vulnerability weakens data protection assurance for AI-assisted productivity tools. The data and privacy owner should assess whether Copilot access to sensitive emails is governed by data loss prevention policies, and confirm monitoring for unauthorized data extraction via prompt injection.",
+        "source_ids": [
+          12
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…",
+        "evidence_excerpt": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
         "evidence_origin": "summary",
-        "focus": "exploiting a vulnerability",
-        "headline": "exploiting a vulnerability extends exposure window before patch deployment",
+        "focus": "Linux kernel vulnerability",
+        "headline": "Linux kernel vulnerability bypasses firewall rules via IPv6 packets",
         "priority": "medium",
-        "significance": "Vulnerability exploitation becoming the most common entry point extends the exposure window before patches are deployed. The vulnerability management owner should confirm whether compensating controls such as virtual patching, network segmentation, and accelerated patching procedures are defined and tested for critical assets.",
+        "significance": "This long-standing vulnerability weakens vulnerability management assurance for network perimeter controls. The vulnerability and asset owner should identify affected Linux kernel versions in the environment, verify IPv6 firewall rule effectiveness, and prioritize patching for internet-exposed systems.",
         "source_ids": [
-          10
+          5
         ]
       }
     ],
@@ -80,27 +80,27 @@
       "paragraphs": [
         {
           "source_ids": [
-            1,
             2,
-            3,
-            10
+            10,
+            12
           ],
-          "text": "Critical vulnerabilities in vBulletin, TeamCity, HPE Networking Central, and Django with public exploits or maximum severity ratings, combined with Verizon's finding that vulnerability exploitation is now the top entry point, increase the urgency for vulnerability management programs to reduce exposure windows before patches are deployed. Owners should verify asset coverage, patch status, and compensating controls for internet-facing and build infrastructure."
+          "text": "Critical authentication bypasses in enterprise platforms and zero-click data theft in AI assistants expose identity and access control gaps. JetBrains TeamCity flaw allows unauthenticated build agent takeover; device-code phishing compromised 305 Microsoft Entra ID tenants; Microsoft 365 Copilot zero-click attacks bypass prompt injection protections. These developments weaken assurance for access management and data protection controls across cloud and on-premises environments."
         },
         {
           "source_ids": [
+            7,
             6,
-            9
+            5
           ],
-          "text": "Device code phishing campaigns planting rogue devices in Microsoft Entra ID and AI-enhanced phishing bypassing phishing-resistant MFA demonstrate that identity controls must address unauthorized device registration and social engineering at scale. Access management owners should review device registration policies, conditional access, and phishing-resistant authenticator coverage."
+          "text": "Supply chain and infrastructure vulnerabilities escalate through malicious PyPI packages using novel DevGating technique, critical flaws in industrial CODESYS controllers, and a 21-year-old Linux kernel vulnerability bypassing IPv6 firewall rules. The PyPI campaign has operated since September 2026 across four waves; CODESYS flaw affects 26 PLC products with only 13 patched. These findings extend third-party risk and vulnerability management scope for dependent systems."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-03T15:23:38.235718Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f9c715c98e1f51d87664c84db9aa1963322b23ab/site/feed.xml",
+  "generated_at": "2026-12-03T21:19:44.210549Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/71dcd914e2db170b724e08520575a21432b8711b/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-03",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/",
@@ -156,49 +156,133 @@
       "effective_date_evidence": null
     },
     {
-      "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
-      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-e889b72ab26e",
-      "cves": [
-        "CVE-2026-137285"
-      ],
-      "snippet": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that… Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of ",
+      "title": "Critical vBulletin flaw lets attackers run commands without logging in",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-f991532b4282",
+      "cves": [],
+      "snippet": "Critical vBulletin flaw lets attackers run commands without logging in A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server… A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
-          "text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…"
+          "raw_text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…",
+          "text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
-          "text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…"
+          "raw_text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…",
+          "text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
-      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1cb738e46081",
-      "cves": [
-        "CVE-2026-124827"
-      ],
-      "snippet": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix… The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerabili",
+      "title": "What We Missed: 1Password Breached Via GitHub Account",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-440e28fa7693",
+      "cves": [],
+      "snippet": "What We Missed: 1Password Breached Via GitHub Account In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks. In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks.",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
-          "text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…"
+          "raw_text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks.",
+          "text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks."
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
-          "text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…"
+          "raw_text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks.",
+          "text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical 21-year-old Linux flaw lets hackers bypass firewall rules",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-bf09383e586b",
+      "cves": [],
+      "snippet": "Critical 21-year-old Linux flaw lets hackers bypass firewall rules A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets… A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
+          "text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
+          "text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-5aaea9ffd022",
+      "cves": [],
+      "snippet": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version… A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user acti",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version…",
+          "text": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version…",
+          "text": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware",
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1d02f67ec82d",
+      "cves": [],
+      "snippet": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion… An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. ",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion…",
+          "text": "An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion…",
+          "text": "An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1ebd568fd76e",
+      "cves": [],
+      "snippet": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the… Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Light",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the…",
+          "text": "Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the…",
+          "text": "Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the…"
         }
       ],
       "effective_date_evidence": null
@@ -287,94 +371,6 @@
           "origin": "content",
           "raw_text": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…",
           "text": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks",
-      "url": "https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-3f77abe57151",
-      "cves": [],
-      "snippet": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can… Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving u",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…",
-          "text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…",
-          "text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Patches Take Weeks, Here's What to Do Until Then",
-      "url": "https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-51d23bbd57d3",
-      "cves": [],
-      "snippet": "Patches Take Weeks, Here's What to Do Until Then When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point… When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…",
-          "text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…",
-          "text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "UK announces ransomware payment ban for public sector orgs",
-      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-ec420abb8ae0",
-      "cves": [],
-      "snippet": "UK announces ransomware payment ban for public sector orgs The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks… The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks…",
-          "text": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks…",
-          "text": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Microsoft: November Windows updates break Autodesk cloud sync",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-959325803a69",
-      "cves": [],
-      "snippet": "Microsoft: November Windows updates break Autodesk cloud sync Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)… Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…",
-          "text": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…",
-          "text": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…"
         }
       ],
       "effective_date_evidence": null
