@@ -1,0 +1,381 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "control_implications": [
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
+        "evidence_origin": "summary",
+        "focus": "TeamCity server",
+        "headline": "TeamCity server exposes build agents to unauthenticated takeover",
+        "priority": "high",
+        "significance": "This vulnerability bypasses authentication controls, allowing unauthenticated attackers to hijack build agents. The vulnerability management owner should identify all on-premises TeamCity instances and verify patching or compensating controls.",
+        "source_ids": [
+          1
+        ]
+      },
+      {
+        "control_id": "access_management",
+        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+        "evidence_origin": "summary",
+        "focus": "Networking Central On-Premises",
+        "headline": "Networking Central On-Premises exposes devices to hard-coded credential takeover",
+        "priority": "high",
+        "significance": "Hard-coded credentials undermine privileged access controls and could grant full appliance control. The access management owner should review credential rotation and privileged session controls for affected HPE appliances.",
+        "source_ids": [
+          2
+        ]
+      },
+      {
+        "control_id": "data_protection",
+        "evidence_excerpt": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
+        "evidence_origin": "summary",
+        "focus": "employees' personal information",
+        "headline": "employees' personal information exposes data protection gaps after cyberattack",
+        "priority": "high",
+        "significance": "Unauthorized access to employee data indicates insufficient protection controls and potential regulatory exposure. The data protection owner should confirm data inventory, access restrictions, and breach notification readiness.",
+        "source_ids": [
+          4
+        ]
+      },
+      {
+        "control_id": "change_management",
+        "evidence_excerpt": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
+        "evidence_origin": "summary",
+        "focus": "Windows 11 updates",
+        "headline": "Windows 11 updates introduce boot failures on outdated driver systems",
+        "priority": "medium",
+        "significance": "Update validation failed to detect driver incompatibility, causing operational disruption. The change management owner should review pre-deployment testing and rollback procedures for driver-dependent systems.",
+        "source_ids": [
+          6
+        ]
+      },
+      {
+        "control_id": "governance",
+        "evidence_excerpt": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…",
+        "evidence_origin": "summary",
+        "focus": "post-quantum cryptography",
+        "headline": "post-quantum cryptography accelerates migration timeline for National Security Systems",
+        "priority": "high",
+        "significance": "NSA directive changes cryptographic assumptions for national security systems. The governance owner should confirm control ownership and update risk decisions for cryptographic system transitions.",
+        "source_ids": [
+          7
+        ]
+      },
+      {
+        "control_id": "monitoring",
+        "evidence_excerpt": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…",
+        "evidence_origin": "summary",
+        "focus": "industrial control systems",
+        "headline": "industrial control systems face sustained Iranian campaign targeting water energy sectors",
+        "priority": "high",
+        "significance": "Internet-exposed ICS are under active state-backed threat activity. The monitoring owner should review telemetry coverage and detection rules for anomalous ICS network behavior.",
+        "source_ids": [
+          8
+        ]
+      }
+    ],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "source_ids": [
+            1,
+            2,
+            6
+          ],
+          "text": "Critical vulnerabilities in JetBrains TeamCity and HPE Networking Central On-Premises allow unauthenticated takeover and credential compromise, while Microsoft Windows 11 updates cause boot failures on outdated drivers, requiring immediate asset inventory, patching, and change validation by vulnerability, access, and change management owners."
+        },
+        {
+          "source_ids": [
+            4,
+            7,
+            8
+          ],
+          "text": "Employee data breach at Port of Rotterdam, NSA post-quantum migration order, and Iranian ICS campaign collectively demand updated data protection controls, governance decisions, and monitoring coverage for critical infrastructure."
+        }
+      ]
+    },
+    "industry_impacts": [],
+    "regulatory_changes": []
+  },
+  "generated_at": "2026-12-03T09:23:49.743743Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/aeb5d01ea2c6f9876839a685bc0735a33f9e72ad/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-03",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
+      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-8c9e07c24d82",
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "snippet": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server… JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracke",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
+          "text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
+          "text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-e889b72ab26e",
+      "cves": [
+        "CVE-2026-137285"
+      ],
+      "snippet": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that… Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of ",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+          "text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+          "text": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1cb738e46081",
+      "cves": [
+        "CVE-2026-124827"
+      ],
+      "snippet": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix… The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerabili",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
+          "text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…",
+          "text": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1957f2d00388",
+      "cves": [],
+      "snippet": "Port of Rotterdam Authority discloses data breach after cyberattack The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack… The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
+          "text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
+          "text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-f68477cfd957",
+      "cves": [],
+      "snippet": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms' Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms. Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.",
+          "text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.",
+          "text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft: Recent Windows updates cause boot issues on some PCs",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-8d563912e88c",
+      "cves": [],
+      "snippet": "Microsoft: Recent Windows updates cause boot issues on some PCs Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers… Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
+          "text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
+          "text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-6b4cd4452552",
+      "cves": [],
+      "snippet": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to… The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have priva",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…",
+          "text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…",
+          "text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
+      "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-9a84c23261ae",
+      "cves": [],
+      "snippet": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro… A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has ",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…",
+          "text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…",
+          "text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
+      "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-81010b3b6959",
+      "cves": [],
+      "snippet": "Osaic Wealth data breach impacts personal info of 3.3 million people Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information… Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information…",
+          "text": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information…",
+          "text": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats",
+      "url": "https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-3766fce6da35",
+      "cves": [],
+      "snippet": "Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games. Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games.",
+          "text": "Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games.",
+          "text": "Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-919f0257532e",
+      "cves": [],
+      "snippet": "Autonomous AI attack targeted Perplexity to steal cloud credentials Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock… Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
+          "text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…",
+          "text": "Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New TZRat Android malware silently livestreams victims’ screens",
+      "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-637eb346f6cb",
+      "cves": [],
+      "snippet": "New TZRat Android malware silently livestreams victims’ screens A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar… A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…",
+          "text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…",
+          "text": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
