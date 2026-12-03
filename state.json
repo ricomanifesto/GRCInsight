@@ -7063,6 +7063,17 @@
       "release_key": "ea79e50499c8751922cef4540d81535082b1efe88c56559d9d284532deb7edfe",
       "run_id": "47137167216",
       "stage": "completed"
+    },
+    {
+      "admission_key": "digest:433beb65183fbec47d22e197fe2f39af3c96e27f",
+      "at": "2026-12-03T21:16:54.432Z",
+      "decision": "superseded-by-origin",
+      "event": "repository_dispatch",
+      "release_key": "3267da5f307cb367deac71974415c5c618de35ffa5afbafb1b3d5650080bb319",
+      "run_attempt": "1",
+      "run_id": "47204884625",
+      "served_release_key": "e9c7b5d5d307f0fcae75849d902ae0728850ab7b164f3da07707529dd8ec146b",
+      "stage": "skipped"
     }
   ],
   "schema_version": 1,
