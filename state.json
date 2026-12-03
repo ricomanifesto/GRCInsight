@@ -6940,6 +6940,13 @@
       "at": "2026-12-03T09:21:21.247Z",
       "run_id": "47075125803",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:b6f1931b2c4faa1d00b71e77d07d2acde345af8d",
+      "at": "2026-12-03T09:21:24.377Z",
+      "handle": "report_20261203_092123_718",
+      "run_id": "47075125803",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
