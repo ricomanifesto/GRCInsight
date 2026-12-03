@@ -5,62 +5,74 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday.",
-        "evidence_origin": "content",
-        "focus": "vBulletin forum server",
-        "headline": "vBulletin forum server exposes unauthenticated remote code execution",
-        "priority": "high",
-        "significance": "A public exploit for unauthenticated remote code execution weakens vulnerability management assurance for self-hosted forums. Vulnerability owners should confirm affected instances are patched to the November 19 update and verify no exploitation occurred prior to remediation.",
+        "evidence_excerpt": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…",
+        "evidence_origin": "summary",
+        "focus": "critical flaw in vBulletin",
+        "headline": "critical flaw in vBulletin exposes unauthenticated remote code execution",
+        "priority": "medium",
+        "significance": "The public exploit for a critical vBulletin flaw weakens assurance that internet-facing forums are protected against unauthenticated remote code execution. The vulnerability management owner should confirm whether any self-hosted vBulletin instances are deployed and whether the November 19 update has been applied or compensating controls are in place.",
         "source_ids": [
           1
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0.",
-        "evidence_origin": "content",
-        "focus": "TeamCity build agents",
-        "headline": "TeamCity build agents bypass authentication via critical flaw",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
+        "evidence_origin": "summary",
+        "focus": "on-premises versions of TeamCity",
+        "headline": "on-premises versions of TeamCity weakens authentication controls for build agents",
         "priority": "high",
-        "significance": "An authentication bypass allowing takeover of build agents weakens access management for build infrastructure. Access owners should verify that on-premises TeamCity instances are updated and that build agent compromise detection is effective.",
+        "significance": "The authentication bypass in on-premises TeamCity weakens assurance that build pipelines are protected from unauthorized agent takeover. The vulnerability management owner should confirm whether affected TeamCity versions are in use and whether the vendor patch has been applied across all instances.",
         "source_ids": [
           2
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that",
-        "evidence_origin": "content",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-137285 (CVSS score: 10.0) - A hard-coded credentials vulnerability that…",
+        "evidence_origin": "summary",
         "focus": "Networking Central On-Premises",
-        "headline": "Networking Central On-Premises exposes hard-coded credentials vulnerability",
+        "headline": "Networking Central On-Premises exposes hard-coded credentials allowing full appliance takeover",
         "priority": "high",
-        "significance": "Hard-coded credentials enabling full appliance takeover and data access weaken access management for network appliances. Access owners should confirm the security updates are applied and that credential rotation procedures address the hard-coded exposure.",
+        "significance": "The hard-coded credentials in HPE Networking Central On-Premises weakens assurance that network appliances are protected from full takeover and data access. The vulnerability management owner should confirm whether affected appliances are deployed and whether the security updates have been installed.",
         "source_ids": [
           3
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution. The vulnerability, tracked as CVE-2026-124827 (CVSS score: 9.0), has been codenamed Django4shell by Mohamed K. Fathy, head of cybersecurity at Robusta Technology Group. It's an incomplete fix",
-        "evidence_origin": "content",
-        "focus": "Django GeoDjango form validation",
-        "headline": "Django GeoDjango form validation enables remote code execution",
+        "control_id": "access_management",
+        "evidence_excerpt": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…",
+        "evidence_origin": "summary",
+        "focus": "Microsoft Entra ID environments",
+        "headline": "Microsoft Entra ID environments exposes rogue device registration via device code phishing",
         "priority": "high",
-        "significance": "An incomplete fix for remote code execution via form validation weakens vulnerability management for Django applications. Vulnerability owners should verify deployment of patched versions 6.1.4, 6.0.11, or 5.2.20 and assess exposure from the incomplete remediation.",
+        "significance": "The device code phishing campaign registering rogue devices in Microsoft Entra ID weakens assurance that identity infrastructure detects unauthorized device registrations. The access management owner should confirm whether device registration policies and monitoring cover this attack vector and whether affected tenants have been reviewed.",
         "source_ids": [
-          4
+          6
         ]
       },
       {
-        "control_id": "monitoring",
-        "evidence_excerpt": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128",
-        "evidence_origin": "content",
-        "focus": "internet-exposed industrial control systems",
-        "headline": "internet-exposed industrial control systems face sustained targeting campaign",
+        "control_id": "access_management",
+        "evidence_excerpt": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…",
+        "evidence_origin": "summary",
+        "focus": "phishing-resistant MFA",
+        "headline": "phishing-resistant MFA weakens account takeover defenses through AI-driven phishing",
         "priority": "high",
-        "significance": "A sustained state-backed campaign against internet-exposed ICS weakens monitoring for critical infrastructure threats. Monitoring owners should verify that ICS exposure reduction and detection coverage address the attributed threat cluster activity.",
+        "significance": "AI-driven phishing kits bypassing phishing-resistant MFA weakens assurance that multi-factor authentication alone prevents account takeover. The access management owner should confirm whether additional controls such as conditional access, user training, and phishing-resistant authenticators are configured and tested against these techniques.",
         "source_ids": [
-          12
+          9
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…",
+        "evidence_origin": "summary",
+        "focus": "exploiting a vulnerability",
+        "headline": "exploiting a vulnerability extends exposure window before patch deployment",
+        "priority": "medium",
+        "significance": "Vulnerability exploitation becoming the most common entry point extends the exposure window before patches are deployed. The vulnerability management owner should confirm whether compensating controls such as virtual patching, network segmentation, and accelerated patching procedures are defined and tested for critical assets.",
+        "source_ids": [
+          10
         ]
       }
     ],
@@ -71,23 +83,24 @@
             1,
             2,
             3,
-            4
+            10
           ],
-          "text": "Four critical vulnerabilities with public exploits or maximum severity ratings affect widely deployed platforms including vBulletin forums, JetBrains TeamCity build servers, HPE Networking Central appliances, and the Django web framework. Each flaw permits unauthenticated remote code execution or authentication bypass, and patches are available but incomplete in at least one case. Vulnerability and access management owners must prioritize asset identification, patch deployment verification, and exposure assessment for internet-facing instances."
+          "text": "Critical vulnerabilities in vBulletin, TeamCity, HPE Networking Central, and Django with public exploits or maximum severity ratings, combined with Verizon's finding that vulnerability exploitation is now the top entry point, increase the urgency for vulnerability management programs to reduce exposure windows before patches are deployed. Owners should verify asset coverage, patch status, and compensating controls for internet-facing and build infrastructure."
         },
         {
           "source_ids": [
-            12
+            6,
+            9
           ],
-          "text": "Two emerging threat patterns extend monitoring requirements: an autonomous LLM-driven agent attempted credential harvesting against AI infrastructure using disposable accounts, and a state-backed campaign persistently targets internet-exposed industrial control systems across water, wastewater, and energy sectors in the US and UK. Detection owners should evaluate coverage for automated credential rotation and ICS-specific threat intelligence integration."
+          "text": "Device code phishing campaigns planting rogue devices in Microsoft Entra ID and AI-enhanced phishing bypassing phishing-resistant MFA demonstrate that identity controls must address unauthorized device registration and social engineering at scale. Access management owners should review device registration policies, conditional access, and phishing-resistant authenticator coverage."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-03T13:11:03.37156Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-12-03T15:23:38.235718Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f9c715c98e1f51d87664c84db9aa1963322b23ab/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-03",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/",
@@ -191,6 +204,138 @@
       "effective_date_evidence": null
     },
     {
+      "title": "How Attackers Are Adapting ClickFix Into Longer Attack Chains",
+      "url": "https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-456662bd5057",
+      "cves": [],
+      "snippet": "How Attackers Are Adapting ClickFix Into Longer Attack Chains ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain… ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain…",
+          "text": "ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain…",
+          "text": "ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Device-code phishing campaign plants rogue devices in 305 Entra tenants",
+      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-967ac4629daa",
+      "cves": [],
+      "snippet": "Device-code phishing campaign plants rogue devices in 305 Entra tenants Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations… Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…",
+          "text": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…",
+          "text": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension",
+      "url": "https://thehackernews.com/2026/12/lunex-stealer-targets-european.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-9065187bebf1",
+      "cves": [],
+      "snippet": "Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. \"Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfuscated JScript file that unpacks a PowerShell stager, a small loader, a… Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality secto",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. \"Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfuscated JScript file that unpacks a PowerShell stager, a small loader, a…",
+          "text": "Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. \"Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfuscated JScript file that unpacks a PowerShell stager, a small loader, a…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. \"Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfuscated JScript file that unpacks a PowerShell stager, a small loader, a…",
+          "text": "Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. \"Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfuscated JScript file that unpacks a PowerShell stager, a small loader, a…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Zero-Click attacks in Microsoft 365 Copilot enabled data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-466a4248edb0",
+      "cves": [],
+      "snippet": "Zero-Click attacks in Microsoft 365 Copilot enabled data theft Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target… Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…",
+          "text": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…",
+          "text": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks",
+      "url": "https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-3f77abe57151",
+      "cves": [],
+      "snippet": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can… Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving u",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…",
+          "text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…",
+          "text": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Patches Take Weeks, Here's What to Do Until Then",
+      "url": "https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-51d23bbd57d3",
+      "cves": [],
+      "snippet": "Patches Take Weeks, Here's What to Do Until Then When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point… When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…",
+          "text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…",
+          "text": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "UK announces ransomware payment ban for public sector orgs",
       "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-ec420abb8ae0",
@@ -230,138 +375,6 @@
           "origin": "content",
           "raw_text": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…",
           "text": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043)…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-1957f2d00388",
-      "cves": [],
-      "snippet": "Port of Rotterdam Authority discloses data breach after cyberattack The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack… The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
-          "text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…",
-          "text": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-f68477cfd957",
-      "cves": [],
-      "snippet": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms' Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms. Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.",
-          "text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.",
-          "text": "Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies",
-      "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-cb9a511461b2",
-      "cves": [],
-      "snippet": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. \"In attempting to breach our systems, the malicious agent rotated through disposable accounts and proxies… Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early N",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. \"In attempting to breach our systems, the malicious agent rotated through disposable accounts and proxies…",
-          "text": "Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. \"In attempting to breach our systems, the malicious agent rotated through disposable accounts and proxies…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. \"In attempting to breach our systems, the malicious agent rotated through disposable accounts and proxies…",
-          "text": "Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. \"In attempting to breach our systems, the malicious agent rotated through disposable accounts and proxies…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Microsoft: Recent Windows updates cause boot issues on some PCs",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-8d563912e88c",
-      "cves": [],
-      "snippet": "Microsoft: Recent Windows updates cause boot issues on some PCs Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers… Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
-          "text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…",
-          "text": "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
-      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-6b4cd4452552",
-      "cves": [],
-      "snippet": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to… The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have priva",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…",
-          "text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…",
-          "text": "The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today, the agency said, calling the development \"a significant threat to…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
-      "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-03/#reporting-9a84c23261ae",
-      "cves": [],
-      "snippet": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro… A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has ",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…",
-          "text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…",
-          "text": "A pro-Iranian group has been linked to a \"sustained campaign\" targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA-1128, which is also known as Bauxite, Cyber Av3ngers, GreenJuliett, Hydro…"
         }
       ],
       "effective_date_evidence": null
