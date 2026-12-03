@@ -6864,6 +6864,13 @@
       "at": "2026-12-03T00:43:54.205Z",
       "run_id": "47005632065",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:5f5d7e28ffc747d481b22c3e104531772e321dc2",
+      "at": "2026-12-03T00:43:57.108Z",
+      "handle": "report_20261203_004356_927",
+      "run_id": "47005632065",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
