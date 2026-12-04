@@ -7188,6 +7188,17 @@
       "release_key": "f2d6ce91732d6f2d8a34589d0db23f005ff28e9f3db2bcae62a06eb657f10d45",
       "run_id": "47258416502",
       "stage": "completed"
+    },
+    {
+      "admission_key": "digest:ca702b1d0bf4c72f812d57b025de6dde417e9183",
+      "at": "2026-12-04T09:17:07.120Z",
+      "decision": "superseded-by-origin",
+      "event": "repository_dispatch",
+      "release_key": "0e66e8ffa3210b9c9973cb3c031c98c30607ae11149577009b8d82a6b911a1e6",
+      "run_attempt": "1",
+      "run_id": "47305031521",
+      "served_release_key": "40a7fcad4702365293d4fbfb00cabb671b7f46ec2354d99188e51006a922fa45",
+      "stage": "skipped"
     }
   ],
   "schema_version": 1,
