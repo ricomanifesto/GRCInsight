@@ -27013,6 +27013,17 @@
       "release_key": "c3f6dbd526cbb6561a0aa6be714d09541ce694f8b0093f51da25998ea0933de1",
       "release_ref": "8cf04118f86392ac4a87acb6efcf59bef3095d41",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-04T03:24:33.636Z",
+      "kind": "release",
+      "payload_digest": "ac965d63491a5aeed891e5c7f53d7ecf90f1dc529974aef60366033b3fba7f32",
+      "proof": "on",
+      "release_key": "7e76512bd9960eb578e815093e5e0a98456751e520170891f8b5bcf2977481d6",
+      "release_ref": "efdc913a73642101465c95287592f7c0a194a100",
+      "source_revision": "6b5683705e3c2174438a013fc0f0881cc9f276ad",
+      "stage": "released",
+      "tree_digest": "2e2ccd3f281133bfe2b4fa8b212e22083a4afeb2bf16ee26ad8c03b5dbfb43d0"
     }
   ],
   "schema_version": 1,
