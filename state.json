@@ -7252,6 +7252,12 @@
       "run_id": "47333479144",
       "source_revision": "07940bd52ef991bf1b542177232d8a32d35146e6",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:07940bd52ef991bf1b542177232d8a32d35146e6",
+      "at": "2026-12-04T12:21:48.834Z",
+      "run_id": "47333479144",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
