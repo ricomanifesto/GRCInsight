@@ -6,11 +6,11 @@
       {
         "control_id": "vulnerability_management",
         "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel.",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "focus": "Linux kernel's Netfilter connection tracking",
-        "headline": "Linux kernel's Netfilter connection tracking weakens firewall assurance",
+        "headline": "Linux kernel's Netfilter connection tracking allows firewall bypass via crafted IPv6 packets",
         "priority": "high",
-        "significance": "This flaw allows attackers to bypass stateful firewall rules without credentials, undermining network segmentation controls. Vulnerability and asset owners should identify affected Linux kernels exposed to fragmented IPv6 traffic and verify patch deployment or compensating controls.",
+        "significance": "This vulnerability weakens network perimeter controls by allowing crafted IPv6 packets to bypass stateful firewall rules without credentials. The vulnerability and asset owner should confirm whether deployed Linux kernels are patched and whether compensating controls exist for fragmented IPv6 traffic.",
         "source_ids": [
           1
         ]
@@ -18,11 +18,11 @@
       {
         "control_id": "vulnerability_management",
         "evidence_excerpt": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…",
-        "evidence_origin": "content",
-        "focus": "vBulletin",
-        "headline": "vBulletin exposes unauthenticated command execution",
+        "evidence_origin": "summary",
+        "focus": "critical flaw in vBulletin",
+        "headline": "critical flaw in vBulletin enables unauthenticated remote code execution",
         "priority": "high",
-        "significance": "Public exploit availability for unauthenticated RCE in self-hosted forums increases urgency for patching. Vulnerability and asset owners should confirm all vBulletin instances are updated to the November 19 release and monitor for exploitation attempts.",
+        "significance": "Public exploit availability for this vBulletin flaw increases the likelihood of unauthenticated remote code execution on self-hosted forums. The vulnerability and asset owner should verify that the November 19 update has been applied to all instances and that no unpatched systems remain exposed.",
         "source_ids": [
           2
         ]
@@ -30,49 +30,49 @@
       {
         "control_id": "access_management",
         "evidence_excerpt": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
-        "evidence_origin": "content",
-        "focus": "JetBrains TeamCity",
-        "headline": "JetBrains TeamCity bypasses authentication to hijack build agents",
+        "evidence_origin": "summary",
+        "focus": "on-premises versions of TeamCity",
+        "headline": "on-premises versions of TeamCity expose authentication bypass and build agent takeover",
         "priority": "high",
-        "significance": "Authentication bypass in CI/CD build agents threatens software supply chain integrity. Identity and access owners should verify TeamCity instances are patched and review build agent access controls for unauthorized connections.",
+        "significance": "Authentication bypass in TeamCity build agents could allow unauthenticated attackers to hijack authorized build infrastructure. The identity and access owner should review whether build agent access is restricted to authenticated principals and whether privileged session controls cover the affected on-premises versions.",
         "source_ids": [
           3
         ]
       },
       {
-        "control_id": "governance",
-        "evidence_excerpt": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.",
-        "evidence_origin": "content",
-        "focus": "water and sewer systems",
-        "headline": "water and sewer systems face expertise and funding gaps",
+        "control_id": "data_protection",
+        "evidence_excerpt": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
+        "evidence_origin": "summary",
+        "focus": "automated AI tools",
+        "headline": "automated AI tools breach DoorDash systems and steal customer information",
         "priority": "medium",
-        "significance": "Critical infrastructure operators lack resources to implement required security controls, creating accountability gaps. Risk and control owners should assess whether current assurance frameworks address resource constraints and document decisions on risk acceptance.",
+        "significance": "AI-powered breach of DoorDash systems resulting in customer information theft highlights evolving threat actor capabilities against data protection controls. The data and privacy owner should assess whether current detection and response capabilities address AI-automated intrusion methods and whether breach notification procedures were followed.",
         "source_ids": [
           4
         ]
       },
       {
-        "control_id": "monitoring",
-        "evidence_excerpt": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
-        "evidence_origin": "content",
-        "focus": "consumer devices on OT and healthcare networks",
-        "headline": "consumer devices on OT and healthcare networks expand attack surface",
-        "priority": "high",
-        "significance": "Unauthorized consumer devices on operational and healthcare networks bypass segmentation and monitoring controls. Detection and monitoring owners should verify network access controls can identify and isolate non-managed devices.",
+        "control_id": "governance",
+        "evidence_excerpt": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.",
+        "evidence_origin": "summary",
+        "focus": "water and sewer systems",
+        "headline": "water and sewer systems face expertise and funding drought amid attacks",
+        "priority": "medium",
+        "significance": "Persistent expertise and funding gaps in water and sewer systems undermine the ability to implement and sustain required security controls. The risk and control owner should evaluate whether governance frameworks adequately prioritize resource allocation for critical infrastructure resilience.",
         "source_ids": [
           5
         ]
       },
       {
-        "control_id": "incident_response",
-        "evidence_excerpt": "Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works.",
-        "evidence_origin": "content",
-        "focus": "banning ransom payments",
-        "headline": "banning ransom payments changes incident response obligations",
-        "priority": "high",
-        "significance": "Mandatory incident reporting and ransom payment prohibition alters response playbooks and legal obligations. Incident response leads should update procedures to align with reporting requirements and confirm payment decision authority.",
+        "control_id": "monitoring",
+        "evidence_excerpt": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
+        "evidence_origin": "summary",
+        "focus": "consumer devices on OT and healthcare networks",
+        "headline": "consumer devices on OT and healthcare networks create potential entry points for attackers",
+        "priority": "medium",
+        "significance": "Presence of consumer devices on operational technology and healthcare networks expands the attack surface beyond managed assets. The detection and monitoring owner should verify whether network segmentation and device profiling controls can identify and isolate unauthorized consumer devices.",
         "source_ids": [
-          8
+          6
         ]
       }
     ],
@@ -84,23 +84,23 @@
             2,
             3
           ],
-          "text": "Critical vulnerabilities in the Linux kernel Netfilter subsystem, vBulletin forum software, and JetBrains TeamCity CI/CD platform allow unauthenticated attackers to bypass firewalls, execute commands, and hijack build agents respectively. Public exploits for vBulletin and active exploitation potential for the kernel flaw elevate remediation urgency across network perimeters, web applications, and software supply chains. Control owners must prioritize asset identification, patch deployment, and access validation for these widely deployed components."
+          "text": "Three critical vulnerabilities in widely deployed infrastructure components demand immediate remediation verification. A 21-year-old Linux kernel flaw allows firewall bypass via crafted IPv6 packets, a public exploit enables unauthenticated remote code execution in vBulletin forums, and an authentication bypass in on-premises TeamCity permits build agent takeover. Control owners must confirm patch deployment, compensating controls, and access restrictions across affected assets."
         },
         {
           "source_ids": [
             4,
             5,
-            8
+            6
           ],
-          "text": "Critical infrastructure sectors face compounding pressure from resource constraints, unauthorized device proliferation, and new regulatory mandates. Water utilities report expertise and funding shortages delaying security improvements, while studies reveal tens of thousands of consumer devices on operational and healthcare networks. The United Kingdom's move to ban ransom payments and mandate incident reporting reshapes response obligations for affected organizations. Governance, monitoring, and incident response leads should reassess assurance assumptions, detection coverage, and response procedures accordingly."
+          "text": "Operational risks extend beyond software flaws to include AI-powered data breaches, critical infrastructure resource gaps, and unmanaged consumer devices on sensitive networks. DoorDash disclosed customer information theft via automated AI tools, water utilities face expertise and funding shortages amid attacks, and a study found thousands of consumer devices on OT and healthcare networks. Owners should validate detection coverage, governance prioritization, and network segmentation."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-04T00:49:41.857917Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/cd6d2d8ec27beea561327a40749d2902f9731426/site/feed.xml",
+  "generated_at": "2026-12-04T03:23:04.128987Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7e469894b5ff2edb1635071213a4a90d9079b8e2/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-04",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/",
@@ -175,6 +175,28 @@
           "origin": "content",
           "raw_text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
           "text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-2c2996ac7b32",
+      "cves": [],
+      "snippet": "DoorDash discloses data breach caused by AI-powered cyberattack DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information… DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
+          "text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
+          "text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…"
         }
       ],
       "effective_date_evidence": null
@@ -351,28 +373,6 @@
           "origin": "content",
           "raw_text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
           "text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
-      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-b49b0e0e128c",
-      "cves": [],
-      "snippet": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in places few people think to check. Even security checks are being used as bait… It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in places few people think to check. Even security checks are being used as bait…",
-          "text": "It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in places few people think to check. Even security checks are being used as bait…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in places few people think to check. Even security checks are being used as bait…",
-          "text": "It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in places few people think to check. Even security checks are being used as bait…"
         }
       ],
       "effective_date_evidence": null
