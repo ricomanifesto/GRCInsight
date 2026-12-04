@@ -5,62 +5,62 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel.",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
         "evidence_origin": "summary",
-        "focus": "Linux kernel's Netfilter connection tracking",
-        "headline": "Linux kernel's Netfilter connection tracking allows firewall bypass via crafted IPv6 packets",
+        "focus": "Acronis Backup plugin for cPanel and WebHost Manager",
+        "headline": "Acronis Backup plugin for cPanel and WebHost Manager added to CISA KEV catalog",
         "priority": "high",
-        "significance": "This vulnerability weakens network perimeter controls by allowing crafted IPv6 packets to bypass stateful firewall rules without credentials. The vulnerability and asset owner should confirm whether deployed Linux kernels are patched and whether compensating controls exist for fragmented IPv6 traffic.",
+        "significance": "CISA KEV inclusion signals active exploitation requiring immediate remediation; vulnerability and asset owners should confirm inventory of affected Acronis Backup deployments and verify hotfix application.",
         "source_ids": [
           1
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…",
+        "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block.",
         "evidence_origin": "summary",
-        "focus": "critical flaw in vBulletin",
-        "headline": "critical flaw in vBulletin enables unauthenticated remote code execution",
+        "focus": "Linux kernel's Netfilter connection tracking",
+        "headline": "Linux kernel's Netfilter connection tracking allows firewall bypass",
         "priority": "high",
-        "significance": "Public exploit availability for this vBulletin flaw increases the likelihood of unauthenticated remote code execution on self-hosted forums. The vulnerability and asset owner should verify that the November 19 update has been applied to all instances and that no unpatched systems remain exposed.",
+        "significance": "Firewall bypass undermines network segmentation controls; vulnerability and asset owners should identify systems running vulnerable kernel versions and apply patches or mitigations.",
         "source_ids": [
           2
         ]
       },
       {
-        "control_id": "access_management",
-        "evidence_excerpt": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
-        "evidence_origin": "summary",
-        "focus": "on-premises versions of TeamCity",
-        "headline": "on-premises versions of TeamCity expose authentication bypass and build agent takeover",
-        "priority": "high",
-        "significance": "Authentication bypass in TeamCity build agents could allow unauthenticated attackers to hijack authorized build infrastructure. The identity and access owner should review whether build agent access is restricted to authenticated principals and whether privileged session controls cover the affected on-premises versions.",
-        "source_ids": [
-          3
-        ]
-      },
-      {
         "control_id": "data_protection",
-        "evidence_excerpt": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
+        "evidence_excerpt": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
         "evidence_origin": "summary",
-        "focus": "automated AI tools",
-        "headline": "automated AI tools breach DoorDash systems and steal customer information",
-        "priority": "medium",
-        "significance": "AI-powered breach of DoorDash systems resulting in customer information theft highlights evolving threat actor capabilities against data protection controls. The data and privacy owner should assess whether current detection and response capabilities address AI-automated intrusion methods and whether breach notification procedures were followed.",
+        "focus": "customer database containing personal information",
+        "headline": "Customer database containing personal information accessed by attackers",
+        "priority": "high",
+        "significance": "Large-scale personal data exposure triggers breach notification obligations; data and privacy owners should verify data inventory coverage and assess notification readiness for affected individuals.",
         "source_ids": [
           4
         ]
       },
       {
-        "control_id": "governance",
-        "evidence_excerpt": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.",
+        "control_id": "access_management",
+        "evidence_excerpt": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday.",
         "evidence_origin": "summary",
-        "focus": "water and sewer systems",
-        "headline": "water and sewer systems face expertise and funding drought amid attacks",
-        "priority": "medium",
-        "significance": "Persistent expertise and funding gaps in water and sewer systems undermine the ability to implement and sustain required security controls. The risk and control owner should evaluate whether governance frameworks adequately prioritize resource allocation for critical infrastructure resilience.",
+        "focus": "mailbox in Zimbra Collaboration Suite",
+        "headline": "Mailbox in Zimbra Collaboration Suite persists after password reset",
+        "priority": "high",
+        "significance": "Persistent mailbox access despite credential rotation weakens account revocation controls; identity and access owners should verify session invalidation mechanisms and test password reset effectiveness.",
         "source_ids": [
-          5
+          6
+        ]
+      },
+      {
+        "control_id": "governance",
+        "evidence_excerpt": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme.",
+        "evidence_origin": "summary",
+        "focus": "public sector entities and critical national infrastructure providers",
+        "headline": "Public sector entities and critical national infrastructure providers banned from paying ransoms",
+        "priority": "medium",
+        "significance": "Ransom payment prohibition changes incident response decision-making; governance and incident response owners should update ransomware playbooks and confirm legal compliance for payment restrictions.",
+        "source_ids": [
+          7
         ]
       },
       {
@@ -68,11 +68,11 @@
         "evidence_excerpt": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
         "evidence_origin": "summary",
         "focus": "consumer devices on OT and healthcare networks",
-        "headline": "consumer devices on OT and healthcare networks create potential entry points for attackers",
+        "headline": "Consumer devices on OT and healthcare networks create entry points",
         "priority": "medium",
-        "significance": "Presence of consumer devices on operational technology and healthcare networks expands the attack surface beyond managed assets. The detection and monitoring owner should verify whether network segmentation and device profiling controls can identify and isolate unauthorized consumer devices.",
+        "significance": "Unmanaged consumer devices expand attack surface on critical networks; monitoring and detection owners should verify network segmentation and device inventory coverage for OT and healthcare environments.",
         "source_ids": [
-          6
+          10
         ]
       }
     ],
@@ -82,31 +82,55 @@
           "source_ids": [
             1,
             2,
-            3
+            6
           ],
-          "text": "Three critical vulnerabilities in widely deployed infrastructure components demand immediate remediation verification. A 21-year-old Linux kernel flaw allows firewall bypass via crafted IPv6 packets, a public exploit enables unauthenticated remote code execution in vBulletin forums, and an authentication bypass in on-premises TeamCity permits build agent takeover. Control owners must confirm patch deployment, compensating controls, and access restrictions across affected assets."
+          "text": "Active exploitation of the Acronis Backup plugin, a critical Linux kernel Netfilter flaw allowing firewall bypass, and persistent mailbox access in Zimbra Collaboration Suite after password resets collectively challenge vulnerability and access management controls. Control owners should prioritize asset inventory confirmation, patch deployment verification, and session revocation testing."
         },
         {
           "source_ids": [
             4,
-            5,
-            6
+            7,
+            10
           ],
-          "text": "Operational risks extend beyond software flaws to include AI-powered data breaches, critical infrastructure resource gaps, and unmanaged consumer devices on sensitive networks. DoorDash disclosed customer information theft via automated AI tools, water utilities face expertise and funding shortages amid attacks, and a study found thousands of consumer devices on OT and healthcare networks. Owners should validate detection coverage, governance prioritization, and network segmentation."
+          "text": "A large-scale personal data breach at Woolworths, the U.K. government's ban on ransom payments for public sector and critical infrastructure, and the discovery of consumer devices on operational technology networks heighten data protection, governance, and monitoring obligations. Accountable owners must validate breach notification readiness, update ransomware response policies, and enforce network segmentation."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-04T03:23:04.128987Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7e469894b5ff2edb1635071213a4a90d9079b8e2/site/feed.xml",
+  "generated_at": "2026-12-04T09:20:40.454227Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/bfdeb4d90f56fba7f6c06ff3e65e2cde94f3e7d0/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-04",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-7dc9a163ecc1",
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "snippet": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extensi",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
       "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
@@ -156,25 +180,89 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
-      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-8c9e07c24d82",
-      "cves": [
-        "CVE-2026-136858"
-      ],
-      "snippet": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server… JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracke",
+      "title": "Woolworths discloses data breach affecting 14 million Australians",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0b41cbeabbbb",
+      "cves": [],
+      "snippet": "Woolworths discloses data breach affecting 14 million Australians Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians… Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
-          "text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…"
+          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
+          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…",
-          "text": "JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. \"If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…"
+          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
+          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-213cace9a09f",
+      "cves": [],
+      "snippet": "Hackers exploit new Acronis Backup vulnerability in the wild Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension… Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…",
+          "text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…",
+          "text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+      "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-1d8197261896",
+      "cves": [],
+      "snippet": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the… An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wed",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…",
+          "text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…",
+          "text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
+      "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-793940aac370",
+      "cves": [],
+      "snippet": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms… The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive tha",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…",
+          "text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…",
+          "text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…"
         }
       ],
       "effective_date_evidence": null
@@ -285,94 +373,6 @@
           "origin": "content",
           "raw_text": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…",
           "text": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "UK to Ban Ransom Payments & Mandate Incident Reporting",
-      "url": "https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-6e1cae523d15",
-      "cves": [],
-      "snippet": "UK to Ban Ransom Payments & Mandate Incident Reporting Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works. Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works.",
-          "text": "Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works.",
-          "text": "Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Critical vBulletin flaw lets attackers run commands without logging in",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-f991532b4282",
-      "cves": [],
-      "snippet": "Critical vBulletin flaw lets attackers run commands without logging in A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server… A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…",
-          "text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…",
-          "text": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "What We Missed: 1Password Breached Via GitHub Account",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-440e28fa7693",
-      "cves": [],
-      "snippet": "What We Missed: 1Password Breached Via GitHub Account In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks. In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks.",
-          "text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks.",
-          "text": "In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a series of high-profile breaches against US government networks."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-bf09383e586b",
-      "cves": [],
-      "snippet": "Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets… A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
-          "text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…",
-          "text": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets…"
         }
       ],
       "effective_date_evidence": null
