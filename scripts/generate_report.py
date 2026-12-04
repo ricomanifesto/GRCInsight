@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Direct CLI runner for GRCInsight report generation.
+
+Executes ``core.workflow.run_grc_analysis_endpoint`` directly and writes an
+atomic JSON payload compatible with ``scripts/compose_site_report.py``,
+``scripts/publication_state.py``, and ``scripts/relevance_diagnostics.py``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+from collections.abc import Mapping
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import time
+from typing import Any
+from urllib.parse import urlparse
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+AGENT_DIR = REPO_ROOT / "agent"
+if str(AGENT_DIR) not in sys.path:
+    sys.path.insert(0, str(AGENT_DIR))
+
+from config.settings import settings  # noqa: E402
+from core.runtime import (  # noqa: E402
+    reset_model_deadline,
+    reset_report_id,
+    set_model_deadline,
+    set_report_id,
+)
+from core.workflow import run_grc_analysis_endpoint  # noqa: E402
+from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E402
+
+DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+DEFAULT_MAX_TOKENS = 8000
+DEFAULT_FOCUS_AREAS = ("governance", "compliance", "risk")
+VALID_RELEVANCE_MODES = frozenset({"off", "shadow", "enabled"})
+
+
+@dataclass(frozen=True)
+class RuntimeConfig:
+    model: str
+    max_tokens: int
+    focus_areas: tuple[str, ...]
+    relevance_mode: str
+    relevance_min_probability: float
+    relevance_timeout_seconds: float
+    deadline_seconds: float | None = None
+
+
+def default_report_id(now: datetime | None = None) -> str:
+    current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    millis = current.microsecond // 1000
+    return f"report_{current.strftime('%Y%m%d_%H%M%S')}_{millis:03d}"
+
+
+def _validate_openrouter_model(value: str, label: str) -> str:
+    cleaned = value.strip()
+    if (
+        not cleaned
+        or re.search(r"\s", cleaned)
+        or not cleaned.startswith("openrouter/")
+        or not cleaned.removeprefix("openrouter/").strip()
+    ):
+        raise ValueError(
+            f"Invalid {label}; report generation requires openrouter/provider-model format"
+        )
+    return cleaned
+
+
+def _validate_feed_url(feed_url: str) -> str:
+    if not isinstance(feed_url, str) or not feed_url or re.search(r"\s", feed_url):
+        raise ValueError("Invalid feed URL; expected http(s) URL without whitespace")
+    parsed = urlparse(feed_url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("Invalid feed URL; expected http(s) URL without whitespace")
+    return feed_url
+
+
+def _validate_bounded_float(
+    raw: str,
+    name: str,
+    *,
+    minimum: float,
+    maximum: float,
+    exclusive_min: bool = False,
+) -> float:
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError(f"Invalid {name}") from None
+    if (
+        not math.isfinite(value)
+        or value > maximum
+        or value < minimum
+        or (exclusive_min and value == minimum)
+    ):
+        raise ValueError(f"Invalid {name}")
+    return value
+
+
+def validate_runtime_config(
+    env: Mapping[str, str],
+    *,
+    model: str | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
+    focus_areas: list[str] | tuple[str, ...] | None = None,
+    deadline_seconds: float | None = None,
+    feed_url: str | None = None,
+) -> RuntimeConfig:
+    """Validate model, relevance, token cap, deadline, and feed inputs fail-closed."""
+    if feed_url is not None:
+        _validate_feed_url(feed_url)
+
+    env_model = env.get("LLM_MODEL")
+    if env_model is not None:
+        _validate_openrouter_model(env_model, "LLM_MODEL")
+
+    selected_model = model if model is not None else (env_model or DEFAULT_LLM_MODEL)
+    validated_model = _validate_openrouter_model(selected_model, "LLM_MODEL")
+
+    if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or not 1 <= max_tokens <= 16000:
+        raise ValueError("Invalid max_tokens; expected integer between 1 and 16000")
+
+    relevance_mode = env["GRC_RELEVANCE_MODE"] if "GRC_RELEVANCE_MODE" in env else "off"
+    if relevance_mode not in VALID_RELEVANCE_MODES:
+        raise ValueError("Invalid GRC_RELEVANCE_MODE")
+
+    min_prob_raw = (
+        env["GRC_RELEVANCE_MIN_PROBABILITY"] if "GRC_RELEVANCE_MIN_PROBABILITY" in env else "0.95"
+    )
+    min_probability = _validate_bounded_float(
+        min_prob_raw,
+        "GRC_RELEVANCE_MIN_PROBABILITY",
+        minimum=0.5,
+        maximum=1.0,
+        exclusive_min=False,
+    )
+
+    timeout_raw = (
+        env["GRC_RELEVANCE_TIMEOUT_SECONDS"] if "GRC_RELEVANCE_TIMEOUT_SECONDS" in env else "4"
+    )
+    timeout_seconds = _validate_bounded_float(
+        timeout_raw,
+        "GRC_RELEVANCE_TIMEOUT_SECONDS",
+        minimum=0.0,
+        maximum=10.0,
+        exclusive_min=True,
+    )
+
+    validated_deadline: float | None = None
+    if deadline_seconds is not None:
+        if (
+            isinstance(deadline_seconds, bool)
+            or not math.isfinite(deadline_seconds)
+            or deadline_seconds <= 0.0
+        ):
+            raise ValueError("Invalid deadline_seconds; expected positive finite number")
+        validated_deadline = float(deadline_seconds)
+
+    areas = tuple(focus_areas) if focus_areas is not None else DEFAULT_FOCUS_AREAS
+    return RuntimeConfig(
+        model=validated_model,
+        max_tokens=max_tokens,
+        focus_areas=areas,
+        relevance_mode=relevance_mode,
+        relevance_min_probability=min_probability,
+        relevance_timeout_seconds=timeout_seconds,
+        deadline_seconds=validated_deadline,
+    )
+
+
+def _format_utc(value: datetime) -> str:
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _sanitize_error(error: APIError | None) -> str:
+    if error is None:
+        return "Report generation failed"
+    code = re.sub(r"\s+", " ", str(error.code or "")).strip()[:64]
+    message = re.sub(r"\s+", " ", str(error.message or "")).strip()[:200]
+    if code and message:
+        return f"{code}: {message}"
+    return message or code or "Report generation failed"
+
+
+def serialize_report_data(report_id: str, result: WorkflowResponse) -> dict[str, Any]:
+    """Serialize WorkflowResponse to the report-data.json contract."""
+    status = result.status if result.status in {"completed", "failed"} else "failed"
+    payload: dict[str, Any] = {
+        "id": report_id,
+        "status": status,
+    }
+    if result.report is not None:
+        payload["title"] = result.report.title
+        payload["content"] = result.report.content
+        payload["generated_at"] = _format_utc(result.report.generated_at)
+    if result.metadata is not None:
+        payload["metadata"] = result.metadata.model_dump(mode="json")
+    else:
+        payload["metadata"] = {}
+    if status == "failed" or result.error is not None:
+        payload["error"] = _sanitize_error(result.error)
+    return payload
+
+
+def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+    """Write JSON atomically via a temporary sibling file and os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            tmp_path = Path(handle.name)
+            handle.write(serialized)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+        raise
+
+
+def _apply_runtime_settings(runtime_config: RuntimeConfig, env: Mapping[str, str]) -> dict[str, Any]:
+    previous = {
+        "llm_model": settings.llm_model,
+        "grc_relevance_mode": settings.grc_relevance_mode,
+        "grc_relevance_min_probability": settings.grc_relevance_min_probability,
+        "grc_relevance_timeout_seconds": settings.grc_relevance_timeout_seconds,
+        "openrouter_api_key": settings.openrouter_api_key,
+    }
+    settings.llm_model = runtime_config.model
+    settings.grc_relevance_mode = runtime_config.relevance_mode  # type: ignore[assignment]
+    settings.grc_relevance_min_probability = runtime_config.relevance_min_probability
+    settings.grc_relevance_timeout_seconds = runtime_config.relevance_timeout_seconds
+    if "OPENROUTER_API_KEY" in env:
+        settings.openrouter_api_key = env["OPENROUTER_API_KEY"]
+    return previous
+
+
+def _restore_runtime_settings(previous: Mapping[str, Any]) -> None:
+    for key, value in previous.items():
+        setattr(settings, key, value)
+
+
+async def execute_generation(
+    *,
+    feed_url: str,
+    runtime_config: RuntimeConfig,
+    report_id: str,
+    env: Mapping[str, str],
+    clock=None,
+) -> WorkflowResponse:
+    previous_settings = _apply_runtime_settings(runtime_config, env)
+    clock_fn = time.monotonic if clock is None else clock
+    model_deadline = (
+        clock_fn() + runtime_config.deadline_seconds
+        if runtime_config.deadline_seconds is not None
+        else None
+    )
+    deadline_token = set_model_deadline(model_deadline)
+    report_token = set_report_id(report_id)
+    try:
+        analysis_config = GRCAnalysisConfig(
+            model=runtime_config.model,
+            max_tokens=runtime_config.max_tokens,
+            focus_areas=list(runtime_config.focus_areas),
+        )
+        return await run_grc_analysis_endpoint(
+            feed_url,
+            analysis_config,
+            model_deadline=model_deadline,
+        )
+    finally:
+        reset_report_id(report_token)
+        reset_model_deadline(deadline_token)
+        _restore_runtime_settings(previous_settings)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Generate a GRCInsight report directly.")
+    parser.add_argument("--feed-url", required=True, help="RSS feed URL to analyze")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="OpenRouter model route (defaults to LLM_MODEL env or server default)",
+    )
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=DEFAULT_MAX_TOKENS,
+        help=f"Maximum completion tokens (default: {DEFAULT_MAX_TOKENS})",
+    )
+    parser.add_argument(
+        "--focus-areas",
+        nargs="+",
+        default=list(DEFAULT_FOCUS_AREAS),
+        help="Analysis focus areas (default: governance compliance risk)",
+    )
+    parser.add_argument(
+        "--report-id",
+        default=None,
+        help="Report handle recorded in report-data.json and runtime diagnostics",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("report-data.json"),
+        help="Output JSON file path (default: report-data.json)",
+    )
+    parser.add_argument(
+        "--deadline-seconds",
+        type=float,
+        default=None,
+        help="Bounded model deadline in seconds from start",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    effective_env = os.environ if env is None else env
+
+    try:
+        runtime_config = validate_runtime_config(
+            effective_env,
+            model=args.model,
+            max_tokens=args.max_tokens,
+            focus_areas=args.focus_areas,
+            deadline_seconds=args.deadline_seconds,
+            feed_url=args.feed_url,
+        )
+    except ValueError as exc:
+        print(f"Configuration validation failed: {exc}", file=sys.stderr)
+        return 2
+
+    report_id = (args.report_id or "").strip() or default_report_id()
+    if re.search(r"[\r\n]", report_id):
+        print("Configuration validation failed: invalid report_id", file=sys.stderr)
+        return 2
+
+    try:
+        result = asyncio.run(
+            execute_generation(
+                feed_url=args.feed_url,
+                runtime_config=runtime_config,
+                report_id=report_id,
+                env=effective_env,
+            )
+        )
+    except Exception:
+        result = WorkflowResponse(
+            status="failed",
+            error=APIError(code="WORKFLOW_EXECUTION_ERROR", message="Workflow execution failed"),
+        )
+
+    payload = serialize_report_data(report_id, result)
+    write_json_atomic(args.output, payload)
+
+    if payload["status"] != "completed":
+        print("Report generation failed; details recorded in output JSON.", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

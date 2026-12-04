@@ -1,20 +1,15 @@
 server:
-  mode: release
+  host: 127.0.0.1
+  port: 8081
+  reload: false
   allowed_origins:
+    - "https://grcinsight.ricomanifesto.com"
     - "https://ricomanifesto.github.io"
-    - "https://grcinsight.com"
-    - "https://www.grcinsight.com"
-    - "https://api.grcinsight.com"
-
-python_service:
-  # Production uses Lambda invocation
-  lambda_function_name: "grcinsight-python-function"
-  invoke_async: true
 
 logging:
   level: info
   format: json
 
 auth:
-  # Set API_KEY for both HTTP services; empty disables sensitive routes.
+  # Set API_KEY for the Python HTTP service; empty disables sensitive routes.
   api_key: ""

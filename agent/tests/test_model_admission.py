@@ -1,16 +1,29 @@
 """Unowned model requests cannot evade the server's free policy or output cap."""
 
 import asyncio
+import importlib.util
 import json
 from pathlib import Path
+import sys
 
 import httpx
 import pytest
 
-import lambda_main
 from models.api import GRCAnalysisConfig
-from services.openrouter_client import OpenRouterClient, parse_openrouter_model
 from services import model_service
+from services.openrouter_client import OpenRouterClient, parse_openrouter_model
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load_cli():
+    cli_path = REPO_ROOT / "scripts" / "generate_report.py"
+    spec = importlib.util.spec_from_file_location("generate_report_cli_admission", cli_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
 
 
 @pytest.mark.parametrize(
@@ -77,22 +90,29 @@ def test_direct_client_output_override_refuses_before_post(cap):
     assert not calls
 
 
-def test_direct_lambda_rejects_oversized_output_before_workflow_or_writeback(monkeypatch):
+def test_direct_cli_rejects_oversized_output_before_workflow(tmp_path, monkeypatch):
+    cli = _load_cli()
     calls = []
 
     async def forbidden(*_args, **_kwargs):
         calls.append(True)
         raise AssertionError("workflow invoked")
 
-    monkeypatch.setattr("core.workflow.run_grc_analysis_endpoint", forbidden)
-    response = lambda_main.handler(
-        {
-            "feed_url": "https://feed.example.test/rss",
-            "config": {"model": "openrouter/vendor/paid", "max_tokens": 16001},
-        },
-        object(),
+    monkeypatch.setattr(cli, "run_grc_analysis_endpoint", forbidden)
+    exit_code = cli.main(
+        [
+            "--feed-url",
+            "https://feed.example.test/rss",
+            "--model",
+            "openrouter/vendor/paid",
+            "--max-tokens",
+            "16001",
+            "--output",
+            str(tmp_path / "report-data.json"),
+        ],
+        env={},
     )
-    assert response["statusCode"] != 200
+    assert exit_code != 0
     assert not calls
 
 
@@ -156,7 +176,7 @@ def test_direct_service_rejects_oversize_before_key_attribute(monkeypatch):
         model_service.GRCModelService(model_name="openrouter/vendor/paid", max_tokens=16001)
 
 
-def test_direct_python_event_cannot_override_unowned_zero_price_policy(monkeypatch):
+def test_direct_python_workflow_cannot_override_unowned_zero_price_policy(monkeypatch):
     from core import workflow
 
     case = json.loads((Path(__file__).parent / "fixtures/selected_model_case.json").read_text())
@@ -207,18 +227,19 @@ def test_direct_python_event_cannot_override_unowned_zero_price_policy(monkeypat
     monkeypatch.setattr(workflow, "GRCModelService", service)
     monkeypatch.setattr(workflow.rss_service, "fetch_feed", fetch)
     monkeypatch.setattr(workflow.rss_service, "enrich_articles", enrich)
-    response = lambda_main.handler(
-        {
-            "feed_url": feed_url,
-            "config": {
-                "model": "openrouter/vendor/paid",
-                "max_tokens": 8000,
-                "provider": {"allow_fallbacks": True, "max_price": {"prompt": 100}},
-            },
-        },
-        object(),
+    response = asyncio.run(
+        workflow.run_grc_analysis_endpoint(
+            feed_url,
+            GRCAnalysisConfig.model_validate(
+                {
+                    "model": "openrouter/vendor/paid",
+                    "max_tokens": 8000,
+                    "provider": {"allow_fallbacks": True, "max_price": {"prompt": 100}},
+                }
+            ),
+        )
     )
-    assert response["statusCode"] == 200 and len(payloads) == 2
+    assert response.status == "completed" and len(payloads) == 2
     assert all(
         payload["provider"]
         == {

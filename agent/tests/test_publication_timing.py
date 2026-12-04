@@ -11,7 +11,7 @@ import pytest
 
 from test_publication_state import history_for, manifest_bytes, publication_namespace
 
-WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/lambda-report-generation.yml"
+WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/generate-report.yml"
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/publication_state.py"
 
 
@@ -76,7 +76,7 @@ def test_fractional_ordering_still_rejects_stale_and_conflicting_events():
 
 def test_workflow_captures_precise_time_after_composition_and_reuses_it_on_retry():
     workflow = WORKFLOW.read_text()
-    retrieve = workflow.split("    - name: Retrieve generated report", 1)[1].split(
+    retrieve = workflow.split("    - name: Evaluate generated report", 1)[1].split(
         "    - name: Persist retained publication state", 1
     )[0]
     capture = "PUBLISHED_AT=$(python3 scripts/publication_state.py timestamp)"

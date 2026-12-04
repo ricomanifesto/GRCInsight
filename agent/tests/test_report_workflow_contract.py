@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import runpy
-import tomllib
 
 from core import workflow as workflow_mod
 from models.api import ArticleInput
@@ -14,11 +13,8 @@ from narrative_fixture import narrated
 from core.report_plan import load_report_plan
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-AGENT_PYPROJECT = REPO_ROOT / "agent" / "pyproject.toml"
-DEPLOY_SCRIPT = REPO_ROOT / "scripts" / "deploy-lambda.sh"
-DEPLOY_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "deploy-lambda.yml"
 DEPLOY_SITE_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "deploy-site.yml"
-REPORT_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "lambda-report-generation.yml"
+REPORT_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "generate-report.yml"
 CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SITE_REPORT_CHECK = REPO_ROOT / "scripts" / "check_site_report.py"
 SITE_REPORT_COMPOSER = REPO_ROOT / "scripts" / "compose_site_report.py"
@@ -27,7 +23,7 @@ REPORTING_IDENTITY_CONTRACT = REPO_ROOT / "contracts" / "reporting-identity-v1.j
 PUBLICATION_HISTORY = REPO_ROOT / "site" / "publication-history.json"
 MODEL_SERVICE = REPO_ROOT / "agent" / "services" / "model_service.py"
 RENDERER_JS = REPO_ROOT / "site" / "static" / "renderer.js"
-WORKFLOWS = (CI_WORKFLOW, DEPLOY_WORKFLOW, DEPLOY_SITE_WORKFLOW, REPORT_WORKFLOW)
+WORKFLOWS = (CI_WORKFLOW, DEPLOY_SITE_WORKFLOW, REPORT_WORKFLOW)
 PUBLISHED_AT = datetime(2026, 6, 1, tzinfo=timezone.utc)
 DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
 
@@ -99,26 +95,35 @@ def test_static_site_deploys_main_branch_site_changes():
     assert "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7" in workflow
 
 
-def test_report_generation_payload_treats_feed_url_as_json_data():
+def test_report_generation_payload_treats_feed_url_as_data():
     workflow = REPORT_WORKFLOW.read_text()
 
     assert "Invalid FEED_URL; expected http(s) URL without whitespace" in workflow
-    assert "jq -n --arg feed_url" in workflow
+    assert '--feed-url "$FEED_URL"' in workflow
     assert '\\"feed_url\\": \\"${{ steps.feed-url.outputs.FEED_URL }}\\"' not in workflow
 
 
 def test_report_generation_payload_uses_provider_model_runtime_config():
     workflow = REPORT_WORKFLOW.read_text()
-    deploy_workflow = DEPLOY_WORKFLOW.read_text()
+    global_env = workflow.split("jobs:", 1)[0]
 
     assert "LLM_MODEL: ${{ vars.LLM_MODEL" in workflow
     assert f"vars.LLM_MODEL || '{DEFAULT_LLM_MODEL}'" in workflow
-    assert f"vars.LLM_MODEL || '{DEFAULT_LLM_MODEL}'" in deploy_workflow
+    assert "GRC_RELEVANCE_MODE: ${{ vars.GRC_RELEVANCE_MODE || 'enabled' }}" in workflow
+    assert (
+        "GRC_RELEVANCE_MIN_PROBABILITY: ${{ vars.GRC_RELEVANCE_MIN_PROBABILITY || '0.95' }}"
+        in workflow
+    )
+    assert (
+        "GRC_RELEVANCE_TIMEOUT_SECONDS: ${{ vars.GRC_RELEVANCE_TIMEOUT_SECONDS || '4' }}"
+        in workflow
+    )
+    assert "OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}" not in global_env
+    assert workflow.count("OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}") == 2
     assert (
         "Invalid LLM_MODEL; report generation requires openrouter/provider-model format" in workflow
     )
-    assert '--arg model "$LLM_MODEL"' in workflow
-    assert "model: $model" in workflow
+    assert '--model "$LLM_MODEL"' in workflow
     assert "claude-opus-4-6" not in workflow
 
 
@@ -604,11 +609,18 @@ def test_renderer_and_site_check_enforce_the_current_report_sections():
     assert "'Threat Actor Activities'," not in renderer
 
 
-def test_report_generation_workflow_does_not_dump_lambda_response_body():
+def test_report_generation_workflow_uses_direct_python_runner_without_aws_lambda():
     workflow = REPORT_WORKFLOW.read_text()
 
-    assert "cat lambda-response.json" not in workflow
-    assert "Lambda status code:" in workflow
+    assert "uv run --project agent python scripts/generate_report.py" in workflow
+    assert "--deadline-seconds 900" in workflow
+    assert "timeout-minutes: 20" in workflow
+    assert "aws lambda" not in workflow
+    assert "aws-actions/configure-aws-credentials" not in workflow
+    assert "id-token: write" not in workflow
+    assert workflow.index("- name: Admit generation") < workflow.index(
+        "- name: Generate GRC report"
+    )
 
 
 def test_report_generation_workflow_does_not_dump_failed_report_body():
@@ -626,8 +638,8 @@ def test_report_generation_workflow_refuses_fallback_reports():
     assert "Refusing to publish a fallback-mode report" in workflow
     fallback_block = workflow.split('if [ "$ANALYSIS_MODE" = "fallback" ]; then', maxsplit=1)[
         1
-    ].split("            fi", maxsplit=1)[0]
-    assert "break" in fallback_block
+    ].split("        fi", maxsplit=1)[0]
+    assert "exit 0" in fallback_block
     assert "exit 1" not in fallback_block
 
 
@@ -732,8 +744,8 @@ def test_report_generation_workflow_requires_feed_owned_issue_provenance():
 def test_report_generation_workflow_bounds_the_completion_budget():
     workflow = REPORT_WORKFLOW.read_text()
 
-    assert "max_tokens: 8000" in workflow
-    assert "max_tokens: 16000" not in workflow
+    assert "--max-tokens 8000" in workflow
+    assert "--max-tokens 16000" not in workflow
 
 
 def test_report_generation_workflow_uses_deterministic_report_composer():
@@ -758,7 +770,7 @@ def test_report_generation_workflow_builds_prerender_and_archive():
     assert "[skip ci]" not in workflow
     assert "actions: write" not in workflow
     assert "contents: write" in workflow
-    assert "id-token: write" in workflow
+    assert "id-token: write" not in workflow
     assert "deploy-site.yml" not in workflow
     assert "Dispatch Pages deployment" not in workflow
     assert "uses: ./.github/workflows/publish-production.yml" in workflow
@@ -1931,27 +1943,12 @@ def test_model_report_prompt_avoids_internal_classification_labels():
     assert "public portfolio report" in model_service
 
 
-def test_python_lambda_packaging_keeps_runtime_interface_client():
-    pyproject = tomllib.loads(AGENT_PYPROJECT.read_text())
-    dependencies = pyproject["project"]["dependencies"]
-
-    assert any(dependency.split("==", 1)[0] == "awslambdaric" for dependency in dependencies)
-
-
 def test_workflows_use_current_node_runtime_action_pins():
     workflow_text = "\n".join(workflow.read_text() for workflow in WORKFLOWS)
 
     assert "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7" in workflow_text
-    assert (
-        "aws-actions/configure-aws-credentials@254c19bd240aabef8777f48595e9d2d7b972184b # v6.2.1"
-        in workflow_text
-    )
     assert "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6" in workflow_text
     assert "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7" in workflow_text
-    assert "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6" in workflow_text
-    assert (
-        "hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4" in workflow_text
-    )
     assert (
         "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5"
         in workflow_text
@@ -1960,107 +1957,12 @@ def test_workflows_use_current_node_runtime_action_pins():
     assert "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7" in workflow_text
     assert "astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0" in workflow_text
     assert "actions/checkout@v4" not in workflow_text
-    assert "aws-actions/configure-aws-credentials@v4" not in workflow_text
+    assert "aws-actions/configure-aws-credentials" not in workflow_text
     assert "actions/setup-python@v5" not in workflow_text
-    assert "actions/cache@v4" not in workflow_text
-    assert "hashicorp/setup-terraform@v3" not in workflow_text
+    assert "hashicorp/setup-terraform" not in workflow_text
     assert "actions/upload-pages-artifact@v3" not in workflow_text
     assert "actions/deploy-pages@v4" not in workflow_text
     assert "astral-sh/setup-uv@v6" not in workflow_text
-
-
-def test_lambda_deploy_smoke_test_fails_unhealthy_response():
-    workflow = DEPLOY_WORKFLOW.read_text()
-
-    assert "Lambda status code: ${STATUS_CODE:-unknown}" in workflow
-    assert "Lambda health status: ${HEALTH_STATUS:-unknown}" in workflow
-    assert "Lambda health smoke test failed" in workflow
-    assert "cat health.json || true" not in workflow
-
-
-def test_lambda_deploy_sets_explicit_model_runtime_environment():
-    workflow = DEPLOY_WORKFLOW.read_text()
-    global_env = workflow.split("jobs:", 1)[0]
-
-    assert "LLM_MODEL: ${{ vars.LLM_MODEL" in workflow
-    assert "OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}" not in global_env
-    assert workflow.count("OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}") == 2
-    assert "OPENROUTER_API_KEY secret is required" in workflow
-    assert "Invalid LLM_MODEL; expected provider/model format" in workflow
-    assert (
-        "direct Lambda model-backed analysis requires openrouter/provider-model format" in workflow
-    )
-    assert "update_lambda_environment.py" in workflow
-    assert "--function-kind python" in workflow
-    assert "OPENROUTER_API_KEY=$OPENROUTER_API_KEY" not in workflow
-    assert "ANTHROPIC_API_KEY=" not in workflow
-
-
-def test_manual_lambda_deploy_uses_openrouter_secret():
-    script = DEPLOY_SCRIPT.read_text()
-
-    assert "OPENROUTER_API_KEY is not set" in script
-    assert "openrouter/provider-model format" in script
-    assert "update_lambda_environment.py" in script
-    assert "--function-kind python" in script
-    assert "OPENROUTER_API_KEY=${OPENROUTER_API_KEY}" not in script
-
-
-def test_lambda_configuration_updates_do_not_dump_openrouter_secret():
-    workflow = DEPLOY_WORKFLOW.read_text()
-    script = DEPLOY_SCRIPT.read_text()
-
-    assert "OPENROUTER_API_KEY=$OPENROUTER_API_KEY" not in workflow
-    assert "aws lambda update-function-configuration" not in workflow
-    assert "--environment" not in workflow
-    assert workflow.count("update_lambda_environment.py") == 2
-    workflow_mutations = (
-        workflow.count("aws lambda update-function-code")
-        + workflow.count("aws lambda update-function-configuration")
-        + workflow.count("aws lambda create-function")
-    )
-    assert workflow.count("--query 'FunctionName'") >= workflow_mutations
-    assert "OPENROUTER_API_KEY=${OPENROUTER_API_KEY}" not in script
-    assert "aws lambda update-function-configuration" not in script
-    assert "--environment" not in script
-    assert script.count("update_lambda_environment.py") == 3
-    assert "--preflight-only --manual-cli-auth" in script
-    assert script.count("--function-kind go") == 1
-    assert script.count("--function-kind python") == 2
-    script_mutations = (
-        script.count("aws lambda update-function-code")
-        + script.count("aws lambda update-function-configuration")
-        + script.count("aws lambda create-function")
-    )
-    assert script.count("--query 'FunctionName'") >= script_mutations
-
-
-def test_regular_lambda_release_verifies_existing_repositories_without_permission_mutations():
-    workflow = DEPLOY_WORKFLOW.read_text()
-    assert "aws ecr describe-repositories" in workflow
-    assert "aws ecr get-repository-policy" in workflow
-    assert "check_ecr_retrieval_policy.py" in workflow
-    assert "aws ecr create-repository" not in workflow
-    assert "aws ecr set-repository-policy" not in workflow
-    assert "aws iam " not in workflow
-
-
-def test_paused_go_health_is_deferred_without_concurrency_mutation():
-    workflow = DEPLOY_WORKFLOW.read_text()
-    assert "Verify deployed image references" in workflow
-    assert "Code.ImageUri" in workflow
-    # GetFunction already returns reserved concurrency; the deploy identity is not
-    # granted GetFunctionConcurrency, so the maintenance read must not need it.
-    assert "aws lambda get-function-concurrency" not in workflow
-    assert "--query 'Concurrency' --output json)" in workflow
-    assert """if [ "$GO_CONCURRENCY" = "null" ]; then GO_CONCURRENCY='{}'; fi""" in workflow
-    assert "check_lambda_maintenance.py" in workflow
-    assert 'if [ "$GO_HEALTH_MODE" = "paused" ]; then' in workflow
-    assert "Go API health deferred" in workflow
-    assert "'{\"health_check\":true}'" in workflow
-    assert "put-function-concurrency" not in workflow
-    assert "delete-function-concurrency" not in workflow
-    assert "deep=True" not in workflow
 
 
 DIAGNOSTICS_STEP = "- name: Report article relevance diagnostics"
@@ -2121,17 +2023,16 @@ def stored_report(report_id, diagnostics):
     return json.dumps({"id": report_id, "status": "completed", "metadata": metadata})
 
 
-def test_relevance_diagnostics_never_block_publication_and_cover_reattached_reports():
+def test_relevance_diagnostics_never_block_publication():
     step = diagnostics_step()
     workflow = REPORT_WORKFLOW.read_text()
-    # Every run holding a report handle, fresh or reattached, reads its own report.
-    assert "if: always() && steps.handle.outputs.REPORT_ID" in step
-    assert "REPORT_ID: ${{ steps.handle.outputs.REPORT_ID }}" in step
-    assert "steps.admission.outputs.reattach_handle" in workflow.split("id: handle", 1)[1][:800]
+    # Every run holding a report handle reads its own report.
+    assert "if: always() && steps.start.outputs.REPORT_ID" in step
+    assert "REPORT_ID: ${{ steps.start.outputs.REPORT_ID }}" in step
     assert "continue-on-error: true" in step and "timeout-minutes: 1" in step
     assert "aws " not in step and "exit 1" not in step
-    # The retrieved report response is written before this step runs.
-    assert workflow.index("> report-data.json") < workflow.index(DIAGNOSTICS_STEP)
+    # The generated report output is written before this step runs.
+    assert workflow.index("--output report-data.json") < workflow.index(DIAGNOSTICS_STEP)
     assert workflow.index(DIAGNOSTICS_STEP) < workflow.index(
         "- name: Validate generated site report"
     )

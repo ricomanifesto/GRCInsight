@@ -24,9 +24,8 @@ def run_wrapper(tmp_path, key="synthetic-api-key"):
         "config=sys.stdin.read() if '--config' in args else ''\n"
         "with open(os.environ['CALL_LOG'],'a') as f: f.write(json.dumps({'args':args,'config':config})+'\\n')\n"
         "url=next((arg for arg in args if arg.startswith('http')), '')\n"
-        "if 'generate' in url: print(json.dumps({'report_id':'fixture/report','status':'completed'}))\n"
-        "elif 'articles' in url: print(json.dumps({'articles':[]}))\n"
-        "else: print(json.dumps({'status':'completed'}))\n"
+        "if '/workflow/run' in url: print(json.dumps({'status':'completed','metadata':{'analysis_mode':'model'},'articles':[{'title':'t'}]}))\n"
+        "else: print(json.dumps({'status':'healthy'}))\n"
     )
     curl.chmod(0o700)
     log = tmp_path / "calls.jsonl"
@@ -34,7 +33,6 @@ def run_wrapper(tmp_path, key="synthetic-api-key"):
         **os.environ,
         "PATH": str(binary) + os.pathsep + os.environ["PATH"],
         "CALL_LOG": str(log),
-        "API_URL": "https://api.example.test",
         "PYTHON_URL": "https://python.example.test",
         "FEED_URL": 'https://feed.example.test/rss?title="quoted"&second=1',
         "API_KEY": key,
@@ -54,17 +52,20 @@ def test_e2e_wrapper_requires_key_before_requests(tmp_path):
 def test_e2e_wrapper_sends_keys_without_redirects_or_arguments_and_serializes_json(tmp_path):
     result, calls, env = run_wrapper(tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert len(calls) == 4
+    assert len(calls) == 2
     for call in calls:
         assert "synthetic-api-key" not in " ".join(call["args"])
-        assert 'X-API-Key: synthetic-api-key' in call["config"]
-        assert not any(arg == "--location" or (arg.startswith("-") and not arg.startswith("--") and "L" in arg) for arg in call["args"])
+        assert "X-API-Key: synthetic-api-key" in call["config"]
+        assert not any(
+            arg == "--location" or (arg.startswith("-") and not arg.startswith("--") and "L" in arg)
+            for arg in call["args"]
+        )
     generated = calls[1]
+    assert "https://python.example.test/api/v1/workflow/run" in generated["args"]
     payload_arg = next((flag for flag in ("--data", "--data-binary") if flag in generated["args"]), None)
     payload = json.loads(generated["args"][generated["args"].index(payload_arg) + 1])
     assert payload["feed_url"] == env["FEED_URL"]
     assert "model" not in payload["config"]
-    assert "fixture%2Freport" in " ".join(calls[2]["args"])
     assert "synthetic-api-key" not in result.stdout + result.stderr
 
 

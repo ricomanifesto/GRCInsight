@@ -11,8 +11,8 @@ CALLER_COMPLETION_RESERVE_SECONDS = 30.0
 
 _model_deadline: ContextVar[float | None] = ContextVar("model_deadline", default=None)
 _report_id: ContextVar[str | None] = ContextVar("report_id", default=None)
-# Report handles issued by the Go service: report_YYYYMMDD_HHMMSS_NNN.
-REPORT_ID_PATTERN = re.compile(r"report_[0-9]{8}_[0-9]{6}_[0-9]{3}")
+# Report handles issued by the direct runner (report-<run_id>-<attempt>) or timestamped format.
+REPORT_ID_PATTERN = re.compile(r"(?:report_[0-9]{8}_[0-9]{6}_[0-9]{3}|report-[0-9]+-[0-9]+)")
 
 
 def deadline_from_unix_ms(

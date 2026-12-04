@@ -372,7 +372,7 @@ def test_invalid_finding_does_not_overwrite_last_published_files(tmp_path, monke
 
 def test_new_publication_gate_runs_before_both_push_paths():
     root = Path(__file__).resolve().parents[2]
-    workflow = (root / ".github/workflows/lambda-report-generation.yml").read_text()
+    workflow = (root / ".github/workflows/generate-report.yml").read_text()
     validation = workflow.index("Validate generated site report")
     publish = workflow.index("Commit and push report")
     rebase = workflow.index("git rebase -X theirs")

@@ -47,7 +47,6 @@ def test_analyze_with_fake_model_service(monkeypatch):
             pass
 
         async def analyze_articles_for_grc(self, articles):
-            # Return a deterministic, small payload similar to the real shape
             return {
                 "grc_articles": [{"title": articles[0].title, "url": articles[0].url}],
                 "summary": {"total_articles": len(articles), "grc_relevant_count": 1},
@@ -121,51 +120,6 @@ def test_analyze_route_uses_the_tighter_caller_deadline(monkeypatch):
     assert captured_deadlines == [370.0]
 
 
-def test_workflow_status_success(monkeypatch):
-    from api.routes import workflow as wf_route
-
-    class FakeTable:
-        def __init__(self, item):
-            self._item = item
-
-        def get_item(self, Key):  # noqa: N802
-            return {"Item": self._item}
-
-    class FakeDynamo:
-        def __init__(self, item):
-            self._item = item
-
-        def Table(self, name):  # noqa: N802
-            return FakeTable(self._item)
-
-    class FakeBoto3:
-        def __init__(self, item):
-            self._ddb = FakeDynamo(item)
-
-        def resource(self, name):  # noqa: A003
-            assert name == "dynamodb"
-            return self._ddb
-
-    item = {
-        "report_id": "rep123",
-        "status": "completed",
-        "title": "T",
-        "created_at": "2025-01-01T00:00:00Z",
-        "updated_at": "2025-01-01T00:00:00Z",
-        "generated_at": "2025-01-01T00:00:00Z",
-        "metadata": {},
-    }
-
-    # Patch boto3 resource in workflow route
-    monkeypatch.setitem(wf_route.__dict__, "boto3", FakeBoto3(item))
-
-    resp = request("GET", "/api/v1/workflow/status/rep123")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert data["report_id"] == "rep123"
-    assert data["status"] == "completed"
-
-
 def test_workflow_route_uses_the_tighter_caller_deadline(monkeypatch):
     from api.routes import workflow as wf_route
     from core.runtime import reset_model_deadline, set_model_deadline
@@ -192,26 +146,6 @@ def test_workflow_route_uses_the_tighter_caller_deadline(monkeypatch):
 
     assert resp.status_code == 200
     assert captured_deadlines == [370.0]
-
-
-def test_workflow_status_not_found(monkeypatch):
-    from api.routes import workflow as wf_route
-
-    class FakeTable:
-        def get_item(self, Key):  # noqa: N802
-            return {}
-
-    class FakeDynamo:
-        def Table(self, name):  # noqa: N802
-            return FakeTable()
-
-    class FakeBoto3:
-        def resource(self, name):  # noqa: A003
-            return FakeDynamo()
-
-    monkeypatch.setitem(wf_route.__dict__, "boto3", FakeBoto3())
-    resp = request("GET", "/api/v1/workflow/status/does-not-exist")
-    assert resp.status_code == 404
 
 
 def test_health_deep_true_with_fake_model_service(monkeypatch):

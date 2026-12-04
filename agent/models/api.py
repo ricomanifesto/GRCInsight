@@ -68,12 +68,6 @@ class WorkflowRequest(BaseModel):
     config: GRCAnalysisConfig = Field(default_factory=GRCAnalysisConfig)
 
 
-class ReportWorkflowRequest(WorkflowRequest):
-    """Run the workflow for a report row the Go service already admitted."""
-
-    job_id: str = Field(min_length=1)
-
-
 class AnalysisRequest(BaseModel):
     """Request model for analyzing specific articles."""
 

@@ -1,5 +1,5 @@
 """Production publication: public-site configuration, site URL boundary, the
-generation admission path, the publisher workflow and the Lambda trigger."""
+generation admission path, and the publisher workflow."""
 
 import json
 import re
@@ -38,17 +38,6 @@ def _emitted(site: str) -> str:
 
 def _workflow(name: str) -> str:
     return (ROOT / ".github" / "workflows" / name).read_text()
-
-
-def _paths_filter(workflow: str) -> list[str]:
-    block = re.search(r"push:\n\s+branches: \[ main \]\n\s+paths:\n((?:\s+- '[^']+'\n)+)", workflow)
-    assert block, "deploy-lambda push trigger has no paths filter"
-    return re.findall(r"- '([^']+)'", block.group(1))
-
-
-def _matches(pattern: str, path: str) -> bool:
-    regex = re.escape(pattern).replace(r"\*\*", ".*").replace(r"\*", "[^/]*")
-    return re.fullmatch(regex, path) is not None
 
 
 def test_publication_configuration_is_a_legal_activation_state():
@@ -137,39 +126,31 @@ def test_shared_publication_kit():
 
 
 def test_only_sentrydigest_releases_can_start_event_driven_generation():
-    workflow = _workflow("lambda-report-generation.yml")
+    workflow = _workflow("generate-report.yml")
     assert re.search(r"on:\n  repository_dispatch:\n    types: \[sentrydigest-updated\]\n", workflow)
     assert "readmit:" in workflow
     admit = workflow.index("- name: Admit generation")
-    assert admit < workflow.index("- name: Configure AWS credentials")
-    assert admit < workflow.index("- name: Invoke Lambda report generation")
+    assert admit < workflow.index("- name: Generate GRC report")
     assert re.search(
-        r"- name: Configure AWS credentials\n\s+if: steps\.admission\.outputs\.decision == 'admitted'"
-        r" \|\| steps\.admission\.outputs\.decision == 'reattach'",
+        r"- name: Generate GRC report\n\s+id: generate\n\s+if: steps\.admission\.outputs\.decision == 'admitted'",
         workflow,
     )
 
 
 def test_admitted_events_send_the_snapshot_and_record_the_paid_call():
-    workflow = _workflow("lambda-report-generation.yml")
+    workflow = _workflow("generate-report.yml")
     assert "ADMITTED_FEED_URL: ${{ steps.admission.outputs.feed_url }}" in workflow
     assert re.search(r'if \[ -n "\$ADMITTED_FEED_URL" \]; then\n\s+FEED_URL="\$ADMITTED_FEED_URL"', workflow)
     start = workflow.index("- name: Record generation start")
-    invoke = workflow.index("- name: Invoke Lambda report generation")
-    handle = workflow.index("- name: Record report handle")
-    retrieve = workflow.index("- name: Retrieve generated report")
-    assert start < invoke < handle < retrieve
-    assert re.search(
-        r"- name: Invoke Lambda report generation\n\s+id: lambda-invoke\n\s+if: steps\.admission\.outputs\.decision == 'admitted'",
-        workflow,
-    )
-    assert '--handle "$REPORT_ID"' in workflow
-    assert "REPORT_ID: ${{ steps.lambda-invoke.outputs.REPORT_ID || steps.admission.outputs.reattach_handle }}" in workflow
+    generate = workflow.index("- name: Generate GRC report")
+    evaluate = workflow.index("- name: Evaluate generated report")
+    assert start < generate < evaluate
+    assert '--handle "report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"' in workflow
     assert "node publication/cli.js complete" in workflow
 
 
 def test_retained_and_published_commits_reach_the_publisher():
-    workflow = _workflow("lambda-report-generation.yml")
+    workflow = _workflow("generate-report.yml")
     assert re.search(r"outputs:\n\s+head_sha: \$\{\{ steps\.head\.outputs\.head_sha \}\}", workflow)
     # The pushed remote head, not the run-start commit or an unpushed local one.
     assert 'git fetch --quiet origin "$GITHUB_REF_NAME"\n        echo "head_sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"' in workflow
@@ -193,34 +174,6 @@ def test_publisher_workflow_is_explicit_and_serialized():
     assert "group: publish-production\n  cancel-in-progress: false" in workflow
     assert re.search(r"- name: Run repository gate\n\s+if: inputs\.invocation == 'publish'\n\s+run: make check-site", workflow)
     assert "secrets." not in workflow and "actions: write" not in workflow
-
-
-def test_lambda_deploys_only_for_backend_inputs():
-    workflow = _workflow("deploy-lambda.yml")
-    patterns = _paths_filter(workflow)
-    assert "workflow_dispatch:" in workflow
-
-    def triggers(path: str) -> bool:
-        return any(_matches(pattern, path) for pattern in patterns)
-
-    for path in ["cmd/lambda/main.go", "internal/api/handlers/static.go", "go.mod", "go.sum", "Dockerfile.lambda",
-                 "agent/core/report_plan.py", "agent/Dockerfile.lambda", "agent/uv.lock", "configs/config.yaml"]:
-        assert triggers(path), path
-    migration = [
-        ".github/workflows/deploy-lambda.yml", ".github/workflows/lambda-report-generation.yml",
-        ".github/workflows/publish-production.yml", "Makefile", "README.md", "publication/site.json",
-        "publication/cli.js", "publication/kit/publisher.js", "publication/adapter/build.js",
-        "scripts/build_site.py", "scripts/check_site_report.py", "scripts/public_site.py",
-        "scripts/build_static_artifact.py", "scripts/serve_static_artifact.py", "scripts/tests/test_publication.py",
-        "site/index.html", "site/archive/index.html", "docs/DEVELOPER.md",
-    ]
-    for path in migration:
-        assert not triggers(path), path
-    candidate = subprocess.run(
-        ["git", "status", "--porcelain=v1", "--untracked-files=all"], cwd=ROOT, capture_output=True, text=True, check=True
-    ).stdout.splitlines()
-    changed = [line[3:] for line in candidate]
-    assert not [path for path in changed if triggers(path)]
 
 
 def test_reader_links_use_emitted_origins_without_rewriting_evidence():

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Surface one report's article relevance diagnostics in its report run.
 
-In shadow or enabled mode the Python Lambda stores a bounded relevance summary
+In shadow or enabled mode the report generator stores a bounded relevance summary
 (counts, route, labels and cost, never article text) in the report's own
-metadata. Given the stored report response the run retrieved, this checks that
+metadata. Given the report JSON payload written by the run, this checks that
 it belongs to the run's report handle, re-serializes the summary, and bounds the
 output in bytes. It never fails the run: a missing or unreadable response is
 reported as unavailable.
@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import re
 
-REPORT_ID = re.compile(r"report_[0-9]{8}_[0-9]{6}_[0-9]{3}")
+REPORT_ID = re.compile(r"(?:report_[0-9]{8}_[0-9]{6}_[0-9]{3}|report-[0-9]+-[0-9]+)")
 TRUNCATED = " [truncated]"
 
 

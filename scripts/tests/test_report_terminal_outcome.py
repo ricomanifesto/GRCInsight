@@ -1,4 +1,4 @@
-"""Execute the real workflow retrieval shell against offline boundary fakes."""
+"""Execute the real workflow evaluation shell against offline boundary fakes."""
 
 import json
 import os
@@ -9,7 +9,7 @@ import textwrap
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github/workflows/lambda-report-generation.yml"
+WORKFLOW = ROOT / ".github/workflows/generate-report.yml"
 
 
 def step(name):
@@ -22,54 +22,46 @@ def step(name):
 
 
 @pytest.mark.parametrize(
-    "status,mode,identity,http_status,transport,terminal",
+    "status,mode,identity,present,terminal",
     [
-        ("completed", "model", "report-test", 200, 0, True),
-        ("failed", "model", "report-test", 200, 0, True),
-        ("completed", "unknown", "report-test", 200, 0, True),
-        ("processing", "model", "report-test", 200, 0, False),
-        ("completed", "model", "other-report", 200, 0, False),
-        ("completed", "model", "report-test", 503, 0, False),
-        ("completed", "model", "report-test", 200, 1, False),
-        ("completed", "model", None, 200, 0, False),
-        ("malformed", "model", "report-test", 200, 0, False),
-        ("function-error", "model", "report-test", 200, 0, False),
+        ("completed", "model", "report-100-1", True, True),
+        ("failed", "model", "report-100-1", True, True),
+        ("completed", "unknown", "report-100-1", True, True),
+        ("processing", "model", "report-100-1", True, False),
+        ("completed", "model", "other-report", True, False),
+        ("completed", "model", None, True, False),
+        ("malformed", "model", "report-100-1", True, False),
+        ("completed", "model", "report-100-1", False, False),
     ],
 )
 def test_terminal_observation_survives_composition_failure(
-    tmp_path, status, mode, identity, http_status, transport, terminal
+    tmp_path, status, mode, identity, present, terminal
 ):
-    _, shell = step("Retrieve generated report")
-    shell = shell.replace("${{ steps.handle.outputs.REPORT_ID }}", "report-test")
-    data = {
-        "id": identity,
-        "status": status,
-        "content": "unsupported report",
-        "metadata": {
-            "analysis_mode": mode,
-            "requested_model": "test/model",
-            "resolved_model": "test/model",
-            "source_home_url": "https://digest.example/",
-            "source_issue_date": "2026-11-06",
-            "source_issue_url": "https://digest.example/archive/2026-11-06/",
-        },
-    }
-    response = {"statusCode": http_status, "body": json.dumps(data)}
-    if status == "malformed":
-        response["body"] = "{invalid"
-    if status == "function-error":
-        data["status"] = "completed"
-        response.update(FunctionError="Unhandled", body=json.dumps(data))
-    (tmp_path / "response.json").write_text(json.dumps(response))
+    _, shell = step("Evaluate generated report")
+    if present:
+        if status == "malformed":
+            (tmp_path / "report-data.json").write_text("{invalid")
+        else:
+            data = {
+                "id": identity,
+                "status": status,
+                "content": "unsupported report",
+                "metadata": {
+                    "analysis_mode": mode,
+                    "requested_model": "openrouter/test/model",
+                    "resolved_model": "test/model",
+                    "source_home_url": "https://digest.example/",
+                    "source_issue_date": "2026-11-06",
+                    "source_issue_url": "https://digest.example/archive/2026-11-06/",
+                },
+            }
+            (tmp_path / "report-data.json").write_text(json.dumps(data))
+
     fake_bin = tmp_path / "bin"
     fake_bin.mkdir()
-    for name, code in {
-        "aws": f"#!/bin/sh\ncp response.json report-response.json\nexit {transport}\n",
-        "python3": '#!/bin/sh\necho "composition refused" >&2\nexit 1\n',
-    }.items():
-        executable = fake_bin / name
-        executable.write_text(code)
-        executable.chmod(0o755)
+    executable = fake_bin / "python3"
+    executable.write_text('#!/bin/sh\necho "composition refused" >&2\nexit 1\n')
+    executable.chmod(0o755)
     output = tmp_path / "output"
     output.touch()
     result = subprocess.run(
@@ -82,14 +74,9 @@ def test_terminal_observation_survives_composition_failure(
             "PATH": f"{fake_bin}:{os.environ['PATH']}",
             "GITHUB_OUTPUT": str(output),
             "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
-            "MAX_ATTEMPTS": "1",
-            "SLEEP_SECONDS": "0",
-            "GO_FUNCTION_NAME": "fake",
-            "AWS_REGION": "fake",
-            "LLM_MODEL": "test/model",
+            "LLM_MODEL": "openrouter/test/model",
             "FEED_URL": "https://digest.example/feed.xml",
-            "REPORT_ID": "report-test",
-            "API_KEY": "synthetic-api-key",
+            "REPORT_ID": "report-100-1",
         },
     )
     assert result.returncode != 0

@@ -7,7 +7,6 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-import lambda_main
 from config.settings import Settings
 from main import app
 from models.api import AnalysisRequest, ArticleInput, GRCAnalysisConfig, WorkflowResponse
@@ -46,7 +45,6 @@ def article(**changes):
     )
 
 
-@pytest.mark.parametrize("target", [app, lambda_main.app])
 @pytest.mark.parametrize(
     "method,path,body",
     [
@@ -55,11 +53,10 @@ def article(**changes):
         ("POST", "/api/v1/rss/fetch?feed_url=https://publisher.example/rss", None),
         ("POST", "/api/v1/rss/enrich", []),
         ("POST", "/api/v1/extract/entities?text=fictional", None),
-        ("GET", "/api/v1/workflow/status/fictional-report", None),
         ("GET", "/api/v1/health?deep=true", None),
     ],
 )
-def test_sensitive_http_routes_fail_closed(monkeypatch, target, method, path, body):
+def test_sensitive_http_routes_fail_closed(monkeypatch, method, path, body):
     def unavailable(*_args, **_kwargs):
         raise AssertionError("unauthorized request reached a service")
 
@@ -67,31 +64,21 @@ def test_sensitive_http_routes_fail_closed(monkeypatch, target, method, path, bo
     monkeypatch.setattr("api.routes.analysis.GRCModelService", unavailable)
     monkeypatch.setattr("api.routes.health.GRCModelService", unavailable)
     monkeypatch.setattr("api.routes.workflow.run_grc_analysis_endpoint", unavailable)
-    monkeypatch.setattr("api.routes.workflow.boto3", None)
     monkeypatch.setattr("api.routes.rss.rss_service.fetch_feed", unavailable)
     monkeypatch.setattr("api.routes.rss.rss_service.enrich_articles", unavailable)
     for headers in ({}, {"X-API-Key": "different-synthetic-key"}):
-        assert request(target, method, path, json=body, headers=headers).status_code == 403
+        assert request(app, method, path, json=body, headers=headers).status_code == 403
     monkeypatch.setenv("API_KEY", "")
-    assert request(target, method, path, json=body, headers=AUTH).status_code == 403
+    assert request(app, method, path, json=body, headers=AUTH).status_code == 403
 
 
-@pytest.mark.parametrize("target", [app, lambda_main.app])
 @pytest.mark.parametrize(
     "path", ["/", "/api/v1/health", "/api/v1/health/live", "/api/v1/health/ready"]
 )
-def test_basic_health_is_public_and_has_no_paid_or_aws_work(monkeypatch, target, path):
+def test_basic_health_is_public_and_has_no_paid_work(monkeypatch, path):
     monkeypatch.setenv("API_KEY", "")
-    monkeypatch.setenv("DDB_TABLE_NAME", "fictional-table")
-
-    class NoAWS:
-        def client(self, *_args, **_kwargs):
-            raise AssertionError("public health reached AWS")
-
-    monkeypatch.setattr("api.routes.health.boto3", NoAWS())
-    response = request(target, "GET", path)
+    response = request(app, "GET", path)
     assert response.status_code == 200
-    assert "fictional-table" not in response.text
 
 
 def test_authenticated_analysis_uses_requested_output_cap(monkeypatch):
@@ -130,24 +117,28 @@ def test_request_bounds_reject_volume_and_unowned_model():
 
 @pytest.mark.parametrize("model", [None, ""])
 def test_missing_or_blank_model_selects_the_server_model(monkeypatch, model):
+    monkeypatch.setenv("API_KEY", "synthetic-api-key")
     monkeypatch.setattr(model_service.settings, "llm_model", "openrouter/fictional/server-model")
     config = GRCAnalysisConfig(**({} if model is None else {"model": model}))
     assert config.model == "openrouter/fictional/server-model"
     observed = []
 
-    async def workflow(_feed, config, **_kwargs):
-        observed.append(config.model)
+    async def workflow(_feed, cfg, **_kwargs):
+        observed.append(cfg.model)
         return WorkflowResponse(status="completed")
 
-    monkeypatch.setattr("core.workflow.run_grc_analysis_endpoint", workflow)
-    response = lambda_main.handler(
-        {
+    monkeypatch.setattr("api.routes.workflow.run_grc_analysis_endpoint", workflow)
+    response = request(
+        app,
+        "POST",
+        "/api/v1/workflow/run",
+        headers=AUTH,
+        json={
             "feed_url": "https://publisher.example/rss",
             "config": {} if model is None else {"model": model},
         },
-        object(),
     )
-    assert response["statusCode"] == 200
+    assert response.status_code == 200
     assert observed == ["openrouter/fictional/server-model"]
 
 
@@ -168,19 +159,18 @@ def test_cors_defaults_are_explicit_and_never_allow_browser_credentials():
     assert origins and "*" not in origins
     with pytest.raises(ValidationError):
         Settings(cors_allowed_origins=["*"])
-    for target in (app, lambda_main.app):
-        response = request(
-            target,
-            "OPTIONS",
-            "/api/v1/analyze",
-            headers={
-                "Origin": "https://fictional-unlisted.example",
-                "Access-Control-Request-Method": "POST",
-                "Access-Control-Request-Headers": "X-API-Key",
-            },
-        )
-        assert "access-control-allow-origin" not in response.headers
-        assert "access-control-allow-credentials" not in response.headers
+    response = request(
+        app,
+        "OPTIONS",
+        "/api/v1/analyze",
+        headers={
+            "Origin": "https://fictional-unlisted.example",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "X-API-Key",
+        },
+    )
+    assert "access-control-allow-origin" not in response.headers
+    assert "access-control-allow-credentials" not in response.headers
 
 
 def test_http_work_budget_refuses_before_a_second_call_and_releases(monkeypatch):
@@ -224,8 +214,7 @@ def test_http_work_budget_limits_concurrency_and_recovers_after_window():
     assert budget.active == 0
 
 
-@pytest.mark.parametrize("target", [app, lambda_main.app])
-def test_request_bytes_are_bounded_without_content_length(monkeypatch, target):
+def test_request_bytes_are_bounded_without_content_length(monkeypatch):
     monkeypatch.setenv("API_KEY", "synthetic-api-key")
 
     async def chunks():
@@ -233,7 +222,7 @@ def test_request_bytes_are_bounded_without_content_length(monkeypatch, target):
             yield b" " * 1_000_000
 
     response = request(
-        target,
+        app,
         "POST",
         "/api/v1/analyze",
         content=chunks(),
@@ -367,9 +356,8 @@ def test_analysis_errors_are_application_owned(monkeypatch, stage):
     assert "fictional-internal-model-diagnostic" not in response.text
 
 
-def test_deep_health_and_status_hide_internal_errors(monkeypatch):
+def test_deep_health_hides_internal_errors(monkeypatch):
     monkeypatch.setenv("API_KEY", "synthetic-api-key")
-    monkeypatch.setenv("DDB_TABLE_NAME", "fictional-private-table")
 
     class FakeModel:
         class model:
@@ -379,24 +367,13 @@ def test_deep_health_and_status_hide_internal_errors(monkeypatch):
         async def _invoke(self, **_kwargs):
             raise RuntimeError("fictional-internal-provider-diagnostic")
 
-    class FakeAWS:
-        def client(self, *_args, **_kwargs):
-            raise RuntimeError("fictional-internal-database-diagnostic")
-
-        resource = client
-
     monkeypatch.setattr("api.routes.health.GRCModelService", FakeModel)
-    monkeypatch.setattr("api.routes.health.boto3", FakeAWS())
-    monkeypatch.setattr("api.routes.workflow.boto3", FakeAWS())
     health = request(app, "GET", "/api/v1/health?deep=true", headers=AUTH)
-    status = request(app, "GET", "/api/v1/workflow/status/fictional-report", headers=AUTH)
     assert health.status_code == 200 and health.json()["status"] == "unhealthy"
-    assert status.status_code == 500 and status.json() == {"detail": "Status lookup failed"}
-    assert "fictional-internal" not in health.text + status.text
-    assert "fictional-private-table" not in health.text
+    assert "fictional-internal" not in health.text
 
 
-def test_internal_workflow_failure_and_direct_lambda_errors_are_generic(monkeypatch):
+def test_internal_workflow_failure_is_generic(monkeypatch):
     from core import workflow
 
     async def fail(*_args, **_kwargs):
@@ -409,10 +386,3 @@ def test_internal_workflow_failure_and_direct_lambda_errors_are_generic(monkeypa
     assert result.status == "failed" and result.error is not None
     assert result.error.details is None
     assert result.error.code == "WORKFLOW_EXECUTION_ERROR"
-    monkeypatch.setattr(workflow, "run_grc_analysis_endpoint", fail)
-    monkeypatch.setenv("API_KEY", "")
-    response = lambda_main.handler({"feed_url": "https://publisher.example/rss"}, object())
-    assert response == {
-        "statusCode": 500,
-        "body": {"error": "Workflow execution failed", "status": "failed"},
-    }

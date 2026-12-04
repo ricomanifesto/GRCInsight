@@ -8,6 +8,7 @@ const { createAdmission, findAdmissionReport, snapshotFeedUrl } = require('../ki
 const { canonicalJson } = require('../kit/canonical');
 const { loadSiteConfig } = require('../kit/config');
 const { createGit } = require('../kit/git');
+const { createRepairBudget } = require('../kit/repair-budget');
 const { LAYOUT, buildDescriptor } = require('../kit/release');
 const { GIT_ENV, git, sha256, siteConfig, tempDir } = require('./helpers');
 const { createWorld } = require('./world');
@@ -470,25 +471,6 @@ test('GRC: an uncertain invocation with a report handle is re-attached, without 
   assert.equal((await world.admission().admit(scheduled(5, { readmit: true }))).decision, 'admitted');
 });
 
-test('GRC: terminal refusal settles the handle and preserves input deduplication', async (t) => {
-  const world = consumerWorld(t, 'GRCInsight');
-  const first = await world.admission().admit(dispatch(world.release.event, 1));
-  await world.admission().invoked({ admissionKey: first.admission_key, runId: '1', handle: 'report-refused' });
-  const retry = await world.admission().admit(scheduled(2));
-  assert.equal(retry.decision, 'reattach');
-  assert.equal(await world.admission().complete({ admissionKey: retry.admission_key, runId: '2', outcome: 'not-published', binding: retry.binding }), 'completed');
-  assert.equal((await world.admission().admit(dispatch(world.release.event, 3))).decision, 'skipped-duplicate');
-  const sameContent = digestRelease({ sourceRevision: 'a'.repeat(40) });
-  assert.equal((await world.admission().admit(dispatch(sameContent.event, 4))).decision, 'skipped-duplicate-content');
-  const next = digestRelease({ sourceRevision: 'b'.repeat(40), releaseRef: 'c'.repeat(40), news: '[{"id":"new"}]\n' });
-  world.serving = next;
-  world.snapshot(next);
-  assert.equal((await world.admission().admit(dispatch(next.event, 5))).decision, 'admitted');
-  const records = await world.records();
-  assert.ok(records.some((r) => r.stage === 'invoked' && r.handle === 'report-refused'));
-  assert.ok(records.some((r) => r.stage === 'completed' && r.outcome === 'not-published' && r.admission_key === first.admission_key));
-});
-
 test('GRC: explicit readmission releases a saved handle that can no longer be retrieved', async (t) => {
   const world = consumerWorld(t, 'GRCInsight');
   const claim = await world.admission().admit(scheduled(1));
@@ -503,6 +485,37 @@ test('GRC: explicit readmission releases a saved handle that can no longer be re
   const released = (await world.records()).find((record) => record.stage === 'readmitted');
   assert.equal(released.admission_key, claim.admission_key);
   assert.equal(released.abandoned_handle, 'report-gone');
+});
+
+test('GRC: terminal refusal settles the handle and preserves input deduplication', async (t) => {
+  const world = consumerWorld(t, 'GRCInsight');
+  const claim = await world.admission().admit(dispatch(world.release.event, 1));
+  assert.equal(claim.decision, 'admitted');
+  await world.admission().invoked({ admissionKey: claim.admission_key, runId: '1', handle: 'report-refused' });
+
+  assert.equal(
+    await world.admission().complete({
+      admissionKey: claim.admission_key,
+      runId: '1',
+      outcome: 'not-published',
+      binding: 'feed-bytes',
+    }),
+    'completed',
+  );
+
+  // Settling the handle allows a fresh scheduled intent without reattaching the refused handle.
+  const nextScheduled = await world.admission().admit(scheduled(2));
+  assert.equal(nextScheduled.decision, 'admitted');
+  assert.equal(nextScheduled.reattach_handle, undefined);
+
+  // Replaying the same Digest commit is skipped as a duplicate key.
+  assert.equal((await world.admission().admit(dispatch(world.release.event, 3))).decision, 'skipped-duplicate');
+
+  // A distinct release with identical semantic content is still deduplicated against the settled refusal.
+  const sameContent = digestRelease({ releaseRef: '8'.repeat(40), sourceRevision: '9'.repeat(40) });
+  world.serving = sameContent;
+  world.snapshot(sameContent);
+  assert.equal((await world.admission().admit(dispatch(sameContent.event, 4))).decision, 'skipped-duplicate-content');
 });
 
 test('recovered-report evidence needs the exact key, the report path and the bound feed', async (t) => {
@@ -563,4 +576,201 @@ test('a real published release event is admitted, and a mixed identity against i
   const rejected = await consumerWorld(t).admission({ fetchUrl }).admit(dispatch(mixed, 2));
   assert.equal(rejected.decision, 'rejected-inconsistent');
   assert.equal(rejected.exit_code, 1);
+});
+
+const requestIdentity = (key, runId = '800', extra = {}) => ({
+  admissionKey: key, runId, revision: 'a'.repeat(40), requestSha256: 'b'.repeat(64), limit: 3, ...extra,
+});
+async function requestWorld(t) {
+  const world = consumerWorld(t);
+  const claim = await world.admission().admit({ eventName: 'workflow_dispatch', payload: {}, runId: '800', runAttempt: '1' });
+  await world.admission().invoked({ admissionKey: claim.admission_key, runId: '800' });
+  return { world, bound: requestIdentity(claim.admission_key) };
+}
+
+test('request budget survives new callers and caps all attempts, not each process', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const reservation = await world.admission().reserveRequest(bound);
+    assert.equal(reservation.attempt, attempt);
+    await world.admission().finishRequest({ ...bound, ...reservation, disposition: 'retryable_rejection', retryAfterSeconds: 0 });
+  }
+  await assert.rejects(world.admission().reserveRequest(bound), /exhausted/);
+  assert.equal((await world.records()).filter((r) => r.stage === 'request_reserved').length, 3);
+});
+
+test('only one concurrent caller reserves an attempt and missing completion stays held', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  const results = await Promise.allSettled([world.admission().reserveRequest(bound), world.admission().reserveRequest(bound)]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal(results.filter((r) => r.status === 'rejected').length, 1);
+  await assert.rejects(world.admission().reserveRequest(bound), /held/);
+  assert.equal((await world.records()).filter((r) => r.stage === 'request_reserved').length, 1);
+});
+
+test('request identity, total cap, run ownership and source cannot change after reservation', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  const reservation = await world.admission().reserveRequest(bound);
+  await world.admission().finishRequest({ ...bound, ...reservation, disposition: 'retryable_rejection', retryAfterSeconds: 0 });
+  for (const extra of [{ requestSha256: 'c'.repeat(64) }, { revision: 'd'.repeat(40) }, { limit: 2 }, { runId: '801' }]) {
+    await assert.rejects(world.admission().reserveRequest({ ...bound, ...extra }), /identity|owned/);
+  }
+});
+
+test('terminal, uncertain and deferred request dispositions never permit replay', async (t) => {
+  for (const disposition of ['response_received', 'permanent_rejection', 'uncertain', 'deferred_rejection']) {
+    await t.test(disposition, async (sub) => {
+      const { world, bound } = await requestWorld(sub);
+      const reservation = await world.admission().reserveRequest(bound);
+      await world.admission().finishRequest({ ...bound, ...reservation, disposition, retryAfterSeconds: 0 });
+      await assert.rejects(world.admission().reserveRequest(bound), /held/);
+      await assert.rejects(world.admission().finishRequest({ ...bound, ...reservation, disposition: 'retryable_rejection', retryAfterSeconds: 0 }), /not owned/);
+    });
+  }
+});
+
+test('request Retry-After survives a restart and cannot be ignored', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  let at = new Date('2026-11-03T00:00:00Z');
+  const actor = () => world.admission({ now: () => at });
+  const reservation = await actor().reserveRequest(bound);
+  await actor().finishRequest({ ...bound, ...reservation, disposition: 'retryable_rejection', retryAfterSeconds: 20 });
+  await assert.rejects(actor().reserveRequest(bound), /delay not elapsed/);
+  at = new Date('2026-11-03T00:00:21Z');
+  assert.equal((await actor().reserveRequest(bound)).attempt, 2);
+});
+
+test('stale reservation tokens and invalid finish metadata cannot release budget', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  const reservation = await world.admission().reserveRequest(bound);
+  for (const extra of [{ token: 'c'.repeat(32) }, { attempt: 2 }, { disposition: 'private-answer' }, { retryAfterSeconds: Infinity }]) {
+    await assert.rejects(world.admission().finishRequest({ ...bound, ...reservation, disposition: 'retryable_rejection', retryAfterSeconds: 0, ...extra }));
+  }
+  await assert.rejects(world.admission().reserveRequest(bound), /held/);
+});
+
+test('later workflow or explicit readmission does not reset prior request budget', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  await world.admission().reserveRequest(bound);
+  const next = await world.admission().admit({ eventName: 'workflow_dispatch', payload: {}, runId: '801', runAttempt: '1' });
+  assert.equal(next.decision, 'uncertain');
+  await assert.rejects(world.admission().reserveRequest({ ...bound, runId: '801' }), /owned/);
+  await world.admission().admit({ eventName: 'workflow_dispatch', payload: {}, runId: '802', runAttempt: '1', readmit: true });
+  await assert.rejects(world.admission().reserveRequest(bound), /owned/);
+});
+
+test('trusted readmission creates a new digest episode without reviving stale request tokens', async (t) => {
+  const world = consumerWorld(t);
+  const digest = { sha: '8'.repeat(40), ref: 'refs/heads/main' };
+  const original = await world.admission().admit(dispatch(digest, 800));
+  await world.admission().invoked({ admissionKey: original.admission_key, runId: '800' });
+  const oldBound = requestIdentity(original.admission_key);
+  const oldReservation = await world.admission().reserveRequest(oldBound);
+  // This is the real workflow shape: explicit manual readmission, followed by a
+  // later Digest delivery, not an invented caller ID or a reset inside a client.
+  const manual = await world.admission().admit({ eventName: 'workflow_dispatch', payload: {}, runId: '801', runAttempt: '1', readmit: true });
+  assert.equal(manual.decision, 'admitted');
+  await world.admission().invoked({ admissionKey: manual.admission_key, runId: '801' });
+  await world.admission().complete({ admissionKey: manual.admission_key, runId: '801', outcome: 'unchanged' });
+  const admitted = await world.admission().admit(dispatch(digest, 802));
+  assert.equal(admitted.decision, 'admitted');
+  await world.admission().invoked({ admissionKey: admitted.admission_key, runId: '802' });
+  const bound = requestIdentity(admitted.admission_key, '802');
+  const fresh = await world.admission().reserveRequest(bound);
+  assert.equal(fresh.attempt, 1);
+  await assert.rejects(world.admission().finishRequest({ ...oldBound, ...oldReservation, disposition: 'retryable_rejection', retryAfterSeconds: 0 }), /not owned/);
+  await assert.rejects(world.admission().finishRequest({ ...bound, ...oldReservation, disposition: 'retryable_rejection', retryAfterSeconds: 0 }), /not owned/);
+  await world.admission().finishRequest({ ...bound, ...fresh, disposition: 'retryable_rejection', retryAfterSeconds: 0 });
+  await world.admission().invoked({ admissionKey: bound.admissionKey, runId: '802' });
+  assert.equal((await world.admission().reserveRequest(bound)).attempt, 2);
+  const records = await world.records();
+  assert.ok(records.some((r) => r.stage === 'request_reserved' && r.token === oldReservation.token));
+});
+
+test('a failed digest run recorded unresolved never blocks subsequent readmitted schedule or dispatch runs', async (t) => {
+  const world = consumerWorld(t, 'SentryInsight');
+  const first = await world.admission().admit(dispatch(world.release.event, 900));
+  assert.equal(first.decision, 'admitted');
+  await world.admission().invoked({ admissionKey: first.admission_key, runId: '900' });
+  assert.equal(
+    await world.admission().complete({ admissionKey: first.admission_key, runId: '900', outcome: 'failed', binding: 'feed-bytes' }),
+    'unresolved',
+  );
+
+  // Without readmit, the next scheduled run is held as uncertain.
+  assert.equal((await world.admission().admit(scheduled(901))).decision, 'uncertain');
+
+  // With free-route auto-readmit, a scheduled run clears the unresolved digest key and proceeds.
+  const daily = await world.admission().admit(scheduled(902, { readmit: true }));
+  assert.equal(daily.decision, 'admitted');
+  await world.admission().invoked({ admissionKey: daily.admission_key, runId: '902' });
+  assert.equal(
+    await world.admission().complete({ admissionKey: daily.admission_key, runId: '902', outcome: 'failed' }),
+    'unresolved',
+  );
+
+  // And a subsequent repository_dispatch for a new release also clears the unresolved key and proceeds.
+  const nextRelease = digestRelease({
+    releaseRef: '7'.repeat(40),
+    sourceRevision: '6'.repeat(40),
+    feed: Buffer.from('<?xml version="1.0"?><rss version="2.0"><channel><title>Digest 2</title></channel></rss>\n'),
+    news: '[{"link":"https://example.com/b","title":"B"}]\n',
+  });
+  world.serving = nextRelease;
+  world.snapshot(nextRelease);
+  const nextDispatch = await world.admission().admit(dispatch(nextRelease.event, 903, { readmit: true }));
+  assert.equal(nextDispatch.decision, 'admitted');
+  await world.admission().invoked({ admissionKey: nextDispatch.admission_key, runId: '903' });
+});
+
+const repairIdentity = (bound, digit = 'c', extra = {}) => ({
+  admissionKey: bound.admissionKey, runId: bound.runId, revision: bound.revision,
+  requestSha256: digit.repeat(64), maxRepairs: 6, ...extra,
+});
+async function respondedWorld(t) {
+  const { world, bound } = await requestWorld(t);
+  const reservation = await world.admission().reserveRequest(bound);
+  await world.admission().finishRequest({ ...bound, ...reservation, disposition: 'response_received', retryAfterSeconds: 0 });
+  return { world, bound };
+}
+
+test('repair slots need a received original response and never reopen the original episode', async (t) => {
+  const { world, bound } = await requestWorld(t);
+  await assert.rejects(world.admission().reserveRepair(repairIdentity(bound)), /received original response/);
+  const reservation = await world.admission().reserveRequest(bound);
+  await world.admission().finishRequest({ ...bound, ...reservation, disposition: 'response_received', retryAfterSeconds: 0 });
+  const slot = await world.admission().reserveRepair(repairIdentity(bound));
+  assert.equal(slot.slot, 1);
+  await world.admission().finishRepair({ ...repairIdentity(bound), slot: slot.slot, token: slot.token, disposition: 'response_received', retryAfterSeconds: 0 });
+  // The original episode stays closed after repairs.
+  await assert.rejects(world.admission().reserveRequest(bound), /held/);
+  const stages = (await world.records()).map((r) => r.stage);
+  assert.equal(stages.filter((s) => s === 'request_reserved').length, 1);
+  assert.equal(stages.filter((s) => s === 'repair_reserved').length, 1);
+});
+
+test('repair budget caps six slots per run, one at a time, each bound to its own digest', async (t) => {
+  const { world, bound } = await respondedWorld(t);
+  const digits = ['1', '2', '3', '4', '5', '6'];
+  for (const [index, digit] of digits.entries()) {
+    const identity = repairIdentity(bound, digit);
+    const slot = await world.admission().reserveRepair(identity);
+    assert.equal(slot.slot, index + 1);
+    assert.equal(slot.request_sha256, digit.repeat(64));
+    await assert.rejects(world.admission().reserveRepair(repairIdentity(bound, '7')), /unfinished slot/);
+    await assert.rejects(world.admission().finishRepair({ ...repairIdentity(bound, '8'), slot: slot.slot, token: slot.token, disposition: 'response_received', retryAfterSeconds: 0 }), /not owned/);
+    await world.admission().finishRepair({ ...identity, slot: slot.slot, token: slot.token, disposition: 'response_received', retryAfterSeconds: 0 });
+  }
+  await assert.rejects(world.admission().reserveRepair(repairIdentity(bound, '9')), /exhausted/);
+  await assert.rejects(world.admission().reserveRepair(repairIdentity(bound, '9', { maxRepairs: 7 })), /limit/);
+  await assert.rejects(world.admission().reserveRepair(repairIdentity(bound, '9', { runId: '801' })), /owned/);
+});
+
+test('repair slots are refused during paid verification', async (t) => {
+  const { world, bound } = await respondedWorld(t);
+  const records = await world.records();
+  records.push({ stage: 'verification_reserved', admission_key: bound.admissionKey, run_id: bound.runId, at: new Date().toISOString() });
+  const replay = createRepairBudget({ store: { append: async (decide) => ({ value: decide(records).value }) },
+    requireOwner: (rows, key) => rows.findLastIndex((r) => r.admission_key === key && r.stage === 'admitted') });
+  await assert.rejects(replay.reserveRepair(repairIdentity(bound)), /paid verification/);
 });

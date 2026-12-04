@@ -36,11 +36,10 @@ other answer, including one with reason lines or category notes, is recorded as
 unknown, never as the model dropping articles. Local entity and risk signals still
 apply. The strict report-plan schema and grounding checks are unchanged.
 
-1. The Go service accepts report requests, stores report state in DynamoDB, and invokes the Python service.
-2. The Python service fetches RSS articles, filters for GRC relevance, and asks the configured OpenRouter model to compose a report.
-3. The report workflow retrieves the result and checks its model identity, source issue, citations, and analysis mode.
-4. Only a model-backed report with complete source and model records is published. A completed fallback-mode report keeps the last verified report and records a short refusal category. Other generation or provenance failures also keep the last verified report, but exit before adding a history event.
-5. A static builder creates the current page, dated archive, evidence manifest, and publication-history page. The publication workflow then releases that committed `site/` tree to the production origin, which Vercel serves (see [publication/README.md](publication/README.md)).
+1. After admission, `.github/workflows/generate-report.yml` runs `scripts/generate_report.py` directly inside the GitHub Actions runner to fetch RSS articles, filter for GRC relevance, and ask the configured OpenRouter model to compose a report.
+2. The workflow evaluates the generated `report-data.json` output and checks its model identity, source issue, citations, and analysis mode.
+3. Only a model-backed report with complete source and model records is published. A completed fallback-mode report keeps the last verified report and records a short refusal category. Other generation or provenance failures also keep the last verified report, but exit before adding a history event.
+4. A static builder creates the current page, dated archive, evidence manifest, and publication-history page. The publication workflow then releases that committed `site/` tree to the production origin, which Vercel serves (see [publication/README.md](publication/README.md)).
 
 New reports separate **Sourced Regulatory Changes** from **Evidence and Decisions**. Regulatory rows require a supported primary publisher, a matching source excerpt, a complete change phrase with exact source casing, and jurisdiction text matching a complete phrase with exact source casing or `Unknown`. The bounded publisher policy and row contract live in `agent/core/report_evidence.py`; source mentions and security news alone cannot establish a regulatory change. Source excerpts are retained in the evidence manifest for publication validation.
 
@@ -81,7 +80,7 @@ The stable article links shared with SentryDigest and SentryInsight follow Sentr
 
 ## Run It Locally
 
-You need Go 1.24, Python 3.11, and [`uv`](https://docs.astral.sh/uv/). Copy `.env.example` to `.env`. Generate a random `API_KEY` for the Go and Python HTTP services and configure the same value in both processes. Set provider credentials separately when using model or AWS services.
+You need Python 3.11 and [`uv`](https://docs.astral.sh/uv/) (plus Node.js 24 for static-site renderer and publication kit checks). Copy `.env.example` to `.env`. Generate a random `API_KEY` when running the local Python FastAPI service.
 
 For model-backed analysis, set:
 
@@ -100,7 +99,18 @@ without training. Review effective provider/account policy and obtain separate
 data, retention and budget approval before any future live activation. A policy
 refusal must stop without relaxing filters or changing account settings.
 
-Start the Python service:
+Run the direct report generation CLI from the repository root:
+
+```bash
+uv sync --locked --project agent
+uv run --project agent python scripts/generate_report.py \
+  --feed-url https://sentrydigest.ricomanifesto.com/feed.xml \
+  --model "$LLM_MODEL" \
+  --max-tokens 8000 \
+  --output report-data.json
+```
+
+Or start the local Python FastAPI service:
 
 ```bash
 cd agent
@@ -108,41 +118,28 @@ uv sync --locked
 uv run uvicorn main:app --host 127.0.0.1 --port 8081 --reload
 ```
 
-Start the Go API from the repository root:
-
-```bash
-go run ./cmd/server
-```
-
-Before starting it, configure AWS credentials. Make the `grcinsight-reports` DynamoDB table available in the configured region, or point `DATABASE_ENDPOINT` at a compatible local DynamoDB instance with that table. Startup calls `DescribeTable` and exits if the reports table is unavailable.
-
-The Go service listens on port 8080 and calls the Python service at `http://localhost:8081` by default. Edit `configs/config.yaml` or use environment variables to change those settings.
-
-Report reads and generation require the `X-API-Key` header in the standalone Go API and its Lambda HTTP adapter. The Go service forwards the key when it calls protected Python HTTP routes. Keep the key on the server. Public site assets and shallow health checks remain accessible without credentials. Python’s `GRC_INTERNAL_TOKEN` separately authorizes the Go service to commit a named report over HTTP. The public site reads committed report artifacts.
+Protected Python FastAPI routes require the `X-API-Key` header matching `API_KEY`. Public site assets and shallow health checks remain accessible without credentials. Direct CLI runs and the static public site do not require `API_KEY`. The public site reads committed report artifacts.
 
 RSS feeds and optional publisher-page enrichment accept HTTP or HTTPS on their default ports, with no URL credentials. Every DNS answer and redirect destination must be public unicast. Requests connect to a validated address while retaining the original Host and TLS hostname. Each hop uses a fresh client with automatic redirects and environment proxies disabled, and follows at most three redirects. These reads request uncompressed content and refuse compressed responses. Local and private-network feeds are unsupported.
 
 Enrichment has a ten-second total budget, including DNS and reading, and reads at most 64 KiB plus one byte to detect truncation before retaining the existing 5,000-character excerpt. A refused or failed enrichment leaves the feed item unchanged. Feed reads use the configured RSS timeout as a total budget and a separate 2 MiB limit. An oversized feed is refused instead of parsing partial XML. The production feed is the public SentryDigest feed configured in `configs/config.json`.
 
-The agent processes up to 50 feed entries per run and gives the whole enrichment step 30 seconds. Its HTTP interface caps request bodies at 2 MiB. Costly HTTP routes share an allowance of ten starts per minute and two concurrent operations per Python process. These limits apply to each worker separately. `LLM_MODEL` selects the model for Go and Python. An omitted model uses the server configuration, and an unsupported choice is refused.
+The agent processes up to 50 feed entries per run and gives the whole enrichment step 30 seconds. Its HTTP interface caps request bodies at 2 MiB. Costly HTTP routes share an allowance of ten starts per minute and two concurrent operations per Python process. These limits apply to each worker separately. `LLM_MODEL` selects the server-owned model for Python execution. An omitted model uses the server configuration, and an unsupported choice is refused.
 
 ## Checks
 
 ### Optional article relevance pilot
 
 Article analysis can use `typesafe/jev-1.13` through OpenRouter's Decisions API.
-The pilot is server-configured. The production Lambda deploy enables it by default
+The pilot is runtime-configured. Production report generation enables it by default
 (`off` remains the application default when no mode is set); set the
-`GRC_RELEVANCE_MODE` repository variable to `off` and redeploy to roll back. In shadow or enabled
-mode, the Python Lambda logs bounded relevance diagnostics (counts, labels,
-probabilities and URL hashes, never article text) and names the report each line
-belongs to. Every report run, including a run that reattaches to an existing
-report, queries CloudWatch Logs for that report's lines only and copies at most
-20 lines and 8,000 bytes into its job summary. It reports no diagnostics, or an
-unavailable query by its error code, without affecting publication; the workflow
-principal needs `logs:FilterLogEvents` on the Python function's log group. It uses the existing
-`OPENROUTER_API_KEY`; shadow and enabled modes can incur paid inference charges,
-even when the report model uses a free route.
+`GRC_RELEVANCE_MODE` repository variable to `off` (or `shadow`) to roll back. In shadow or enabled
+mode, `scripts/generate_report.py` stores bounded relevance diagnostics (counts, labels,
+probabilities and cost, never article text) in the generated report metadata and names the report
+handle it belongs to. `scripts/relevance_diagnostics.py` reads `report-data.json` for that run's
+report handle only and writes at most 8,000 bytes into the workflow job summary without affecting
+publication. It uses the existing `OPENROUTER_API_KEY`; shadow and enabled modes can incur paid
+inference charges, even when the report model uses a free route.
 
 - `GRC_RELEVANCE_MODE=off`: the existing generative analysis, with no decision calls.
 - `GRC_RELEVANCE_MODE=shadow`: run both analyses and retain the original result.
@@ -257,14 +254,14 @@ rates, especially near zero.
 make check
 ```
 
-This checks Go formatting and tests; Python tests, linting, formatting, and types; and the committed site. The site checks prove that generated HTML matches its Markdown and JSON inputs, citations belong to the analyzed source set, archive and publication state agree, and the shared renderer handles links and report sections safely.
+This checks Python tests, linting, formatting, and types; and the committed site. The site checks prove that generated HTML matches its Markdown and JSON inputs, citations belong to the analyzed source set, archive and publication state agree, and the shared renderer handles links and report sections safely.
 
 Focused commands are also available:
 
 ```bash
-make test-go
 make test-agent
 make check-site
+make test-static-artifact
 ```
 
 ### Static artifact
@@ -280,21 +277,11 @@ The store and the receipts directory must be outside the repository. Route accep
 
 ## Deployment and Publishing
 
-- [Lambda deployment guide](docs/README-Lambda-Deployment.md)
 - [Static-site contract](site/README.md)
-- [DynamoDB articles-table module](configs/terraform/articles-table/README.md)
+- [Publication kit](publication/README.md)
 
-`.github/workflows/deploy-lambda.yml` runs for changes to Lambda image inputs on `main`, or by manual trigger. It requires preprovisioned ECR repositories and verifies existing Lambda retrieval access without creating repositories or replacing policies. It deploys the Go and Python Lambda images and verifies their image references. Environment updates merge deployment-owned fields with the current map using a fresh RevisionId; secret-bearing JSON goes through a stdin pipe. Reads, updates and verification polls use the same unqualified base function ARN, with responses required to identify that exact ARN and unpublished `$LATEST` version. Uncertain writes stop for inspection and are not automatically replayed. If Go reserved concurrency is zero, API health is explicitly deferred and only the Python non-inference health path is invoked. CI never restores concurrency; operator restoration and a subsequent Go health check remain separate. Normal nonpaused releases retain the Go health smoke test. The manual `scripts/deploy-lambda.sh` remains a bootstrap tool with broader ECR/IAM effects; it is not the normal existing-function release path.
+`.github/workflows/generate-report.yml` runs after a SentryDigest dispatch, daily at 13:00 UTC, or by manual trigger. After validating `OPENROUTER_API_KEY` and runtime settings and passing generation admission via `publication/cli.js admit`, it executes `scripts/generate_report.py` directly inside the GitHub Actions runner. Every unowned OpenRouter chat route disables provider fallbacks and enforces zero prompt, completion, request, and image price ceilings, including caller-selected aliases or IDs without a `:free` suffix. The documented `:online` modifier and standalone/combined `@preset/` references are refused because they can add separately billed server search/tools outside those token ceilings. Output is bounded to a positive integer of at most 16,000 tokens (8,000 tokens in scheduled/dispatched report generation). The default route is `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`; selected paid profiles remain disabled outside synthetic offline rehearsal. HTTP authentication and provider price controls are separate, and provider price limits apply per request. Configure the `OPENROUTER_API_KEY` repository secret for model-backed report generation.
 
-`.github/workflows/lambda-report-generation.yml` runs after a SentryDigest dispatch, daily at 13:00 UTC, or by manual trigger. Every unowned OpenRouter chat route disables provider fallbacks and enforces zero prompt, completion, request, and image price ceilings, including caller-selected aliases or IDs without a `:free` suffix. The documented `:online` modifier and standalone/combined `@preset/` references are refused because they can add separately billed server search/tools outside those token ceilings. Output is bounded to a positive integer of at most 16,000 tokens at the API and transport boundaries. The default route is `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`; selected paid profiles remain disabled outside synthetic offline rehearsal. HTTP authentication and provider price controls are separate. The provider price limits apply per request. GitHub Actions assumes separately scoped roles for report generation and Lambda deployment. Configure the `API_KEY` and `OPENROUTER_API_KEY` secrets as described in the [deployment guide](docs/README-Lambda-Deployment.md).
-
-Generation admission settles once a successful retrieval identifies the requested report as `completed` or `failed`, even when composition or publication subsequently fails. A refused report records `not-published`, preserves the last-good publication and retains input deduplication; later distinct inputs can proceed. Transport errors, mismatched responses and polling timeouts remain unresolved and reattach the saved handle. Publication success is separate from generation and validation success.
-
-An omitted Go request output cap defaults to 16,000 before any processing record
-is created or Python payload is serialized. Explicit invalid caps are rejected at
-JSON binding; Python retains its strict positive 16,000-token cap. Manual deployment
-preserves configured AWS CLI/profile authentication through an explicit filtered
-mode and performs its matching read-only identity preflight before mutations; see
-the [deployment guide](docs/README-Lambda-Deployment.md).
+Generation admission settles once `report-data.json` identifies the run's report handle as `completed` or `failed`, even when composition or publication subsequently fails. A refused report records `not-published`, preserves the last-good publication and retains input deduplication; later distinct inputs can proceed. Interrupted runs before a terminal observation remain unresolved until explicitly re-admitted. Publication success is separate from generation and validation success.
 
 `.github/workflows/publish-production.yml` releases the committed `site/` tree to the production origin, https://grcinsight.ricomanifesto.com/, served by Vercel through the shared publication kit described in [publication/README.md](publication/README.md). The generation workflow calls it after a report commit; it can also be run manually. The legacy GitHub Pages workflow, `.github/workflows/deploy-site.yml`, is disabled, and the legacy Pages address does not serve the site.

@@ -1,6 +1,6 @@
 """HTTP authentication and bounded admission for costly web operations.
 
-IAM Lambda invocations and offline workers do not enter this HTTP boundary.
+Direct CLI runs and offline workers do not enter this HTTP boundary.
 The shared API credential has one per-process budget; deployments with multiple
 workers must also enforce an aggregate quota at their gateway.
 """

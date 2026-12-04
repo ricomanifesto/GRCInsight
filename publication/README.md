@@ -3,7 +3,8 @@
 This directory holds the publisher that moves accepted static content to the
 production artifact branch, the hosting adapter that branch carries, and the
 admission checks the report generators use for SentryDigest release events.
-SentryDigest, SentryInsight and GRCInsight each keep a copy of the publication kit alongside their own `site.json`.
+The library, adapter and tests are identical in SentryDigest, SentryInsight
+and GRCInsight; only `site.json` differs.
 
 ## Configuration: `site.json`
 
@@ -48,7 +49,7 @@ State records live on the `publication-state` branch; nothing operational
 is served. Every run first resumes what the current release still needs.
 
 A rollback targets a release commit that was proved serving and never
-attested as a provider failure. Before reading payload blobs, the publisher checks that each path is a unique relative name for a regular file under `site/`. Extraction uses a private directory and refuses existing files and symbolic links. Repeating a rollback that is already the tip
+attested as a provider failure. Repeating a rollback that is already the tip
 is a no-op.
 
 ## Generation admission
@@ -81,6 +82,28 @@ node publication/cli.js resolve --release <release_key> --attestation <text>
 SentryDigest also has `seed` for the activation seed. The report generators
 use `admit`, `invoked` and `complete` around each generation.
 
+## Source & Build
+
+The canonical implementation lives in `publication/src/*.ts` (TypeScript +
+Effect) and is compiled with `esbuild` into committed zero-dependency CommonJS
+runtime artifacts targeting Node 24:
+
+- `publication/kit/_runtime.js` — shared runtime bundle for `publication/cli.js`
+  and the CommonJS entry shims under `publication/kit/*.js`.
+- `publication/adapter/build.js` — standalone single-file hosting adapter copied
+  verbatim onto the `vercel-production` artifact branch as
+  `_publication/build.js`.
+
+Rebuild or verify that committed bundles match `publication/src/*.ts`
+byte-for-byte (with `effect`, `esbuild`, `typescript`, and `@types/node`
+available on `NODE_PATH` or in `node_modules`):
+
+```bash
+node publication/build.mjs
+node publication/build.mjs --check
+node publication/build.mjs --typecheck
+```
+
 ## Tests
 
 ```bash
@@ -88,4 +111,4 @@ node --test --test-concurrency=1 publication/test/*.test.js
 ```
 
 The tests use temporary local repositories and a file-transport remote; they
-make no network calls.
+make no network calls and require no runtime `node_modules`.

@@ -6,8 +6,7 @@ import textwrap
 import pytest
 
 WORKFLOW = (
-    Path(__file__).resolve().parents[2]
-    / ".github/workflows/lambda-report-generation.yml"
+    Path(__file__).resolve().parents[2] / ".github/workflows/generate-report.yml"
 )
 
 
@@ -23,7 +22,20 @@ def assert_data_boundary(source, name, bindings):
 @pytest.mark.parametrize(
     "name,bindings",
     [
-        ("Retrieve generated report", {"REPORT_ID": "steps.handle.outputs.REPORT_ID"}),
+        (
+            "Generate GRC report",
+            {
+                "FEED_URL": "steps.feed-url.outputs.FEED_URL",
+                "REPORT_ID": "steps.start.outputs.REPORT_ID",
+            },
+        ),
+        (
+            "Evaluate generated report",
+            {
+                "FEED_URL": "steps.feed-url.outputs.FEED_URL",
+                "REPORT_ID": "steps.start.outputs.REPORT_ID",
+            },
+        ),
         (
             "Persist retained publication state",
             {

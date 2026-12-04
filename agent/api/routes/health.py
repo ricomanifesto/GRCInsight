@@ -1,23 +1,13 @@
 """Health check endpoints."""
 
 from datetime import datetime, timezone
-from typing import Any
 
 from fastapi import APIRouter, Depends, Query
 from loguru import logger
 
+from api.security import require_deep_health_access
 from models.api import HealthStatus
 from services.model_service import GRCModelService
-from api.security import require_deep_health_access
-import os
-
-boto3: Any | None = None
-try:
-    import boto3 as _boto3  # Optional, only used if configured
-
-    boto3 = _boto3
-except Exception:  # pragma: no cover
-    pass
 
 router = APIRouter()
 
@@ -30,9 +20,7 @@ def _utc_now() -> datetime:
     "/health", response_model=HealthStatus, dependencies=[Depends(require_deep_health_access)]
 )
 async def health_check(
-    deep: bool = Query(
-        default=False, description="Run deeper checks (LLM call, DynamoDB table describe)"
-    )
+    deep: bool = Query(default=False, description="Run deeper checks (LLM call)")
 ):
     """Comprehensive health check."""
     logger.info("Health check requested")
@@ -78,21 +66,6 @@ async def health_check(
 
     # Workflow readiness: trivial OK for now (no background queues here)
     services["workflow"] = {"status": "healthy"}
-
-    # DynamoDB readiness (Lambda mode or explicit table configured)
-    try:
-        table_name = os.getenv("DDB_TABLE_NAME")
-        if deep and table_name and boto3 is not None:
-            client = boto3.client("dynamodb")
-            client.describe_table(TableName=table_name)
-            services["dynamodb"] = {"status": "healthy"}
-        elif deep and table_name and boto3 is None:
-            services["dynamodb"] = {"status": "unhealthy", "error": "boto3 not available"}
-            overall = "unhealthy"
-    except Exception as ddb_err:
-        services["dynamodb"] = {"status": "unhealthy", "error": "Database health check failed"}
-        logger.error("Database health check failed: {}", type(ddb_err).__name__)
-        overall = "unhealthy"
 
     return HealthStatus(
         status=overall,
