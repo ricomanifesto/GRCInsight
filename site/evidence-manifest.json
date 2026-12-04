@@ -5,74 +5,74 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation",
         "evidence_origin": "summary",
         "focus": "Acronis Backup plugin for cPanel and WebHost Manager",
-        "headline": "Acronis Backup plugin for cPanel and WebHost Manager added to CISA KEV catalog",
+        "headline": "Acronis Backup plugin for cPanel and WebHost Manager added to CISA KEV catalog with active exploitation",
         "priority": "high",
-        "significance": "Active exploitation of backup infrastructure weakens recovery assurance and requires immediate asset identification. Vulnerability and asset owners should confirm whether affected Acronis Backup plugin versions are deployed and whether remediation or compensating controls are in place.",
+        "significance": "This finding matters because CISA KEV inclusion signals confirmed exploitation requiring immediate remediation. The accountable owner should confirm affected instances are identified and patched or mitigated.",
         "source_ids": [
           1
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction.",
+        "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction",
         "evidence_origin": "summary",
         "focus": "Linux kernel Netfilter connection tracking",
         "headline": "Linux kernel Netfilter connection tracking allows firewall bypass via crafted IPv6 packets",
         "priority": "high",
-        "significance": "Firewall bypass at kernel level weakens network segmentation controls across Linux estates. Vulnerability and asset owners should identify affected kernel versions and verify patching or compensating firewall rules with their owners.",
+        "significance": "This finding matters because a long-standing kernel flaw undermines network segmentation controls. The accountable owner should confirm affected kernel versions are inventoried and patching is prioritized.",
         "source_ids": [
           2
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…",
+        "evidence_excerpt": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure",
         "evidence_origin": "summary",
-        "focus": "critical-severity Veeam vulnerabilities",
-        "headline": "critical-severity Veeam vulnerabilities now actively exploited in attacks",
+        "focus": "OpenEMR electronic health records system",
+        "headline": "OpenEMR electronic health records system exploited within 24 hours of disclosure",
         "priority": "high",
-        "significance": "Delayed exploitation of backup software patches weakens recovery point objectives and requires verification of patch deployment. Vulnerability and asset owners should confirm Veeam patch status across all instances and validate backup integrity.",
+        "significance": "This finding matters because rapid exploitation of healthcare systems demands accelerated patching. The accountable owner should confirm OpenEMR instances are identified and emergency patching procedures are tested.",
         "source_ids": [
-          5
+          6
         ]
       },
       {
-        "control_id": "governance",
-        "evidence_excerpt": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security",
         "evidence_origin": "summary",
-        "focus": "Meta platforms Instagram and Facebook",
-        "headline": "European Commission warns Meta of potential fine for failing to protect users from scam ads",
-        "priority": "medium",
-        "significance": "Regulatory scrutiny of platform safety controls extends accountability to content moderation and user protection. Risk and control owners should assess whether similar user-facing scam risks exist in their services and confirm detection and removal controls.",
-        "source_ids": [
-          7
-        ]
-      },
-      {
-        "control_id": "access_management",
-        "evidence_excerpt": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix.",
-        "evidence_origin": "summary",
-        "focus": "Zimbra Collaboration Suite mailbox access",
-        "headline": "Zimbra Collaboration Suite mailbox access persists after password reset due to unpatched flaws",
+        "focus": "Veeam vulnerabilities patched in August",
+        "headline": "Veeam vulnerabilities patched in August now actively exploited in attacks",
         "priority": "high",
-        "significance": "Persistent mailbox access after credential rotation weakens account revocation controls and identity assurance. Identity and access owners should verify whether Zimbra deployments are affected and confirm compensating controls for session invalidation.",
+        "significance": "This finding matters because backup infrastructure exploitation threatens recovery capabilities. The accountable owner should confirm Veeam patches are applied and backup integrity is verified.",
         "source_ids": [
           10
         ]
       },
       {
         "control_id": "governance",
-        "evidence_excerpt": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…",
+        "evidence_excerpt": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy",
         "evidence_origin": "summary",
-        "focus": "public sector entities and critical national infrastructure",
-        "headline": "U.K. government plans ban on ransom payments by public sector and critical infrastructure providers",
-        "priority": "high",
-        "significance": "Legislative prohibition on ransom payments removes a recovery option and elevates preparation and resilience requirements. Risk and control owners should confirm incident response plans address the inability to pay ransoms and validate backup restoration capabilities.",
+        "focus": "AI agents running in your network",
+        "headline": "AI agents running in your network lack authorization and accountability controls",
+        "priority": "medium",
+        "significance": "This finding matters because uncontrolled AI agents create ungoverned change and access paths. The accountable owner should confirm AI agent inventory, authorization records, and kill-switch capabilities exist.",
         "source_ids": [
-          11
+          4
+        ]
+      },
+      {
+        "control_id": "governance",
+        "evidence_excerpt": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions",
+        "evidence_origin": "summary",
+        "focus": "Meta Facebook and Instagram scam advertisements",
+        "headline": "European Commission warns Meta over scam advertisement protection failures",
+        "priority": "medium",
+        "significance": "This finding matters because regulatory enforcement for platform safety obligations is escalating. The accountable owner should confirm content moderation controls and regulatory compliance evidence are documented.",
+        "source_ids": [
+          12
         ]
       }
     ],
@@ -80,27 +80,27 @@
       "paragraphs": [
         {
           "source_ids": [
-            11,
-            7
+            1,
+            2,
+            6,
+            10
           ],
-          "text": "Regulatory developments in the United Kingdom and European Union are reshaping accountability for ransomware resilience and platform safety. The U.K. government plans to prohibit public sector and critical infrastructure entities from paying ransomware gangs, while the European Commission has warned Meta of potential fines up to six percent of global turnover for failing to protect users from scam advertisements. These actions signal heightened regulatory expectations for incident response preparedness and user protection controls. Risk and control owners should review whether their incident response plans assume ransom payment as an option and whether user-facing services have adequate scam detection and removal mechanisms."
+          "text": "CISA added the Acronis Backup plugin for cPanel and WebHost Manager to its Known Exploited Vulnerabilities catalog citing active exploitation, while a critical 21-year-old Linux kernel Netfilter flaw allows firewall bypass via crafted IPv6 packets, and OpenEMR healthcare software saw exploitation within 24 hours of disclosure. Veeam backup vulnerabilities patched in August are now under active attack, creating urgent remediation demands across backup infrastructure and network segmentation controls. These developments collectively weaken vulnerability management assurance and require owners to confirm asset inventory, patch deployment, and compensating controls."
         },
         {
           "source_ids": [
-            1,
-            5,
-            2,
-            10
+            4,
+            12
           ],
-          "text": "Active exploitation of backup and virtualization infrastructure vulnerabilities demands urgent asset verification and patch validation. CISA has added an Acronis Backup plugin flaw to its Known Exploited Vulnerabilities catalog, the Canadian Centre for Cyber Security reports active exploitation of Veeam vulnerabilities patched in August, and a critical Linux kernel Netfilter flaw allows firewall bypass via crafted IPv6 traffic. Additionally, an unpatched Zimbra Collaboration Suite vulnerability permits persistent mailbox access after password resets. Vulnerability and asset owners should prioritize identification of affected Acronis, Veeam, Linux kernel, and Zimbra deployments and confirm remediation or compensating controls with their owners."
+          "text": "Governance gaps are emerging around AI agent deployment accountability, with no clear authorization, change scope, or consequence ownership documented for agents operating in networks. Simultaneously, the European Commission warned Meta of potential fines up to 6% of worldwide turnover for failing to protect users from scam advertisements, signaling escalating regulatory expectations for platform content controls. Control owners should verify AI agent governance frameworks and document regulatory compliance evidence for content moderation obligations."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-04T13:08:22.349429Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-12-04T15:21:56.247429Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/eba035f6a225989d560a50d4e32be509d0b4d6ab/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-04",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/",
@@ -151,6 +151,116 @@
           "origin": "content",
           "raw_text": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel.",
           "text": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
+      "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-b34a9440190f",
+      "cves": [],
+      "snippet": "Vibe hacking: AI lowers the bar for tinkerers and attackers AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute… AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
+          "text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
+          "text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Who's Responsible for the AI Agents Running in Your Network?",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-ff7299a6206c",
+      "cves": [],
+      "snippet": "Who's Responsible for the AI Agents Running in Your Network? If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy. If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
+          "text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
+          "text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-529eb14ae2c2",
+      "cves": [],
+      "snippet": "Hackers use 820 YouTube videos to spread Roblox-themed malware A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware… A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
+          "text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
+          "text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "OpenEMR healthcare software bugs exploited for credential theft",
+      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-7a0e181a647a",
+      "cves": [],
+      "snippet": "OpenEMR healthcare software bugs exploited for credential theft Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure… Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+          "text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+          "text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
+      "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-b28747164e93",
+      "cves": [],
+      "snippet": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history has revealed. Operation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors… A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the Git",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history has revealed. Operation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors…",
+          "text": "A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history has revealed. Operation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history has revealed. Operation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors…",
+          "text": "A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history has revealed. Operation ShadowCloud is the moniker assigned to a cyber attack cluster that has targeted government sectors in Asia and Africa using backdoors…"
         }
       ],
       "effective_date_evidence": null
@@ -261,116 +371,6 @@
           "origin": "content",
           "raw_text": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…",
           "text": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Woolworths discloses data breach affecting up to 14 million Australians",
-      "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0b41cbeabbbb",
-      "cves": [],
-      "snippet": "Woolworths discloses data breach affecting up to 14 million Australians Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians… Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…",
-          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…",
-          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
-      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-213cace9a09f",
-      "cves": [],
-      "snippet": "Hackers exploit new Acronis Backup vulnerability in the wild Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension… Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…",
-          "text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…",
-          "text": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
-      "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-1d8197261896",
-      "cves": [],
-      "snippet": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the… An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wed",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…",
-          "text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…",
-          "text": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix. Zimbra released version 10.1.22 the same day, but the…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
-      "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-793940aac370",
-      "cves": [],
-      "snippet": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms… The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive tha",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…",
-          "text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…",
-          "text": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-2c2996ac7b32",
-      "cves": [],
-      "snippet": "DoorDash discloses data breach caused by AI-powered cyberattack DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information… DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
-          "text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
-          "text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…"
         }
       ],
       "effective_date_evidence": null
