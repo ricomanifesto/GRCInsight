@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-04
-**Generated:** 2026-12-04T03:23:04.128987Z
+**Generated:** 2026-12-04T09:20:40.454227Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7e469894b5ff2edb1635071213a4a90d9079b8e2/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/bfdeb4d90f56fba7f6c06ff3e65e2cde94f3e7d0/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-04](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/)
 **Articles Analyzed:** 30
 **GRC-Relevant Articles:** 30
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Three critical vulnerabilities in widely deployed infrastructure components demand immediate remediation verification. A 21-year-old Linux kernel flaw allows firewall bypass via crafted IPv6 packets, a public exploit enables unauthenticated remote code execution in vBulletin forums, and an authentication bypass in on-premises TeamCity permits build agent takeover. Control owners must confirm patch deployment, compensating controls, and access restrictions across affected assets. [Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets](https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html); [Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html); [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html)
+Active exploitation of the Acronis Backup plugin, a critical Linux kernel Netfilter flaw allowing firewall bypass, and persistent mailbox access in Zimbra Collaboration Suite after password resets collectively challenge vulnerability and access management controls. Control owners should prioritize asset inventory confirmation, patch deployment verification, and session revocation testing. [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html); [Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets](https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html); [New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets](https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html)
 
-Operational risks extend beyond software flaws to include AI-powered data breaches, critical infrastructure resource gaps, and unmanaged consumer devices on sensitive networks. DoorDash disclosed customer information theft via automated AI tools, water utilities face expertise and funding shortages amid attacks, and a study found thousands of consumer devices on OT and healthcare networks. Owners should validate detection coverage, governance prioritization, and network segmentation. [DoorDash discloses data breach caused by AI-powered cyberattack](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/); [Water Utilities Face Expertise, Funding Drought While Regulators Debate Fixes](https://www.darkreading.com/ics-ot-security/water-utilities-face-expertise-funding-drought); [Game Consoles, Smartwatches Lurk on Critical Networks](https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks)
+A large-scale personal data breach at Woolworths, the U.K. government's ban on ransom payments for public sector and critical infrastructure, and the discovery of consumer devices on operational technology networks heighten data protection, governance, and monitoring obligations. Accountable owners must validate breach notification readiness, update ransomware response policies, and enforce network segmentation. [Woolworths discloses data breach affecting 14 million Australians](https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/); [U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs](https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html); [Game Consoles, Smartwatches Lurk on Critical Networks](https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Linux kernel's Netfilter connection tracking allows firewall bypass via crafted IPv6 packets
+### Acronis Backup plugin for cPanel and WebHost Manager added to CISA KEV catalog
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** This vulnerability weakens network perimeter controls by allowing crafted IPv6 packets to bypass stateful firewall rules without credentials. The vulnerability and asset owner should confirm whether deployed Linux kernels are patched and whether compensating controls exist for fragmented IPv6 traffic.
+**Why it matters:** CISA KEV inclusion signals active exploitation requiring immediate remediation; vulnerability and asset owners should confirm inventory of affected Acronis Backup deployments and verify hotfix application.
 
-**Source evidence:** “A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel.” [Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets](https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html)
+**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager &#40;WHM&#41; and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### critical flaw in vBulletin enables unauthenticated remote code execution
+### Linux kernel's Netfilter connection tracking allows firewall bypass
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Public exploit availability for this vBulletin flaw increases the likelihood of unauthenticated remote code execution on self-hosted forums. The vulnerability and asset owner should verify that the November 19 update has been applied to all instances and that no unpatched systems remain exposed.
+**Why it matters:** Firewall bypass undermines network segmentation controls; vulnerability and asset owners should identify systems running vulnerable kernel versions and apply patches or mitigations.
 
-**Source evidence:** “A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…” [Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html)
+**Source evidence:** “A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block.” [Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets](https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -54,13 +54,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### on-premises versions of TeamCity expose authentication bypass and build agent takeover
+### Mailbox in Zimbra Collaboration Suite persists after password reset
 
 **Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** Authentication bypass in TeamCity build agents could allow unauthenticated attackers to hijack authorized build infrastructure. The identity and access owner should review whether build agent access is restricted to authenticated principals and whether privileged session controls cover the affected on-premises versions.
+**Why it matters:** Persistent mailbox access despite credential rotation weakens account revocation controls; identity and access owners should verify session invalidation mechanisms and test password reset effectiveness.
 
-**Source evidence:** “JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. "If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server…” [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html)
+**Source evidence:** “An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday.” [New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets](https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html)
 
 **Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
@@ -68,13 +68,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
-### automated AI tools breach DoorDash systems and steal customer information
+### Customer database containing personal information accessed by attackers
 
-**Review priority:** Medium · Data protection · Owner: Data and privacy owners
+**Review priority:** High · Data protection · Owner: Data and privacy owners
 
-**Why it matters:** AI-powered breach of DoorDash systems resulting in customer information theft highlights evolving threat actor capabilities against data protection controls. The data and privacy owner should assess whether current detection and response capabilities address AI-automated intrusion methods and whether breach notification procedures were followed.
+**Why it matters:** Large-scale personal data exposure triggers breach notification obligations; data and privacy owners should verify data inventory coverage and assess notification readiness for affected individuals.
 
-**Source evidence:** “DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…” [DoorDash discloses data breach caused by AI-powered cyberattack](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/)
+**Source evidence:** “Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…” [Woolworths discloses data breach affecting 14 million Australians](https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/)
 
 **Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
@@ -82,13 +82,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
 
-### water and sewer systems face expertise and funding drought amid attacks
+### Public sector entities and critical national infrastructure providers banned from paying ransoms
 
 **Review priority:** Medium · Governance and accountability · Owner: Risk and control owners
 
-**Why it matters:** Persistent expertise and funding gaps in water and sewer systems undermine the ability to implement and sustain required security controls. The risk and control owner should evaluate whether governance frameworks adequately prioritize resource allocation for critical infrastructure resilience.
+**Why it matters:** Ransom payment prohibition changes incident response decision-making; governance and incident response owners should update ransomware playbooks and confirm legal compliance for payment restrictions.
 
-**Source evidence:** “Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.” [Water Utilities Face Expertise, Funding Drought While Regulators Debate Fixes](https://www.darkreading.com/ics-ot-security/water-utilities-face-expertise-funding-drought)
+**Source evidence:** “The U.K. government has announced plans to bar public sector entities and critical national infrastructure &#40;CNI&#41; providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme.” [U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs](https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html)
 
 **Evidence to request:** The affected assumption, accountable owner and a recorded decision to act or accept risk.
 
@@ -96,11 +96,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)
 
-### consumer devices on OT and healthcare networks create potential entry points for attackers
+### Consumer devices on OT and healthcare networks create entry points
 
 **Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
 
-**Why it matters:** Presence of consumer devices on operational technology and healthcare networks expands the attack surface beyond managed assets. The detection and monitoring owner should verify whether network segmentation and device profiling controls can identify and isolate unauthorized consumer devices.
+**Why it matters:** Unmanaged consumer devices expand attack surface on critical networks; monitoring and detection owners should verify network segmentation and device inventory coverage for OT and healthcare environments.
 
 **Source evidence:** “A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.” [Game Consoles, Smartwatches Lurk on Critical Networks](https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks)
 
@@ -112,15 +112,15 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 ## Source Highlights
 
+- [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-7dc9a163ecc1)
 - [Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets](https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-dcfb10888b4c)
 - [Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-56f63d45e10c)
-- [Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-8c9e07c24d82)
+- [Woolworths discloses data breach affecting 14 million Australians](https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0b41cbeabbbb)
+- [Hackers exploit new Acronis Backup vulnerability in the wild](https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-213cace9a09f)
+- [New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets](https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-1d8197261896)
+- [U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs](https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-793940aac370)
 - [DoorDash discloses data breach caused by AI-powered cyberattack](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-2c2996ac7b32)
 - [Water Utilities Face Expertise, Funding Drought While Regulators Debate Fixes](https://www.darkreading.com/ics-ot-security/water-utilities-face-expertise-funding-drought) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-fb55b085b7cd)
 - [Game Consoles, Smartwatches Lurk on Critical Networks](https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-54c78b55e348)
 - [Fake Meta Ads Manager apps in App Store stole Facebook accounts](https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-c7b610eb86ea)
 - [American Bar Association battles AI-powered cyberattack](https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0798c9cecb2d)
-- [UK to Ban Ransom Payments & Mandate Incident Reporting](https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-6e1cae523d15)
-- [Critical vBulletin flaw lets attackers run commands without logging in](https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-f991532b4282)
-- [What We Missed: 1Password Breached Via GitHub Account](https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-440e28fa7693)
-- [Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules](https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-bf09383e586b)
