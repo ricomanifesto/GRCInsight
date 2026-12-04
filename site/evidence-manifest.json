@@ -7,72 +7,72 @@
         "control_id": "vulnerability_management",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
         "evidence_origin": "summary",
-        "focus": "Acronis Backup plugin for cPanel and WebHost Manager",
-        "headline": "Acronis Backup plugin for cPanel and WebHost Manager added to CISA KEV catalog",
+        "focus": "Acronis Backup plugin for cPanel",
+        "headline": "Acronis Backup plugin for cPanel weakens vulnerability management assurance active exploitation",
         "priority": "high",
-        "significance": "CISA KEV inclusion signals active exploitation requiring immediate remediation; vulnerability and asset owners should confirm inventory of affected Acronis Backup deployments and verify hotfix application.",
+        "significance": "This finding matters because CISA KEV listing with active exploitation demands immediate asset identification and remediation verification. The accountable owner should confirm affected asset inventory, installed versions, remediation status, and exception ownership.",
         "source_ids": [
           1
         ]
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block.",
+        "evidence_excerpt": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction.",
         "evidence_origin": "summary",
         "focus": "Linux kernel's Netfilter connection tracking",
-        "headline": "Linux kernel's Netfilter connection tracking allows firewall bypass",
+        "headline": "Linux kernel's Netfilter connection tracking exposes firewall bypass remote exploitation",
         "priority": "high",
-        "significance": "Firewall bypass undermines network segmentation controls; vulnerability and asset owners should identify systems running vulnerable kernel versions and apply patches or mitigations.",
+        "significance": "This finding matters because a kernel-level firewall bypass undermines network segmentation controls and requires urgent patching verification. The accountable owner should confirm affected asset inventory, installed kernel versions, remediation status, and exception ownership.",
         "source_ids": [
           2
         ]
       },
       {
-        "control_id": "data_protection",
-        "evidence_excerpt": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…",
         "evidence_origin": "summary",
-        "focus": "customer database containing personal information",
-        "headline": "Customer database containing personal information accessed by attackers",
+        "focus": "Veeam vulnerabilities patched in August",
+        "headline": "Veeam vulnerabilities patched in August extends exploitation risk delayed remediation",
         "priority": "high",
-        "significance": "Large-scale personal data exposure triggers breach notification obligations; data and privacy owners should verify data inventory coverage and assess notification readiness for affected individuals.",
+        "significance": "This finding matters because exploitation of patched vulnerabilities indicates remediation gaps in backup infrastructure. The accountable owner should confirm affected asset inventory, installed versions, remediation status, and exception ownership.",
         "source_ids": [
-          4
+          5
         ]
       },
       {
         "control_id": "access_management",
-        "evidence_excerpt": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday.",
+        "evidence_excerpt": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday. The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix.",
         "evidence_origin": "summary",
-        "focus": "mailbox in Zimbra Collaboration Suite",
-        "headline": "Mailbox in Zimbra Collaboration Suite persists after password reset",
+        "focus": "Zimbra Collaboration Suite mailbox access",
+        "headline": "Zimbra Collaboration Suite mailbox access weakens access revocation persistent compromise",
         "priority": "high",
-        "significance": "Persistent mailbox access despite credential rotation weakens account revocation controls; identity and access owners should verify session invalidation mechanisms and test password reset effectiveness.",
+        "significance": "This finding matters because password reset fails to revoke attacker access, breaking a core identity control assumption. The accountable owner should confirm privileged access review coverage, authentication coverage, session revocation evidence, and permission test results.",
         "source_ids": [
-          6
+          10
         ]
       },
       {
         "control_id": "governance",
-        "evidence_excerpt": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme.",
+        "evidence_excerpt": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the scheme. As part of the National Cyber Action Plan due to be announced later this month, hospitals, councils, and schools will be banned from paying ransoms…",
         "evidence_origin": "summary",
         "focus": "public sector entities and critical national infrastructure providers",
-        "headline": "Public sector entities and critical national infrastructure providers banned from paying ransoms",
-        "priority": "medium",
-        "significance": "Ransom payment prohibition changes incident response decision-making; governance and incident response owners should update ransomware playbooks and confirm legal compliance for payment restrictions.",
+        "headline": "public sector entities and critical national infrastructure providers removes ransom payment option policy shift",
+        "priority": "high",
+        "significance": "This finding matters because a legal ban on ransom payments changes incident response assumptions and requires revised contingency planning. The accountable owner should confirm the affected assumption, accountable owner, and a recorded decision to act or accept risk.",
         "source_ids": [
-          7
+          11
         ]
       },
       {
-        "control_id": "monitoring",
-        "evidence_excerpt": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
         "evidence_origin": "summary",
-        "focus": "consumer devices on OT and healthcare networks",
-        "headline": "Consumer devices on OT and healthcare networks create entry points",
+        "focus": "automated AI tools breach",
+        "headline": "automated AI tools breach exposes supplier data risk credential theft",
         "priority": "medium",
-        "significance": "Unmanaged consumer devices expand attack surface on critical networks; monitoring and detection owners should verify network segmentation and device inventory coverage for OT and healthcare environments.",
+        "significance": "This finding matters because AI-powered attacks on service providers can cascade to customer data, requiring supplier assurance review. The accountable owner should confirm supplier access scope, control responsibilities, and evidence of remediation assurance.",
         "source_ids": [
-          10
+          12
         ]
       }
     ],
@@ -82,25 +82,24 @@
           "source_ids": [
             1,
             2,
-            6
+            5
           ],
-          "text": "Active exploitation of the Acronis Backup plugin, a critical Linux kernel Netfilter flaw allowing firewall bypass, and persistent mailbox access in Zimbra Collaboration Suite after password resets collectively challenge vulnerability and access management controls. Control owners should prioritize asset inventory confirmation, patch deployment verification, and session revocation testing."
+          "text": "Active exploitation of vulnerabilities in widely deployed infrastructure components including Acronis Backup plugins, the Linux kernel Netfilter subsystem, and Veeam backup software has been confirmed by CISA and the Canadian Centre for Cyber Security, demanding immediate asset identification and remediation verification across hosting platforms, operating systems, and data protection systems."
         },
         {
           "source_ids": [
-            4,
-            7,
-            10
+            10,
+            11
           ],
-          "text": "A large-scale personal data breach at Woolworths, the U.K. government's ban on ransom payments for public sector and critical infrastructure, and the discovery of consumer devices on operational technology networks heighten data protection, governance, and monitoring obligations. Accountable owners must validate breach notification readiness, update ransomware response policies, and enforce network segmentation."
+          "text": "A Zimbra Collaboration Suite flaw allows attackers to retain mailbox access after password resets, undermining credential rotation controls, while the United Kingdom government plans to prohibit public sector and critical infrastructure entities from paying ransomware gangs, altering incident response assumptions for affected organizations."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-04T09:20:40.454227Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/bfdeb4d90f56fba7f6c06ff3e65e2cde94f3e7d0/site/feed.xml",
+  "generated_at": "2026-12-04T12:23:02.122966Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a0159b26321b665ed5190d34a2c27bd07acfedfb/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-04",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/",
@@ -156,47 +155,133 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-56f63d45e10c",
-      "cves": [
-        "CVE-2026-137330"
-      ],
-      "snippet": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have… A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and na",
+      "title": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data",
+      "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-5b341a760154",
+      "cves": [],
+      "snippet": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instructions. The company says it will stop sending prompts like these. It described the responses on Wednesday as a security countermeasure against suspected automated abuse. Its… Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instruct",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…",
-          "text": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…"
+          "raw_text": "Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instructions. The company says it will stop sending prompts like these. It described the responses on Wednesday as a security countermeasure against suspected automated abuse. Its…",
+          "text": "Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instructions. The company says it will stop sending prompts like these. It described the responses on Wednesday as a security countermeasure against suspected automated abuse. Its…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…",
-          "text": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have…"
+          "raw_text": "Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instructions. The company says it will stop sending prompts like these. It described the responses on Wednesday as a security countermeasure against suspected automated abuse. Its…",
+          "text": "Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instructions. The company says it will stop sending prompts like these. It described the responses on Wednesday as a security countermeasure against suspected automated abuse. Its…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Woolworths discloses data breach affecting 14 million Australians",
-      "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0b41cbeabbbb",
+      "title": "ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway",
+      "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-6dcd4befc65a",
       "cves": [],
-      "snippet": "Woolworths discloses data breach affecting 14 million Australians Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians… Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
+      "snippet": "ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down. The opposite happened. Researchers tracking the framework counted every publicly exposed ARTEX console in Validin crawl… On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling t",
       "article_evidence": [
         {
           "extraction_version": 1,
           "origin": "summary",
-          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
-          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…"
+          "raw_text": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down. The opposite happened. Researchers tracking the framework counted every publicly exposed ARTEX console in Validin crawl…",
+          "text": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down. The opposite happened. Researchers tracking the framework counted every publicly exposed ARTEX console in Validin crawl…"
         },
         {
           "extraction_version": 1,
           "origin": "content",
-          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…",
-          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of 14 million Australians…"
+          "raw_text": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down. The opposite happened. Researchers tracking the framework counted every publicly exposed ARTEX console in Validin crawl…",
+          "text": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down. The opposite happened. Researchers tracking the framework counted every publicly exposed ARTEX console in Validin crawl…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers now exploiting critical Veeam flaws patched in August",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-1157dacd31f1",
+      "cves": [],
+      "snippet": "Hackers now exploiting critical Veeam flaws patched in August Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security… Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…",
+          "text": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…",
+          "text": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-400e7dc88988",
+      "cves": [],
+      "snippet": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a… Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…",
+          "text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…",
+          "text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Meta faces massive EU fine over Facebook, Instagram scam ads",
+      "url": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-edc2f3c402fc",
+      "cves": [],
+      "snippet": "Meta faces massive EU fine over Facebook, Instagram scam ads The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions… The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…",
+          "text": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…",
+          "text": "The European Commission warned Meta on Thursday that it could face a fine of up to 6% of its total worldwide annual turnover for failing to protect Instagram and Facebook users from millions of scam advertisements with billions of impressions…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Woolworths discloses data breach affecting up to 14 million Australians",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0b41cbeabbbb",
+      "cves": [],
+      "snippet": "Woolworths discloses data breach affecting up to 14 million Australians Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians… Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…",
+          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…",
+          "text": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians…"
         }
       ],
       "effective_date_evidence": null
@@ -285,94 +370,6 @@
           "origin": "content",
           "raw_text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…",
           "text": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Water Utilities Face Expertise, Funding Drought While Regulators Debate Fixes",
-      "url": "https://www.darkreading.com/ics-ot-security/water-utilities-face-expertise-funding-drought",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-fb55b085b7cd",
-      "cves": [],
-      "snippet": "Water Utilities Face Expertise, Funding Drought While Regulators Debate Fixes Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive. Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.",
-          "text": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive.",
-          "text": "Recent attacks on water and sewer systems are putting pressure on government officials to act, but desperately needed expertise and funding are likely to be slow to arrive."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Game Consoles, Smartwatches Lurk on Critical Networks",
-      "url": "https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-54c78b55e348",
-      "cves": [],
-      "snippet": "Game Consoles, Smartwatches Lurk on Critical Networks A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers. A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
-          "text": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers.",
-          "text": "A new study found tens of thousands of consumer devices on OT and healthcare networks, creating potential entry points for attackers."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Fake Meta Ads Manager apps in App Store stole Facebook accounts",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-c7b610eb86ea",
-      "cves": [],
-      "snippet": "Fake Meta Ads Manager apps in App Store stole Facebook accounts Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts… Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts…",
-          "text": "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts…",
-          "text": "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "American Bar Association battles AI-powered cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-04/#reporting-0798c9cecb2d",
-      "cves": [],
-      "snippet": "American Bar Association battles AI-powered cyberattack The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week… The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…",
-          "text": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…",
-          "text": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week…"
         }
       ],
       "effective_date_evidence": null
