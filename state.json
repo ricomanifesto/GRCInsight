@@ -7555,6 +7555,16 @@
       "handle": "report-47519029885-1",
       "run_id": "47519029885",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:061d78cae945447ee12290ff5d8df3d7c170df52",
+      "at": "2026-12-05T12:24:55.047Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "a98c4f960336008231726c5b06898e7a017f3b37211667ce2b194bef76b4345e",
+      "outcome": "published",
+      "release_key": "34b784ce2bbbb598dcccbdbd5d2a2727ae17b01b8240a20d133f597196bbdaa5",
+      "run_id": "47519029885",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
