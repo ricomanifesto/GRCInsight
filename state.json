@@ -7510,6 +7510,12 @@
       "run_id": "47503410584",
       "source_revision": "8380695ea5d4fb3dd93251c3bec0bdfa407e0d46",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:8380695ea5d4fb3dd93251c3bec0bdfa407e0d46",
+      "at": "2026-12-05T09:16:56.071Z",
+      "run_id": "47503410584",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
