@@ -7636,6 +7636,13 @@
       "run_id": "47552871314",
       "source_revision": "c0919dc071c560c3d275eeded6fcbcad96156342",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:c0919dc071c560c3d275eeded6fcbcad96156342",
+      "at": "2026-12-05T18:18:21.453Z",
+      "handle": "report-47552871314-1",
+      "run_id": "47552871314",
+      "stage": "invoked"
     }
   ],
   "schema_version": 1,
