@@ -7447,6 +7447,16 @@
       "handle": "report_20261205_003328_952",
       "run_id": "47455190031",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:9a0fad3635246e17709b71d4af60929ff9250413",
+      "at": "2026-12-05T00:38:21.509Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "b95514cbcc3d33003d7ab9a844a22386e5b63c0027ea09dd5d4ecd5bfe201e69",
+      "outcome": "published",
+      "release_key": "5eaf462c887516683f1d5aef00ac10db79ce5765a5ec130849601ae4eaace700",
+      "run_id": "47455190031",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
