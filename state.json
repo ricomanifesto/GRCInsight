@@ -7581,6 +7581,14 @@
       "handle": "report-47523436327-1",
       "run_id": "47523436327",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:47523436327",
+      "at": "2026-12-05T13:14:22.352Z",
+      "binding": "none",
+      "outcome": "published",
+      "run_id": "47523436327",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
