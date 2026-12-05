@@ -1,0 +1,379 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "control_implications": [
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "evidence_origin": "summary",
+        "focus": "Acronis Backup plugin",
+        "headline": "Acronis Backup plugin joins CISA KEV catalog",
+        "priority": "high",
+        "significance": "Active exploitation of a backup plugin demands urgent vulnerability management. The accountable owner should confirm affected asset inventory and remediation status.",
+        "source_ids": [
+          2
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
+        "evidence_origin": "summary",
+        "focus": "JetBrains TeamCity On-Premises",
+        "headline": "JetBrains TeamCity On-Premises exposes build agents to hijacking",
+        "priority": "high",
+        "significance": "CI/CD compromise undermines software supply chain integrity. The accountable owner should verify build agent isolation and patch deployment.",
+        "source_ids": [
+          1
+        ]
+      },
+      {
+        "control_id": "vulnerability_management",
+        "evidence_excerpt": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
+        "evidence_origin": "summary",
+        "focus": "programmable logic controllers (PLCs)",
+        "headline": "programmable logic controllers (PLCs) expose safety-critical machinery to attacks",
+        "priority": "high",
+        "significance": "OT vulnerability patching complexity challenges vulnerability management. The accountable owner should assess compensating controls for unpatchable PLCs.",
+        "source_ids": [
+          4
+        ]
+      },
+      {
+        "control_id": "change_management",
+        "evidence_excerpt": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
+        "evidence_origin": "summary",
+        "focus": "authorized changes gone wrong",
+        "headline": "authorized changes gone wrong trigger major outages across critical infrastructure",
+        "priority": "high",
+        "significance": "Change management failures cause widespread outages. The accountable owner should review change validation and rollback procedures.",
+        "source_ids": [
+          6
+        ]
+      },
+      {
+        "control_id": "data_protection",
+        "evidence_excerpt": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+        "evidence_origin": "summary",
+        "focus": "OpenEMR electronic health records system",
+        "headline": "OpenEMR electronic health records system enables credential theft via rapid exploitation",
+        "priority": "high",
+        "significance": "Healthcare data exposure risk demands urgent vulnerability management. The accountable owner should confirm patch deployment and access monitoring.",
+        "source_ids": [
+          12
+        ]
+      },
+      {
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
+        "evidence_origin": "summary",
+        "focus": "official website of computer accessory manufacturer G.SKILL",
+        "headline": "official website of computer accessory manufacturer G.SKILL distributes malware via compromised downloads",
+        "priority": "high",
+        "significance": "Supply chain compromise via vendor website undermines third-party risk assurance. The accountable owner should verify software integrity and supplier communication.",
+        "source_ids": [
+          3
+        ]
+      }
+    ],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "source_ids": [
+            2,
+            1,
+            4
+          ],
+          "text": "Active exploitation of critical vulnerabilities in widely deployed infrastructure components requires immediate vulnerability management and third-party risk assurance. CISA added the Acronis Backup plugin to its Known Exploited Vulnerabilities catalog, while attackers hijack JetBrains TeamCity build agents and forty new CODESYS flaws threaten programmable logic controllers with limited patching options. Control owners must verify asset inventories, remediation status, and compensating controls for these actively targeted systems."
+        },
+        {
+          "source_ids": [
+            6,
+            3,
+            12
+          ],
+          "text": "Authorized changes gone wrong caused major outages from the FAA to Microsoft, exposing change management fragility. Simultaneously, the G.SKILL website compromise distributed malware through legitimate software downloads, and OpenEMR healthcare software vulnerabilities were exploited within twenty-four hours of disclosure. These events demand rigorous change validation, supplier assurance verification, and data protection controls for sensitive health information."
+        }
+      ]
+    },
+    "industry_impacts": [],
+    "regulatory_changes": []
+  },
+  "generated_at": "2026-12-05T00:37:40.786626Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c1142b50535438a4de8c6984c3e8a4bb69889068/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-05",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-759baee8b3a1",
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "snippet": "Critical JetBrains TeamCity flaw exploited to hijack build agents Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents… Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
+          "text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
+          "text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-7dc9a163ecc1",
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "snippet": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extensi",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "G.SKILL website hacked to distribute malware in software downloads",
+      "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-2fe91a352c37",
+      "cves": [],
+      "snippet": "G.SKILL website hacked to distribute malware in software downloads The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices… The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
+          "text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
+          "text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Millions of PLCs At Risk From 40 New CODESYS Bugs",
+      "url": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-5124b6785ac1",
+      "cves": [],
+      "snippet": "Millions of PLCs At Risk From 40 New CODESYS Bugs Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution. Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
+          "text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
+          "text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-d683d40c566b",
+      "cves": [],
+      "snippet": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography… Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…",
+          "text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…",
+          "text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "November's Outages Are a Resilience Wake-up Call",
+      "url": "https://www.darkreading.com/cyber-risk/november-outages-resilience-wake-up-call",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-1a7c66caa540",
+      "cves": [],
+      "snippet": "November's Outages Are a Resilience Wake-up Call From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades. From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
+          "text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
+          "text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+      "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-aed08a179ce4",
+      "cves": [],
+      "snippet": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (… Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The p",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…",
+          "text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…",
+          "text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
+      "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-b34a9440190f",
+      "cves": [],
+      "snippet": "Vibe hacking: AI lowers the bar for tinkerers and attackers AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute… AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
+          "text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
+          "text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Who's Responsible for the AI Agents Running in Your Network?",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-ff7299a6206c",
+      "cves": [],
+      "snippet": "Who's Responsible for the AI Agents Running in Your Network? If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy. If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
+          "text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
+          "text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-529eb14ae2c2",
+      "cves": [],
+      "snippet": "Hackers use 820 YouTube videos to spread Roblox-themed malware A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware… A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
+          "text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
+          "text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Pressure Mounts for PQC Migration as AI Finds Cracks in Cryptographic Armor",
+      "url": "https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-90b4682e7147",
+      "cves": [],
+      "snippet": "Pressure Mounts for PQC Migration as AI Finds Cracks in Cryptographic Armor US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear. US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear.",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear.",
+          "text": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear."
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear.",
+          "text": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "OpenEMR healthcare software bugs exploited for credential theft",
+      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-7a0e181a647a",
+      "cves": [],
+      "snippet": "OpenEMR healthcare software bugs exploited for credential theft Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure… Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+          "text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+          "text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
