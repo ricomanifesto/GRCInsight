@@ -8,99 +8,99 @@
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          1
-        ],
-        "focus": "Service Provider Console",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server",
-        "headline": "Service Provider Console vulnerabilities actively exploited",
-        "significance": "Active exploitation of patched vulnerabilities in the Service Provider Console weakens vulnerability management assurance by demonstrating that remediation gaps persist. The vulnerability owner should confirm that all instances have been updated to version 9.3.0.35057 and that no compromise occurred before patching."
-      },
-      {
-        "control_id": "governance",
-        "priority": "high",
-        "source_ids": [
           2
         ],
-        "focus": "Ping Identity PingIDM",
+        "focus": "Ping Identity PingIDM and Microsoft Azure API Management",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.",
-        "headline": "Ping Identity PingIDM added to CISA KEV catalog with federal deadline",
-        "significance": "The addition of Ping Identity PingIDM flaws to the CISA KEV catalog with a fixed federal patch deadline changes governance assumptions about remediation timelines. The governance owner should confirm that the December 7, 2026 deadline is tracked and that accountability for compliance is assigned."
+        "headline": "Ping Identity PingIDM and Microsoft Azure API Management added to KEV catalog with patch deadline",
+        "significance": "Active exploitation of identity and API management platforms weakens vulnerability remediation assurance. Vulnerability and asset owners should confirm affected assets are identified and patched before the federal deadline."
       },
       {
-        "control_id": "monitoring",
-        "priority": "medium",
+        "control_id": "vulnerability_management",
+        "priority": "high",
         "source_ids": [
-          5
+          1
         ],
-        "focus": "autonomous artificial intelligence (AI) frameworks",
+        "focus": "Veeam Service Provider Console",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them.",
-        "headline": "autonomous artificial intelligence (AI) frameworks automate intrusion steps",
-        "significance": "The use of autonomous AI frameworks to automate intrusion steps challenges monitoring coverage by accelerating attack progression. The monitoring owner should verify that detection rules and telemetry can identify AI-driven reconnaissance and lateral movement patterns."
+        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server",
+        "headline": "Veeam Service Provider Console exploited despite August patch availability",
+        "significance": "Active exploitation of patched backup management software weakens vulnerability remediation assurance. Vulnerability and asset owners should verify deployment of version 9.3.0.35057 across all instances."
       },
       {
-        "control_id": "incident_response",
-        "priority": "medium",
+        "control_id": "vulnerability_management",
+        "priority": "high",
         "source_ids": [
-          6
+          3
         ],
-        "focus": "GL.iNet",
+        "focus": "JetBrains TeamCity On-Premises",
         "evidence_origin": "summary",
-        "evidence_excerpt": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious…",
-        "headline": "GL.iNet initiated reverse-shell connections during breach response",
-        "significance": "A supplier initiating reverse-shell connections to customer devices during breach response complicates incident response by blurring authorized and malicious activity. The incident response owner should confirm that supplier access procedures and containment protocols address such scenarios."
-      },
-      {
-        "control_id": "change_management",
-        "priority": "medium",
-        "source_ids": [
-          8
-        ],
-        "focus": "ECDSA P-256 CA keys",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
-        "headline": "ECDSA P-256 CA keys distrusted by Google Chrome from March 2027",
-        "significance": "The planned distrust of ECDSA P-256 CA keys by Google Chrome requires certificate chain updates before March 2027 to avoid service disruption. The change owner should inventory affected certificates and schedule remediation with the relevant service owners."
+        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents",
+        "headline": "JetBrains TeamCity On-Premises exploited to hijack build agents",
+        "significance": "Compromise of build infrastructure weakens software supply chain integrity. Vulnerability and asset owners should confirm TeamCity instances are patched and build agent communications are monitored."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
+          4
+        ],
+        "focus": "Mixpanel analytics platform",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems",
+        "headline": "Mixpanel analytics platform breached via third-party software vulnerability",
+        "significance": "Supplier software vulnerability leading to data access weakens third-party assurance. Supplier risk owners should review Mixpanel dependency scope and request evidence of supplier remediation."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "high",
+        "source_ids": [
+          7
+        ],
+        "focus": "autonomous artificial intelligence frameworks",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them.",
+        "headline": "autonomous artificial intelligence frameworks automate intrusion against critical infrastructure",
+        "significance": "AI-automated attack chains weaken detection coverage assumptions. Detection and monitoring owners should review telemetry for automated reconnaissance patterns and confirm alert routing for AI-driven campaigns."
+      },
+      {
+        "control_id": "change_management",
+        "priority": "medium",
+        "source_ids": [
           10
         ],
-        "focus": "Apple App Store",
+        "focus": "Google Chrome P-256 CA key distrust",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy.",
-        "headline": "Apple App Store hosted undetected spyware for six months",
-        "significance": "The presence of commercial spyware in the Apple App Store for six months indicates gaps in third-party vetting and ongoing monitoring. The supplier risk owner should review mobile application approval processes and assess exposure from approved applications."
+        "evidence_excerpt": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
+        "headline": "Google Chrome P-256 CA key distrust triggers certificate warnings in March 2027",
+        "significance": "Planned browser distrust of common certificate keys weakens service availability assurance. Change and service owners should inventory affected certificates and plan migration before the March 2027 deadline."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in widely used platforms such as the Veeam Service Provider Console and Ping Identity PingIDM, combined with their addition to the CISA Known Exploited Vulnerabilities catalog and a federal patch deadline of December 7, 2026, intensifies pressure on vulnerability management and governance programs to close remediation gaps and meet mandated timelines.",
+          "text": "Active exploitation of critical vulnerabilities in identity management, backup infrastructure, and build automation platforms weakens vulnerability remediation assurance across federal and enterprise environments. CISA has added three flaws in Ping Identity PingIDM and Microsoft Azure API Management to its Known Exploited Vulnerabilities catalog with a December 7 patch deadline for federal agencies, while the Canadian Centre for Cyber Security warns of active attacks against patched Veeam Service Provider Console vulnerabilities. Simultaneously, JetBrains TeamCity On-Premises instances are being exploited to hijack build agents, and Mixpanel disclosed a breach originating from third-party software vulnerability. Vulnerability and asset owners should confirm emergency patching completion, and supplier risk owners should review third-party dependencies for similar exposure.",
           "source_ids": [
+            2,
             1,
-            2
+            3,
+            4
           ]
         },
         {
-          "text": "Emerging threats from autonomous AI frameworks that automate intrusion steps, a supplier initiating reverse-shell connections during breach response, the discovery of commercial spyware persisting in the Apple App Store for six months, and the planned distrust of ECDSA P-256 CA keys by Google Chrome in March 2027 collectively demand updates to monitoring, incident response, third-party risk, and change management controls.",
+          "text": "Autonomous AI frameworks automating intrusion against government and critical infrastructure weaken detection coverage assumptions, while Google Chrome's planned distrust of P-256 certificate authority keys introduces a March 2027 service availability deadline. The FBI warns that AI tools automate reconnaissance through data theft steps against critical infrastructure since October, requiring monitoring owners to validate telemetry for automated attack patterns. Change and service owners must inventory certificates dependent on ECDSA P-256 keys and schedule migration before browser warnings disrupt operations.",
           "source_ids": [
-            5,
-            6,
-            8,
+            7,
             10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-05T18:21:37.688633Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/720b2b5846615ac08c6cee0904605dd7f362e0e2/site/feed.xml",
+  "generated_at": "2026-12-05T21:17:07.130892Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f258a476ea0637c26d2f738c3325c2cb00820aba/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-05",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
@@ -180,25 +180,67 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-7dc9a163ecc1",
-      "cves": [
-        "CVE-2026-87887"
-      ],
-      "snippet": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extensi",
+      "title": "Mixpanel discloses new security breach impacting customers",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-d82a403de19b",
+      "cves": [],
+      "snippet": "Mixpanel discloses new security breach impacting customers Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems… Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
-          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+          "raw_text": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…",
+          "text": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
-          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+          "raw_text": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…",
+          "text": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-58f33c5158d0",
+      "cves": [],
+      "snippet": "Anthropic, OpenAI confirm flaws in cryptography securing the internet Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet… Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet…",
+          "text": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet…",
+          "text": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-5c77d82f12d5",
+      "cves": [],
+      "snippet": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to… Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of un",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to…",
+          "text": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to…",
+          "text": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to…"
         }
       ],
       "effective_date_evidence": null
@@ -331,50 +373,6 @@
           "extraction_version": 1,
           "raw_text": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics…",
           "text": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "G.SKILL website hacked to distribute malware in software downloads",
-      "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-2fe91a352c37",
-      "cves": [],
-      "snippet": "G.SKILL website hacked to distribute malware in software downloads The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices… The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
-          "text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
-          "text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Millions of PLCs At Risk From 40 New CODESYS Bugs",
-      "url": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-5124b6785ac1",
-      "cves": [],
-      "snippet": "Millions of PLCs At Risk From 40 New CODESYS Bugs Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution. Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
-          "text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
-          "text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
         }
       ],
       "effective_date_evidence": null
