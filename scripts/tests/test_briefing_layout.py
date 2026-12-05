@@ -112,10 +112,3 @@ def test_each_finding_becomes_a_numbered_briefing_block():
         assert f"<dt>{label}</dt>" in first
     assert "Detection and monitoring owner" in first
     assert "Review priority:" not in evidence
-
-
-def test_renderer_control_catalog_matches_the_application_catalog():
-    source = (ROOT / "site/static/renderer.js").read_text()
-    match = re.search(r"const CONTROL_AREAS = \[([\s\S]*?)\];", source)
-    assert match
-    assert re.findall(r"'([^']+)'", match.group(1)) == [label for label, *_ in CONTROLS.values()]

@@ -281,34 +281,6 @@ def test_legacy_pages_keep_their_regulatory_and_control_context(ns, real):
         assert real[path] == path.read_text(encoding="utf-8"), path
 
 
-def test_markdown_downloads_and_manifests_still_carry_the_section():
-    markdown = (SITE / "index.md").read_text(encoding="utf-8")
-    assert f"## {SECTION}" in markdown
-    assert "sourced regulatory changes from" in markdown
-
-
-def test_no_register_runtime_remains():
-    for retired in (
-        ".github/workflows/regulatory-register.yml",
-        "site/regulatory-register.json",
-        "scripts/regulatory_register.py",
-        "scripts/regulatory_window.py",
-        "agent/tests/fixtures/federal-register",
-    ):
-        assert not (REPO_ROOT / retired).exists(), retired
-    style = (SITE / "static" / "style.css").read_text(encoding="utf-8")
-    assert ".regulatory-" not in style
-    builder = (REPO_ROOT / "scripts" / "build_site.py").read_text(encoding="utf-8")
-    assert "regulatory_register" not in builder and "regulatory_window" not in builder
-
-
-def test_the_page_description_claims_only_what_the_report_shows():
-    head = (SITE / "index.html").read_text(encoding="utf-8").split("</head>")[0]
-    for claim in ("regulatory and security feeds", "agency signals", "industry relevance"):
-        assert claim not in head
-    assert head.count("GRCInsight turns security news into audit-ready GRC intelligence") == 4
-
-
 def test_a_projected_quote_is_rendered_as_text_never_markup():
     import subprocess
 

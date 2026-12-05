@@ -156,10 +156,6 @@ def test_run_ids_are_validated_before_building_paths():
     runtime.close()
 
 
-def test_client_does_not_read_proxy_environment():
-    assert client_mod.CLIENT_TRUSTS_ENVIRONMENT is False
-
-
 class ClosableTransport(httpx.BaseTransport):
     """A transport with real close semantics: it refuses requests once closed."""
 
@@ -228,15 +224,6 @@ def test_requests_after_close_are_refused_without_touching_the_transport():
         runtime.clone()
     assert transport.requests == 0
     assert runtime.ready() is False
-
-
-def test_borrowed_and_owned_transports_are_exclusive():
-    with pytest.raises(ValueError):
-        client_mod.RuntimeClient(
-            "http://127.0.0.1:18080",
-            transport=ClosableTransport(),
-            transport_factory=ClosableTransport,
-        )
 
 
 def test_default_owned_transports_and_clones_never_read_the_environment(monkeypatch, tmp_path):

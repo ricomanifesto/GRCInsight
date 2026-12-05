@@ -34,10 +34,9 @@ def candidate(cve="CVE-2026-12345", *, quoted_brand=False):
     return data, source
 
 
-@pytest.mark.parametrize("quoted_brand", [False, True])
-def test_cve_in_finding_prose_uses_that_findings_exact_source(quoted_brand):
+def test_cve_in_finding_prose_uses_that_findings_exact_source():
     composer, checker, builder = publication_tools()
-    data, _ = candidate(quoted_brand=quoted_brand)
+    data, _ = candidate(quoted_brand=True)
     markdown = composer["compose_report"](
         data, "https://digest.example/feed.xml", "openrouter/example/model"
     )

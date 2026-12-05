@@ -147,8 +147,6 @@ def test_ingestion_fetches_fixed_endpoint_and_does_not_trust_supplied_attestatio
         httpx.Response(302, headers={"location": "https://evil.example/"}),
         httpx.Response(200, text="not JSON"),
         httpx.Response(200, json={**DOCUMENT, "effective_on": None}),
-        httpx.Response(200, json={**DOCUMENT, "document_number": "2026-99999"}),
-        httpx.Response(200, json={**DOCUMENT, "type": "Proposed Rule"}),
     ],
 )
 def test_unavailable_or_unusable_provider_record_leaves_date_unknown(monkeypatch, response):

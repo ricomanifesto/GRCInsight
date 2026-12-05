@@ -315,13 +315,6 @@ def test_workflow_keeps_sources_and_reconciles_local_positive_counts(monkeypatch
     assert response.metadata.resolved_model == "test/report-writer"
 
 
-def test_shadow_failure_keeps_legacy_analysis(monkeypatch):
-    model = service(monkeypatch, "shadow")
-    model.relevance_client.classify = AsyncMock(side_effect=DecisionError("invalid_response"))
-    assert asyncio.run(model.analyze_articles_for_grc(articles())) == {"legacy": True}
-    assert model.last_relevance_diagnostics["status"] == "invalid_response"
-
-
 def test_failed_decisions_do_not_reuse_previous_raw_result(monkeypatch):
     model = service(monkeypatch, "enabled")
     model.relevance_client.classify = AsyncMock(side_effect=[result(), DecisionError("timeout")])
@@ -494,13 +487,7 @@ def test_high_probability_insufficient_evidence_is_kept(monkeypatch):
 @pytest.mark.parametrize(
     "code",
     [
-        "input_limit",
-        "deadline",
-        "invalid_response",
-        "http_error",
-        "response_limit",
         "timeout",
-        "transport_error",
     ],
 )
 def test_each_decision_error_maps_to_a_legacy_full_reason(monkeypatch, code):

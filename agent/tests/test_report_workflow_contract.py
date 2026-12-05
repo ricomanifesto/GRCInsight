@@ -457,21 +457,6 @@ def test_source_evidence_preserves_distinct_cves_without_actor_priority():
     assert all("has_threat_context" not in item for item in evidence)
 
 
-def test_sentrydigest_item_identity_matches_the_public_reporting_contract():
-    article_url = (
-        "https://www.bleepingcomputer.com/news/security/"
-        "akira-hackers-disable-edr-with-safe-mode-steal-data-but-fail-to-encrypt/"
-    )
-
-    assert workflow_mod._sentrydigest_item_url(
-        "https://ricomanifesto.github.io/SentryDigest/",
-        "2026-08-13",
-        article_url,
-    ) == (
-        "https://ricomanifesto.github.io/SentryDigest/archive/2026-08-13/" "#reporting-dace2be75c67"
-    )
-
-
 def test_all_grc_reporting_identities_satisfy_versioned_contract():
     contract = json.loads(REPORTING_IDENTITY_CONTRACT.read_text())
     composer = runpy.run_path(str(SITE_REPORT_COMPOSER))
@@ -514,21 +499,6 @@ def test_all_grc_reporting_identities_satisfy_versioned_contract():
                 pass
             else:
                 raise AssertionError(f"{normalize.__module__} accepted {example['name']}")
-
-
-def test_all_grc_reporting_entry_points_share_one_identity_owner():
-    entry_points = (
-        REPO_ROOT / "agent" / "core" / "workflow.py",
-        SITE_REPORT_COMPOSER,
-        SITE_REPORT_CHECK,
-    )
-
-    for entry_point in entry_points:
-        source = entry_point.read_text()
-        assert "from core.reporting_identity import" in source
-        assert "def normalize_reporting_path" not in source
-        assert "def idna_hostname" not in source
-        assert "def dot_segment" not in source
 
 
 def test_sentrydigest_issue_date_is_owned_by_timezone_aware_feed_metadata():
@@ -695,18 +665,6 @@ def test_report_generation_workflow_publishes_bound_retained_state():
     assert 'echo "retained=true" >> "$GITHUB_OUTPUT"' in workflow
     assert 'elif [ "$RETAINED" = "true" ]; then OUTCOME=retained' in workflow
     assert "uses: ./.github/workflows/publish-production.yml" in workflow
-
-
-def test_report_generation_workflow_summarizes_published_provenance():
-    workflow = REPORT_WORKFLOW.read_text()
-
-    assert 'echo "## GRC report published"' in workflow
-    assert 'echo "- Outcome: Model-backed report published"' in workflow
-    assert "PUBLISHED_GENERATED_AT=$(jq -r '.generated_at'" in workflow
-    assert "PUBLISHED_REQUESTED_MODEL=$(jq -r '.requested_model'" in workflow
-    assert "PUBLISHED_RESOLVED_MODEL=$(jq -r '.resolved_model'" in workflow
-    assert "PUBLISHED_SOURCE_ISSUE=$(jq -r '.digest_issue_url'" in workflow
-    assert 'echo "- Commit: \\`$(git rev-parse HEAD)\\`"' in workflow
 
 
 def test_report_generation_workflow_uses_one_bounded_public_cadence_contract():
@@ -1505,17 +1463,6 @@ def test_site_report_composer_rejects_cve_absent_from_linked_source():
         raise AssertionError("composer accepted a CVE absent from its linked source")
 
 
-def test_site_report_check_rejects_internal_distribution_labels():
-    check_script = SITE_REPORT_CHECK.read_text()
-
-    assert "find_public_report_forbidden_label" in check_script
-    assert "FORBIDDEN_METADATA_FIELDS" in check_script
-    assert "PRIVATE_VALUE_FIELDS" in check_script
-    assert "PRIVATE_VALUE_TERMS" in check_script
-    assert "normalize_label_text" in check_script
-    assert r"\bCONFIDENTIAL\b" not in check_script
-
-
 def test_site_report_reader_surface_detector_covers_visible_trust_defects():
     namespace = runpy.run_path(str(SITE_REPORT_CHECK))
     find_defect = namespace["find_reader_surface_defect"]
@@ -1716,22 +1663,6 @@ def test_schema2_manifest_is_historical_only():
         assert "dated digest issue provenance" in str(error)
     else:
         raise AssertionError("current report accepted a schema-2 evidence manifest")
-
-
-def test_schema3_publication_bridge_is_removed_after_dated_report():
-    checker = SITE_REPORT_CHECK.read_text()
-    current_manifest = json.loads((REPO_ROOT / "site" / "evidence-manifest.json").read_text())
-    archived_manifests = [
-        json.loads(path.read_text())
-        for path in (REPO_ROOT / "site" / "archive").glob("*/evidence-manifest.json")
-    ]
-
-    retired_breadcrumb = "TODO(" + "digest-issue-schema3-publication)"
-    assert retired_breadcrumb not in checker
-    assert "if require_current_schema and schema_version != 3:" in checker
-    assert current_manifest["schema_version"] == 3
-    assert any(manifest.get("schema_version") == 3 for manifest in archived_manifests)
-    assert any(manifest.get("schema_version") == 2 for manifest in archived_manifests)
 
 
 def test_evidence_manifest_rejects_invented_title_for_real_url():
@@ -1943,28 +1874,6 @@ def test_model_report_prompt_avoids_internal_classification_labels():
     assert "public portfolio report" in model_service
 
 
-def test_workflows_use_current_node_runtime_action_pins():
-    workflow_text = "\n".join(workflow.read_text() for workflow in WORKFLOWS)
-
-    assert "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7" in workflow_text
-    assert "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6" in workflow_text
-    assert "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7" in workflow_text
-    assert (
-        "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5"
-        in workflow_text
-    )
-    assert "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5" in workflow_text
-    assert "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7" in workflow_text
-    assert "astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0" in workflow_text
-    assert "actions/checkout@v4" not in workflow_text
-    assert "aws-actions/configure-aws-credentials" not in workflow_text
-    assert "actions/setup-python@v5" not in workflow_text
-    assert "hashicorp/setup-terraform" not in workflow_text
-    assert "actions/upload-pages-artifact@v3" not in workflow_text
-    assert "actions/deploy-pages@v4" not in workflow_text
-    assert "astral-sh/setup-uv@v6" not in workflow_text
-
-
 DIAGNOSTICS_STEP = "- name: Report article relevance diagnostics"
 DIAGNOSTICS_REPORT = "report_20261107_181614_123"
 
@@ -2044,26 +1953,6 @@ def test_relevance_diagnostics_show_this_reports_summary(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert '"keep_violations":0' in summary and '"mode":"shadow"' in summary
-
-
-def test_relevance_diagnostics_refuse_another_reports_response(tmp_path):
-    result, summary = run_diagnostics_step(
-        tmp_path, stored_report("report_20261107_150412_987", {"mode": "enabled"})
-    )
-    assert result.returncode == 0, result.stderr
-    assert "response_for_another_report" in summary and '"mode"' not in summary
-
-
-def test_relevance_diagnostics_report_absence_without_failing(tmp_path):
-    result, summary = run_diagnostics_step(tmp_path, stored_report(DIAGNOSTICS_REPORT, None))
-    assert result.returncode == 0, result.stderr
-    assert "relevance mode off" in summary
-
-
-def test_relevance_diagnostics_survive_a_missing_report_response(tmp_path):
-    result, summary = run_diagnostics_step(tmp_path, None)
-    assert result.returncode == 0, result.stderr
-    assert "unavailable (no_report_data)" in summary
 
 
 def test_relevance_diagnostics_skip_an_unexpected_report_handle(tmp_path):

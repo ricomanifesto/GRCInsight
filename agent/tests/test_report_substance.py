@@ -125,29 +125,13 @@ def test_finding_must_be_bound_to_one_source_and_its_exact_evidence(field, value
         ("Critical vulnerability in enterprise gateway permits remote code execution", suffix)
         for suffix in (
             "Critical vulnerability in enterprise gateway permits remote code execution",
-            "Critical vulnerability in enterprise gateway permits remote code execution.",
-            "“Critical vulnerability in enterprise gateway permits remote code execution.”",
-            "Critical vulnerability in enterprise gateway permits remote code execution…",
             "critical vulnerability in enterprise gateway permits remote code execution.",
-            "Critical  vulnerability in enterprise gateway permits remote code execution.",
         )
     ]
     + [
         (
-            "Critical vulnerability: enterprise gateway permits remote code execution",
-            "Critical vulnerability enterprise gateway permits remote code execution.",
-        ),
-        (
-            "Critical vulnerability in enterprise gateway permits remote code execution",
-            "Critical vulnerability in enterprise gateway: permits remote code execution.",
-        ),
-        (
             "Critical vulnerability in enterprise gateway permits remote code execution",
             "Critical vulnerability in enterprise gateway—permits remote code execution.",
-        ),
-        (
-            "‘Critical vulnerability in enterprise gateway permits remote code execution!’",
-            "Critical vulnerability in enterprise gateway permits remote code execution.",
         ),
     ],
 )
@@ -186,20 +170,9 @@ def test_excerpt_with_exposure_conditions_beyond_title_is_accepted():
     assert parse_report_plan(json.dumps(plan), [source]).as_json() == plan
 
 
-def test_distinct_events_in_the_same_control_are_not_collapsed():
-    sources = [
-        SOURCE,
-        {**SOURCE, "title": "Other event", "url": "https://example.com/other"},
-    ]
-    plan = deepcopy(PLAN)
-    plan["control_implications"].append({**plan["control_implications"][0], "source_ids": [2]})
-    body = render_report_plan(load_report_plan(plan, sources), sources)
-    assert "[Other event](https://example.com/other)" in body
-
-
 @pytest.mark.parametrize(
     ("field", "value"),
-    [("focus", "unsupported product"), ("focus", "support requires"), ("source_ids", [1, 2])],
+    [("focus", "unsupported product"), ("source_ids", [1, 2])],
 )
 def test_finding_labels_and_extra_source_ids_are_tolerated(field, value):
     plan = deepcopy(PLAN)

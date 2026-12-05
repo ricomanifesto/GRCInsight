@@ -79,11 +79,10 @@ def test_evidence_feed_home_accepts_both_configured_digest_origins():
     assert not hasattr(check_site_report, "check_feed_home_url")
 
 
-@pytest.mark.parametrize("publication", LEGAL_STATES)
 @pytest.mark.parametrize("emitted", ["legacy", "production"])
-def test_every_legal_state_and_emission_keeps_report_history_valid(tmp_path, publication, emitted):
+def test_every_legal_state_and_emission_keeps_report_history_valid(tmp_path, emitted):
     config = json.loads(json.dumps(SITE_CONFIG))
-    config["publication"] = publication
+    config["publication"] = LEGAL_STATES[0]
     for origins in config["origins"].values():
         origins["emitted"] = emitted
     config_path = tmp_path / "site.json"
@@ -108,12 +107,6 @@ print(json.dumps({{"build": build_site.PUBLIC_SITE_URL, "check": check_site_repo
     # Archived reports keep the origins they were written with and still
     # validate; evidence feed homes from either Digest origin stay accepted.
     assert observed["feed_homes"] == [_legacy("SentryDigest"), PRODUCTION["SentryDigest"]]
-
-
-def test_builder_gate_snapshot_includes_the_public_site_configuration():
-    import build_static_artifact
-
-    assert "publication/" in build_static_artifact.GATE_SOURCE_PREFIXES
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is required")

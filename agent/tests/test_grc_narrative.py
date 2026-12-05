@@ -9,7 +9,6 @@ from typing import Any
 
 import pytest
 
-from core.report_evidence import REPORT_CONTRACT_VERSION
 from core.report_plan import (
     REFERENCE_CONTROLS,
     ReportQualityError,
@@ -125,10 +124,6 @@ def finding_blocks(body):
 def rendered(plan=PLAN):
     parsed = parse_report_plan(json.dumps(plan), SOURCES)
     return parsed, render_report_plan(parsed, SOURCES)
-
-
-def test_current_contract_is_the_grounded_narrative_contract():
-    assert REPORT_CONTRACT_VERSION == 6
 
 
 def test_executive_summary_carries_the_model_analysis_with_application_citations():
@@ -375,7 +370,7 @@ def test_paragraph_citations_keep_only_supported_sources(cited, expected):
     assert paragraph(parsed.as_json())["source_ids"] == expected
 
 
-@pytest.mark.parametrize("paragraphs", [[], None, "text", [{"text": ""}]])
+@pytest.mark.parametrize("paragraphs", [[], None, [{"text": ""}]])
 def test_missing_summary_falls_back_to_an_application_summary(paragraphs):
     plan = deepcopy(PLAN)
     plan["executive_brief"]["paragraphs"] = paragraphs

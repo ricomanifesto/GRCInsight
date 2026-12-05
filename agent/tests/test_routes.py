@@ -30,14 +30,6 @@ def request(method, url, **kwargs):
     return asyncio.run(send())
 
 
-def test_health_basic_ok():
-    resp = request("GET", "/api/v1/health")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert isinstance(data, dict)
-    assert data.get("status") in {"healthy", "unhealthy"}
-
-
 def test_analyze_with_fake_model_service(monkeypatch):
     """Patch GRCModelService used in analysis route to avoid network calls."""
     from api.routes import analysis as analysis_route

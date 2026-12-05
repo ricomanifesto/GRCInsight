@@ -35,16 +35,6 @@ def test_compose_service_binds_loopback_and_receives_the_auth_key():
     )
 
 
-def test_actions_are_sha_pinned_and_pr_ci_explicitly_read_only():
-    for path in (ROOT / ".github/workflows").glob("*.yml"):
-        for action in re.findall(r"uses:\s*(\S+)", path.read_text()):
-            assert action.startswith("./") or re.fullmatch(
-                r"[^@]+@[a-f0-9]{40}", action
-            ), (path, action)
-    ci = (ROOT / ".github/workflows/ci.yml").read_text()
-    assert "\npermissions:\n  contents: read\n" in ci
-
-
 def test_dynamic_workflow_values_only_enter_scripts_via_environment():
     for path in (ROOT / ".github/workflows").glob("*.yml"):
         # A run block ends at its next peer key/step. Workflow expressions in

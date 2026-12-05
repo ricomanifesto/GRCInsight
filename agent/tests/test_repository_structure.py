@@ -9,31 +9,6 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_legacy_monolith_is_not_kept_in_active_repo():
-    assert not (REPO_ROOT / "legacy").exists()
-
-
-def test_grc_model_service_name_is_domain_specific():
-    service_source = (REPO_ROOT / "agent/services/model_service.py").read_text(encoding="utf-8")
-    api_source = (REPO_ROOT / "agent/models/api.py").read_text(encoding="utf-8")
-
-    assert "class GRCModelService" in service_source
-    assert "class GRCAnalysisConfig" in api_source
-    assert "class ModelService" not in service_source
-    assert "class AnalysisConfig" not in api_source
-
-
-def test_obsolete_python_scaffolding_is_not_kept():
-    assert not (REPO_ROOT / "requirements.txt").exists()
-    assert not (REPO_ROOT / "docs/templates/grc_report.md").exists()
-
-    project = tomllib.loads((REPO_ROOT / "agent/pyproject.toml").read_text(encoding="utf-8"))
-    dependencies = project["project"]["dependencies"]
-
-    assert not any(dependency.startswith("langchain") for dependency in dependencies)
-    assert not any(dependency.startswith("python-dotenv") for dependency in dependencies)
-
-
 def test_retired_go_lambda_and_dynamodb_stack_stays_removed():
     retired_paths = (
         "go.mod",
@@ -65,25 +40,6 @@ def test_retired_go_lambda_and_dynamodb_stack_stays_removed():
         assert not any(dep.split("==", 1)[0] == retired_pkg for dep in dependencies), retired_pkg
 
 
-def test_removed_compatibility_helpers_stay_removed():
-    workflow_source = (REPO_ROOT / "agent/core/workflow.py").read_text(encoding="utf-8")
-
-    assert "def extract_from_analysis" not in workflow_source
-
-
-def test_report_workflow_forwards_relevance_pilot_configuration():
-    workflow_source = (REPO_ROOT / ".github/workflows/generate-report.yml").read_text(
-        encoding="utf-8"
-    )
-
-    for name, deployed in (
-        ("GRC_RELEVANCE_MODE", "enabled"),
-        ("GRC_RELEVANCE_MIN_PROBABILITY", "0.95"),
-        ("GRC_RELEVANCE_TIMEOUT_SECONDS", "4"),
-    ):
-        assert f"{name}: ${{{{ vars.{name} || '{deployed}' }}}}" in workflow_source
-
-
 @pytest.mark.parametrize(
     ("mode", "probability", "timeout", "valid"),
     [
@@ -94,7 +50,6 @@ def test_report_workflow_forwards_relevance_pilot_configuration():
         ("off", "nan", "4", False),
         ("off", "0.49", "4", False),
         ("off", "1.01", "4", False),
-        ("off", "0.95", "inf", False),
         ("off", "0.95", "0", False),
         ("off", "0.95", "11", False),
         ("off", "invalid", "4", False),

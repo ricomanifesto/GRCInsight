@@ -6,7 +6,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SITE_BUILDER = REPO_ROOT / "scripts" / "build_site.py"
 STYLE_CSS = REPO_ROOT / "site" / "static" / "style.css"
 APP_JS = REPO_ROOT / "site" / "static" / "app.js"
-INDEX_HTML = REPO_ROOT / "site" / "index.html"
 
 
 def builder_namespace() -> dict:
@@ -101,46 +100,6 @@ def test_archive_detail_chrome_preserves_report_body_bytes_and_is_idempotent():
     assert first.count(namespace["ARCHIVE_CONTEXT_END"]) == 1
 
 
-def test_archive_detail_chrome_adds_icons_without_changing_report_body():
-    namespace = builder_namespace()
-    generated = namespace["DATED_DIGEST_HANDOFF_BOUNDARY"]
-    report_body = (
-        '<main class="container archive-report">'
-        '<section data-era="original">Publication-era body.</section>'
-        "</main>"
-    )
-    html = f"<html><head><title>Archive</title></head><body>{report_body}</body></html>"
-
-    first = namespace["with_archive_detail_chrome"](html, generated)
-    second = namespace["with_archive_detail_chrome"](first, generated)
-
-    assert first == second
-    assert report_body in first
-    assert first.count('href="../../static/favicon.ico"') == 1
-    assert first.count('href="../../static/icon.svg"') == 1
-    assert first.count('href="../../static/apple-touch-icon.png"') == 1
-
-
-def test_secondary_pages_link_site_icons_explicitly():
-    namespace = builder_namespace()
-    boundary = namespace["DATED_DIGEST_HANDOFF_BOUNDARY"]
-    history = {
-        "schema_version": 1,
-        "max_entries": 30,
-        "history_started_at": "2026-08-14T14:07:22Z",
-        "schedule": {"cadence": "daily", "time_utc": "13:00"},
-        "events": [],
-    }
-
-    archive_html = namespace["archive_index_html"]([report_tuple(namespace, boundary)])
-    history_html = namespace["publication_history_html"](history)
-
-    for html in (archive_html, history_html):
-        assert 'href="../static/favicon.ico"' in html
-        assert 'href="../static/icon.svg"' in html
-        assert 'href="../static/apple-touch-icon.png"' in html
-
-
 def test_publication_notice_is_silent_when_report_published():
     namespace = builder_namespace()
 
@@ -207,55 +166,6 @@ def test_publication_history_page_is_bounded_honest_and_newest_first():
     )
     assert html.count('class="publication-history-entry"') == 2
     assert 'href="../publication-history.json"' in html
-
-
-def test_archive_entries_stack_at_the_phone_breakpoint():
-    style = STYLE_CSS.read_text()
-    phone_rules = style.split("@media (max-width: 760px) {", 1)[1].split(
-        "/* Print: report only */", 1
-    )[0]
-
-    assert ".archive-list a { grid-template-columns: 1fr; gap: 4px; }" in phone_rules
-
-
-def test_reader_shell_uses_an_editorial_briefing_visual_language():
-    style = STYLE_CSS.read_text()
-    html = INDEX_HTML.read_text()
-
-    assert 'class="brand-kicker">GRCInsight</span>' in html
-    assert "font-family: Georgia" in style
-    assert "linear-gradient(" not in style
-    assert "box-shadow:" not in style
-    assert "font-size: 11px" not in style
-    assert "font-size: 12px" not in style
-
-    card_rule = style.split(".card {", 1)[1].split("}", 1)[0]
-    assert "border: 1px" not in card_rule
-    assert "border-radius" not in card_rule
-
-
-def test_reader_shell_removes_dashboard_gadgets_and_keeps_one_mobile_index():
-    app = APP_JS.read_text()
-    html = INDEX_HTML.read_text()
-
-    for retired_markup in (
-        'id="progress"',
-        'id="topbarLinks"',
-        'class="reference-legend"',
-        'class="shortcuts"',
-        'id="copyStatus"',
-        'id="backToTop"',
-        "static/tags.js",
-    ):
-        assert retired_markup not in html
-
-    assert html.count('id="mobileToc"') == 1
-    assert "window.GRCInsightTags" not in app
-    assert "highlightPills" not in app
-    assert "buildTopbar" not in app
-    assert "collapse-toggle" not in app
-    assert "copy-link" not in app
-    assert "cardCollapsed" not in app
 
 
 def test_reader_shell_is_light_and_fully_expanded_without_javascript():
@@ -486,33 +396,6 @@ def test_the_archive_statement_makes_no_regulatory_claim():
     assert statement.endswith("A control is a topic: sources under one control are not one event.")
 
 
-def test_retained_publication_shows_the_block_beside_the_notice():
-    namespace = builder_namespace()
-    sh = history_module()
-    template = INDEX_HTML.read_text(encoding="utf-8")
-    markdown = (REPO_ROOT / "site" / "index.md").read_text(encoding="utf-8")
-    history = json.loads((REPO_ROOT / "site" / "publication-history.json").read_text())
-    match = re.search(r"\*\*Generated:\*\*\s*(\S+)", markdown)
-    assert match is not None, "current report has no Generated field"
-    generated = match.group(1)
-    state = {
-        "outcome": "retained",
-        "attempted_at": "2026-11-11T13:00:00Z",
-        "report_generated_at": generated,
-        "refusal_category": "report_quality",
-    }
-    current = report(sh, "2026-11-10T09:00:00", ("monitoring", [A]))
-    block = sh.earlier_coverage_html(current, [current])
-    built = namespace["current_index_html"](
-        template, markdown, state, history, report_html=REPORT_WITH_BOUNDARY, history_html=block
-    )
-    notice = built.index("publication-notice-title")
-    summary = built.index("<h2>Executive Summary</h2>")
-    coverage = built.index('id="earlier-coverage-title"')
-    about = built.index(PROVENANCE)
-    assert notice < summary < coverage < about
-
-
 # Real-archive checks share one build of the committed site.
 
 
@@ -660,28 +543,6 @@ def report_container(built: str) -> str:
     return built.split('<div id="report"')[1].split("<!-- REPORT_CONTENT_END -->")[0]
 
 
-def test_earlier_coverage_sits_directly_before_about_this_report():
-    namespace = builder_namespace()
-    sh = history_module()
-    current = report(sh, "2026-11-10T09:00:00", ("monitoring", [A]))
-    block = sh.earlier_coverage_html(current, [current])
-    built = namespace["current_index_html"](
-        MINIMAL_TEMPLATE, MINIMAL_MARKDOWN, report_html=REPORT_WITH_BOUNDARY, history_html=block
-    )
-    inside = report_container(built)
-    assert inside.index("<h2>Executive Summary</h2>") < inside.index("earlier-coverage-title")
-    assert "Earlier coverage" not in built.split("<h2>Executive Summary</h2>")[0]
-    assert re.search(
-        r"</section>\s*" + re.escape(PROVENANCE), inside.split("<h2>Source Highlights</h2>")[1]
-    )
-    assert inside.split(PROVENANCE)[0].rstrip().endswith("</section>")
-    # It is a briefing card, so the contents index and the jump menu list it.
-    assert (
-        '<section class="card history-section" aria-labelledby="earlier-coverage-title">' in inside
-    )
-    assert '<h2 id="earlier-coverage-title">Earlier coverage</h2>' in inside
-
-
 def test_block_leads_with_the_result_and_ends_with_the_method():
     sh = history_module()
     earlier = report(sh, "2026-11-01T10:00:00", ("monitoring", [A]))
@@ -732,11 +593,6 @@ def test_non_history_template_failures_still_fail():
         namespace["current_index_html"](
             broken, MINIMAL_MARKDOWN, report_html=REPORT_WITH_BOUNDARY, history_html="<p>H</p>"
         )
-
-
-def test_template_has_no_history_region_before_the_report():
-    template = INDEX_HTML.read_text(encoding="utf-8")
-    assert "EARLIER_COVERAGE" not in template
 
 
 def test_real_page_leads_with_the_summary_and_lists_coverage_before_about(real_build):

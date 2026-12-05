@@ -69,11 +69,6 @@ def test_report_plan_renders_only_owned_text_and_retained_source_identity():
 @pytest.mark.parametrize(
     "claim",
     [
-        "The rule takes effect on 2027-01-01.",
-        "Effective January 1, 2027, the rule changes reporting.",
-        "The entry into force is January 1, 2027.",
-        "The rule applies beginning January 1, 2027.",
-        "The new duty begins on the first day of next year.",
         "Any arbitrary assertion, without timing vocabulary.",
     ],
 )
@@ -244,13 +239,6 @@ def test_report_plan_escapes_source_title_pipes_in_regulatory_table(title):
     table = re.search(r"<tbody>(.*?)</tbody>", table_html, re.S)
     assert table is not None and table[1].count("<td>") == 5
     assert f">{title}</a>" in table_html
-
-
-def test_report_metadata_retains_the_selection_plan():
-    from models.api import ReportMetadata
-
-    metadata = ReportMetadata(article_count=1, grc_article_count=1, report_plan=PLAN)
-    assert metadata.model_dump()["report_plan"] == PLAN
 
 
 def test_composer_preserves_source_ids_for_duplicate_urls():

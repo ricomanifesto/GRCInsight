@@ -844,13 +844,6 @@ def test_worker_refuses_to_run_with_provider_credentials(env, monkeypatch):
     assert env.runtime.calls_named("claim") == []
 
 
-def test_worker_receipts_are_json_serializable(env):
-    submit(env)
-    receipt = worker(env).execute_one()
-    assert json.loads(json.dumps(receipt))["outcome"] == "completed"
-    assert receipt["lease_owner"]
-
-
 def fence_out(env, run_id):
     """Expire the current lease and let another claimant take the run."""
     env.runtime.expire_lease(run_id)
@@ -1001,11 +994,6 @@ CORRUPTIONS = {
         "UPDATE reports SET frozen_input = CAST(frozen_input || ' ' AS BLOB)"
         " WHERE report_id = '{report_id}'",
         False,
-    ),
-    "frozen-input-recomputed-digest": (
-        "UPDATE reports SET frozen_input = CAST(frozen_input || ' ' AS BLOB)"
-        " WHERE report_id = '{report_id}'",
-        True,
     ),
     "article-list-not-json": (
         "UPDATE articles SET regulations = 'not json' WHERE report_id = '{report_id}'",

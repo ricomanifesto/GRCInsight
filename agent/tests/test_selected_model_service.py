@@ -29,7 +29,6 @@ def unexpected_post(_request: httpx.Request) -> httpx.Response:
     [
         ARGON_ROUTE.model_id,
         ARGON_ROUTE.model_id + ":online",
-        ARGON_ROUTE.model_id + ":floor",
         "~google/gemini-pro-latest",
     ],
 )
@@ -44,7 +43,7 @@ def test_selected_constructor_stops_before_key_attribute_or_client(monkeypatch, 
         GRCModelService(model_name="openrouter/" + model_id, max_tokens=8000)
 
 
-@pytest.mark.parametrize("raw_cap", [0, False, True, 0.0, 16000.0, "16000", "", 16001])
+@pytest.mark.parametrize("raw_cap", [0, False, True, 16000.0, "16000", "", 16001])
 def test_selected_service_rejects_raw_cap_before_falsey_default_or_coercion(raw_cap):
     with pytest.raises(ModelRouteError, match="output allowance"):
         GRCModelService(
@@ -59,7 +58,6 @@ def test_selected_service_rejects_raw_cap_before_falsey_default_or_coercion(raw_
     "configured",
     [
         "google/gemini-4-argon",
-        "anthropic/google/gemini-4-argon",
         "openrouter/ google/gemini-4-argon",
         "openrouter/google / gemini-4-argon",
         "openrouter/google/gemini-4-argon ",

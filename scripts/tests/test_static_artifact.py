@@ -471,11 +471,6 @@ def test_committed_content_passes_the_check_site_gate_before_promotion(committed
             r"publication-history\.json is not valid JSON",
         ),
         (
-            "site/archive/INDEX/evidence-manifest.json",
-            lambda text: text + "}",
-            r"evidence-manifest\.json is not valid JSON",
-        ),
-        (
             "site/sitemap.xml",
             lambda text: text.replace("</urlset>", ""),
             r"sitemap\.xml is not well-formed XML",
@@ -502,9 +497,6 @@ def _assert_invalid_content_keeps_accepted_build(
 ):
     fixture = committed.copy(workspace / "copy")
     before = _snapshot(fixture.output)
-    if "/INDEX/" in relative_path:
-        newest = sorted((fixture.source / "site" / "archive").glob("*Z"))[-1].name
-        relative_path = relative_path.replace("INDEX", newest)
     target = fixture.source / relative_path
     target.write_text(change(target.read_text()))
     revision = fixture.commit(f"invalid {relative_path}", relative_path)

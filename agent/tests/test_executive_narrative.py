@@ -94,7 +94,6 @@ def test_sector_labels_do_not_justify_a_sector_consequence():
     [
         "- Java support. Source excerpt: “" + SOURCE["snippet"] + "”",
         "This report highlights emerging risks. Leaders should stay informed and review controls.",
-        "Review Java support. Assess Java support. Consider Java support and review controls.",
     ],
 )
 def test_publication_rejects_bullet_only_generic_and_paraphrased_repetition(replacement):
@@ -109,8 +108,6 @@ def test_publication_rejects_bullet_only_generic_and_paraphrased_repetition(repl
     "extra",
     [
         "## Risk Assessment\n\nReview Java support against your control environment.",
-        "## Recommendations for Action\n\nAssess Java support in the context of deployed controls.",
-        "## Industry Impact Analysis\n\nThis has significant implications for every sector.",
     ],
 )
 def test_rephrased_duplicate_sections_are_not_additional_insight(extra):

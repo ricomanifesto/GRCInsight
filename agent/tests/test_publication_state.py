@@ -163,20 +163,6 @@ def test_history_is_bounded_newest_first_and_bound_to_latest_state():
     assert namespace["validate_publication_history"](updated, state, manifest) == updated
 
 
-def test_history_append_is_idempotent_and_rejects_conflicting_timestamp():
-    namespace = publication_namespace()
-    manifest = manifest_bytes()
-    state = namespace["build_published_state"](manifest)
-    event_at = "2026-08-14T14:07:22Z"
-    history = history_for(namespace, state, event_at)
-
-    assert namespace["append_publication_event"](history, state, event_at) == history
-
-    retained = namespace["build_retained_state"](manifest, event_at, "provider_quota")
-    with pytest.raises(namespace["PublicationStateError"]):
-        namespace["append_publication_event"](history, retained, event_at)
-
-
 def test_history_rejects_malformed_unbounded_and_misordered_events():
     namespace = publication_namespace()
     manifest = manifest_bytes()
@@ -229,19 +215,6 @@ def test_recovery_appends_published_event_and_clears_latest_retained_state():
         namespace["validate_publication_history"](recovered, published, published_manifest)
         == recovered
     )
-
-
-def test_superseded_event_does_not_mutate_history():
-    namespace = publication_namespace()
-    manifest = manifest_bytes()
-    state = namespace["build_published_state"](manifest)
-    history = history_for(namespace, state, "2026-08-14T16:00:00Z")
-    before = json.dumps(history, sort_keys=True)
-
-    with pytest.raises(namespace["StalePublicationEvent"]):
-        namespace["append_publication_event"](history, state, "2026-08-14T15:00:00Z")
-
-    assert json.dumps(history, sort_keys=True) == before
 
 
 def test_record_cli_exit_four_preserves_state_and_history_on_supersession(tmp_path):

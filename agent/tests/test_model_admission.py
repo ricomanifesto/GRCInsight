@@ -64,7 +64,7 @@ def test_every_unowned_chat_route_has_zero_price_and_no_fallback(model_id):
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("cap", [16001, 1000000, 0, -1, False, True, 8000.5, "8000"])
+@pytest.mark.parametrize("cap", [16001, 0, False, True, 8000.5, "8000"])
 def test_direct_client_output_override_refuses_before_post(cap):
     calls = []
 

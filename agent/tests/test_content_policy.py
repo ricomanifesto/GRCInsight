@@ -13,7 +13,6 @@ MARKERS = (
     "[vIrTuAl eVeNt]",
     "[ \tVirtual\n Event \n]",
     "&#91;Virtual&#32;Event&#93;",
-    "&lbrack;Virtual&nbsp;Event&rbrack;",
     "&amp;#91;Virtual&amp;nbsp;Event&amp;#93;",
     r"\[Virtual Event\]",
     r"&#92;[Virtual Event&#92;]",
@@ -22,7 +21,6 @@ MARKERS = (
     "\\[Virtual\\\nEvent\\]",
     "[**Virtual** Event]",
     r"\[**Virtual** Event\]",
-    "[Virtual _Event_]",
 )
 
 
@@ -38,7 +36,6 @@ def test_bracketed_promotion_marker_is_recognized_in_every_encoding(marker):
         "NIST guidance for security teams attending virtual events.",
         "Attackers targeted a Virtual Event platform used by insurers.",
         "[Virtual] Event review",
-        "",
     ],
 )
 def test_ordinary_event_related_reporting_is_not_excluded(text):

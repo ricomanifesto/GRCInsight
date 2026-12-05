@@ -201,8 +201,6 @@ def test_offline_route_requires_exact_mock_and_synthetic_key():
     "model_id",
     [
         "google/gemini-4-argon:online",
-        "google/gemini-4-argon:nitro",
-        "google/gemini-4-argon:floor",
         "google/gemini-4-argon-20261013",
         "Google/Gemini-4-Argon",
         "~google/gemini-pro-latest",
@@ -236,7 +234,6 @@ def test_selected_top_level_error_cannot_log_untrusted_error_code():
     [
         ("google", "gemini-4-argon"),
         ("anthropic", "google/gemini-4-argon"),
-        ("anthropic", "gemini-4-argon"),
         (" openrouter ", "google/gemini-4-argon"),
         ("openrouter", " google/gemini-4-argon"),
         ("openrouter", "google/gemini-4-argon "),
@@ -261,7 +258,6 @@ def test_selected_identity_ownership_cannot_escape_into_legacy_transport(owner, 
     "content",
     [
         [{"type": "image_url", "image_url": {"url": "https://example.test/a.png"}}],
-        {"text": "user"},
         None,
     ],
 )

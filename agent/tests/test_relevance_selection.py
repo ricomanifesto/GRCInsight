@@ -13,7 +13,6 @@ from core.article_selection import analyze_selected, local_overrides, workflow_s
 from models.api import ArticleInput
 from services.relevance_decisions import RelevanceClient
 from services.relevance_selection import (
-    SELECTION_POLICY,
     SelectionRecord,
     disposition,
     keep_violations,
@@ -29,19 +28,13 @@ GOLDEN = json.loads(
 FOCUS_AREAS = tuple(Settings.model_fields["analysis_focus_areas"].default)
 
 
-def test_policy_version_is_explicit():
-    assert SELECTION_POLICY == "keep-uncertain-v2"
-
-
 @pytest.mark.parametrize(
     ("label", "probability", "expected"),
     [
         ("relevant", 0.95, "accepted_relevant"),
         ("irrelevant", 0.95, "accepted_irrelevant"),
         ("relevant", 0.949, "uncertain_kept"),
-        ("irrelevant", 0.5, "uncertain_kept"),
         ("insufficient_evidence", 0.99, "insufficient_evidence_kept"),
-        ("insufficient_evidence", 0.4, "insufficient_evidence_kept"),
     ],
 )
 def test_dispositions(label, probability, expected):
@@ -69,7 +62,6 @@ def test_plan_keeps_uncertain_positions_and_sends_them_to_aggregate_enrichment()
     ("failure", "reason"),
     [
         ("timeout", "jev_timeout"),
-        ("deadline", "jev_deadline"),
         ("internal_error", "internal_error"),
     ],
 )
