@@ -27930,6 +27930,17 @@
       "release_key": "542dbd44b2e5bee872575c119e09e7c3e215fee7b7547107d3eda23e7f804834",
       "release_ref": "d0fcf4bec386b5b413aeb734776a38c4c54f1a4c",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-05T00:39:13.677Z",
+      "kind": "release",
+      "payload_digest": "b06a3e18e0b176a650e347751fbd29f6cf624e839a835f39f4f2cf9124e3f1c3",
+      "proof": "on",
+      "release_key": "61fe328bb5715e7a260fa1508eaee9a3a3bbf09e06a455685e9a531f897d8817",
+      "release_ref": "31ff4ca1397e854fa1c45ab562e651cf60491636",
+      "source_revision": "870eaa3a4b1626d2a9158363065882b0738ae70b",
+      "stage": "released",
+      "tree_digest": "31e90827be400e15e1971c997519b1a4fb1f154640d5f6ddeaa87706d74a9086"
     }
   ],
   "schema_version": 1,
