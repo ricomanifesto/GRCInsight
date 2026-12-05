@@ -8,25 +8,37 @@
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          1
+          2
         ],
-        "focus": "Service Provider Console",
+        "focus": "Ping Identity PingIDM",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
-        "headline": "Service Provider Console flaws exploited despite patches",
-        "significance": "Active exploitation of patched vulnerabilities indicates remediation gaps in backup management infrastructure. Vulnerability and asset owners should confirm that Veeam Service Provider Console instances have been updated to version 9.3.0.35057 or later and that no compromise occurred prior to patching."
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.",
+        "headline": "Ping Identity PingIDM enters CISA KEV catalog",
+        "significance": "The addition to the CISA KEV catalog indicates active exploitation requiring urgent remediation for federal agencies and signals elevated risk for all organizations. Vulnerability and asset owners should confirm whether deployed PingIDM instances are affected and verify patching status against the federal deadline."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          2
+          4
         ],
-        "focus": "Ping Identity PingIDM",
+        "focus": "Acronis Backup plugin",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
-        "headline": "Ping Identity PingIDM added to CISA exploited catalog",
-        "significance": "CISA KEV inclusion mandates federal agencies to remediate critical identity management flaws within a defined window. Vulnerability and asset owners should verify that PingIDM and Azure API Management deployments are patched and that exploitation evidence has been assessed."
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "headline": "Acronis Backup plugin enters CISA KEV catalog",
+        "significance": "The KEV catalog inclusion confirms active exploitation of a backup infrastructure component, extending risk to hosting environments and managed service providers. Vulnerability and asset owners should identify affected Acronis Backup deployments and verify remediation or compensating controls."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Veeam Service Provider Console",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+        "headline": "Veeam Service Provider Console faces active exploitation",
+        "significance": "Active exploitation of a patched vulnerability in a widely used backup management platform indicates delayed remediation across service provider environments. Vulnerability and asset owners should confirm Veeam Service Provider Console versions and verify that the August 2026 patch has been applied."
       },
       {
         "control_id": "vulnerability_management",
@@ -37,51 +49,39 @@
         "focus": "JetBrains TeamCity On-Premises",
         "evidence_origin": "summary",
         "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
-        "headline": "JetBrains TeamCity On-Premises exploited to hijack build agents",
-        "significance": "Compromise of build agents threatens software supply chain integrity and could inject malicious code into downstream artifacts. Vulnerability and asset owners should confirm TeamCity instances are patched and review build logs for unauthorized agent activity."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "Acronis Backup plugin for cPanel",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
-        "headline": "Acronis Backup plugin for cPanel added to CISA exploited catalog",
-        "significance": "Active exploitation of a backup plugin extends risk to hosting infrastructure and tenant data. Vulnerability and asset owners should ensure the Acronis Backup plugin is updated and verify that no unauthorized backup access occurred."
+        "headline": "JetBrains TeamCity On-Premises suffers build agent hijacking",
+        "significance": "Exploitation of a critical flaw in a core CI/CD platform enables supply chain compromise through build agent hijacking. Vulnerability and asset owners should identify on-premises TeamCity instances and verify emergency patching or isolation."
       },
       {
         "control_id": "change_management",
         "priority": "medium",
         "source_ids": [
-          5
-        ],
-        "focus": "ECDSA P-256 CA keys",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…",
-        "headline": "ECDSA P-256 CA keys distrusted by Chrome starting March 2027",
-        "significance": "Browser distrust of widely used CA key types will cause service disruptions for sites that do not migrate certificates. Change and service owners should inventory certificates using P-256 CA keys and plan migration before the March 2027 deadline."
-      },
-      {
-        "control_id": "change_management",
-        "priority": "high",
-        "source_ids": [
-          11
+          12
         ],
         "focus": "authorized changes gone wrong",
         "evidence_origin": "summary",
         "evidence_excerpt": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
-        "headline": "authorized changes gone wrong cause major outages across sectors",
-        "significance": "Repeated outages from approved changes indicate insufficient validation and rollback controls in critical infrastructure. Change and service owners should review change approval criteria, post-implementation validation, and rollback readiness for high-impact systems."
+        "headline": "authorized changes gone wrong trigger major outages across sectors",
+        "significance": "A pattern of outages caused by approved changes reveals systemic weaknesses in change validation and rollback capabilities. Change and service owners should review post-change validation procedures and ensure rollback ownership is defined for critical systems."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          8
+        ],
+        "focus": "Apple App Store",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy.",
+        "headline": "Apple App Store hosts undetected spyware for months",
+        "significance": "Extended presence of malicious software on a major distribution platform undermines trust in app store vetting and exposes end users to surveillance. Supplier risk owners should assess mobile application sourcing policies and verify detection capabilities for supply chain threats."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in backup, identity, build, and hosting infrastructure has prompted CISA and international cyber authorities to mandate urgent patching. The Veeam Service Provider Console, Ping Identity PingIDM, JetBrains TeamCity, and Acronis Backup plugin for cPanel are all confirmed under attack, with federal agencies given a December 7 deadline for remediation. Vulnerability and asset owners must verify patch deployment and assess compromise evidence across these platforms.",
+          "text": "Multiple critical vulnerabilities in widely deployed infrastructure platforms have been added to the CISA Known Exploited Vulnerabilities catalog or flagged by national cyber agencies for active exploitation, including Veeam Service Provider Console, Ping Identity PingIDM, Microsoft Azure API Management, JetBrains TeamCity, and Acronis Backup Plugin. These developments expand the scope of mandatory remediation for federal agencies and signal heightened risk for all organizations using affected products. Control owners must verify asset exposure and patching status across these technologies.",
           "source_ids": [
             1,
             2,
@@ -90,17 +90,17 @@
           ]
         },
         {
-          "text": "Simultaneously, Google Chrome's planned distrust of ECDSA P-256 CA keys in March 2027 and a series of major outages caused by authorized changes highlight growing risks in cryptographic migration and change validation. Change and service owners should inventory affected certificates and strengthen change approval, validation, and rollback controls to prevent self-inflicted disruptions.",
+          "text": "Supply chain compromise incidents demonstrate persistent gaps in software distribution trust, with spyware remaining undetected on the Apple App Store for six months. Concurrently, November outages traced to authorized changes reveal systemic change management fragility. Control owners should reassess supplier assurance programs and change validation controls.",
           "source_ids": [
-            5,
-            11
+            8,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-05T13:13:23.203505Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-12-05T15:20:09.835133Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/87ec013ab7ed8e661398b9c0836c885fa001f628/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-05",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
@@ -199,6 +199,28 @@
           "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+      "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-59e0e37d0414",
+      "cves": [],
+      "snippet": "CTM360: Fake Google Play and App Store pages push casino scams No summary available No summary available",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "No summary available",
+          "text": "No summary available"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "No summary available",
+          "text": "No summary available"
         }
       ],
       "effective_date_evidence": null
@@ -353,28 +375,6 @@
           "extraction_version": 1,
           "raw_text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
           "text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
-      "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-aed08a179ce4",
-      "cves": [],
-      "snippet": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (… Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The p",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…",
-          "text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…",
-          "text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…"
         }
       ],
       "effective_date_evidence": null
