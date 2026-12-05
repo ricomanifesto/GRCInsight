@@ -2,85 +2,135 @@
   "schema_version": 3,
   "report_contract_version": 6,
   "report_plan": {
+    "regulatory_changes": [],
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.",
-        "evidence_origin": "summary",
-        "focus": "Ping Identity PingIDM and Microsoft Azure API Management",
-        "headline": "Ping Identity PingIDM and Microsoft Azure API Management added to CISA KEV catalog requiring federal patching",
         "priority": "high",
-        "significance": "Active exploitation of identity management and API gateway components weakens assurance that privileged access paths are controlled. Vulnerability and asset owners should confirm whether deployed instances meet the exposure conditions and verify remediation status with exception owners.",
         "source_ids": [
-          1
-        ]
+          2
+        ],
+        "focus": "Ping Identity PingIDM",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.",
+        "headline": "Ping Identity PingIDM added to CISA KEV catalog",
+        "significance": "The addition to the KEV catalog signals active exploitation requiring immediate remediation. The vulnerability owner should confirm asset inventory coverage and patch deployment status for all Ping Identity PingIDM instances."
       },
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "Acronis Backup plugin for cPanel",
         "evidence_origin": "summary",
-        "focus": "Acronis Backup plugin for cPanel and WHM",
-        "headline": "Acronis Backup plugin for cPanel and WHM added to CISA KEV catalog with active exploitation",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "headline": "Acronis Backup plugin for cPanel added to CISA KEV catalog",
+        "significance": "Active exploitation of backup infrastructure demands urgent patching. The vulnerability owner should verify remediation across all cPanel and WHM deployments using the Acronis Backup plugin."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Service Provider Console",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+        "headline": "Service Provider Console vulnerabilities actively exploited",
+        "significance": "Active exploitation of backup management console threatens data integrity. The vulnerability owner should confirm patch deployment to version 9.3.0.35057 across all Veeam Service Provider Console instances."
+      },
+      {
+        "control_id": "third_party_risk",
         "priority": "medium",
-        "significance": "Exploitation of backup management interfaces weakens assurance that data recovery capabilities remain trustworthy. Vulnerability and asset owners should confirm whether deployed plugins meet the exposure conditions and verify remediation status with exception owners.",
         "source_ids": [
           3
-        ]
+        ],
+        "focus": "JetBrains TeamCity On-Premises",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
+        "headline": "JetBrains TeamCity On-Premises exploited to hijack build agents",
+        "significance": "Compromise of build agents risks software supply chain integrity. The third-party risk owner should review TeamCity deployment exposure and verify supplier remediation assurances."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "certificate authority (CA) key",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
+        "headline": "certificate authority (CA) key distrusted by Google Chrome starting March 2027",
+        "significance": "Deprecation of widely used CA keys will cause certificate warnings and service disruption. The data protection owner should inventory affected certificates and plan migration to post-quantum cryptography."
       },
       {
         "control_id": "change_management",
-        "evidence_excerpt": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
-        "evidence_origin": "summary",
-        "focus": "authorized changes gone wrong",
-        "headline": "Authorized changes cause major outages across FAA and Microsoft systems",
         "priority": "high",
-        "significance": "Repeated failures from approved changes weaken assurance that change validation and rollback controls operate as designed. Change and service owners should review change approvals, validation evidence, and rollback ownership for critical infrastructure modifications.",
-        "source_ids": [
-          8
-        ]
-      },
-      {
-        "control_id": "governance",
-        "evidence_excerpt": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
-        "evidence_origin": "summary",
-        "focus": "AI agents running in your network",
-        "headline": "AI agents deployed without clear authorization ownership or consequence accountability",
-        "priority": "medium",
-        "significance": "Autonomous agents operating without defined governance weaken assurance that risk decisions are traceable and accountable. Risk and control owners should confirm control ownership and collect evidence for the relevant risk decisions before deployment.",
         "source_ids": [
           11
-        ]
+        ],
+        "focus": "authorized changes",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
+        "headline": "authorized changes cause major outages across critical infrastructure",
+        "significance": "Authorized changes causing widespread outages indicate change validation gaps. The change management owner should review change approval processes and post-change validation controls for critical systems."
       }
     ],
+    "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
+          "text": "CISA added critical identity and backup vulnerabilities to its Known Exploited Vulnerabilities catalog with a December 7 patch deadline for federal agencies, while the Canadian Centre for Cyber Security warned of active exploitation against Veeam Service Provider Console. These developments elevate patching urgency for identity management, API gateway, and backup infrastructure across government and enterprise environments. Vulnerability owners must confirm asset coverage and remediation status for Ping Identity PingIDM, Microsoft Azure API Management, Acronis Backup plugin, and Veeam Service Provider Console.",
           "source_ids": [
-            1,
-            3,
-            8
-          ],
-          "text": "CISA added critical identity management and API gateway vulnerabilities to its Known Exploited Vulnerabilities catalog, requiring federal agencies to patch PingIDM and Azure API Management within days, while active exploitation of JetBrains TeamCity and Acronis backup plugins demonstrates that CI/CD infrastructure and data recovery interfaces are under direct attack. Simultaneously, a legitimate vendor website was compromised to distribute backdoored software, and authorized changes caused cascading outages at the FAA and Microsoft, revealing systemic weaknesses in change validation and supply chain integrity controls."
+            2,
+            4,
+            1
+          ]
         },
         {
+          "text": "Simultaneously, a critical JetBrains TeamCity flaw enables build agent hijacking, Google Chrome will distrust ECDSA P-256 CA keys in March 2027, and November outages revealed authorized change failures across critical infrastructure. These events expose software supply chain, cryptographic transition, and change validation gaps. Third-party risk, data protection, and change management owners should review TeamCity exposure, certificate inventories, and change approval controls.",
           "source_ids": [
+            3,
+            5,
             11
-          ],
-          "text": "Governance gaps are emerging as AI agents operate without defined authorization, change boundaries, or consequence ownership, while cryptography transitions and OT vulnerabilities in CODESYS PLCs add further dimensions to the control landscape that require accountable owners to verify assumptions and evidence."
+          ]
         }
       ]
-    },
-    "industry_impacts": [],
-    "regulatory_changes": []
+    }
   },
-  "generated_at": "2026-12-05T09:17:56.952765Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/bd23e2846b98eb0a0b94df01125466cdfc5c39cc/site/feed.xml",
+  "generated_at": "2026-12-05T12:23:56.359085Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7290a1e2c10e1537a9b2846b4341502e5d2d558b/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-05",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-c73bbbf48813",
+      "cves": [
+        "CVE-2026-58072"
+      ],
+      "snippet": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which… The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in Aug",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+          "text": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+          "text": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
       "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
@@ -91,14 +141,14 @@
       "snippet": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known E",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…"
         }
@@ -115,14 +165,14 @@
       "snippet": "Critical JetBrains TeamCity flaw exploited to hijack build agents Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents… Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
           "text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
           "text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…"
         }
@@ -139,16 +189,60 @@
       "snippet": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extensi",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-400e7dc88988",
+      "cves": [],
+      "snippet": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a… Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…",
+          "text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…",
+          "text": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The State of Cybersecurity in the Age of AI",
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-c35a2012f81e",
+      "cves": [],
+      "snippet": "The State of Cybersecurity in the Age of AI Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations… Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations…",
+          "text": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations…",
+          "text": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations…"
         }
       ],
       "effective_date_evidence": null
@@ -161,14 +255,14 @@
       "snippet": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics… A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics…",
           "text": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics…",
           "text": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics…"
         }
@@ -183,14 +277,14 @@
       "snippet": "G.SKILL website hacked to distribute malware in software downloads The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices… The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
           "text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
           "text": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…"
         }
@@ -205,14 +299,14 @@
       "snippet": "Millions of PLCs At Risk From 40 New CODESYS Bugs Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution. Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
           "text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
           "text": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
         }
@@ -227,14 +321,14 @@
       "snippet": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography… Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…",
           "text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…",
           "text": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography…"
         }
@@ -249,14 +343,14 @@
       "snippet": "November's Outages Are a Resilience Wake-up Call From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades. From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
           "text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades."
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
           "text": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades."
         }
@@ -271,82 +365,16 @@
       "snippet": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (… Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The p",
       "article_evidence": [
         {
-          "extraction_version": 1,
           "origin": "summary",
+          "extraction_version": 1,
           "raw_text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…",
           "text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…"
         },
         {
-          "extraction_version": 1,
           "origin": "content",
+          "extraction_version": 1,
           "raw_text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…",
           "text": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technical report published by Kaspersky. The exact initial infection vector remains unknown. EAGERBEE (…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
-      "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-b34a9440190f",
-      "cves": [],
-      "snippet": "Vibe hacking: AI lowers the bar for tinkerers and attackers AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute… AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
-          "text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…",
-          "text": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of monitoring AI agent actions before they execute…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Who's Responsible for the AI Agents Running in Your Network?",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-ff7299a6206c",
-      "cves": [],
-      "snippet": "Who's Responsible for the AI Agents Running in Your Network? If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy. If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
-          "text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy."
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
-          "text": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-529eb14ae2c2",
-      "cves": [],
-      "snippet": "Hackers use 820 YouTube videos to spread Roblox-themed malware A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware… A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
-          "text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…",
-          "text": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware…"
         }
       ],
       "effective_date_evidence": null
