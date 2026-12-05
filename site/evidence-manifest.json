@@ -5,36 +5,36 @@
     "control_implications": [
       {
         "control_id": "vulnerability_management",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
         "evidence_origin": "summary",
-        "focus": "Acronis Backup plugin",
-        "headline": "Acronis Backup plugin joins CISA KEV catalog",
+        "focus": "Ping Identity PingIDM",
+        "headline": "Ping Identity PingIDM added to Known Exploited Vulnerabilities catalog",
         "priority": "high",
-        "significance": "Active exploitation of a backup plugin demands urgent vulnerability management. The accountable owner should confirm affected asset inventory and remediation status.",
-        "source_ids": [
-          2
-        ]
-      },
-      {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
-        "evidence_origin": "summary",
-        "focus": "JetBrains TeamCity On-Premises",
-        "headline": "JetBrains TeamCity On-Premises exposes build agents to hijacking",
-        "priority": "high",
-        "significance": "CI/CD compromise undermines software supply chain integrity. The accountable owner should verify build agent isolation and patch deployment.",
+        "significance": "The KEV listing signals active exploitation requiring immediate patching for federal agencies and heightened attention for all users. Vulnerability owners should confirm affected asset inventory, installed versions, and remediation status with exception owners.",
         "source_ids": [
           1
         ]
       },
       {
-        "control_id": "vulnerability_management",
-        "evidence_excerpt": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution.",
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
         "evidence_origin": "summary",
-        "focus": "programmable logic controllers (PLCs)",
-        "headline": "programmable logic controllers (PLCs) expose safety-critical machinery to attacks",
+        "focus": "JetBrains TeamCity On-Premises",
+        "headline": "JetBrains TeamCity On-Premises exploited to hijack build agents",
         "priority": "high",
-        "significance": "OT vulnerability patching complexity challenges vulnerability management. The accountable owner should assess compensating controls for unpatchable PLCs.",
+        "significance": "Compromised build agents can inject malicious code into software supply chains. Supplier risk owners should review JetBrains TeamCity dependencies, assurance evidence, and escalation contacts for affected build pipelines.",
+        "source_ids": [
+          2
+        ]
+      },
+      {
+        "control_id": "third_party_risk",
+        "evidence_excerpt": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
+        "evidence_origin": "summary",
+        "focus": "G.SKILL website",
+        "headline": "G.SKILL website compromised to distribute backdoor malware",
+        "priority": "medium",
+        "significance": "Supply chain compromise via legitimate vendor websites undermines software integrity controls. Supplier risk owners should verify download integrity processes and monitor for indicators of compromise in acquired G.SKILL software.",
         "source_ids": [
           4
         ]
@@ -43,36 +43,36 @@
         "control_id": "change_management",
         "evidence_excerpt": "From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their own upgrades.",
         "evidence_origin": "summary",
-        "focus": "authorized changes gone wrong",
-        "headline": "authorized changes gone wrong trigger major outages across critical infrastructure",
+        "focus": "authorized changes",
+        "headline": "Authorized changes cause major outages across critical infrastructure",
         "priority": "high",
-        "significance": "Change management failures cause widespread outages. The accountable owner should review change validation and rollback procedures.",
+        "significance": "Authorized changes causing widespread outages indicate gaps in change validation and rollback controls. Change owners should review change approval evidence, post-change validation coverage, and rollback ownership for critical systems.",
         "source_ids": [
-          6
+          7
         ]
       },
       {
-        "control_id": "data_protection",
-        "evidence_excerpt": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
+        "control_id": "governance",
+        "evidence_excerpt": "If no one can explain who authorized an agent, what it can change, how to stop it, and who owns the consequences, it's not ready to deploy.",
         "evidence_origin": "summary",
-        "focus": "OpenEMR electronic health records system",
-        "headline": "OpenEMR electronic health records system enables credential theft via rapid exploitation",
-        "priority": "high",
-        "significance": "Healthcare data exposure risk demands urgent vulnerability management. The accountable owner should confirm patch deployment and access monitoring.",
+        "focus": "AI agents",
+        "headline": "AI agents lack accountability for authorization and consequences",
+        "priority": "medium",
+        "significance": "Undocumented AI agent authority creates uncontrolled risk exposure. Governance owners should confirm control ownership, documented authorization, and consequence ownership for all deployed AI agents.",
+        "source_ids": [
+          10
+        ]
+      },
+      {
+        "control_id": "change_management",
+        "evidence_excerpt": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear.",
+        "evidence_origin": "summary",
+        "focus": "widespread encryption standards",
+        "headline": "Widespread encryption standards show new weaknesses per experts",
+        "priority": "medium",
+        "significance": "Emerging cryptographic weaknesses accelerate post-quantum migration urgency. Change owners should assess crypto inventory, migration roadmaps, and validation procedures for affected systems.",
         "source_ids": [
           12
-        ]
-      },
-      {
-        "control_id": "third_party_risk",
-        "evidence_excerpt": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices…",
-        "evidence_origin": "summary",
-        "focus": "official website of computer accessory manufacturer G.SKILL",
-        "headline": "official website of computer accessory manufacturer G.SKILL distributes malware via compromised downloads",
-        "priority": "high",
-        "significance": "Supply chain compromise via vendor website undermines third-party risk assurance. The accountable owner should verify software integrity and supplier communication.",
-        "source_ids": [
-          3
         ]
       }
     ],
@@ -80,33 +80,57 @@
       "paragraphs": [
         {
           "source_ids": [
-            2,
             1,
-            4
+            2
           ],
-          "text": "Active exploitation of critical vulnerabilities in widely deployed infrastructure components requires immediate vulnerability management and third-party risk assurance. CISA added the Acronis Backup plugin to its Known Exploited Vulnerabilities catalog, while attackers hijack JetBrains TeamCity build agents and forty new CODESYS flaws threaten programmable logic controllers with limited patching options. Control owners must verify asset inventories, remediation status, and compensating controls for these actively targeted systems."
+          "text": "Active exploitation of critical identity and build infrastructure has prompted CISA to add Ping Identity PingIDM and Microsoft Azure API Management flaws to the Known Exploited Vulnerabilities catalog with a December 7 patch deadline for federal agencies, while JetBrains TeamCity on-premises instances are being actively targeted to hijack build agents. These developments demand immediate vulnerability verification and supply chain scrutiny for dependent systems."
         },
         {
           "source_ids": [
-            6,
-            3,
+            4,
+            7,
+            10,
             12
           ],
-          "text": "Authorized changes gone wrong caused major outages from the FAA to Microsoft, exposing change management fragility. Simultaneously, the G.SKILL website compromise distributed malware through legitimate software downloads, and OpenEMR healthcare software vulnerabilities were exploited within twenty-four hours of disclosure. These events demand rigorous change validation, supplier assurance verification, and data protection controls for sensitive health information."
+          "text": "A legitimate vendor website compromise at G.SKILL distributing backdoor malware, a pattern of authorized changes causing major outages from FAA to Microsoft, undefined accountability for AI agents operating in networks, and emerging weaknesses in widespread encryption standards collectively expand the assurance burden across third-party risk, change management, governance, and cryptographic migration programs."
         }
       ]
     },
     "industry_impacts": [],
     "regulatory_changes": []
   },
-  "generated_at": "2026-12-05T00:37:40.786626Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c1142b50535438a4de8c6984c3e8a4bb69889068/site/feed.xml",
+  "generated_at": "2026-12-05T06:24:48.391791Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/9a4d66ed4df60788765f9e0dc461a1d362c74fee/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-05",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-161b9f91c0fe",
+      "cves": [
+        "CVE-2026-80325"
+      ],
+      "snippet": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known E",
+      "article_evidence": [
+        {
+          "extraction_version": 1,
+          "origin": "summary",
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…"
+        },
+        {
+          "extraction_version": 1,
+          "origin": "content",
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
       "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
@@ -349,28 +373,6 @@
           "origin": "content",
           "raw_text": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear.",
           "text": "US government agencies, tech companies, and cybersecurity experts warn of new weaknesses in widespread encryption standards, though the details remain unclear."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "OpenEMR healthcare software bugs exploited for credential theft",
-      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-7a0e181a647a",
-      "cves": [],
-      "snippet": "OpenEMR healthcare software bugs exploited for credential theft Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure… Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
-      "article_evidence": [
-        {
-          "extraction_version": 1,
-          "origin": "summary",
-          "raw_text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
-          "text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…"
-        },
-        {
-          "extraction_version": 1,
-          "origin": "content",
-          "raw_text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…",
-          "text": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure…"
         }
       ],
       "effective_date_evidence": null
