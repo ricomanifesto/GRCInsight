@@ -112,3 +112,51 @@ def test_each_finding_becomes_a_numbered_briefing_block():
         assert f"<dt>{label}</dt>" in first
     assert "Detection and monitoring owner" in first
     assert "Review priority:" not in evidence
+
+
+def _css_block(css: str, selector: str) -> str:
+    match = re.search(rf"(?m)^\s*{re.escape(selector)}\s*\{{([^}}]*)\}}", css)
+    assert match, f"missing CSS rule for {selector}"
+    return match.group(1)
+
+
+def test_interactive_targets_and_citation_feedback_styles():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+
+    header_link = _css_block(css, ".header-links a")
+    assert "position: relative;" in header_link
+    header_link_target = _css_block(css, ".header-links a::after")
+    assert 'content: "";' in header_link_target
+    assert "position: absolute;" in header_link_target
+    assert "inset: -8px -6px;" in header_link_target
+
+    theme_toggle = _css_block(css, ".theme-toggle")
+    assert "position: absolute;" in theme_toggle
+    theme_toggle_target = _css_block(css, ".theme-toggle::after")
+    assert 'content: "";' in theme_toggle_target
+    assert "position: absolute;" in theme_toggle_target
+    assert "inset: -8px;" in theme_toggle_target
+
+    citation = _css_block(css, ".report-citation")
+    assert "position: relative;" in citation
+    assert "border-radius: 2px;" in citation
+    assert "transition: background-color 120ms ease;" in citation
+    citation_target = _css_block(css, ".report-citation::after")
+    assert 'content: "";' in citation_target
+    assert "position: absolute;" in citation_target
+    assert "inset: -5px -2px;" in citation_target
+    citation_feedback = _css_block(css, ".report-citation:hover, .report-citation:focus-visible")
+    assert "background: var(--accent-soft);" in citation_feedback
+
+    reduced_motion = re.search(
+        r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}",
+        css,
+    )
+    assert reduced_motion, "missing prefers-reduced-motion media query"
+    assert re.search(
+        r"\.report-citation\s*\{[^}]*transition:\s*none;",
+        reduced_motion.group(1),
+    )
+
+    assert "padding: 4px 0;" in _css_block(css, ".publication-notice summary")
+    assert "padding: 4px 0;" in _css_block(css, ".history-control summary")
