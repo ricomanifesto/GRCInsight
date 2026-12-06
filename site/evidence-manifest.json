@@ -10,47 +10,47 @@
         "source_ids": [
           2
         ],
-        "focus": "Ping Identity PingIDM and Microsoft Azure API Management",
+        "focus": "Ping Identity PingIDM",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.",
-        "headline": "Ping Identity PingIDM and Microsoft Azure API Management added to KEV catalog with patch deadline",
-        "significance": "Active exploitation of identity and API management platforms weakens vulnerability remediation assurance. Vulnerability and asset owners should confirm affected assets are identified and patched before the federal deadline."
+        "headline": "Ping Identity PingIDM added to CISA KEV catalog",
+        "significance": "The KEV inclusion signals active exploitation requiring urgent patching. Vulnerability management owners should confirm affected assets are identified and remediation is tracked against the federal deadline."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "third_party_risk",
         "priority": "high",
         "source_ids": [
           1
         ],
         "focus": "Veeam Service Provider Console",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server",
-        "headline": "Veeam Service Provider Console exploited despite August patch availability",
-        "significance": "Active exploitation of patched backup management software weakens vulnerability remediation assurance. Vulnerability and asset owners should verify deployment of version 9.3.0.35057 across all instances."
+        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+        "headline": "Veeam Service Provider Console faces active exploitation",
+        "significance": "Active exploitation of a third-party backup management component increases supply chain risk. Third-party risk owners should verify vendor patch deployment and assess whether compensating controls are in place."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "change_management",
         "priority": "high",
         "source_ids": [
           3
         ],
         "focus": "JetBrains TeamCity On-Premises",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents",
+        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
         "headline": "JetBrains TeamCity On-Premises exploited to hijack build agents",
-        "significance": "Compromise of build infrastructure weakens software supply chain integrity. Vulnerability and asset owners should confirm TeamCity instances are patched and build agent communications are monitored."
+        "significance": "Compromise of build infrastructure undermines software supply chain integrity. Change management owners should review build agent isolation and validate that pipeline changes are authorized and monitored."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
-          4
+          6
         ],
-        "focus": "Mixpanel analytics platform",
+        "focus": "cryptography weaknesses",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems",
-        "headline": "Mixpanel analytics platform breached via third-party software vulnerability",
-        "significance": "Supplier software vulnerability leading to data access weakens third-party assurance. Supplier risk owners should review Mixpanel dependency scope and request evidence of supplier remediation."
+        "evidence_excerpt": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said.",
+        "headline": "Cryptography weaknesses confirmed by AI researchers",
+        "significance": "Fundamental cryptography flaws affect data protection assumptions across systems. Data protection owners should assess exposure of sensitive data to affected algorithms and plan for cryptographic agility."
       },
       {
         "control_id": "monitoring",
@@ -58,59 +58,59 @@
         "source_ids": [
           7
         ],
-        "focus": "autonomous artificial intelligence frameworks",
+        "focus": "autonomous artificial intelligence (AI) frameworks",
         "evidence_origin": "summary",
         "evidence_excerpt": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them.",
-        "headline": "autonomous artificial intelligence frameworks automate intrusion against critical infrastructure",
-        "significance": "AI-automated attack chains weaken detection coverage assumptions. Detection and monitoring owners should review telemetry for automated reconnaissance patterns and confirm alert routing for AI-driven campaigns."
+        "headline": "Autonomous artificial intelligence (AI) frameworks automate intrusion steps",
+        "significance": "Automated attack frameworks reduce detection windows and increase campaign scale. Monitoring owners should evaluate whether current telemetry can distinguish AI-driven activity from normal traffic and update detection rules accordingly."
       },
       {
-        "control_id": "change_management",
+        "control_id": "incident_response",
         "priority": "medium",
         "source_ids": [
-          10
+          8
         ],
-        "focus": "Google Chrome P-256 CA key distrust",
+        "focus": "GL.iNet reverse-shell connections",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page.",
-        "headline": "Google Chrome P-256 CA key distrust triggers certificate warnings in March 2027",
-        "significance": "Planned browser distrust of common certificate keys weakens service availability assurance. Change and service owners should inventory affected certificates and plan migration before the March 2027 deadline."
+        "evidence_excerpt": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious…",
+        "headline": "GL.iNet reverse-shell connections initiated during breach response",
+        "significance": "Vendor-initiated remote access during incident response blurs authorized activity boundaries. Incident response owners should clarify third-party access protocols and ensure response actions are logged and auditable."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in identity management, backup infrastructure, and build automation platforms weakens vulnerability remediation assurance across federal and enterprise environments. CISA has added three flaws in Ping Identity PingIDM and Microsoft Azure API Management to its Known Exploited Vulnerabilities catalog with a December 7 patch deadline for federal agencies, while the Canadian Centre for Cyber Security warns of active attacks against patched Veeam Service Provider Console vulnerabilities. Simultaneously, JetBrains TeamCity On-Premises instances are being exploited to hijack build agents, and Mixpanel disclosed a breach originating from third-party software vulnerability. Vulnerability and asset owners should confirm emergency patching completion, and supplier risk owners should review third-party dependencies for similar exposure.",
+          "text": "Active exploitation of critical vulnerabilities in widely used infrastructure components — including Veeam backup consoles, Ping Identity systems, and JetBrains TeamCity build servers — has prompted government alerts and forced patching deadlines. These events demonstrate that vulnerability management and third-party risk programs must accelerate asset identification and remediation tracking to keep pace with exploitation timelines. Control owners should confirm that affected assets are inventoried, patches are applied, and supplier assurances are verified.",
           "source_ids": [
-            2,
             1,
-            3,
-            4
+            2,
+            3
           ]
         },
         {
-          "text": "Autonomous AI frameworks automating intrusion against government and critical infrastructure weaken detection coverage assumptions, while Google Chrome's planned distrust of P-256 certificate authority keys introduces a March 2027 service availability deadline. The FBI warns that AI tools automate reconnaissance through data theft steps against critical infrastructure since October, requiring monitoring owners to validate telemetry for automated attack patterns. Change and service owners must inventory certificates dependent on ECDSA P-256 keys and schedule migration before browser warnings disrupt operations.",
+          "text": "Simultaneously, fundamental cryptography weaknesses confirmed by AI researchers and FBI warnings about autonomous AI attack frameworks signal a shift in threat sophistication that challenges existing detection and data protection assumptions. A router vendor's use of reverse shells during breach response further complicates incident response accountability. Monitoring, data protection, and incident response owners should reassess detection coverage for AI-driven activity, evaluate cryptographic agility, and define clear third-party access protocols for incident handling.",
           "source_ids": [
+            6,
             7,
-            10
+            8
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-05T21:17:07.130892Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f258a476ea0637c26d2f738c3325c2cb00820aba/site/feed.xml",
+  "generated_at": "2026-12-06T13:13:03.678578Z",
+  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-05",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
+  "digest_issue_date": "2026-12-06",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-c73bbbf48813",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-c73bbbf48813",
       "cves": [
         "CVE-2026-58072"
       ],
@@ -134,7 +134,7 @@
     {
       "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
       "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-161b9f91c0fe",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-161b9f91c0fe",
       "cves": [
         "CVE-2026-80325"
       ],
@@ -158,7 +158,7 @@
     {
       "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
       "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-759baee8b3a1",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-759baee8b3a1",
       "cves": [
         "CVE-2026-136858"
       ],
@@ -182,7 +182,7 @@
     {
       "title": "Mixpanel discloses new security breach impacting customers",
       "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-d82a403de19b",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-d82a403de19b",
       "cves": [],
       "snippet": "Mixpanel discloses new security breach impacting customers Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems… Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…",
       "article_evidence": [
@@ -204,7 +204,7 @@
     {
       "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
       "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-58f33c5158d0",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-58f33c5158d0",
       "cves": [],
       "snippet": "Anthropic, OpenAI confirm flaws in cryptography securing the internet Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet… Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet…",
       "article_evidence": [
@@ -226,7 +226,7 @@
     {
       "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
       "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-5c77d82f12d5",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-5c77d82f12d5",
       "cves": [],
       "snippet": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to… Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of un",
       "article_evidence": [
@@ -248,7 +248,7 @@
     {
       "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
       "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-3ccc371bffd4",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-3ccc371bffd4",
       "cves": [],
       "snippet": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them. Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) ",
       "article_evidence": [
@@ -270,7 +270,7 @@
     {
       "title": "GL.iNet admits using reverse shells on routers during breach response",
       "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-2f1e07f4ee29",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-2f1e07f4ee29",
       "cves": [],
       "snippet": "GL.iNet admits using reverse shells on routers during breach response GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious… GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious…",
       "article_evidence": [
@@ -292,7 +292,7 @@
     {
       "title": "CTM360: Fake Google Play and App Store pages push casino scams",
       "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-59e0e37d0414",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-59e0e37d0414",
       "cves": [],
       "snippet": "CTM360: Fake Google Play and App Store pages push casino scams No summary available No summary available",
       "article_evidence": [
@@ -314,7 +314,7 @@
     {
       "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
       "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-400e7dc88988",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-400e7dc88988",
       "cves": [],
       "snippet": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a… Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date",
       "article_evidence": [
@@ -336,7 +336,7 @@
     {
       "title": "The State of Cybersecurity in the Age of AI",
       "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-c35a2012f81e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-c35a2012f81e",
       "cves": [],
       "snippet": "The State of Cybersecurity in the Age of AI Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations… Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers ",
       "article_evidence": [
@@ -358,7 +358,7 @@
     {
       "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
       "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/#reporting-7f0a00258ceb",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-7f0a00258ceb",
       "cves": [],
       "snippet": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics… A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights",
       "article_evidence": [

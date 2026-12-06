@@ -13,6 +13,7 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 | `index.md` | Current generated report. |
 | `index.html` | Pre-rendered current report, its earlier-coverage block, and page shell. |
 | `evidence-manifest.json` | Source titles and URLs, CVE coverage, model identity, and the dated SentryDigest issue for the current report. |
+| `current-findings.json` | Machine-readable schema v1 summary of the current report's UTC date, active control areas, finding count, and canonical `reporting-identity-v1` fragments for cited sources. |
 | `archive/` | Dated Markdown, evidence manifests, pre-rendered report pages, and an index with sources by control for the last 30 days. |
 | `publication-state.json` | Latest publish or retention outcome. |
 | `publication-history.json` | Newest-first journal of up to 30 terminal outcomes. |
@@ -25,7 +26,7 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 
 `scripts/compose_site_report.py` accepts a completed stored report and creates `index.md` plus `evidence-manifest.json`. It refuses fallback reports, mismatched source or model records, and citations that were not in the analyzed article set.
 
-`scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, archive, publication history, and related navigation. `scripts/check_site_report.py` validates the separately maintained sitemap.
+`scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, `current-findings.json`, archive, publication history, and related navigation. `scripts/check_site_report.py` validates `current-findings.json` and the separately maintained sitemap.
 
 The build also derives the optional earlier-coverage block and the archive's sources-by-control section (`scripts/source_history.py`) from archived reports whose contract v5 or v6 plan reproduces their published text. Sources are compared by stored URL and first citation; older reports are not compared. On any error in that projection both surfaces are omitted and the build continues. Archived Markdown and manifests are never rewritten.
 
@@ -45,8 +46,8 @@ make check-site
 
 This runs three checks:
 
-- `scripts/build_site.py --check` fails when committed HTML differs from its Markdown and JSON inputs.
-- `scripts/check_site_report.py` checks model and source provenance, citations, archives, publication state, pre-rendering, prose rules, public identity, and interactions.
+- `scripts/build_site.py --check` fails when committed HTML or `current-findings.json` differs from its Markdown and JSON inputs.
+- `scripts/check_site_report.py` checks model and source provenance, `current-findings.json` schema and consistency, citations, archives, publication state, pre-rendering, prose rules, public identity, and interactions.
 - `scripts/check_site_renderer.py` runs the shared renderer under Node and checks URL sanitization, report sections, provenance, and Markdown edge cases.
 
 The legacy GitHub Pages workflow that ran this gate and deployed `site/` is disabled; production publication is described in [`../publication/README.md`](../publication/README.md).
