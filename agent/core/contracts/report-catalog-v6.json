@@ -203,6 +203,7 @@
       "compliance",
       "cisa",
       "fbi",
+      "nsa",
       "ofac",
       "sanction",
       "privacy",
@@ -257,6 +258,25 @@
       "data theft",
       "storage",
       "saas"
+    ],
+    "Cryptography and PKI governance": [
+      "cnsa 2.0",
+      "cnsa suite 2.0",
+      "fips 203",
+      "fips 204",
+      "fips 205",
+      "sp 800-208",
+      "ml-kem",
+      "ml-dsa",
+      "slh-dsa",
+      "post-quantum",
+      "post quantum",
+      "certificate authority",
+      "certificate authorities",
+      "root store",
+      "cryptographic",
+      "cryptography",
+      "ca/browser forum"
     ]
   },
   "regulatory_publishers": [

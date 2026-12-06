@@ -7,14 +7,44 @@ RISK_CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
     category: tuple(keywords) for category, keywords in CATALOG["risk_category_keywords"].items()
 }
 
+_EXACT_RISK_KEYWORDS = frozenset(
+    {
+        "cisa",
+        "fbi",
+        "nsa",
+        "ofac",
+        "mfa",
+        "msp",
+        "rce",
+        "ddos",
+        "saas",
+        "ml-kem",
+        "ml-dsa",
+        "slh-dsa",
+        "ca/browser forum",
+    }
+)
+
+
+def _risk_keyword_pattern(keyword: str) -> re.Pattern[str]:
+    """Compile a boundary-aware pattern so short acronyms and IDs do not match inside words."""
+    escaped = r"[ \t]+".join(re.escape(part) for part in keyword.split())
+    trailing = r"(?!\w)" if keyword[-1].isdigit() or keyword in _EXACT_RISK_KEYWORDS else ""
+    return re.compile(rf"(?<!\w){escaped}{trailing}", re.IGNORECASE)
+
+
+_RISK_CATEGORY_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
+    category: tuple(_risk_keyword_pattern(keyword) for keyword in keywords)
+    for category, keywords in RISK_CATEGORY_KEYWORDS.items()
+}
+
 
 def detect_risk_categories(text: str) -> List[str]:
     """Infer coarse risk themes from article text without using an LLM."""
-    lowered = text.lower()
     return [
         category
-        for category, keywords in RISK_CATEGORY_KEYWORDS.items()
-        if any(keyword in lowered for keyword in keywords)
+        for category, patterns in _RISK_CATEGORY_PATTERNS.items()
+        if any(pattern.search(text) for pattern in patterns)
     ]
 
 
@@ -80,7 +110,12 @@ def extract_frameworks(text: str) -> List[str]:
         r"ISO\s+27001(?::\d{4})?",
         r"ISO\s+27002(?::\d{4})?",
         r"NIST\s+(?:CSF|Cybersecurity\s+Framework)",
-        r"NIST\s+SP\s+800-\d+",
+        r"\b(?:NIST[ \t]+)?SP[ \t]+800-\d+\b",
+        r"\bCNSA[ \t]+(?:Suite[ \t]+)?2\.0\b",
+        r"\bFIPS[ \t]+(?:PUB[ \t]+)?\d{3}(?:-\d+)?\b",
+        r"\bML-KEM(?:-\d+)?\b",
+        r"\bML-DSA(?:-\d+)?\b",
+        r"\bSLH-DSA(?:-(?:SHA2|SHAKE)-\d+[sf])?\b",
         r"COBIT\s+(?:\d+(?:\.\d+)?)?",
         r"COSO\s+(?:ERM|Internal\s+Control)?",
         r"ITIL\s+(?:v?\d+)?",
@@ -195,6 +230,8 @@ def extract_regulatory_bodies(text: str) -> List[str]:
         "NIST",
         "CISA",
         "DHS",
+        "NSA",
+        "CA/Browser Forum",
         "GDPR Authority",
         "ICO",
         "CNIL",

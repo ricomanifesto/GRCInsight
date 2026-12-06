@@ -638,3 +638,140 @@ def test_non_string_priority_and_origin_never_escape_as_type_errors(bad):
     first = parsed.as_json()["control_implications"][0]
     assert first["priority"] == "medium" and first["evidence_origin"] == "summary"
     assert [row["source_ids"][0] for row in parsed.as_json()["control_implications"]] == [3, 12, 1]
+
+
+def _synthetic_source(excerpt: str) -> list[dict[str, Any]]:
+    return [
+        {
+            "title": "Operational governance notice",
+            "url": "https://example.com/notice",
+            "snippet": excerpt,
+            "digest_url": "https://digest.example/archive/2026-12-05/#notice",
+            "cves": [],
+            "article_evidence": [
+                {
+                    "origin": "summary",
+                    "text": excerpt,
+                    "extraction_version": 1,
+                    "raw_text": excerpt,
+                }
+            ],
+        }
+    ]
+
+
+def _synthetic_plan(focus: str, excerpt: str, headline: str) -> dict[str, Any]:
+    return {
+        "regulatory_changes": [],
+        "industry_impacts": [],
+        "executive_brief": {
+            "paragraphs": [
+                {
+                    "text": (
+                        "Control owners should review the reported operational conditions and "
+                        "confirm whether affected configurations exist in their environment before "
+                        "adopting a remediation priority or scheduling follow-up assurance work."
+                    ),
+                    "source_ids": [1],
+                }
+            ]
+        },
+        "control_implications": [
+            {
+                "control_id": "change_management",
+                "priority": "medium",
+                "source_ids": [1],
+                "focus": focus,
+                "evidence_origin": "summary",
+                "evidence_excerpt": excerpt,
+                "headline": headline,
+                "significance": (
+                    "This development affects operational control assumptions that service owners "
+                    "rely on during routine reviews. Accountable owners should confirm whether "
+                    "the reported conditions apply locally."
+                ),
+            }
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    ("excerpt", "focus", "raw_headline", "expected_headline", "check_warnings"),
+    [
+        (
+            "Operators reported that authorized changes gone wrong caused major outages across critical sectors.",
+            "authorized changes",
+            "authorized changes gone wrong cause major outages across sectors",
+            "Authorized changes gone wrong cause major outages across sectors",
+            True,
+        ),
+        (
+            "Guidance notes that post-quantum cryptography transitions require inventory planning across enterprise services.",
+            "post-quantum cryptography",
+            "post-quantum cryptography transitions require inventory planning",
+            "Post-quantum cryptography transitions require inventory planning",
+            True,
+        ),
+        (
+            "Investigators found an organization's gateway configuration lacked post-change validation checks.",
+            "organization's gateway configuration",
+            "organization's gateway configuration lacks post-change validation",
+            "Organization's gateway configuration lacks post-change validation",
+            True,
+        ),
+        (
+            "Operators reported that authorized changes gone wrong caused major outages across critical sectors.",
+            "authorized changes",
+            "",
+            "Authorized changes",
+            False,
+        ),
+    ],
+)
+def test_finding_headlines_capitalize_lowercase_prose_while_keeping_verbatim_focus(
+    excerpt, focus, raw_headline, expected_headline, check_warnings
+):
+    sources = _synthetic_source(excerpt)
+    plan = _synthetic_plan(focus, excerpt, raw_headline)
+    parsed = parse_report_plan(json.dumps(plan), sources)
+    row = parsed.as_json()["control_implications"][0]
+    assert row["focus"] == focus
+    assert row["headline"] == expected_headline
+    body = render_report_plan(parsed, sources)
+    validate_rendered_report(body, parsed, sources)
+    if check_warnings:
+        assert not any(".headline:" in w for w in narrative_warnings(parsed, sources))
+        # Existing stored plans with lowercase headlines still validate unchanged on load.
+        stored = load_report_plan(plan, sources)
+        assert stored.control_implications[0].headline == raw_headline
+
+
+@pytest.mark.parametrize("token", ["iOS", "macOS", "eBPF", "vSphere", "mTLS", "x509", "k8s"])
+def test_finding_headlines_preserve_brand_and_technical_opening_tokens(token):
+    excerpt = (
+        f"Security teams reported that {token} deployments require configuration validation "
+        "after routine updates."
+    )
+    sources = _synthetic_source(excerpt)
+    headline = f"{token} deployments require configuration validation after updates"
+
+    parsed = parse_report_plan(json.dumps(_synthetic_plan(token, excerpt, headline)), sources)
+    row = parsed.as_json()["control_implications"][0]
+    assert row["focus"] == token
+    assert row["headline"] == headline
+    assert not any(".headline:" in w for w in narrative_warnings(parsed, sources))
+
+    fallback = parse_report_plan(json.dumps(_synthetic_plan(token, excerpt, "")), sources)
+    fallback_row = fallback.as_json()["control_implications"][0]
+    assert fallback_row["focus"] == token
+    assert fallback_row["headline"] == token
+
+    mangled = token.upper()
+    mangled_headline = f"{mangled} deployments require configuration validation after updates"
+    normalized = parse_report_plan(
+        json.dumps(_synthetic_plan(mangled, excerpt, mangled_headline)), sources
+    )
+    norm_row = normalized.as_json()["control_implications"][0]
+    assert norm_row["focus"] == token
+    assert norm_row["headline"] == headline
+    assert not any(".headline:" in w for w in narrative_warnings(normalized, sources))

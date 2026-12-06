@@ -631,6 +631,18 @@ def _source_phrase(text: str, phrase: str, *, anchored: bool = False) -> re.Matc
     return re.search(rf"(?<!\w){pattern}(?!\w)", text, re.I)
 
 
+def _sentence_initial_headline(headline: str) -> str:
+    """Capitalize an ordinary lowercase opening word without mangling brand or technical tokens."""
+    if not headline or not headline[0].islower() or len(headline[0].upper()) != 1:
+        return headline
+    first = headline.split(None, 1)[0].rstrip(",;:")
+    first = re.sub(r"(?:'s|’s|'|’)$", "", first)
+    segments = re.split(r"[-‐‑'’]", first)
+    if segments and all(segment and all(ch.islower() for ch in segment) for segment in segments):
+        return headline[0].upper() + headline[1:]
+    return headline
+
+
 def _normalize_focus(row: dict[str, Any]) -> None:
     """Restore a focus and its headline prefix to the excerpt's exact characters.
 
@@ -649,8 +661,7 @@ def _normalize_focus(row: dict[str, Any]) -> None:
     if isinstance(headline, str):
         prefix = _source_phrase(headline, focus, anchored=True)
         if prefix is not None:
-            lead = headline[0].upper() if headline[:1].isupper() else exact[0]
-            row["headline"] = lead + exact[1:] + headline[prefix.end() :]
+            row["headline"] = _sentence_initial_headline(exact + headline[prefix.end() :])
     row["focus"] = exact
 
 
@@ -972,8 +983,10 @@ def repair_report_plan(
                 "focus": focus,
                 "evidence_origin": origin,
                 "evidence_excerpt": excerpt,
-                "headline": _plain_line(draft["headline"], HEADLINE_LIMIT)
-                or _plain_line(focus, HEADLINE_LIMIT),
+                "headline": _sentence_initial_headline(
+                    _plain_line(draft["headline"], HEADLINE_LIMIT)
+                    or _plain_line(focus, HEADLINE_LIMIT)
+                ),
                 "significance": _plain_line(row.get("significance"), SIGNIFICANCE_LIMIT)
                 or CONTROLS[control][1],
             }

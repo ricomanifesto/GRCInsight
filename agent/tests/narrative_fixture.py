@@ -8,6 +8,8 @@ the grounding rules so those tests keep pinning the behavior they were written f
 from copy import deepcopy
 from typing import Any
 
+from core.report_plan import _sentence_initial_headline
+
 PARAGRAPH = (
     "This period brings findings that control owners should check against current "
     "assurance evidence. Each one describes conditions that need confirmation before a "
@@ -24,7 +26,10 @@ def narrated(plan: dict[str, Any]) -> dict[str, Any]:
     """Return a copy of a selection fixture as a current-contract report plan."""
     plan = deepcopy(plan)
     for row in plan.get("control_implications", []):
-        row.setdefault("headline", f"{row['focus']} requires control review")
+        row.setdefault(
+            "headline",
+            _sentence_initial_headline(f"{row['focus']} requires control review"),
+        )
         row.setdefault("significance", SIGNIFICANCE)
     brief = plan.get("executive_brief")
     if isinstance(brief, dict) and "paragraphs" not in brief:
