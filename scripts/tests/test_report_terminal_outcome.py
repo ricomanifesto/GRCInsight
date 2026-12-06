@@ -288,6 +288,7 @@ def test_commit_and_push_writes_and_preserves_admission_trailers(
         ("site/publication-history/index.html", "<html>history</html>\n"),
         ("site/archive/index.html", "<html>archive</html>\n"),
         ("site/current-findings.json", '{"schema_version":1}\n'),
+        ("site/llms.txt", "# GRCInsight\n"),
     ):
         path = repo / rel
         path.parent.mkdir(parents=True, exist_ok=True)

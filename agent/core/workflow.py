@@ -3,6 +3,7 @@
 from collections import Counter
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 import re
 from typing import Dict, Any, List
 from urllib.parse import urljoin, urlparse
@@ -25,6 +26,7 @@ from core.article_evidence import capture_article_evidence
 from core.content_policy import contains_virtual_event
 from core.article_selection import article_text, selected_article_mask, workflow_selected
 from core.entities import analyze_article_grc_content, detect_risk_categories
+from core.prior_coverage import load_prior_coverage
 from core.reporting_identity import (
     ReportingIdentityError,
     normalize_reporting_url,
@@ -257,6 +259,7 @@ async def run_grc_analysis_endpoint(
     feed_url: str,
     config: GRCAnalysisConfig,
     model_deadline: float | None = None,
+    archive_dir: Path | str | None = None,
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -442,7 +445,23 @@ async def run_grc_analysis_endpoint(
         used_fallback_report = False
 
         if used_model_analysis and model_service is not None:
-            report_generation = await model_service.generate_grc_report(analysis_results, feed_data)
+            prior_coverage = (
+                load_prior_coverage(
+                    archive_dir,
+                    source_evidence,
+                    before_timestamp=_utc_now(),
+                )
+                if archive_dir is not None
+                else []
+            )
+            if prior_coverage:
+                report_generation = await model_service.generate_grc_report(
+                    analysis_results, feed_data, prior_coverage=prior_coverage
+                )
+            else:
+                report_generation = await model_service.generate_grc_report(
+                    analysis_results, feed_data
+                )
             report_content = report_generation.content
             resolved_model = report_generation.resolved_model
             report_plan = report_generation.report_plan

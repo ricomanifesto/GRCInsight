@@ -40,6 +40,7 @@ SITE_FILES = {
         '<!doctype html><title>GRCInsight</title><a href="#finding-1">1</a>\n'
     ),
     "index.md": "# GRC Intelligence Report\n",
+    "llms.txt": "# GRCInsight\n",
     "current-findings.json": '{"schema_version": 1}\n',
     "evidence-manifest.json": '{"schema_version": 1}\n',
     "publication-state.json": '{"outcome": "retained"}\n',
@@ -266,6 +267,14 @@ def test_revision_without_current_findings_fails(fixture):
     with pytest.raises(
         StaticArtifactError, match=r"current-findings\.json.*required"
     ):
+        fixture.build(revision=revision)
+
+
+def test_revision_without_llms_txt_fails(fixture):
+    _git(fixture.source, "rm", "--quiet", "site/llms.txt")
+    revision = fixture.commit("drop llms.txt", ".")
+
+    with pytest.raises(StaticArtifactError, match=r"llms\.txt.*required"):
         fixture.build(revision=revision)
 
 

@@ -94,6 +94,41 @@ def test_readme_documents_workflow_feed_url_without_retired_configs():
     assert "https://sentrydigest.ricomanifesto.com/feed.xml" in readme
 
 
+def test_readme_and_verification_docs_maintain_modular_structure():
+    import re
+
+    readme_path = REPO_ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    assert 6_000 <= len(readme.encode("utf-8")) <= 14_000
+
+    h2s = re.findall(r"^## (.+)$", readme, re.MULTILINE)
+    assert h2s == [
+        "What the Report Shows",
+        "How It Works",
+        "Run It Locally",
+        "Checks",
+        "Deployment and Publishing",
+    ]
+    for doc_link in (
+        "docs/verification-and-contracts.md",
+        "docs/DEVELOPER.md",
+        "docs/analysis-text-contract.md",
+        "site/README.md",
+        "publication/README.md",
+    ):
+        assert doc_link in readme
+
+    verification_doc = (REPO_ROOT / "docs/verification-and-contracts.md").read_text(
+        encoding="utf-8"
+    )
+    doc_h2s = re.findall(r"^## (.+)$", verification_doc, re.MULTILINE)
+    assert doc_h2s == [
+        "Jev Relevance Selection and Offline Replay",
+        "Report Plan v6 and Grounding Verification",
+        "Static Artifact and Publication Admission",
+    ]
+
+
 def test_cors_allowed_origins_defaults_to_production_origin(monkeypatch):
     monkeypatch.delenv("CORS_ALLOWED_ORIGINS", raising=False)
 

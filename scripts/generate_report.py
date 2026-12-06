@@ -60,6 +60,7 @@ class RuntimeConfig:
     relevance_min_probability: float
     relevance_timeout_seconds: float
     deadline_seconds: float | None = None
+    archive_dir: Path | None = None
 
 
 def default_report_id(now: datetime | None = None) -> str:
@@ -121,6 +122,7 @@ def validate_runtime_config(
     focus_areas: list[str] | tuple[str, ...] | None = None,
     deadline_seconds: float | None = None,
     feed_url: str | None = None,
+    archive_dir: Path | None = None,
 ) -> RuntimeConfig:
     """Validate model, relevance, token cap, deadline, and feed inputs fail-closed."""
     if feed_url is not None:
@@ -185,6 +187,7 @@ def validate_runtime_config(
         relevance_min_probability=min_probability,
         relevance_timeout_seconds=timeout_seconds,
         deadline_seconds=validated_deadline,
+        archive_dir=archive_dir,
     )
 
 
@@ -361,10 +364,13 @@ async def execute_generation(
             max_tokens=runtime_config.max_tokens,
             focus_areas=list(runtime_config.focus_areas),
         )
+        workflow_kwargs: dict[str, Any] = {"model_deadline": model_deadline}
+        if runtime_config.archive_dir is not None:
+            workflow_kwargs["archive_dir"] = runtime_config.archive_dir
         return await run_grc_analysis_endpoint(
             feed_url,
             analysis_config,
-            model_deadline=model_deadline,
+            **workflow_kwargs,
         )
     finally:
         reset_report_id(report_token)
@@ -409,6 +415,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Bounded model deadline in seconds from start",
     )
+    parser.add_argument(
+        "--archive-dir",
+        type=Path,
+        default=None,
+        help="Optional archive directory for bounded prior-report context lookup",
+    )
     return parser
 
 
@@ -425,6 +437,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
             focus_areas=args.focus_areas,
             deadline_seconds=args.deadline_seconds,
             feed_url=args.feed_url,
+            archive_dir=args.archive_dir,
         )
     except ValueError as exc:
         print(f"Configuration validation failed: {exc}", file=sys.stderr)

@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "agent"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+from core.content_policy import contains_virtual_event  # noqa: E402
 from core.report_evidence import (  # noqa: E402
     LEGACY_REPORT_SECTION_TITLES,
     REPORT_SECTION_TITLES,
@@ -52,6 +53,8 @@ from publication_state import (  # noqa: E402
 SITE_DIR = REPO_ROOT / "site"
 INDEX_HTML = SITE_DIR / "index.html"
 INDEX_MD = SITE_DIR / "index.md"
+LLMS_TXT = SITE_DIR / "llms.txt"
+LLMS_ARCHIVE_LIMIT = 10
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
 CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
@@ -690,6 +693,8 @@ def validate_site_identity(html: str, sitemap_xml: str) -> None:
     expected_html = (
         f'<meta name="description" content="{PUBLIC_DESCRIPTION}">',
         f'<link rel="canonical" href="{PUBLIC_SITE_URL}">',
+        '<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown Twin">',
+        '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">',
         f'<meta property="og:url" content="{PUBLIC_SITE_URL}">',
         '<meta name="twitter:card" content="summary_large_image">',
         'href="https://ricomanifesto.com/">Michael Rico</a>',
@@ -1253,6 +1258,51 @@ def validate_publication_surface(
         fail("current page does not make publication history discoverable")
 
 
+def validate_llms_txt(llms_text: str, archive_dir: Path) -> None:
+    if not llms_text.strip():
+        fail("llms.txt is empty")
+    if not llms_text.startswith("# GRCInsight\n"):
+        fail("llms.txt must start with the # GRCInsight heading")
+    if "\u2014" in llms_text:
+        fail("llms.txt must not contain em-dash characters")
+    if contains_virtual_event(llms_text):
+        fail("llms.txt must not contain excluded virtual-event promotion markers")
+
+    required_tokens = (
+        PUBLIC_SITE_URL,
+        f"{PUBLIC_SITE_URL}index.md",
+        f"{PUBLIC_SITE_URL}current-findings.json",
+        f"{PUBLIC_SITE_URL}evidence-manifest.json",
+        f"{PUBLIC_SITE_URL}publication-history.json",
+        f"{PUBLIC_SITE_URL}publication-state.json",
+        "report_plan",
+        "https://ricomanifesto.com/llms.txt",
+        f"{emitted_origin('SentryDigest')}llms.txt",
+        f"{emitted_origin('SentryInsight')}llms.txt",
+    )
+    for token in required_tokens:
+        if token not in llms_text:
+            fail(f"llms.txt missing required reference: {token}")
+
+    linked_slugs = re.findall(
+        rf"{re.escape(PUBLIC_SITE_URL)}archive/(\d{{4}}-\d{{2}}-\d{{2}}T\d{{2}}-\d{{2}}-\d{{2}}Z)/report\.md",
+        llms_text,
+    )
+    expected_slugs: list[str] = []
+    if archive_dir.is_dir():
+        for report_md in sorted(
+            archive_dir.glob("????-??-??T??-??-??Z/report.md"), reverse=True
+        ):
+            if len(expected_slugs) >= LLMS_ARCHIVE_LIMIT:
+                break
+            first_line = report_md.read_text(encoding="utf-8").splitlines()[0] if report_md.is_file() else ""
+            if contains_virtual_event(first_line):
+                continue
+            expected_slugs.append(report_md.parent.name)
+    if linked_slugs != expected_slugs:
+        fail("llms.txt recent archive links do not match the latest archive issues")
+
+
 def main() -> None:
     import argparse
 
@@ -1265,6 +1315,7 @@ def main() -> None:
     args = parser.parse_args()
     html = read_text(INDEX_HTML)
     markdown = read_text(INDEX_MD)
+    llms_txt_text = read_text(LLMS_TXT)
     sitemap_xml = read_text(SITEMAP_XML)
     app_js = read_text(APP_JS)
     renderer_js = read_text(RENDERER_JS)
@@ -1384,6 +1435,7 @@ def main() -> None:
     if archived_manifest != evidence_manifest_text:
         fail("current evidence manifest does not match its archived snapshot")
     validate_archive_history(ARCHIVE_DIR, archive_html)
+    validate_llms_txt(llms_txt_text, ARCHIVE_DIR)
     if 'href="archive/"' not in html or 'href="index.md"' not in html:
         fail("index.html is missing report archive or Markdown navigation")
     if 'data-prerendered="true"' not in html:

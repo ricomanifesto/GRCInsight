@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 sys.path.insert(0, str(REPO_ROOT / "agent"))
 
+from core.content_policy import contains_virtual_event  # noqa: E402
 from core.report_plan import (  # noqa: E402
     CONTROL_REVIEWS,
     CONTROLS,
@@ -47,6 +48,10 @@ from publication_state import (  # noqa: E402
 SITE_DIR = REPO_ROOT / "site"
 INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
+LLMS_TXT = SITE_DIR / "llms.txt"
+_DEFAULT_SITE_DIR = SITE_DIR
+_DEFAULT_LLMS_TXT = LLMS_TXT
+LLMS_ARCHIVE_LIMIT = 10
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
 CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
@@ -347,7 +352,108 @@ def current_index_html(
         f"          {PUBLICATION_NOTICE_END}"
     )
     built = notice_region.sub(lambda _match: notice_node, built)
-    return built
+    return with_root_alternate_links(built)
+
+
+def with_root_alternate_links(html: str) -> str:
+    """Ensure root index.html exposes Markdown and llms.txt alternate links."""
+    if html.count("</head>") != 1:
+        return html
+    for href in ("/index.md", "/llms.txt"):
+        if f'href="{href}"' not in html:
+            continue
+        html = re.sub(
+            rf'[ \t]*<link\b[^>]*\brel="alternate"[^>]*\bhref="{re.escape(href)}"[^>]*>[ \t]*\n?',
+            "",
+            html,
+        )
+    alternate_links = (
+        '    <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown Twin">\n'
+        '    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">\n'
+    )
+    canonical_pattern = re.compile(r'([ \t]*<link\b[^>]*\brel="canonical"[^>]*>[ \t]*\n?)')
+    if canonical_pattern.search(html):
+        return canonical_pattern.sub(lambda m: f"{m.group(1)}{alternate_links}", html, count=1)
+    return re.sub(r"[ \t]*</head>", f"{alternate_links}  </head>", html, count=1)
+
+
+def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
+    """Build deterministic, truthful machine-context index for /llms.txt."""
+    origin = PUBLIC_SITE_URL
+    digest_origin = emitted_origin("SentryDigest")
+    insight_origin = emitted_origin("SentryInsight")
+    control_names = ", ".join(entry[0] for entry in CONTROLS.values())
+
+    archive_lines: list[str] = []
+    for report_key, title, generated_at, _label in reports:
+        if len(archive_lines) >= LLMS_ARCHIVE_LIMIT:
+            break
+        clean_title = title.replace("\u2014", "-").strip()
+        if contains_virtual_event(clean_title):
+            continue
+        archive_lines.append(
+            f"- [{report_key}]({origin}archive/{report_key}/report.md): "
+            f"{clean_title} ({generated_at})"
+        )
+    if not archive_lines:
+        archive_lines.append("- No archived reports are available yet.")
+
+    lines = [
+        "# GRCInsight",
+        "",
+        (
+            "> Audit-ready governance, risk, and compliance intelligence derived from "
+            "curated security reporting, with verified direct-quote grounding and "
+            "bounded control-area findings."
+        ),
+        "",
+        (
+            "GRCInsight publishes model-backed GRC briefings for compliance, risk, "
+            f"audit, and control owners at {origin}."
+        ),
+        "",
+        "## Scope and Verification Boundaries",
+        "",
+        (
+            f"- Control catalog: {control_names} (mapped to ISO/IEC 27001:2022 Annex A "
+            "and NIST CSF 2.0 reference controls as review aids, not compliance determinations)."
+        ),
+        (
+            "- Grounding contract: New reports use report_plan contract v6 with verbatim "
+            "direct-quote extraction from retained source receipts, exact source-title/URL "
+            "linking, and whole-report recomposition checks."
+        ),
+        (
+            "- Publication discipline: Only model-backed reports with attested upstream "
+            "model provenance and complete source records are published. Refused runs "
+            "retain the last verified report and record a safe refusal category in "
+            "publication-state.json."
+        ),
+        (
+            "- Review priorities are inferred review orderings based on quoted evidence, "
+            "not measured severity or legal applicability."
+        ),
+        "",
+        "## Current Report and Machine Endpoints",
+        "",
+        f"- [Latest Report (Markdown)]({origin}index.md): Current published GRC intelligence report in Markdown.",
+        f"- [Current Findings (JSON)]({origin}current-findings.json): Schema v1 summary of active control areas, finding count, and canonical reporting-identity-v1 fragments.",
+        f"- [Evidence Manifest (JSON)]({origin}evidence-manifest.json): Retained source titles, URLs, CVEs, report_plan, model provenance, and dated SentryDigest issue handoff.",
+        f"- [Publication State (JSON)]({origin}publication-state.json): Latest publish or retention outcome bound to the current evidence manifest digest.",
+        f"- [Publication History (JSON)]({origin}publication-history.json): Bounded newest-first journal of up to 30 terminal publication outcomes.",
+        "",
+        "## Recent Archive Issues (Markdown)",
+        "",
+        *archive_lines,
+        "",
+        "## Related Portfolio Context",
+        "",
+        "- [Rico Manifesto](https://ricomanifesto.com/llms.txt): Portfolio overview and project index.",
+        f"- [SentryDigest]({digest_origin}llms.txt): Upstream curated security news feed and dated reporting archive.",
+        f"- [SentryInsight]({insight_origin}llms.txt): Technical vulnerability and threat intelligence briefings.",
+        "",
+    ]
+    return "\n".join(lines).replace("\u2014", "-")
 
 
 def with_earlier_coverage(report_html: str, history_html: str) -> tuple[str, str]:
@@ -1292,6 +1398,12 @@ def expected_outputs(
             )
         )
     outputs[ARCHIVE_DIR / "index.html"] = archive_index_html(reports, archive_history)
+    llms_path = (
+        SITE_DIR / "llms.txt"
+        if LLMS_TXT == _DEFAULT_LLMS_TXT and SITE_DIR != _DEFAULT_SITE_DIR
+        else LLMS_TXT
+    )
+    outputs[llms_path] = llms_txt(reports)
     return outputs
 
 

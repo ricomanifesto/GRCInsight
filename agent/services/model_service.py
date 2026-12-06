@@ -20,6 +20,7 @@ from core.runtime import get_report_id
 from core.article_evidence import eligible_article_segments
 from core.article_selection import selected_article_mask
 from core.entities import analyze_article_grc_content, detect_risk_categories
+from core.prior_coverage import format_prior_coverage_block
 from core.report_plan import (
     CONTROLS,
     CONTROL_REVIEWS,
@@ -552,13 +553,19 @@ class GRCModelService:
             }
 
     async def generate_grc_report(
-        self, analysis_data: Dict[str, Any], feed_info: Dict[str, Any]
+        self,
+        analysis_data: Dict[str, Any],
+        feed_info: Dict[str, Any],
+        *,
+        prior_coverage: List[Dict[str, Any]] | None = None,
     ) -> GRCReportGeneration:
         """Generate a comprehensive GRC intelligence report."""
         try:
             logger.info("Generating GRC intelligence report")
 
-            report_prompt = self._create_report_prompt(analysis_data, feed_info)
+            report_prompt = self._create_report_prompt(
+                analysis_data, feed_info, prior_coverage=prior_coverage
+            )
 
             sources = analysis_data.get("source_evidence", [])
             last_validation_error = ""
@@ -676,7 +683,11 @@ Optional category notes may follow the rows: named regulations/frameworks, affec
 Focus only on content with clear governance, risk, or compliance implications."""
 
     def _create_report_prompt(
-        self, analysis_data: Dict[str, Any], feed_info: Dict[str, Any]
+        self,
+        analysis_data: Dict[str, Any],
+        feed_info: Dict[str, Any],
+        *,
+        prior_coverage: List[Dict[str, Any]] | None = None,
     ) -> str:
         """Create prompt for report generation."""
         now = datetime.now(timezone.utc)
@@ -736,7 +747,7 @@ Focus only on content with clear governance, risk, or compliance implications.""
             else "No source evidence snippets were provided."
         )
 
-        return f"""Create a GRC Intelligence Report based on this analysis:
+        prompt = f"""Create a GRC Intelligence Report based on this analysis:
 
 Report Date: {today_full}
 Date of Issue: {today}
@@ -779,6 +790,8 @@ The application shows each finding with these accountable functions and evidence
 industry_impacts must be empty in this contract. A sector label alone establishes no sector-specific consequence; the report omits that section rather than adding unsupported relevance or repeating the control findings.
 
 All source references must use the supplied source numbers. Use empty arrays instead of inventing unsupported selections. A publishable report needs at least one evidenced control finding or regulatory change; if evidence is insufficient return empty selections so publication fails closed. Do not invent counts, entities or legal dates. The application renders exact source links, including every label escape and URL character, and the publication layer adds those values from retained metadata."""
+        prior_block = format_prior_coverage_block(prior_coverage, source_evidence)
+        return prompt + prior_block if prior_block else prompt
 
     def _process_analysis_response(
         self, response_content: str, original_articles: List[ArticleInput]

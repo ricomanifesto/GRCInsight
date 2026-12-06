@@ -42,6 +42,7 @@ REQUIRED_FILES = (
     "evidence-manifest.json",
     "index.html",
     "index.md",
+    "llms.txt",
     "publication-history.json",
     "publication-history/index.html",
     "publication-state.json",
