@@ -160,3 +160,43 @@ def test_interactive_targets_and_citation_feedback_styles():
 
     assert "padding: 4px 0;" in _css_block(css, ".publication-notice summary")
     assert "padding: 4px 0;" in _css_block(css, ".history-control summary")
+
+
+def test_reduced_motion_parity_in_css_and_app_js():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+    app_js = (ROOT / "site" / "static" / "app.js").read_text(encoding="utf-8")
+
+    reduced_motion = re.search(
+        r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}",
+        css,
+    )
+    assert reduced_motion, "missing prefers-reduced-motion media query"
+    reduced_block = reduced_motion.group(1)
+    assert re.search(r"html\s*\{[^}]*scroll-behavior:\s*auto;", reduced_block)
+    for declaration in (
+        "animation-duration: 0.01ms !important;",
+        "animation-iteration-count: 1 !important;",
+        "transition-duration: 0.01ms !important;",
+        "scroll-behavior: auto !important;",
+    ):
+        assert declaration in reduced_block
+
+    assert "matchMedia('(prefers-reduced-motion: reduce)')" in app_js
+    assert "behavior: prefersReduced ? 'auto' : 'smooth'" in app_js
+
+
+def test_publication_history_has_masthead_kicker_and_theme_toggle():
+    html = (ROOT / "site" / "publication-history" / "index.html").read_text(
+        encoding="utf-8"
+    )
+
+    assert '<div class="brand-line">' in html
+    assert '<span class="brand-kicker">GRCInsight</span>' in html
+    assert '<span class="brand-note">Briefing for compliance, risk and audit leaders</span>' in html
+    assert '<h1 class="title">Publication History</h1>' in html
+    assert 'id="themeToggle"' in html
+    assert 'class="theme-toggle"' in html
+    assert 'src="../static/app.js"' in html
+    assert 'href="../"' in html
+    assert 'href="../archive/"' in html
+    assert 'href="../publication-history.json"' in html

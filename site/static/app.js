@@ -77,7 +77,12 @@
         .join('');
       mobileToc.onchange = event => {
         const target = document.getElementById(event.target.value);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) {
+          const prefersReduced = Boolean(
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          );
+          target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        }
         event.target.value = '';
       };
     }
@@ -90,27 +95,29 @@
     buildNavigation();
   }
 
-  const hasPrerenderedReport = reportEl.dataset.prerendered === 'true' && reportEl.querySelector('.card');
-  if (hasPrerenderedReport) {
-    prepareSections();
-    buildNavigation();
-  } else {
-    reportEl.innerHTML = '<section class="card report-status"><p>Loading report…</p></section>';
-  }
+  if (reportEl) {
+    const hasPrerenderedReport = reportEl.dataset.prerendered === 'true' && reportEl.querySelector('.card');
+    if (hasPrerenderedReport) {
+      prepareSections();
+      buildNavigation();
+    } else {
+      reportEl.innerHTML = '<section class="card report-status"><p>Loading report…</p></section>';
+    }
 
-  // A pre-rendered report and its evidence navigation are one validated snapshot.
-  // Fetch Markdown only to recover a page that has no pre-rendered report.
-  if (!hasPrerenderedReport) fetch('index.md', { cache: 'no-store' })
-    .then(response => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.text();
-    })
-    .then(renderReport)
-    .catch(() => {
-      if (!hasPrerenderedReport) {
-        reportEl.innerHTML = '<section class="card report-status"><p>Unable to load the report. Please refresh to try again.</p></section>';
-      }
-    });
+    // A pre-rendered report and its evidence navigation are one validated snapshot.
+    // Fetch Markdown only to recover a page that has no pre-rendered report.
+    if (!hasPrerenderedReport) fetch('index.md', { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.text();
+      })
+      .then(renderReport)
+      .catch(() => {
+        if (!hasPrerenderedReport) {
+          reportEl.innerHTML = '<section class="card report-status"><p>Unable to load the report. Please refresh to try again.</p></section>';
+        }
+      });
+  }
 
   function applyTheme(mode) {
     const dark = mode === 'dark';

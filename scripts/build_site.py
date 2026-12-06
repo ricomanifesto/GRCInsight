@@ -659,12 +659,24 @@ def publication_history_html(history: dict[str, object]) -> str:
     <link rel="stylesheet" href="../static/style.css">
   </head>
   <body>
-    <header class="app-header"><div class="container"><h1 class="title">Publication History</h1><p class="subtitle">Recent report publication and retention outcomes.</p><nav class="header-links" aria-label="Report resources"><a href="../">Latest report</a><a href="../archive/">Report archive</a><a href="../publication-history.json">Machine-readable history</a></nav></div></header>
+    <header class="app-header">
+      <div class="container">
+        <div class="brand-line">
+          <span class="brand-kicker">GRCInsight</span>
+          <span class="brand-note">Briefing for compliance, risk and audit leaders</span>
+        </div>
+        <h1 class="title">Publication History</h1>
+        <p class="subtitle">Recent report publication and retention outcomes.</p>
+        <nav class="header-links" aria-label="Report resources"><a href="../">Latest report</a><a href="../archive/">Report archive</a><a href="../publication-history.json">Machine-readable history</a></nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">Dark mode</button>
+      </div>
+    </header>
     <main class="container publication-history-shell">
       <p>This bounded journal begins <time datetime="{escape(history_started_raw, quote=True)}">{escape(display_timestamp(history_started))}</time> and retains the newest {history['max_entries']} terminal outcomes. Earlier outcomes were not reconstructed. {escape(schedule_clause(history))}</p>
       <ol class="publication-history-list">{"".join(items)}</ol>
     </main>
     <footer class="app-footer"><div class="container"><span>GRCInsight publication history</span></div></footer>
+    <script src="../static/app.js"></script>
   </body>
 </html>
 """
