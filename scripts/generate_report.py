@@ -61,6 +61,7 @@ class RuntimeConfig:
     relevance_timeout_seconds: float
     deadline_seconds: float | None = None
     archive_dir: Path | None = None
+    current_manifest: Path | None = None
 
 
 def default_report_id(now: datetime | None = None) -> str:
@@ -123,6 +124,7 @@ def validate_runtime_config(
     deadline_seconds: float | None = None,
     feed_url: str | None = None,
     archive_dir: Path | None = None,
+    current_manifest: Path | None = None,
 ) -> RuntimeConfig:
     """Validate model, relevance, token cap, deadline, and feed inputs fail-closed."""
     if feed_url is not None:
@@ -188,6 +190,7 @@ def validate_runtime_config(
         relevance_timeout_seconds=timeout_seconds,
         deadline_seconds=validated_deadline,
         archive_dir=archive_dir,
+        current_manifest=current_manifest,
     )
 
 
@@ -223,7 +226,9 @@ def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
     requested_providers = [provider] if provider else []
 
     attempts: list[ModelRouteAttemptObservation] = []
-    if resolved_model and analysis_mode != "fallback":
+    if analysis_mode == "unchanged":
+        pass
+    elif resolved_model and analysis_mode != "fallback":
         selected_model = (
             requested_model_id
             if requested_model_id
@@ -348,6 +353,7 @@ async def execute_generation(
     report_id: str,
     env: Mapping[str, str],
     clock=None,
+    current_manifest_path: Path | str | None = None,
 ) -> WorkflowResponse:
     previous_settings = _apply_runtime_settings(runtime_config, env)
     clock_fn = time.monotonic if clock is None else clock
@@ -367,6 +373,13 @@ async def execute_generation(
         workflow_kwargs: dict[str, Any] = {"model_deadline": model_deadline}
         if runtime_config.archive_dir is not None:
             workflow_kwargs["archive_dir"] = runtime_config.archive_dir
+        effective_manifest = (
+            current_manifest_path
+            if current_manifest_path is not None
+            else runtime_config.current_manifest
+        )
+        if effective_manifest is not None:
+            workflow_kwargs["current_manifest_path"] = effective_manifest
         return await run_grc_analysis_endpoint(
             feed_url,
             analysis_config,
@@ -421,6 +434,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional archive directory for bounded prior-report context lookup",
     )
+    parser.add_argument(
+        "--current-manifest",
+        type=Path,
+        default=None,
+        help="Optional current evidence-manifest.json for unchanged-evidence deduplication",
+    )
     return parser
 
 
@@ -438,6 +457,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
             deadline_seconds=args.deadline_seconds,
             feed_url=args.feed_url,
             archive_dir=args.archive_dir,
+            current_manifest=args.current_manifest,
         )
     except ValueError as exc:
         print(f"Configuration validation failed: {exc}", file=sys.stderr)

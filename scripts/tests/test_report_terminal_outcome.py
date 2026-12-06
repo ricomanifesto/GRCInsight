@@ -90,25 +90,89 @@ def test_completion_runs_for_terminal_observation_despite_step_failure():
     assert "TERMINAL: ${{ steps.get-report.outputs.terminal }}" in block
     assert "GENERATE_OUTCOME: ${{ steps.generate.outcome }}" in block
     assert "JOB_STATUS: ${{ job.status }}" in block
+    assert "UNCHANGED: ${{ steps.get-report.outputs.unchanged }}" in block
+    assert "OUTCOME=unchanged" in shell
     assert "OUTCOME=not-published" in shell
     assert "OUTCOME=cancelled" in shell
     assert "OUTCOME=failed" in shell
 
 
+def test_evaluate_generated_report_handles_unchanged_mode_without_modifying_site(tmp_path):
+    _, shell = step("Evaluate generated report")
+    data = {
+        "id": "report-100-1",
+        "status": "completed",
+        "content": "# GRC Intelligence Report - 2026-12-06 - Unchanged\n",
+        "metadata": {
+            "analysis_mode": "unchanged",
+            "requested_model": "openrouter/test/model",
+            "resolved_model": "",
+            "source_home_url": "https://digest.example/",
+            "source_issue_date": "2026-12-06",
+            "source_issue_url": "https://digest.example/archive/2026-12-06/",
+        },
+    }
+    (tmp_path / "report-data.json").write_text(json.dumps(data))
+
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    executable = fake_bin / "python3"
+    executable.write_text('#!/bin/sh\necho "must not invoke composer" >&2\nexit 99\n')
+    executable.chmod(0o755)
+
+    output = tmp_path / "output"
+    output.touch()
+    summary = tmp_path / "summary"
+    summary.touch()
+    result = subprocess.run(
+        ["bash", "-e", "-o", "pipefail", "-c", shell],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        env={
+            **os.environ,
+            "PATH": f"{fake_bin}:{os.environ['PATH']}",
+            "GITHUB_OUTPUT": str(output),
+            "GITHUB_STEP_SUMMARY": str(summary),
+            "LLM_MODEL": "openrouter/test/model",
+            "FEED_URL": "https://digest.example/feed.xml",
+            "REPORT_ID": "report-100-1",
+        },
+    )
+    assert result.returncode == 0, result.stderr
+    outputs = output.read_text().splitlines()
+    assert "terminal=true" in outputs
+    assert "unchanged=true" in outputs
+    assert "publishable=true" not in outputs
+    assert "refused=true" not in outputs
+    summary_text = summary.read_text()
+    assert "## Report unchanged" in summary_text
+    assert "2026-12-06" in summary_text
+    assert not (tmp_path / "site").exists()
+
+
 @pytest.mark.parametrize(
-    "terminal,published,retained,generate_outcome,job_status,expected",
+    "terminal,published,retained,unchanged,generate_outcome,job_status,expected",
     [
-        ("true", "", "", "success", "success", "not-published"),
-        ("true", "true", "", "success", "success", "published"),
-        ("true", "", "true", "success", "success", "retained"),
-        ("true", "", "", "cancelled", "cancelled", "not-published"),
-        ("", "", "", "cancelled", "failure", "cancelled"),
-        ("", "", "", "success", "cancelled", "cancelled"),
-        ("", "", "", "failure", "failure", "failed"),
+        ("true", "", "", "", "success", "success", "not-published"),
+        ("true", "true", "", "", "success", "success", "published"),
+        ("true", "", "true", "", "success", "success", "retained"),
+        ("true", "", "", "true", "success", "success", "unchanged"),
+        ("true", "", "", "", "cancelled", "cancelled", "not-published"),
+        ("", "", "", "", "cancelled", "failure", "cancelled"),
+        ("", "", "", "", "success", "cancelled", "cancelled"),
+        ("", "", "", "", "failure", "failure", "failed"),
     ],
 )
 def test_completion_records_publication_outcome_separately(
-    tmp_path, terminal, published, retained, generate_outcome, job_status, expected
+    tmp_path,
+    terminal,
+    published,
+    retained,
+    unchanged,
+    generate_outcome,
+    job_status,
+    expected,
 ):
     _, shell = step("Record generation outcome")
     node = tmp_path / "node"
@@ -124,6 +188,7 @@ def test_completion_records_publication_outcome_separately(
             "TERMINAL": terminal,
             "PUBLISHED": published,
             "RETAINED": retained,
+            "UNCHANGED": unchanged,
             "GENERATE_OUTCOME": generate_outcome,
             "JOB_STATUS": job_status,
             "ADMISSION_KEY": "original-key",

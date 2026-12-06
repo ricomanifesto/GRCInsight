@@ -308,10 +308,12 @@ def test_run_grc_analysis_endpoint_skips_entries_without_linked_evidence(monkeyp
         async def analyze_articles_for_grc(self, articles):
             analyzed_titles.extend(article.title for article in articles)
             return {
-                "grc_articles": [],
+                "grc_articles": [
+                    {"title": article.title, "url": article.url} for article in articles
+                ],
                 "summary": {
                     "total_articles": len(articles),
-                    "grc_relevant_count": 0,
+                    "grc_relevant_count": len(articles),
                 },
                 "analysis": {},
             }

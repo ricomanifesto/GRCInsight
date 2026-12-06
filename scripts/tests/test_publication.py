@@ -119,6 +119,18 @@ def test_shared_publication_kit():
     assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-2000:]
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is required")
+def test_schedule_preflight_script():
+    result = subprocess.run(
+        ["node", "--test", str(ROOT / "scripts" / "tests" / "test_schedule_preflight.mjs")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-2000:]
+
+
 def test_only_sentrydigest_releases_can_start_event_driven_generation():
     workflow = _workflow("generate-report.yml")
     assert re.search(r"on:\n  repository_dispatch:\n    types: \[sentrydigest-updated\]\n", workflow)
@@ -152,12 +164,19 @@ def test_admitted_events_send_the_snapshot_and_record_the_paid_call():
 
 def test_retained_and_published_commits_reach_the_publisher():
     workflow = _workflow("generate-report.yml")
+    assert re.search(
+        r"  generate-report:\n    needs: preflight\n"
+        r"    if: needs\.preflight\.outputs\.should_run == 'true'\n",
+        workflow,
+    )
     assert re.search(r"outputs:\n\s+head_sha: \$\{\{ steps\.head\.outputs\.head_sha \}\}", workflow)
     # The pushed remote head, not the run-start commit or an unpushed local one.
     assert 'git fetch --quiet origin "$GITHUB_REF_NAME"\n        echo "head_sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"' in workflow
     assert re.search(
-        r"  publish:\n    needs: generate-report\n    if: always\(\)\n    permissions:\n      contents: write\n"
-        r"    uses: \./\.github/workflows/publish-production\.yml\n    with:\n      invocation: publish\n"
+        r"  publish:\n    needs: \[preflight, generate-report\]\n    if: always\(\)\n"
+        r"    permissions:\n      contents: write\n"
+        r"    uses: \./\.github/workflows/publish-production\.yml\n    with:\n"
+        r"      invocation: publish\n"
         r"      source_sha: \$\{\{ needs\.generate-report\.outputs\.head_sha \|\| github\.sha \}\}",
         workflow,
     )

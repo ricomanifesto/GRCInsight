@@ -136,3 +136,5 @@ jobs:
           node-version: '24'
       - name: Run publication tests
         run: node --test --test-concurrency=1 publication/test/*.test.js
+      - name: Run schedule preflight tests
+        run: node --test scripts/tests/test_schedule_preflight.mjs

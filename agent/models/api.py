@@ -125,7 +125,7 @@ class ReportMetadata(BaseModel):
 
     article_count: int
     grc_article_count: int
-    analysis_mode: Optional[Literal["model", "fallback"]] = None
+    analysis_mode: Optional[Literal["model", "fallback", "unchanged"]] = None
     fallback_reason: Optional[str] = None
     source_name: str = ""
     source_url: str = ""

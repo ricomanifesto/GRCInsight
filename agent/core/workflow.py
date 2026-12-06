@@ -1,11 +1,16 @@
 """LangGraph workflow for FastAPI service."""
 
 from collections import Counter
+from collections.abc import Mapping
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+import hashlib
+import json
+import os
 from pathlib import Path
 import re
-from typing import Dict, Any, List
+import stat
+from typing import Any, Dict, List, Literal
 from urllib.parse import urljoin, urlparse
 from loguru import logger
 
@@ -27,6 +32,7 @@ from core.content_policy import contains_virtual_event
 from core.article_selection import article_text, selected_article_mask, workflow_selected
 from core.entities import analyze_article_grc_content, detect_risk_categories
 from core.prior_coverage import load_prior_coverage
+from core.report_evidence import is_regulatory_publisher
 from core.reporting_identity import (
     ReportingIdentityError,
     normalize_reporting_url,
@@ -41,6 +47,11 @@ rss_service = RSSService()
 SOURCE_EVIDENCE_LIMIT = 12
 REPORT_CVE_LIMIT = 10
 REPORT_CVE_EVIDENCE_LIMIT = min(REPORT_CVE_LIMIT, SOURCE_EVIDENCE_LIMIT - 2)
+MAX_CURRENT_MANIFEST_BYTES = 4 * 1024 * 1024
+NO_GRC_CANDIDATES_REASON = (
+    "Report quality validation failed: no GRC-relevant articles or "
+    "primary regulatory sources in feed"
+)
 
 
 def _utc_now() -> datetime:
@@ -255,11 +266,154 @@ def _unavailable_report_content(title: str, generated_at: datetime) -> str:
     )
 
 
+def _unchanged_report_content(title: str, generated_at: datetime) -> str:
+    """Body stored when selected GRC evidence matches the current published report."""
+    return "\n".join(
+        [
+            f"# {title} - Unchanged",
+            f"**Generated:** {generated_at.isoformat().replace('+00:00', 'Z')}",
+            "",
+            "Selected GRC evidence matches the current published report, so generative synthesis was skipped.",
+            "",
+        ]
+    )
+
+
+def _read_current_manifest(manifest_path: Path | str | None) -> Dict[str, Any] | None:
+    """Safely load a readable non-symlink evidence-manifest.json regular file."""
+    if manifest_path is None:
+        return None
+    path = Path(manifest_path)
+    try:
+        if path.is_symlink():
+            return None
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(path, flags)
+        try:
+            file_stat = os.fstat(fd)
+            if (
+                not stat.S_ISREG(file_stat.st_mode)
+                or file_stat.st_size > MAX_CURRENT_MANIFEST_BYTES
+            ):
+                return None
+            with os.fdopen(fd, "rb") as handle:
+                fd = -1
+                raw = handle.read(MAX_CURRENT_MANIFEST_BYTES + 1)
+        finally:
+            if fd >= 0:
+                os.close(fd)
+        if len(raw) > MAX_CURRENT_MANIFEST_BYTES:
+            return None
+        parsed = json.loads(raw.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
+def _canonical_source_item(item: Mapping[str, Any]) -> Dict[str, Any]:
+    """Project the report-shaping fields of a source evidence item into canonical form."""
+    raw_cves = item.get("cves")
+    cves: List[str] = []
+    if isinstance(raw_cves, list):
+        seen: set[str] = set()
+        for raw_cve in raw_cves:
+            cve = str(raw_cve or "").strip().upper()
+            if cve and cve not in seen:
+                seen.add(cve)
+                cves.append(cve)
+    return {
+        "title": re.sub(r"\s+", " ", str(item.get("title") or "")).strip(),
+        "url": str(item.get("url") or "").strip(),
+        "digest_url": str(item.get("digest_url") or "").strip(),
+        "cves": cves,
+        "snippet": str(item.get("snippet") or ""),
+        "article_evidence": item.get("article_evidence"),
+        "effective_date_evidence": item.get("effective_date_evidence"),
+    }
+
+
+def _evidence_fingerprint(
+    *,
+    requested_model: str,
+    source_issue_date: str,
+    source_issue_url: str,
+    sources: List[Dict[str, Any]],
+) -> str:
+    payload = {
+        "requested_model": requested_model.strip(),
+        "digest_issue_date": source_issue_date.strip(),
+        "digest_issue_url": source_issue_url.strip(),
+        "sources": [_canonical_source_item(source) for source in sources],
+    }
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def _matches_current_manifest(
+    manifest_path: Path | str | None,
+    *,
+    requested_model: str,
+    source_issue_date: str,
+    source_issue_url: str,
+    source_evidence: List[Dict[str, Any]],
+    articles_out: List[ArticleRecord],
+    grc_article_count: int,
+    has_regulatory_source: bool,
+) -> bool:
+    """Return True when report-shaping inputs canonically match the current manifest."""
+    if not source_evidence or (grc_article_count <= 0 and not has_regulatory_source):
+        return False
+    manifest = _read_current_manifest(manifest_path)
+    if manifest is None:
+        return False
+    manifest_sources = manifest.get("sources")
+    if (
+        not isinstance(manifest_sources, list)
+        or not manifest_sources
+        or not all(isinstance(item, dict) for item in manifest_sources)
+    ):
+        return False
+    manifest_model = manifest.get("requested_model")
+    manifest_issue_date = manifest.get("digest_issue_date")
+    manifest_issue_url = manifest.get("digest_issue_url")
+    if not (
+        isinstance(manifest_model, str)
+        and isinstance(manifest_issue_date, str)
+        and isinstance(manifest_issue_url, str)
+    ):
+        return False
+
+    current_digest = _evidence_fingerprint(
+        requested_model=requested_model,
+        source_issue_date=source_issue_date,
+        source_issue_url=source_issue_url,
+        sources=source_evidence,
+    )
+    manifest_digest = _evidence_fingerprint(
+        requested_model=manifest_model,
+        source_issue_date=manifest_issue_date,
+        source_issue_url=manifest_issue_url,
+        sources=manifest_sources,
+    )
+    if current_digest != manifest_digest:
+        return False
+
+    manifest_urls = {str(item.get("url") or "").strip() for item in manifest_sources}
+    source_evidence_urls = {str(item.get("url") or "").strip() for item in source_evidence}
+    for article in articles_out:
+        if article.has_grc_content:
+            url = str(article.url or "").strip()
+            if url in source_evidence_urls and url not in manifest_urls:
+                return False
+    return True
+
+
 async def run_grc_analysis_endpoint(
     feed_url: str,
     config: GRCAnalysisConfig,
     model_deadline: float | None = None,
     archive_dir: Path | str | None = None,
+    current_manifest_path: Path | str | None = None,
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -443,54 +597,87 @@ async def run_grc_analysis_endpoint(
         resolved_model = ""
         report_plan = None
         used_fallback_report = False
+        unchanged_report = False
+        has_regulatory_source = any(
+            is_regulatory_publisher(str(item.get("url") or "")) for item in source_evidence
+        )
 
         if used_model_analysis and model_service is not None:
-            prior_coverage = (
-                load_prior_coverage(
-                    archive_dir,
-                    source_evidence,
-                    before_timestamp=_utc_now(),
+            if grc_article_count == 0 and not has_regulatory_source:
+                fallback_reason = NO_GRC_CANDIDATES_REASON
+                logger.info(
+                    "Skipping generative report synthesis: no GRC-relevant articles or "
+                    "primary regulatory sources"
                 )
-                if archive_dir is not None
-                else []
-            )
-            if prior_coverage:
-                report_generation = await model_service.generate_grc_report(
-                    analysis_results, feed_data, prior_coverage=prior_coverage
+            elif _matches_current_manifest(
+                current_manifest_path,
+                requested_model=config.model,
+                source_issue_date=source_issue_date,
+                source_issue_url=source_issue_url,
+                source_evidence=source_evidence,
+                articles_out=articles_out,
+                grc_article_count=grc_article_count,
+                has_regulatory_source=has_regulatory_source,
+            ):
+                unchanged_report = True
+                logger.info(
+                    "Skipping generative report synthesis: selected GRC evidence matches "
+                    "the current published manifest"
                 )
             else:
-                report_generation = await model_service.generate_grc_report(
-                    analysis_results, feed_data
+                prior_coverage = (
+                    load_prior_coverage(
+                        archive_dir,
+                        source_evidence,
+                        before_timestamp=_utc_now(),
+                    )
+                    if archive_dir is not None
+                    else []
                 )
-            report_content = report_generation.content
-            resolved_model = report_generation.resolved_model
-            report_plan = report_generation.report_plan
-            if report_generation.failure_reason:
-                fallback_reason = report_generation.failure_reason
-                report_content = ""
-                resolved_model = ""
-            elif not resolved_model or resolved_model in {
-                "openrouter/free",
-                "openrouter/auto",
-            }:
-                fallback_reason = "OpenRouter did not attest a usable upstream model identity"
-                report_content = ""
-                resolved_model = ""
-            if not report_content or report_content.startswith("# GRC Intelligence Report - Error"):
-                fallback_reason = (
-                    fallback_reason or report_content or "empty report content from model"
-                )
-                report_content = ""
-                resolved_model = ""
+                if prior_coverage:
+                    report_generation = await model_service.generate_grc_report(
+                        analysis_results, feed_data, prior_coverage=prior_coverage
+                    )
+                else:
+                    report_generation = await model_service.generate_grc_report(
+                        analysis_results, feed_data
+                    )
+                report_content = report_generation.content
+                resolved_model = report_generation.resolved_model
+                report_plan = report_generation.report_plan
+                if report_generation.failure_reason:
+                    fallback_reason = report_generation.failure_reason
+                    report_content = ""
+                    resolved_model = ""
+                elif not resolved_model or resolved_model in {
+                    "openrouter/free",
+                    "openrouter/auto",
+                }:
+                    fallback_reason = "OpenRouter did not attest a usable upstream model identity"
+                    report_content = ""
+                    resolved_model = ""
+                if not report_content or report_content.startswith(
+                    "# GRC Intelligence Report - Error"
+                ):
+                    fallback_reason = (
+                        fallback_reason or report_content or "empty report content from model"
+                    )
+                    report_content = ""
+                    resolved_model = ""
 
         # Step 7: Create response
         logger.info("Step 7: Creating workflow response")
 
         generated_at = _utc_now()
         title = f"GRC Intelligence Report - {generated_at.strftime('%Y-%m-%d')}"
-        if not report_content:
+        analysis_mode: Literal["model", "fallback", "unchanged"] = "model"
+        if unchanged_report:
+            report_content = _unchanged_report_content(title, generated_at)
+            analysis_mode = "unchanged"
+        elif not report_content:
             report_content = _unavailable_report_content(title, generated_at)
             used_fallback_report = True
+            analysis_mode = "fallback"
             logger.warning("Model output was unavailable; recording a refused run")
 
         report = Report(
@@ -503,7 +690,7 @@ async def run_grc_analysis_endpoint(
         metadata = ReportMetadata(
             article_count=len(articles),
             grc_article_count=grc_article_count,
-            analysis_mode="fallback" if used_fallback_report else "model",
+            analysis_mode=analysis_mode,
             fallback_reason=fallback_reason if used_fallback_report else None,
             source_name=feed_data.get("title") or "Unknown Feed",
             source_url=feed_url,
@@ -514,7 +701,9 @@ async def run_grc_analysis_endpoint(
             requested_model=config.model,
             resolved_model=resolved_model,
             report_plan=(
-                None if used_fallback_report or report_plan is None else report_plan.as_json()
+                None
+                if used_fallback_report or unchanged_report or report_plan is None
+                else report_plan.as_json()
             ),
             source_articles=[
                 {

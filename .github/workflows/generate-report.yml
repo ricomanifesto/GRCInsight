@@ -29,7 +29,36 @@ env:
   GRC_RELEVANCE_TIMEOUT_SECONDS: ${{ vars.GRC_RELEVANCE_TIMEOUT_SECONDS || '4' }}
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+      reason: ${{ steps.check.outputs.reason }}
+
+    steps:
+    - name: Checkout repository for preflight
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+    - name: Set up Node.js for preflight
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      with:
+        node-version: '24'
+
+    - name: Check scheduled backup preflight
+      id: check
+      run: |
+        node scripts/check_schedule_preflight.mjs \
+          --event-name "$GITHUB_EVENT_NAME" \
+          --repo-root . \
+          --remote origin \
+          --github-output "$GITHUB_OUTPUT" \
+          --step-summary "$GITHUB_STEP_SUMMARY"
+
   generate-report:
+    needs: preflight
+    if: needs.preflight.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -238,6 +267,10 @@ jobs:
         if [ -d site/archive ]; then
           ARCHIVE_ARGS=(--archive-dir site/archive)
         fi
+        MANIFEST_ARGS=()
+        if [ -f site/evidence-manifest.json ]; then
+          MANIFEST_ARGS=(--current-manifest site/evidence-manifest.json)
+        fi
         uv run --project agent python scripts/generate_report.py \
           --feed-url "$FEED_URL" \
           --model "$LLM_MODEL" \
@@ -246,6 +279,7 @@ jobs:
           --report-id "$REPORT_ID" \
           --deadline-seconds 900 \
           "${ARCHIVE_ARGS[@]}" \
+          "${MANIFEST_ARGS[@]}" \
           --output report-data.json
 
     - name: Evaluate generated report
@@ -309,6 +343,19 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           echo "Fallback category: $FALLBACK_LABEL" >&2
           echo "Refusing to publish a fallback-mode report; keeping the last model-backed report." >&2
+          exit 0
+        fi
+        if [ "$ANALYSIS_MODE" = "unchanged" ]; then
+          CHECKED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Report unchanged"
+            echo
+            echo "- Outcome: Selected GRC evidence matches the current published report; generative synthesis skipped"
+            echo "- Checked: \`$CHECKED_AT\`"
+            echo "- Source issue: \`${SOURCE_ISSUE_DATE:-unknown}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Selected GRC evidence is unchanged; keeping the current published report."
           exit 0
         fi
         if [ "$ANALYSIS_MODE" != "model" ]; then
@@ -575,10 +622,12 @@ jobs:
         JOB_STATUS: ${{ job.status }}
         PUBLISHED: ${{ steps.publish.outputs.published }}
         RETAINED: ${{ steps.retain.outputs.retained }}
+        UNCHANGED: ${{ steps.get-report.outputs.unchanged }}
       run: |
         if [ "$TERMINAL" = "true" ]; then
           if [ "$PUBLISHED" = "true" ]; then OUTCOME=published
           elif [ "$RETAINED" = "true" ]; then OUTCOME=retained
+          elif [ "$UNCHANGED" = "true" ]; then OUTCOME=unchanged
           else OUTCOME=not-published
           fi
         elif [ "$GENERATE_OUTCOME" = "cancelled" ] || [ "$JOB_STATUS" = "cancelled" ]; then
@@ -598,7 +647,7 @@ jobs:
   # Publishes the pushed report or retained-state commit, or resumes the
   # current release when this run pushed nothing.
   publish:
-    needs: generate-report
+    needs: [preflight, generate-report]
     if: always()
     permissions:
       contents: write
