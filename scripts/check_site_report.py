@@ -4,7 +4,9 @@
 import hashlib
 import json
 import re
+import struct
 import xml.etree.ElementTree as ET
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 import sys
@@ -64,6 +66,12 @@ SITEMAP_XML = SITE_DIR / "sitemap.xml"
 APP_JS = SITE_DIR / "static" / "app.js"
 RENDERER_JS = SITE_DIR / "static" / "renderer.js"
 STYLE_CSS = SITE_DIR / "static" / "style.css"
+SOCIAL_PREVIEW_PNG = SITE_DIR / "static" / "social-preview.png"
+SOCIAL_PREVIEW_WIDTH = 1280
+SOCIAL_PREVIEW_HEIGHT = 640
+SOCIAL_PREVIEW_MIN_BYTES = 20_000
+SOCIAL_PREVIEW_MAX_BYTES = 900_000
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 ARCHIVE_DIR = SITE_DIR / "archive"
 ARCHIVE_INDEX = ARCHIVE_DIR / "index.html"
 PUBLIC_SITE_URL = emitted_origin("GRCInsight")
@@ -1303,6 +1311,221 @@ def validate_llms_txt(llms_text: str, archive_dir: Path) -> None:
         fail("llms.txt recent archive links do not match the latest archive issues")
 
 
+def _paeth_predictor(left: int, up: int, up_left: int) -> int:
+    estimate = left + up - up_left
+    dist_left = abs(estimate - left)
+    dist_up = abs(estimate - up)
+    dist_up_left = abs(estimate - up_left)
+    if dist_left <= dist_up and dist_left <= dist_up_left:
+        return left
+    if dist_up <= dist_up_left:
+        return up
+    return up_left
+
+
+def _decode_png_rgb_rows(
+    data: bytes, *, max_row: int | None = None
+) -> tuple[int, int, list[bytearray], int]:
+    """Parse and validate a non-interlaced 8-bit RGB/RGBA PNG using stdlib only."""
+    if len(data) < len(PNG_SIGNATURE) or data[:8] != PNG_SIGNATURE:
+        fail("social-preview.png has an invalid PNG signature")
+
+    offset = 8
+    width = 0
+    height = 0
+    color_type = -1
+    saw_ihdr = False
+    saw_iend = False
+    idat_parts: list[bytes] = []
+
+    while offset < len(data):
+        if offset + 12 > len(data):
+            fail("social-preview.png contains a truncated PNG chunk")
+        chunk_len, chunk_type = struct.unpack(">I4s", data[offset : offset + 8])
+        data_start = offset + 8
+        data_end = data_start + chunk_len
+        crc_end = data_end + 4
+        if crc_end > len(data):
+            fail(f"social-preview.png chunk {chunk_type!r} exceeds file bounds")
+        chunk_data = data[data_start:data_end]
+        (expected_crc,) = struct.unpack(">I", data[data_end:crc_end])
+        actual_crc = zlib.crc32(chunk_type + chunk_data) & 0xFFFFFFFF
+        if actual_crc != expected_crc:
+            fail(f"social-preview.png chunk {chunk_type.decode('ascii', 'replace')} has an invalid CRC")
+
+        if not saw_ihdr:
+            if chunk_type != b"IHDR" or chunk_len != 13:
+                fail("social-preview.png must begin with a valid 13-byte IHDR chunk")
+            width, height, bit_depth, color_type, compression, filter_method, interlace = (
+                struct.unpack(">IIBBBBB", chunk_data)
+            )
+            if bit_depth != 8:
+                fail(f"social-preview.png must use 8-bit channels (got {bit_depth})")
+            if color_type not in {2, 6}:
+                fail(
+                    f"social-preview.png must be 8-bit RGB or RGBA (got color type {color_type})"
+                )
+            if compression != 0 or filter_method != 0:
+                fail("social-preview.png uses unsupported PNG compression or filter method")
+            if interlace != 0:
+                fail("social-preview.png must be non-interlaced")
+            saw_ihdr = True
+        elif chunk_type == b"IHDR":
+            fail("social-preview.png contains duplicate IHDR chunks")
+        elif chunk_type == b"IDAT":
+            idat_parts.append(chunk_data)
+        elif chunk_type == b"IEND":
+            if chunk_len != 0:
+                fail("social-preview.png IEND chunk must be empty")
+            saw_iend = True
+            offset = crc_end
+            break
+
+        offset = crc_end
+
+    if not saw_ihdr or not saw_iend:
+        fail("social-preview.png is missing required IHDR or IEND chunks")
+    if offset != len(data):
+        fail("social-preview.png has trailing bytes after IEND")
+    if not idat_parts:
+        fail("social-preview.png has no IDAT image data")
+
+    try:
+        raw = zlib.decompress(b"".join(idat_parts))
+    except zlib.error as error:
+        fail(f"social-preview.png IDAT stream failed decompression: {error}")
+
+    bpp = 3 if color_type == 2 else 4
+    stride = width * bpp
+    row_bytes = stride + 1
+    expected_raw_len = height * row_bytes
+    if len(raw) != expected_raw_len:
+        fail(
+            f"social-preview.png decoded payload size {len(raw)} does not match "
+            f"expected {expected_raw_len}"
+        )
+
+    for row_index in range(height):
+        filter_type = raw[row_index * row_bytes]
+        if filter_type > 4:
+            fail(f"social-preview.png row {row_index} uses invalid PNG filter {filter_type}")
+
+    decode_rows = height if max_row is None else min(height, max_row + 1)
+    rows: list[bytearray] = []
+    prev_row = bytearray(stride)
+    paeth = _paeth_predictor
+
+    for row_index in range(decode_rows):
+        base = row_index * row_bytes
+        filter_type = raw[base]
+        src = raw[base + 1 : base + row_bytes]
+        curr = bytearray(stride)
+        if filter_type == 0:
+            curr[:] = src
+        elif filter_type == 1:
+            for i in range(bpp):
+                curr[i] = src[i]
+            for i in range(bpp, stride):
+                curr[i] = (src[i] + curr[i - bpp]) & 0xFF
+        elif filter_type == 2:
+            for i in range(stride):
+                curr[i] = (src[i] + prev_row[i]) & 0xFF
+        elif filter_type == 3:
+            for i in range(bpp):
+                curr[i] = (src[i] + (prev_row[i] >> 1)) & 0xFF
+            for i in range(bpp, stride):
+                curr[i] = (src[i] + ((curr[i - bpp] + prev_row[i]) >> 1)) & 0xFF
+        else:
+            for i in range(bpp):
+                curr[i] = (src[i] + prev_row[i]) & 0xFF
+            for i in range(bpp, stride):
+                curr[i] = (
+                    src[i] + paeth(curr[i - bpp], prev_row[i], prev_row[i - bpp])
+                ) & 0xFF
+        rows.append(curr)
+        prev_row = curr
+
+    return width, height, rows, bpp
+
+
+def validate_social_preview(
+    path: Path = SOCIAL_PREVIEW_PNG,
+    *,
+    min_bytes: int = SOCIAL_PREVIEW_MIN_BYTES,
+    max_bytes: int = SOCIAL_PREVIEW_MAX_BYTES,
+) -> None:
+    if not path.is_file():
+        fail(f"missing social preview image: {path.name}")
+    data = path.read_bytes()
+    byte_size = len(data)
+    if byte_size < min_bytes or byte_size > max_bytes:
+        fail(
+            f"social-preview.png byte size {byte_size} is outside "
+            f"allowed range {min_bytes}..{max_bytes}"
+        )
+
+    width, height, rows, bpp = _decode_png_rgb_rows(data, max_row=366)
+    if (width, height) != (SOCIAL_PREVIEW_WIDTH, SOCIAL_PREVIEW_HEIGHT):
+        fail(
+            f"social-preview.png dimensions must be {SOCIAL_PREVIEW_WIDTH}x"
+            f"{SOCIAL_PREVIEW_HEIGHT} (got {width}x{height})"
+        )
+
+    def rgb_at(x: int, y: int) -> tuple[int, int, int]:
+        row = rows[y]
+        idx = x * bpp
+        return row[idx], row[idx + 1], row[idx + 2]
+
+    bg_r, bg_g, bg_b = rgb_at(40, 40)
+    if not (bg_r > 235 and bg_g > 230 and bg_b > 215 and bg_r > bg_b + 8):
+        fail(
+            "social-preview.png background at (40, 40) is not warm archival paper "
+            f"(got RGB {(bg_r, bg_g, bg_b)})"
+        )
+
+    hdr_r, hdr_g, hdr_b = rgb_at(950, 150)
+    if not (hdr_r > 105 and hdr_g < 50 and hdr_b < 55):
+        fail(
+            "social-preview.png report header block at (950, 150) is not deep burgundy "
+            f"(got RGB {(hdr_r, hdr_g, hdr_b)})"
+        )
+
+    plate_r = 0
+    plate_g = 0
+    plate_b = 0
+    green_pixels = 0
+    luminances: list[float] = []
+    for y in range(348, 366):
+        row = rows[y]
+        for x in range(910, 1071):
+            idx = x * bpp
+            r, g, b = row[idx], row[idx + 1], row[idx + 2]
+            plate_r += r
+            plate_g += g
+            plate_b += b
+            if g > r + 8 and g > b + 8:
+                green_pixels += 1
+            luminances.append(0.299 * r + 0.587 * g + 0.114 * b)
+
+    sample_count = len(luminances)
+    avg_r = plate_r / sample_count
+    avg_g = plate_g / sample_count
+    avg_b = plate_b / sample_count
+    if not (avg_g > avg_r + 8 and avg_g > avg_b + 8) or green_pixels < int(sample_count * 0.85):
+        fail(
+            "social-preview.png chart plate is not forest/moss green "
+            f"(mean RGB {(round(avg_r, 1), round(avg_g, 1), round(avg_b, 1))})"
+        )
+
+    mean_luma = sum(luminances) / sample_count
+    variance = sum((val - mean_luma) ** 2 for val in luminances) / sample_count
+    if variance <= 4.0:
+        fail(
+            "social-preview.png chart plate lacks local engraving texture variance "
+            f"(variance={variance:.2f})"
+        )
+
+
 def main() -> None:
     import argparse
 
@@ -1328,6 +1551,7 @@ def main() -> None:
     publication_history_html = read_text(PUBLICATION_HISTORY_INDEX)
 
     validate_site_identity(html, sitemap_xml)
+    validate_social_preview(SOCIAL_PREVIEW_PNG)
 
     # The page loads the shared style, canonical renderer, and small controller.
     for asset in (
