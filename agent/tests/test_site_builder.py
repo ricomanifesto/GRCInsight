@@ -604,3 +604,202 @@ def test_real_page_leads_with_the_summary_and_lists_coverage_before_about(real_b
     assert headings[-2:] == ["Earlier coverage", "About this report"]
     assert headings.count("Earlier coverage") == 1
     assert "Earlier coverage" not in page.split('<div id="report"')[0]
+
+
+# ----- Content-addressed archive build cache -----
+
+
+def _mini_site_fixture(tmp_path: Path):
+    """Build a self-contained two-archive site workspace using real v5 fixture bytes."""
+    import shutil
+
+    namespace = builder_namespace()
+    site_dir = tmp_path / "site"
+    archive_dir = site_dir / "archive"
+    static_dir = site_dir / "static"
+    static_dir.mkdir(parents=True)
+    shutil.copyfile(REPO_ROOT / "site" / "static" / "renderer.js", static_dir / "renderer.js")
+
+    v5_md = (V5_FIXTURE / "report.md").read_text(encoding="utf-8")
+    v5_manifest = (V5_FIXTURE / "evidence-manifest.json").read_text(encoding="utf-8")
+    v5_slug = namespace["archive_slug"](
+        namespace["parse_generated"](namespace["report_fields"](v5_md)["generated"])
+    )
+
+    arch1 = archive_dir / v5_slug
+    arch1.mkdir(parents=True)
+    (arch1 / "report.md").write_text(v5_md, encoding="utf-8")
+    (arch1 / "evidence-manifest.json").write_text(v5_manifest, encoding="utf-8")
+
+    arch2_md = (
+        "# GRC Intelligence Report\n"
+        "**Generated:** 2026-08-14T03:10:14Z\n\n"
+        "## Executive Summary\n"
+        "Older legacy report without a structured plan.\n\n"
+        "## Source Highlights\n"
+        "- [Legacy Source](https://example.test/legacy)\n"
+    )
+    arch2 = archive_dir / "2026-08-14T03-10-14Z"
+    arch2.mkdir(parents=True)
+    (arch2 / "report.md").write_text(arch2_md, encoding="utf-8")
+    (arch2 / "evidence-manifest.json").write_text('{"schema_version": 1}\n', encoding="utf-8")
+
+    (site_dir / "index.md").write_text(v5_md, encoding="utf-8")
+    (site_dir / "evidence-manifest.json").write_text(v5_manifest, encoding="utf-8")
+    template = (REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    history = {
+        "schema_version": 1,
+        "max_entries": 30,
+        "history_started_at": "2026-08-14T14:07:22Z",
+        "schedule": {"cadence": "daily", "time_utc": "13:00"},
+        "events": [],
+    }
+    state = {"outcome": "published"}
+
+    globals_dict = namespace["expected_outputs"].__globals__
+    globals_dict["SITE_DIR"] = site_dir
+    globals_dict["INDEX_MD"] = site_dir / "index.md"
+    globals_dict["INDEX_HTML"] = site_dir / "index.html"
+    globals_dict["EVIDENCE_MANIFEST"] = site_dir / "evidence-manifest.json"
+    globals_dict["PUBLICATION_HISTORY_INDEX"] = site_dir / "publication-history" / "index.html"
+    globals_dict["ARCHIVE_DIR"] = archive_dir
+    globals_dict["RENDERER_JS"] = static_dir / "renderer.js"
+
+    return (
+        namespace,
+        site_dir,
+        archive_dir,
+        static_dir,
+        (v5_md, template, state, history),
+        arch1,
+        arch2,
+    )
+
+
+def test_build_cache_warm_matches_cold_and_spawns_zero_node_processes(tmp_path, monkeypatch):
+    namespace, _site_dir, _archive_dir, _static_dir, inputs, _arch1, _arch2 = _mini_site_fixture(
+        tmp_path
+    )
+    cache_path = tmp_path / ".cache" / "site-build-v1.json"
+    monkeypatch.setenv("GRCINSIGHT_SITE_CACHE_PATH", str(cache_path))
+
+    real_run = namespace["subprocess"].run
+    node_calls = []
+
+    def tracking_run(*args, **kwargs):
+        node_calls.append(args[0])
+        return real_run(*args, **kwargs)
+
+    monkeypatch.setattr(namespace["subprocess"], "run", tracking_run)
+
+    # Cold run without cache for ground truth.
+    uncached = namespace["expected_outputs"](*inputs, cache_path=None)
+    assert len(node_calls) == 1
+    assert not cache_path.exists()
+
+    # Cold run populating the cache.
+    node_calls.clear()
+    cold = namespace["expected_outputs"](*inputs)
+    assert cold == uncached
+    assert len(node_calls) == 1
+    assert cache_path.exists()
+
+    # Warm run must be byte-for-byte identical with zero Node subprocesses.
+    node_calls.clear()
+    warm = namespace["expected_outputs"](*inputs)
+    assert warm == uncached
+    assert node_calls == []
+
+
+def test_build_cache_invalidates_on_renderer_report_and_manifest_changes(tmp_path, monkeypatch):
+    namespace, _site_dir, archive_dir, static_dir, inputs, _arch1, arch2 = _mini_site_fixture(
+        tmp_path
+    )
+    cache_path = tmp_path / ".cache" / "site-build-v1.json"
+    monkeypatch.setenv("GRCINSIGHT_SITE_CACHE_PATH", str(cache_path))
+
+    # Populate cache.
+    baseline = namespace["expected_outputs"](*inputs)
+
+    real_render_reports = namespace["render_reports"]
+    rendered_batches = []
+
+    def tracking_render(reports, review_maps=None):
+        rendered_batches.append(len(reports))
+        return real_render_reports(reports, review_maps)
+
+    monkeypatch.setitem(
+        namespace["expected_outputs"].__globals__, "render_reports", tracking_render
+    )
+
+    # 1. Modifying one archived report.md re-renders only that archive.
+    (arch2 / "report.md").write_text(
+        (arch2 / "report.md").read_text(encoding="utf-8").replace("Older legacy", "Updated legacy"),
+        encoding="utf-8",
+    )
+    after_md = namespace["expected_outputs"](*inputs)
+    assert rendered_batches == [1]
+    assert "Updated legacy" in after_md[arch2 / "index.html"]
+    assert after_md == namespace["expected_outputs"](*inputs, cache_path=None)
+
+    # 2. Corrupting an archive's evidence-manifest.json invalidates its cache entry.
+    rendered_batches.clear()
+    (arch2 / "evidence-manifest.json").write_text("{broken json", encoding="utf-8")
+    after_invalid_manifest = namespace["expected_outputs"](*inputs)
+    assert rendered_batches == [1]
+    assert after_invalid_manifest == namespace["expected_outputs"](*inputs, cache_path=None)
+    assert "no readable evidence manifest" in after_invalid_manifest[archive_dir / "index.html"]
+
+    # 3. Deleting an archive's evidence-manifest.json produces a distinct key from invalid JSON.
+    rendered_batches.clear()
+    (arch2 / "evidence-manifest.json").unlink()
+    after_missing_manifest = namespace["expected_outputs"](*inputs)
+    assert rendered_batches == [1]
+    assert after_missing_manifest == namespace["expected_outputs"](*inputs, cache_path=None)
+    assert "no readable evidence manifest" in after_missing_manifest[archive_dir / "index.html"]
+
+    # 4. Modifying renderer.js invalidates every cached entry.
+    rendered_batches.clear()
+    renderer_path = static_dir / "renderer.js"
+    renderer_path.write_text(
+        renderer_path.read_text(encoding="utf-8") + "\n// cache-invalidation-marker\n",
+        encoding="utf-8",
+    )
+    after_renderer = namespace["expected_outputs"](*inputs)
+    assert len(rendered_batches) == 1 and rendered_batches[0] >= 2
+    assert after_renderer == namespace["expected_outputs"](*inputs, cache_path=None)
+    assert baseline != after_md
+
+
+def test_build_cache_recovers_from_corrupt_file_unwritable_path_and_prunes_stale_entries(
+    tmp_path, monkeypatch
+):
+    namespace, _site_dir, _archive_dir, _static_dir, inputs, _arch1, arch2 = _mini_site_fixture(
+        tmp_path
+    )
+    cache_path = tmp_path / ".cache" / "site-build-v1.json"
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text("{not valid json", encoding="utf-8")
+    monkeypatch.setenv("GRCINSIGHT_SITE_CACHE_PATH", str(cache_path))
+
+    uncached = namespace["expected_outputs"](*inputs, cache_path=None)
+    recovered = namespace["expected_outputs"](*inputs)
+    assert recovered == uncached
+
+    saved = json.loads(cache_path.read_text(encoding="utf-8"))
+    assert len(saved["entries"]) == 2
+
+    # An unwritable cache location degrades silently without failing the build.
+    blocker = tmp_path / "not-a-directory"
+    blocker.write_text("file", encoding="utf-8")
+    unwritable = blocker / "site-build-v1.json"
+    assert namespace["expected_outputs"](*inputs, cache_path=unwritable) == uncached
+
+    # Removing an archived report prunes its entry from the persisted cache.
+    import shutil
+
+    shutil.rmtree(arch2)
+    pruned_outputs = namespace["expected_outputs"](*inputs)
+    assert pruned_outputs == namespace["expected_outputs"](*inputs, cache_path=None)
+    pruned_cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    assert len(pruned_cache["entries"]) == 1

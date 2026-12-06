@@ -5,12 +5,15 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import hashlib
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 from typing import NamedTuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +48,14 @@ PUBLICATION_HISTORY = SITE_DIR / "publication-history.json"
 PUBLICATION_HISTORY_INDEX = SITE_DIR / "publication-history" / "index.html"
 ARCHIVE_DIR = SITE_DIR / "archive"
 RENDERER_JS = SITE_DIR / "static" / "renderer.js"
+BUILD_SITE_PY = Path(__file__).resolve()
+REPORT_PLAN_PY = REPO_ROOT / "agent" / "core" / "report_plan.py"
+SOURCE_HISTORY_PY = REPO_ROOT / "scripts" / "source_history.py"
+SITE_BUILD_CACHE_PATH = REPO_ROOT / ".cache" / "site-build-v1.json"
+SITE_BUILD_CACHE_ENV = "GRCINSIGHT_SITE_CACHE_PATH"
+SITE_BUILD_CACHE_VERSION = "site-build-cache/v1"
+_CACHE_DISABLED_VALUES = frozenset({"", "0", "false", "no", "none", "off"})
+_USE_DEFAULT_CACHE = object()
 REPORT_START = "<!-- REPORT_CONTENT_START -->"
 REPORT_END = "<!-- REPORT_CONTENT_END -->"
 PUBLICATION_NOTICE_START = "<!-- PUBLICATION_NOTICE_START -->"
@@ -615,9 +626,7 @@ def source_history_html(corpus: HistoryCorpus | None) -> tuple[str, str]:
         return "", ""
 
 
-def note_unpresented_regulatory_rows(plan) -> None:
-    """A tripwire, not a gate: the site never presents regulatory rows."""
-    rows = len(plan.regulatory_changes) if plan is not None else 0
+def _note_unpresented_regulatory_rows_count(rows: int) -> None:
     if rows:
         print(
             f"site build: the current report carries {rows} regulatory "
@@ -626,19 +635,349 @@ def note_unpresented_regulatory_rows(plan) -> None:
         )
 
 
+def note_unpresented_regulatory_rows(plan) -> None:
+    """A tripwire, not a gate: the site never presents regulatory rows."""
+    _note_unpresented_regulatory_rows_count(
+        len(plan.regulatory_changes) if plan is not None else 0
+    )
+
+
+class _CachedReport(NamedTuple):
+    report_html: str
+    comparable: bool
+    findings: tuple[source_history.Finding, ...]
+    anchors: frozenset[int]
+    exclusion_reason: str | None
+    regulatory_rows: int
+
+
+def _resolve_cache_path(cache_path: Path | str | None | object) -> Path | None:
+    if cache_path is _USE_DEFAULT_CACHE:
+        env_value = os.environ.get(SITE_BUILD_CACHE_ENV)
+        if env_value is None:
+            return SITE_BUILD_CACHE_PATH
+        if env_value.strip().lower() in _CACHE_DISABLED_VALUES:
+            return None
+        return Path(env_value)
+    if cache_path is None:
+        return None
+    return Path(cache_path)
+
+
+def _hash_part(hasher, tag: str, data: bytes) -> None:
+    hasher.update(tag.encode("utf-8"))
+    hasher.update(b"\0")
+    hasher.update(str(len(data)).encode("ascii"))
+    hasher.update(b":")
+    hasher.update(data)
+    hasher.update(b"\0")
+
+
+def _cache_base_hasher():
+    try:
+        hasher = hashlib.sha256()
+        _hash_part(hasher, "schema", SITE_BUILD_CACHE_VERSION.encode("utf-8"))
+        _hash_part(hasher, "build_site.py", BUILD_SITE_PY.read_bytes())
+        _hash_part(hasher, "report_plan.py", REPORT_PLAN_PY.read_bytes())
+        _hash_part(hasher, "source_history.py", SOURCE_HISTORY_PY.read_bytes())
+        _hash_part(hasher, "renderer.js", RENDERER_JS.read_bytes())
+        origins_bytes = json.dumps(
+            presentation_origins(), sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        _hash_part(hasher, "presentation_origins", origins_bytes)
+        return hasher
+    except OSError:
+        return None
+
+
+def _read_markdown_bytes_and_text(path: Path) -> tuple[bytes, str]:
+    if not path.exists():
+        fail(f"missing {path.relative_to(REPO_ROOT)}")
+    raw = path.read_bytes()
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return raw, text
+
+
+def _read_manifest_raw(path: Path) -> tuple[str, bytes]:
+    try:
+        return "present", path.read_bytes()
+    except FileNotFoundError:
+        return "missing", b""
+    except OSError:
+        return "unreadable", b""
+
+
+def _parse_manifest_bytes(state: str, raw: bytes) -> object:
+    if state != "present":
+        return None
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+
+
+def _report_cache_key(
+    base_hasher, markdown_bytes: bytes, manifest_state: str, manifest_bytes: bytes
+) -> str | None:
+    if base_hasher is None:
+        return None
+    hasher = base_hasher.copy()
+    _hash_part(hasher, "report.md", markdown_bytes)
+    _hash_part(hasher, "manifest_state", manifest_state.encode("ascii"))
+    _hash_part(hasher, "evidence-manifest.json", manifest_bytes)
+    return hasher.hexdigest()
+
+
+def _serialize_cache_entry(entry: _CachedReport) -> dict[str, object]:
+    if entry.comparable:
+        return {
+            "report_html": entry.report_html,
+            "comparable": True,
+            "findings": [
+                {
+                    "number": finding.number,
+                    "control_id": finding.control_id,
+                    "label": finding.label,
+                    "sources": [[source.url, source.title] for source in finding.sources],
+                }
+                for finding in entry.findings
+            ],
+            "anchors": sorted(entry.anchors),
+            "regulatory_rows": entry.regulatory_rows,
+        }
+    return {
+        "report_html": entry.report_html,
+        "comparable": False,
+        "exclusion_reason": entry.exclusion_reason,
+    }
+
+
+def _is_strict_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _deserialize_cache_entry(raw: object) -> _CachedReport | None:
+    if not isinstance(raw, dict):
+        return None
+    report_html = raw.get("report_html")
+    comparable = raw.get("comparable")
+    if not isinstance(report_html, str) or not isinstance(comparable, bool):
+        return None
+    if comparable:
+        raw_findings = raw.get("findings")
+        raw_anchors = raw.get("anchors")
+        regulatory_rows = raw.get("regulatory_rows", 0)
+        if (
+            not isinstance(raw_findings, list)
+            or not isinstance(raw_anchors, list)
+            or not _is_strict_int(regulatory_rows)
+            or regulatory_rows < 0
+        ):
+            return None
+        findings: list[source_history.Finding] = []
+        for item in raw_findings:
+            if not isinstance(item, dict):
+                return None
+            number = item.get("number")
+            control_id = item.get("control_id")
+            label = item.get("label")
+            raw_sources = item.get("sources")
+            if (
+                not _is_strict_int(number)
+                or not isinstance(control_id, str)
+                or not isinstance(label, str)
+                or not isinstance(raw_sources, list)
+            ):
+                return None
+            sources: list[source_history.Source] = []
+            for source in raw_sources:
+                if (
+                    not isinstance(source, list)
+                    or len(source) != 2
+                    or not isinstance(source[0], str)
+                    or not isinstance(source[1], str)
+                ):
+                    return None
+                sources.append(source_history.Source(url=source[0], title=source[1]))
+            findings.append(
+                source_history.Finding(
+                    number=number,
+                    control_id=control_id,
+                    label=label,
+                    sources=tuple(sources),
+                )
+            )
+        if not all(_is_strict_int(anchor) for anchor in raw_anchors):
+            return None
+        return _CachedReport(
+            report_html=report_html,
+            comparable=True,
+            findings=tuple(findings),
+            anchors=frozenset(raw_anchors),
+            exclusion_reason=None,
+            regulatory_rows=regulatory_rows,
+        )
+    reason = raw.get("exclusion_reason")
+    if not isinstance(reason, str) or not reason:
+        return None
+    return _CachedReport(
+        report_html=report_html,
+        comparable=False,
+        findings=(),
+        anchors=frozenset(),
+        exclusion_reason=reason,
+        regulatory_rows=0,
+    )
+
+
+def _load_build_cache(cache_path: Path) -> tuple[dict[str, _CachedReport], bool]:
+    try:
+        payload = json.loads(cache_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return {}, False
+    if (
+        not isinstance(payload, dict)
+        or payload.get("schema_version") != SITE_BUILD_CACHE_VERSION
+        or not isinstance(payload.get("entries"), dict)
+    ):
+        return {}, False
+    entries: dict[str, _CachedReport] = {}
+    clean = True
+    for key, value in payload["entries"].items():
+        if not isinstance(key, str):
+            clean = False
+            continue
+        parsed = _deserialize_cache_entry(value)
+        if parsed is None:
+            clean = False
+            continue
+        entries[key] = parsed
+    return entries, clean
+
+
+def _save_build_cache(cache_path: Path, entries: dict[str, _CachedReport]) -> None:
+    tmp_path: str | None = None
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "schema_version": SITE_BUILD_CACHE_VERSION,
+            "entries": {key: _serialize_cache_entry(entry) for key, entry in entries.items()},
+        }
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=cache_path.parent,
+            prefix=f".{cache_path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            tmp_path = handle.name
+            json.dump(payload, handle, separators=(",", ":"))
+            handle.flush()
+        os.replace(tmp_path, cache_path)
+        tmp_path = None
+    except OSError:
+        return
+    finally:
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+
+def _build_cached_report(plan, manifest: object, report_html: str) -> _CachedReport:
+    if plan is None:
+        return _CachedReport(
+            report_html=report_html,
+            comparable=False,
+            findings=(),
+            anchors=frozenset(),
+            exclusion_reason=source_history.exclusion_reason(manifest),
+            regulatory_rows=0,
+        )
+    findings = source_history.findings_from_plan(report_finding_groups(plan), manifest["sources"])
+    anchors = frozenset(
+        finding.number for finding in findings if f'id="finding-{finding.number}"' in report_html
+    )
+    return _CachedReport(
+        report_html=report_html,
+        comparable=True,
+        findings=findings,
+        anchors=anchors,
+        exclusion_reason=None,
+        regulatory_rows=len(plan.regulatory_changes),
+    )
+
+
+def _history_corpus_from_entries(
+    markdown: str,
+    current_entry: _CachedReport,
+    archived: list,
+    archived_entries: list[_CachedReport],
+) -> HistoryCorpus:
+    anchor = parse_generated(report_fields(markdown).get("generated", ""))
+    reports, excluded = [], []
+    for (report_md, _md, _state, _bytes, _fields, generated, _key), entry in zip(
+        archived, archived_entries
+    ):
+        key = report_md.parent.name
+        if entry.comparable:
+            reports.append(
+                source_history.Report(
+                    key=key,
+                    generated=generated,
+                    findings=entry.findings,
+                    anchors=entry.anchors,
+                )
+            )
+        else:
+            assert entry.exclusion_reason is not None
+            excluded.append(
+                source_history.Excluded(
+                    key=key,
+                    generated=generated,
+                    reason=entry.exclusion_reason,
+                )
+            )
+    current = None
+    if current_entry.comparable:
+        current = source_history.Report(
+            key=archive_slug(anchor),
+            generated=anchor,
+            findings=current_entry.findings,
+            anchors=current_entry.anchors,
+        )
+    return HistoryCorpus(anchor, current, reports, excluded)
+
+
 def expected_outputs(
     markdown: str,
     template: str,
     publication_state: dict[str, object] | None = None,
     publication_history: dict[str, object] | None = None,
+    *,
+    cache_path: Path | str | None | object = _USE_DEFAULT_CACHE,
 ) -> dict[Path, str]:
     if publication_history is None:
         fail("publication history is required")
-    current_manifest = read_manifest(EVIDENCE_MANIFEST)
-    archived: list[tuple[Path, str, object, dict[str, str], datetime]] = []
+
+    resolved_cache_path = _resolve_cache_path(cache_path)
+    base_hasher = _cache_base_hasher() if resolved_cache_path is not None else None
+    if resolved_cache_path is not None and base_hasher is not None:
+        cached_entries, cache_loaded_cleanly = _load_build_cache(resolved_cache_path)
+    else:
+        cached_entries, cache_loaded_cleanly = {}, False
+
+    current_manifest_state, current_manifest_bytes = _read_manifest_raw(EVIDENCE_MANIFEST)
+    current_cache_key = _report_cache_key(
+        base_hasher, markdown.encode("utf-8"), current_manifest_state, current_manifest_bytes
+    )
+
+    archived: list[tuple[Path, str, str, bytes, dict[str, str], datetime, str | None]] = []
     if ARCHIVE_DIR.exists():
         for report_md in sorted(ARCHIVE_DIR.glob("????-??-??T??-??-??Z/report.md"), reverse=True):
-            archived_markdown = read_text(report_md)
+            raw_md_bytes, archived_markdown = _read_markdown_bytes_and_text(report_md)
             fields = report_fields(archived_markdown)
             generated = parse_generated(fields.get("generated", ""))
             if archive_slug(generated) != report_md.parent.name:
@@ -646,43 +985,108 @@ def expected_outputs(
                     "archive timestamp does not match Generated metadata: "
                     f"{report_md.relative_to(REPO_ROOT)}"
                 )
+            manifest_state, manifest_bytes = _read_manifest_raw(
+                report_md.parent / "evidence-manifest.json"
+            )
+            entry_key = _report_cache_key(
+                base_hasher, raw_md_bytes, manifest_state, manifest_bytes
+            )
             archived.append(
                 (
                     report_md,
                     archived_markdown,
-                    read_manifest(report_md.parent / "evidence-manifest.json"),
+                    manifest_state,
+                    manifest_bytes,
                     fields,
                     generated,
+                    entry_key,
                 )
             )
 
-    # Gate every plan once; the review map and the source history share it.
-    current_plan = eligible_plan(markdown, current_manifest)
-    note_unpresented_regulatory_rows(current_plan)
-    archived_plans = [
-        eligible_plan(archived_markdown, manifest)
-        for _, archived_markdown, manifest, _, _ in archived
+    all_specs: list[tuple[str, str, bytes, str | None]] = [
+        (markdown, current_manifest_state, current_manifest_bytes, current_cache_key)
+    ] + [
+        (archived_markdown, manifest_state, manifest_bytes, entry_key)
+        for _, archived_markdown, manifest_state, manifest_bytes, _, _, entry_key in archived
     ]
-    # Starting Node once per report dominated build time; render the current
-    # report and every archive in a single batch instead.
-    current_html, *archived_html = render_reports(
-        [(markdown, current_manifest)]
-        + [(archived_markdown, manifest) for _, archived_markdown, manifest, _, _ in archived],
-        [plan_review_rows(current_plan)] + [plan_review_rows(plan) for plan in archived_plans],
-    )
-    try:
-        corpus = history_corpus(
-            markdown,
-            current_manifest,
-            current_plan,
-            current_html,
-            archived,
-            archived_plans,
-            archived_html,
+
+    miss_index_by_key: dict[str, int] = {}
+    misses: list[tuple[str, object, str | None]] = []
+    slot_resolution: list[tuple[str, _CachedReport | int]] = []
+    had_cache_miss = False
+
+    for md_text, manifest_state, manifest_bytes, entry_key in all_specs:
+        if entry_key is not None and entry_key in cached_entries:
+            slot_resolution.append(("hit", cached_entries[entry_key]))
+            continue
+        had_cache_miss = True
+        if entry_key is not None and entry_key in miss_index_by_key:
+            slot_resolution.append(("miss", miss_index_by_key[entry_key]))
+            continue
+        miss_idx = len(misses)
+        if entry_key is not None:
+            miss_index_by_key[entry_key] = miss_idx
+        misses.append((md_text, _parse_manifest_bytes(manifest_state, manifest_bytes), entry_key))
+        slot_resolution.append(("miss", miss_idx))
+
+    # Gate and batch-render only uncached reports; warm runs spawn zero Node processes.
+    missed_plans = [eligible_plan(md_text, manifest) for md_text, manifest, _ in misses]
+    missed_html = (
+        render_reports(
+            [(md_text, manifest) for md_text, manifest, _ in misses],
+            [plan_review_rows(plan) for plan in missed_plans],
         )
-    except Exception as error:  # noqa: BLE001 - optional projection, never a publication gate
-        _omitted("source history", error)
+        if misses
+        else []
+    )
+
+    history_failed = False
+    missed_entries: list[_CachedReport] = []
+    for (_md_text, manifest, _entry_key), plan, html in zip(misses, missed_plans, missed_html):
+        if history_failed:
+            missed_entries.append(_CachedReport(html, False, (), frozenset(), None, 0))
+            continue
+        try:
+            missed_entries.append(_build_cached_report(plan, manifest, html))
+        except Exception as error:  # noqa: BLE001 - optional projection, never a publication gate
+            _omitted("source history", error)
+            history_failed = True
+            missed_entries.append(_CachedReport(html, False, (), frozenset(), None, 0))
+
+    resolved: list[_CachedReport] = [
+        value if kind == "hit" else missed_entries[value]  # type: ignore[index]
+        for kind, value in slot_resolution
+    ]
+    current_entry, *archived_entries = resolved
+
+    if slot_resolution[0][0] == "hit":
+        _note_unpresented_regulatory_rows_count(current_entry.regulatory_rows)
+    else:
+        note_unpresented_regulatory_rows(missed_plans[slot_resolution[0][1]])  # type: ignore[index]
+
+    if history_failed:
         corpus = None
+    else:
+        try:
+            corpus = _history_corpus_from_entries(
+                markdown, current_entry, archived, archived_entries
+            )
+        except Exception as error:  # noqa: BLE001 - optional projection, never a publication gate
+            _omitted("source history", error)
+            corpus = None
+
+    if resolved_cache_path is not None and base_hasher is not None and not history_failed:
+        active_entries: dict[str, _CachedReport] = {}
+        for (_, _, _, entry_key), entry in zip(all_specs, resolved):
+            if entry_key is not None:
+                active_entries[entry_key] = entry
+        if (
+            not cache_loaded_cleanly
+            or had_cache_miss
+            or len(active_entries) != len(cached_entries)
+        ):
+            _save_build_cache(resolved_cache_path, active_entries)
+
     current_history, archive_history = source_history_html(corpus)
     outputs = {
         INDEX_HTML: current_index_html(
@@ -690,20 +1094,19 @@ def expected_outputs(
             markdown,
             publication_state,
             publication_history,
-            current_manifest,
-            report_html=current_html,
+            report_html=current_entry.report_html,
             history_html=current_history,
         ),
         PUBLICATION_HISTORY_INDEX: publication_history_html(publication_history),
     }
     reports: list[tuple[str, str, str, str]] = []
-    for (report_md, archived_markdown, manifest, fields, generated), report_html in zip(
-        archived, archived_html
+    for (report_md, archived_markdown, _, _, fields, generated, _), entry in zip(
+        archived, archived_entries
     ):
         # Markdown and manifests retain publication-era evidence; HTML is a
         # deterministic reader projection shared with the current report.
         outputs[report_md.parent / "index.html"] = archive_detail_html(
-            archived_markdown, manifest, report_html=report_html
+            archived_markdown, report_html=entry.report_html
         )
         reports.append(
             (

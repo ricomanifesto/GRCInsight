@@ -17,6 +17,7 @@ PAGE_BYTE_LIMIT = 65536
 PAGE_FETCH_TIMEOUT = 10.0
 FEED_BYTE_LIMIT = 2 * 1024 * 1024
 ENRICHMENT_TIMEOUT = 30.0
+ARTICLE_ENRICH_CONCURRENCY = 6
 
 
 class RSSService:
@@ -78,30 +79,34 @@ class RSSService:
     async def enrich_articles(self, articles: List[ArticleInput]) -> List[ArticleInput]:
         """Enrich articles with additional content."""
         validate_article_batch(articles)
+        eligible = [article for article in articles if not article.content and article.url]
+        if not eligible:
+            return articles
+
         deadline = time.monotonic() + ENRICHMENT_TIMEOUT
+        semaphore = asyncio.Semaphore(ARTICLE_ENRICH_CONCURRENCY)
+
+        async def enrich_one(article: ArticleInput) -> None:
+            async with semaphore:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    return
+                try:
+                    content, truncated = await fetch_public_text(
+                        article.url,
+                        max_bytes=PAGE_BYTE_LIMIT,
+                        timeout=min(PAGE_FETCH_TIMEOUT, remaining),
+                    )
+                    article.content = content[:PAGE_CONTENT_LIMIT]
+                    article.content_origin = "publisher_page"
+                    article.content_truncated = truncated or len(content) > PAGE_CONTENT_LIMIT
+                except Exception as error:
+                    # Enrichment is optional; retain the item on policy/network failure.
+                    logger.warning("Publisher enrichment unavailable: {}", type(error).__name__)
+
         try:
             async with asyncio.timeout(ENRICHMENT_TIMEOUT):
-                for article in articles:
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0:
-                        break
-                    if not article.content and article.url:
-                        try:
-                            content, truncated = await fetch_public_text(
-                                article.url,
-                                max_bytes=PAGE_BYTE_LIMIT,
-                                timeout=min(PAGE_FETCH_TIMEOUT, remaining),
-                            )
-                            article.content = content[:PAGE_CONTENT_LIMIT]
-                            article.content_origin = "publisher_page"
-                            article.content_truncated = (
-                                truncated or len(content) > PAGE_CONTENT_LIMIT
-                            )
-                        except Exception as error:
-                            # Enrichment is optional; retain the item on policy/network failure.
-                            logger.warning(
-                                "Publisher enrichment unavailable: {}", type(error).__name__
-                            )
+                await asyncio.gather(*(enrich_one(article) for article in eligible))
         except TimeoutError:
             logger.warning("Publisher enrichment budget exhausted")
         return articles

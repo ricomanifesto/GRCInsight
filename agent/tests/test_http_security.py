@@ -280,6 +280,92 @@ def test_enrichment_has_an_aggregate_deadline(monkeypatch):
     assert result[2].content == ""
 
 
+def test_enrichment_fetches_concurrently_within_bound_preserving_order_and_isolation(monkeypatch):
+    import time
+
+    assert rss_service.ARTICLE_ENRICH_CONCURRENCY == 6
+
+    active = 0
+    peak_active = 0
+
+    async def fetch(url, **_kwargs):
+        nonlocal active, peak_active
+        active += 1
+        peak_active = max(peak_active, active)
+        try:
+            await asyncio.sleep(0.15)
+            if url.endswith("/fail"):
+                raise RuntimeError("transient publisher error")
+            if url.endswith("/truncated"):
+                return "x" * (rss_service.PAGE_CONTENT_LIMIT + 50), False
+            return f"body for {url}", False
+        finally:
+            active -= 1
+
+    monkeypatch.setattr(rss_service, "fetch_public_text", fetch)
+    items = [
+        article(content="already present", url="https://publisher.example/keep"),
+        article(content="", url="https://publisher.example/1"),
+        article(content="", url="https://publisher.example/fail"),
+        article(content="", url="https://publisher.example/truncated"),
+        article(content="", url="https://publisher.example/4"),
+        article(content="", url="https://publisher.example/5"),
+        article(content="", url="https://publisher.example/6"),
+    ]
+
+    started = time.monotonic()
+    enriched = asyncio.run(rss_service.RSSService().enrich_articles(items))
+    elapsed = time.monotonic() - started
+
+    assert (
+        elapsed < 0.55
+    ), f"expected concurrent fetches well under serial 0.90s, got {elapsed:.3f}s"
+    assert peak_active == 6
+    assert [item.url for item in enriched] == [item.url for item in items]
+    assert enriched[0].content == "already present"
+    assert enriched[0].content_origin == "feed_item"
+    assert enriched[1].content == "body for https://publisher.example/1"
+    assert enriched[1].content_origin == "publisher_page"
+    assert enriched[1].content_truncated is False
+    assert enriched[2].content == ""
+    assert enriched[2].content_origin == "feed_item"
+    assert len(enriched[3].content) == rss_service.PAGE_CONTENT_LIMIT
+    assert enriched[3].content_origin == "publisher_page"
+    assert enriched[3].content_truncated is True
+    assert enriched[6].content == "body for https://publisher.example/6"
+
+
+def test_enrichment_caps_concurrency_and_retains_completed_work_on_budget_timeout(monkeypatch):
+    active = 0
+    peak_active = 0
+
+    async def fetch(url, **_kwargs):
+        nonlocal active, peak_active
+        active += 1
+        peak_active = max(peak_active, active)
+        try:
+            if url.endswith("/fast"):
+                await asyncio.sleep(0.02)
+                return "fast body", False
+            await asyncio.sleep(0.5)
+            return "slow body", False
+        finally:
+            active -= 1
+
+    monkeypatch.setattr(rss_service, "fetch_public_text", fetch)
+    monkeypatch.setattr(rss_service, "ENRICHMENT_TIMEOUT", 0.12)
+
+    items = [article(content="", url="https://publisher.example/fast")] + [
+        article(content="", url=f"https://publisher.example/slow-{i}") for i in range(9)
+    ]
+    enriched = asyncio.run(rss_service.RSSService().enrich_articles(items))
+
+    assert peak_active <= rss_service.ARTICLE_ENRICH_CONCURRENCY
+    assert enriched[0].content == "fast body"
+    assert enriched[0].content_origin == "publisher_page"
+    assert all(item.content == "" for item in enriched[1:])
+
+
 @pytest.mark.parametrize(
     "error",
     [
