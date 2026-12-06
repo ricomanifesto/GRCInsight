@@ -38,6 +38,12 @@ from core.runtime import (  # noqa: E402
 )
 from core.workflow import run_grc_analysis_endpoint  # noqa: E402
 from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E402
+from services.model_route_provenance import (  # noqa: E402
+    ModelRouteAttemptObservation,
+    ModelRouteAttemptOutcome,
+    ModelRouteProvenance,
+    ModelRoutePurpose,
+)
 
 DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
 DEFAULT_MAX_TOKENS = 8000
@@ -127,7 +133,11 @@ def validate_runtime_config(
     selected_model = model if model is not None else (env_model or DEFAULT_LLM_MODEL)
     validated_model = _validate_openrouter_model(selected_model, "LLM_MODEL")
 
-    if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or not 1 <= max_tokens <= 16000:
+    if (
+        isinstance(max_tokens, bool)
+        or not isinstance(max_tokens, int)
+        or not 1 <= max_tokens <= 16000
+    ):
         raise ValueError("Invalid max_tokens; expected integer between 1 and 16000")
 
     relevance_mode = env["GRC_RELEVANCE_MODE"] if "GRC_RELEVANCE_MODE" in env else "off"
@@ -194,6 +204,66 @@ def _sanitize_error(error: APIError | None) -> str:
     return message or code or "Report generation failed"
 
 
+def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
+    raw_requested = str(metadata.get("requested_model") or "").strip()
+    resolved_model = str(metadata.get("resolved_model") or "").strip()
+    analysis_mode = str(metadata.get("analysis_mode") or "").strip()
+    fallback_reason = str(metadata.get("fallback_reason") or "").strip()
+
+    provider: str | None = None
+    requested_model_id = raw_requested
+    if raw_requested.startswith("openrouter/"):
+        provider = "openrouter"
+        requested_model_id = raw_requested.removeprefix("openrouter/").strip()
+
+    requested_models = [requested_model_id] if requested_model_id else []
+    requested_providers = [provider] if provider else []
+
+    attempts: list[ModelRouteAttemptObservation] = []
+    if resolved_model and analysis_mode != "fallback":
+        selected_model = (
+            requested_model_id
+            if requested_model_id
+            and (
+                resolved_model == requested_model_id
+                or resolved_model.startswith(f"{requested_model_id}-")
+            )
+            else resolved_model
+        )
+        attempts.append(
+            ModelRouteAttemptObservation(
+                requested_model=requested_model_id or resolved_model,
+                selected_model=selected_model,
+                actual_model=resolved_model,
+                provider=provider or "openrouter",
+                outcome=ModelRouteAttemptOutcome.SUCCEEDED,
+                error_code=None,
+                retryable=False,
+                purpose=ModelRoutePurpose.REPORT,
+            )
+        )
+    elif requested_model_id or analysis_mode == "fallback":
+        error_code = "model_unavailable" if fallback_reason else "fallback"
+        attempts.append(
+            ModelRouteAttemptObservation(
+                requested_model=requested_model_id or "unknown",
+                selected_model=requested_model_id or "unknown",
+                actual_model=None,
+                provider=provider,
+                outcome=ModelRouteAttemptOutcome.FAILED,
+                error_code=error_code,
+                retryable=False,
+                purpose=ModelRoutePurpose.REPORT,
+            )
+        )
+
+    return ModelRouteProvenance.summarize(
+        requested_models=requested_models,
+        requested_providers=requested_providers,
+        attempts=attempts,
+    ).to_dict()
+
+
 def serialize_report_data(report_id: str, result: WorkflowResponse) -> dict[str, Any]:
     """Serialize WorkflowResponse to the report-data.json contract."""
     status = result.status if result.status in {"completed", "failed"} else "failed"
@@ -206,7 +276,9 @@ def serialize_report_data(report_id: str, result: WorkflowResponse) -> dict[str,
         payload["content"] = result.report.content
         payload["generated_at"] = _format_utc(result.report.generated_at)
     if result.metadata is not None:
-        payload["metadata"] = result.metadata.model_dump(mode="json")
+        metadata = result.metadata.model_dump(mode="json")
+        metadata["route_provenance"] = _build_route_provenance(metadata)
+        payload["metadata"] = metadata
     else:
         payload["metadata"] = {}
     if status == "failed" or result.error is not None:
@@ -242,7 +314,9 @@ def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
         raise
 
 
-def _apply_runtime_settings(runtime_config: RuntimeConfig, env: Mapping[str, str]) -> dict[str, Any]:
+def _apply_runtime_settings(
+    runtime_config: RuntimeConfig, env: Mapping[str, str]
+) -> dict[str, Any]:
     previous = {
         "llm_model": settings.llm_model,
         "grc_relevance_mode": settings.grc_relevance_mode,

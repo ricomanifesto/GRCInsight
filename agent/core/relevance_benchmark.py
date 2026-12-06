@@ -164,6 +164,12 @@ async def run_comparison(
     labels = expected * repeats
     uncertainty = _paired_uncertainty(enabled_wins, pairs_with_error)
     costs = [item.get("cost") for item in diagnostics]
+    completed_input_tokens = [
+        item["input_tokens"] for item in diagnostics if "input_tokens" in item
+    ]
+    completed_output_tokens = [
+        item["output_tokens"] for item in diagnostics if "output_tokens" in item
+    ]
     fallback_sizes = [item.get("uncertain_count", len(articles)) for item in diagnostics]
     return {
         "cases": len(articles),
@@ -190,11 +196,15 @@ async def run_comparison(
             "fallback_batch_rate": sum(size > 0 for size in fallback_sizes) / repeats,
             "fallback_article_rate": sum(fallback_sizes) / (repeats * len(articles)),
             "models": sorted({name for item in diagnostics for name in item.get("models", [])}),
-            "input_tokens_from_completed_batches": sum(
-                item.get("input_tokens", 0) for item in diagnostics
+            "input_tokens_from_completed_batches": (
+                sum(value for value in completed_input_tokens if value is not None)
+                if all(value is not None for value in completed_input_tokens)
+                else None
             ),
-            "output_tokens_from_completed_batches": sum(
-                item.get("output_tokens", 0) for item in diagnostics
+            "output_tokens_from_completed_batches": (
+                sum(value for value in completed_output_tokens if value is not None)
+                if all(value is not None for value in completed_output_tokens)
+                else None
             ),
             "cost": sum(costs) if all(cost is not None for cost in costs) else None,
         },

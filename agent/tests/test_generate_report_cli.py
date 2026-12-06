@@ -381,3 +381,101 @@ def test_cli_rejects_invalid_runtime_config_before_workflow_without_leaking_secr
     assert exit_code != 0
     assert not output_path.exists()
     assert secret not in captured.out + captured.err
+
+
+def test_cli_adds_route_provenance_to_report_data_metadata(tmp_path, monkeypatch):
+    cli = load_cli_module()
+
+    async def fake_workflow(_feed_url, _config, model_deadline=None):
+        return WorkflowResponse(
+            status="completed",
+            report=Report(
+                title="GRC Intelligence Report - 2026-12-05",
+                content="## Executive Summary\nTest.",
+                generated_at=datetime(2026, 12, 5, 13, 0, 0, tzinfo=timezone.utc),
+            ),
+            metadata=ReportMetadata(
+                article_count=2,
+                grc_article_count=1,
+                analysis_mode="model",
+                requested_model="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+                resolved_model="nvidia/nemotron-3-ultra-550b-a55b:free",
+            ),
+        )
+
+    monkeypatch.setattr(cli, "run_grc_analysis_endpoint", fake_workflow)
+    output_path = tmp_path / "report-data.json"
+    exit_code = cli.main(
+        [
+            "--feed-url",
+            "https://digest.example/feed.xml",
+            "--model",
+            "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "--report-id",
+            "report-20261205-1",
+            "--output",
+            str(output_path),
+        ],
+        env={},
+    )
+    assert exit_code == 0
+    data = json.loads(output_path.read_text(encoding="utf-8"))
+    provenance = data["metadata"]["route_provenance"]
+    assert provenance["requested_models"] == ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+    assert provenance["requested_providers"] == ["openrouter"]
+    assert provenance["selected_models"] == ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+    assert provenance["actual_models"] == ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+    assert provenance["providers"] == ["openrouter"]
+    assert provenance["used_fallback"] is False
+    assert provenance["request_count"] == 1
+    assert len(provenance["attempts"]) == 1
+    assert provenance["attempts"][0]["outcome"] == "succeeded"
+
+
+def test_cli_route_provenance_records_fallback_failure(tmp_path, monkeypatch):
+    cli = load_cli_module()
+
+    async def fake_workflow(_feed_url, _config, model_deadline=None):
+        return WorkflowResponse(
+            status="completed",
+            report=Report(
+                title="GRC Intelligence Report - 2026-12-05",
+                content="# GRC Intelligence Report - Unavailable",
+                generated_at=datetime(2026, 12, 5, 13, 0, 0, tzinfo=timezone.utc),
+            ),
+            metadata=ReportMetadata(
+                article_count=2,
+                grc_article_count=1,
+                analysis_mode="fallback",
+                fallback_reason="OpenRouter returned HTTP 503",
+                requested_model="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+                resolved_model="",
+            ),
+        )
+
+    monkeypatch.setattr(cli, "run_grc_analysis_endpoint", fake_workflow)
+    output_path = tmp_path / "report-data.json"
+    exit_code = cli.main(
+        [
+            "--feed-url",
+            "https://digest.example/feed.xml",
+            "--model",
+            "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "--report-id",
+            "report-20261205-2",
+            "--output",
+            str(output_path),
+        ],
+        env={},
+    )
+    assert exit_code == 0
+    data = json.loads(output_path.read_text(encoding="utf-8"))
+    provenance = data["metadata"]["route_provenance"]
+    assert provenance["requested_models"] == ["nvidia/nemotron-3-ultra-550b-a55b:free"]
+    assert provenance["selected_models"] == []
+    assert provenance["actual_models"] == []
+    assert provenance["providers"] == []
+    assert provenance["used_fallback"] is False
+    assert provenance["request_count"] == 0
+    assert len(provenance["attempts"]) == 1
+    assert provenance["attempts"][0]["outcome"] == "failed"

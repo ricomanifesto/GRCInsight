@@ -43,8 +43,13 @@ def accepted_origins(site: str) -> tuple[str, ...]:
 
 def presentation_origins() -> dict[str, str]:
     """Map known roots for reader links, without changing stored evidence."""
-    return {
-        origin: emitted_origin(site)
-        for site in SITES
-        for origin in accepted_origins(site)
-    }
+    return {origin: emitted_origin(site) for site in SITES for origin in accepted_origins(site)}
+
+
+def rewrite_public_urls(text: str) -> str:
+    """Rewrite known public site roots in text to their emitted origins."""
+    rewritten = text
+    for origin, target in presentation_origins().items():
+        if origin != target:
+            rewritten = rewritten.replace(origin, target)
+    return rewritten
