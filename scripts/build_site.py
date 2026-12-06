@@ -29,6 +29,11 @@ from core.report_plan import (  # noqa: E402
     report_finding_groups,
     validate_rendered_report,
 )
+from core.reporting_identity import (  # noqa: E402
+    ReportingIdentityError,
+    normalize_reporting_url,
+    reporting_fragment,
+)
 
 from public_site import emitted_origin, presentation_origins  # noqa: E402
 import source_history  # noqa: E402
@@ -43,6 +48,7 @@ SITE_DIR = REPO_ROOT / "site"
 INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
+CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
 PUBLICATION_HISTORY = SITE_DIR / "publication-history.json"
 PUBLICATION_HISTORY_INDEX = SITE_DIR / "publication-history" / "index.html"
@@ -951,6 +957,165 @@ def _history_corpus_from_entries(
     return HistoryCorpus(anchor, current, reports, excluded)
 
 
+def _canonical_utc_timestamp(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _extract_legacy_cited_source_ids(markdown: str, sources: list[object]) -> set[int]:
+    body_start = re.search(r"^## ", markdown, re.MULTILINE)
+    body = markdown[body_start.start() :] if body_start is not None else markdown
+    highlights = re.search(r"(?m)^##\s+Source Highlights\s*$", body)
+    scope = body[: highlights.start()] if highlights is not None else body
+    linked_urls = set(re.findall(r"https?://[^\s)\]>\"']+", scope))
+    normalized_linked: set[str] = set()
+    for url in linked_urls:
+        try:
+            normalized_linked.add(normalize_reporting_url(url))
+        except ReportingIdentityError:
+            continue
+    cited: set[int] = set()
+    for index, source in enumerate(sources, start=1):
+        if not isinstance(source, dict):
+            continue
+        url = source.get("url")
+        if not isinstance(url, str):
+            continue
+        try:
+            if normalize_reporting_url(url) in normalized_linked:
+                cited.add(index)
+        except ReportingIdentityError:
+            continue
+    return cited
+
+
+def current_findings_payload(
+    markdown: str,
+    manifest: object,
+    plan: object = None,
+) -> dict[str, object]:
+    """Deterministically project the schema v1 current-findings payload."""
+    fields = report_fields(markdown)
+    generated_raw = fields.get("generated", "")
+    if not generated_raw and isinstance(manifest, dict):
+        generated_raw = str(manifest.get("generated_at", "") or "")
+    parsed_generated = parse_generated(generated_raw)
+    generated_at = _canonical_utc_timestamp(parsed_generated)
+    report_date = parsed_generated.strftime("%Y-%m-%d")
+
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("sources"), list):
+        fail("current findings requires an evidence manifest with sources")
+    sources = manifest["sources"]
+
+    resolved_plan = plan if plan is not None else eligible_plan(markdown, manifest)
+    if resolved_plan is None and manifest.get("report_plan") is not None:
+        try:
+            resolved_plan = load_report_plan(
+                manifest["report_plan"],
+                sources,
+                contract_version=manifest.get("report_contract_version", 1),
+            )
+        except (ValueError, KeyError, TypeError, IndexError):
+            resolved_plan = None
+
+    control_ids: set[str] = set()
+    cited_source_ids: set[int] = set()
+    finding_count = 0
+
+    if resolved_plan is not None:
+        if resolved_plan.executive_brief is not None:
+            finding_count = len(report_finding_groups(resolved_plan)) + len(
+                resolved_plan.regulatory_changes
+            )
+        else:
+            finding_count = len(resolved_plan.control_implications) + len(
+                resolved_plan.regulatory_changes
+            )
+        for row in resolved_plan.control_implications:
+            if row.control_id not in CONTROLS:
+                fail(f"unsupported control_id in report plan: {row.control_id}")
+            control_ids.add(row.control_id)
+            cited_source_ids.update(row.source_ids)
+        for row in resolved_plan.regulatory_changes:
+            cited_source_ids.add(row.source_id)
+    elif isinstance(manifest.get("report_plan"), dict):
+        raw_plan = manifest["report_plan"]
+        raw_controls = raw_plan.get("control_implications") or []
+        raw_regulatory = raw_plan.get("regulatory_changes") or []
+        if not isinstance(raw_controls, list) or not isinstance(raw_regulatory, list):
+            fail("current findings report_plan lists are invalid")
+        grouped_keys: set[tuple[str, str, str, str]] = set()
+        has_focus = any(isinstance(row, dict) and row.get("focus") for row in raw_controls)
+        for row in raw_controls:
+            if not isinstance(row, dict):
+                fail("current findings control_implications row must be an object")
+            control_id = row.get("control_id")
+            if not isinstance(control_id, str) or control_id not in CONTROLS:
+                fail(f"unsupported control_id in report plan: {control_id}")
+            control_ids.add(control_id)
+            if has_focus:
+                grouped_keys.add(
+                    (
+                        str(row.get("focus", "")),
+                        str(row.get("evidence_excerpt", "")),
+                        control_id,
+                        str(row.get("priority", "")),
+                    )
+                )
+            for source_id in row.get("source_ids") or []:
+                if type(source_id) is int:
+                    cited_source_ids.add(source_id)
+        for row in raw_regulatory:
+            if not isinstance(row, dict):
+                fail("current findings regulatory_changes row must be an object")
+            if type(row.get("source_id")) is int:
+                cited_source_ids.add(row["source_id"])
+            for source_id in row.get("source_ids") or []:
+                if type(source_id) is int:
+                    cited_source_ids.add(source_id)
+        control_count = len(grouped_keys) if has_focus else len(raw_controls)
+        finding_count = control_count + len(raw_regulatory)
+    else:
+        cited_source_ids = _extract_legacy_cited_source_ids(markdown, sources)
+        finding_count = max(1, len(cited_source_ids))
+
+    if finding_count < 1:
+        fail("current findings requires at least one finding")
+
+    fragments: set[str] = set()
+    for source_id in sorted(cited_source_ids):
+        if type(source_id) is not int or not 1 <= source_id <= len(sources):
+            fail(f"current findings cited source_id out of range: {source_id}")
+        source = sources[source_id - 1]
+        url = source.get("url") if isinstance(source, dict) else None
+        if not isinstance(url, str) or not url.strip():
+            fail(f"current findings cited source {source_id} is missing a URL")
+        try:
+            fragments.add(reporting_fragment(url))
+        except ReportingIdentityError as error:
+            fail(f"current findings cited source URL is invalid: {error}")
+
+    sorted_controls = sorted(control_ids)
+    sorted_fragments = sorted(fragments)
+    return {
+        "schema_version": 1,
+        "report_date": report_date,
+        "generated_at": generated_at,
+        "report_url": PUBLIC_SITE_URL,
+        "finding_count": finding_count,
+        "controls": sorted_controls,
+        "cited_article_count": len(sorted_fragments),
+        "reporting_fragments": sorted_fragments,
+    }
+
+
+def current_findings_json(
+    markdown: str,
+    manifest: object,
+    plan: object = None,
+) -> str:
+    return json.dumps(current_findings_payload(markdown, manifest, plan), indent=2) + "\n"
+
+
 def expected_outputs(
     markdown: str,
     template: str,
@@ -1087,6 +1252,15 @@ def expected_outputs(
         ):
             _save_build_cache(resolved_cache_path, active_entries)
 
+    if slot_resolution[0][0] == "hit":
+        current_manifest = _parse_manifest_bytes(current_manifest_state, current_manifest_bytes)
+        current_plan = None
+    else:
+        current_miss_index = slot_resolution[0][1]
+        assert isinstance(current_miss_index, int)
+        current_manifest = misses[current_miss_index][1]
+        current_plan = missed_plans[current_miss_index]
+
     current_history, archive_history = source_history_html(corpus)
     outputs = {
         INDEX_HTML: current_index_html(
@@ -1097,6 +1271,7 @@ def expected_outputs(
             report_html=current_entry.report_html,
             history_html=current_history,
         ),
+        CURRENT_FINDINGS: current_findings_json(markdown, current_manifest, current_plan),
         PUBLICATION_HISTORY_INDEX: publication_history_html(publication_history),
     }
     reports: list[tuple[str, str, str, str]] = []

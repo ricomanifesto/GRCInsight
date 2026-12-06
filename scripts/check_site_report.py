@@ -21,6 +21,7 @@ from core.report_evidence import (  # noqa: E402
     validate_regulatory_evidence,
 )
 from core.report_plan import (  # noqa: E402
+    CONTROLS,
     ReportPlan,
     finding_evidence_context,
     load_report_plan,
@@ -38,6 +39,7 @@ from build_site import (  # noqa: E402
     ARCHIVE_CONTEXT_END,
     ARCHIVE_CONTEXT_START,
     DATED_DIGEST_HANDOFF_BOUNDARY,
+    current_findings_payload,
 )
 from public_site import emitted_origin  # noqa: E402
 from publication_state import (  # noqa: E402
@@ -51,6 +53,7 @@ SITE_DIR = REPO_ROOT / "site"
 INDEX_HTML = SITE_DIR / "index.html"
 INDEX_MD = SITE_DIR / "index.md"
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
+CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
 PUBLICATION_HISTORY = SITE_DIR / "publication-history.json"
 PUBLICATION_HISTORY_INDEX = SITE_DIR / "publication-history" / "index.html"
@@ -125,6 +128,20 @@ UNRESOLVED_REPORT_PLACEHOLDER_PATTERN = re.compile(
     r"^\[(?:table|analysis(?:\s+with.*)?|actionable items)\]$", re.IGNORECASE
 )
 MAX_REPORT_PREAMBLE_LINES = 30
+CURRENT_FINDINGS_KEYS = frozenset(
+    {
+        "schema_version",
+        "report_date",
+        "generated_at",
+        "report_url",
+        "finding_count",
+        "controls",
+        "cited_article_count",
+        "reporting_fragments",
+    }
+)
+REPORTING_FRAGMENT_PATTERN = re.compile(r"^reporting-[0-9a-f]{12}$")
+ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 REQUIRED_PUBLIC_METADATA = {
     "analysis mode",
     "analysis period",
@@ -1054,6 +1071,109 @@ def validate_archive_history(archive_dir: Path, archive_html: str) -> None:
             fail(f"archive index does not link snapshot {snapshot.name}")
 
 
+def validate_current_findings(
+    current_findings_text: str,
+    markdown: str,
+    metadata: dict[str, str],
+    manifest: dict,
+) -> dict:
+    try:
+        payload = json.loads(current_findings_text)
+    except json.JSONDecodeError as error:
+        fail(f"current-findings.json is invalid JSON: {error}")
+    if not isinstance(payload, dict):
+        fail("current-findings.json must be an object")
+    if set(payload.keys()) != CURRENT_FINDINGS_KEYS:
+        fail("current-findings.json must contain the exact schema keys")
+
+    schema_version = payload["schema_version"]
+    if type(schema_version) is not int or schema_version != 1:
+        fail("current-findings.json schema_version must be 1")
+
+    generated_at = payload["generated_at"]
+    if not isinstance(generated_at, str) or not generated_at.endswith("Z"):
+        fail("current-findings.json generated_at must be a UTC ISO-8601 string ending in Z")
+    try:
+        parsed_generated = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+    except ValueError as error:
+        fail(f"current-findings.json generated_at is invalid: {error}")
+    if parsed_generated.tzinfo is None:
+        fail("current-findings.json generated_at must include UTC timezone")
+    parsed_generated = parsed_generated.astimezone(timezone.utc)
+
+    report_date = payload["report_date"]
+    if not isinstance(report_date, str) or not ISO_DATE_PATTERN.fullmatch(report_date):
+        fail("current-findings.json report_date must use YYYY-MM-DD")
+    try:
+        datetime.strptime(report_date, "%Y-%m-%d")
+    except ValueError as error:
+        fail(f"current-findings.json report_date is invalid: {error}")
+    if report_date != parsed_generated.strftime("%Y-%m-%d"):
+        fail("current-findings.json report_date does not match generated_at UTC date")
+
+    report_url = payload["report_url"]
+    if not isinstance(report_url, str) or report_url != PUBLIC_SITE_URL:
+        fail("current-findings.json report_url does not match canonical site origin")
+
+    finding_count = payload["finding_count"]
+    if type(finding_count) is not int or finding_count < 1:
+        fail("current-findings.json finding_count must be a positive integer")
+
+    controls = payload["controls"]
+    if not isinstance(controls, list) or not all(
+        isinstance(item, str) and item in CONTROLS for item in controls
+    ):
+        fail("current-findings.json controls must list valid control IDs")
+    if controls != sorted(set(controls)):
+        fail("current-findings.json controls must be sorted and unique")
+
+    reporting_fragments = payload["reporting_fragments"]
+    if not isinstance(reporting_fragments, list) or not all(
+        isinstance(item, str) and REPORTING_FRAGMENT_PATTERN.fullmatch(item)
+        for item in reporting_fragments
+    ):
+        fail("current-findings.json reporting_fragments must contain canonical fragments")
+    if reporting_fragments != sorted(set(reporting_fragments)):
+        fail("current-findings.json reporting_fragments must be sorted and unique")
+
+    cited_article_count = payload["cited_article_count"]
+    if (
+        type(cited_article_count) is not int
+        or cited_article_count < 0
+        or cited_article_count != len(reporting_fragments)
+    ):
+        fail("current-findings.json cited_article_count must equal len(reporting_fragments)")
+
+    try:
+        expected_generated = datetime.fromisoformat(
+            metadata["generated"].replace("Z", "+00:00")
+        )
+        if expected_generated.tzinfo is None:
+            expected_generated = expected_generated.replace(tzinfo=timezone.utc)
+        expected_generated = expected_generated.astimezone(timezone.utc)
+    except (KeyError, ValueError) as error:
+        fail(f"current-findings.json report provenance timestamp is invalid: {error}")
+    expected_generated_str = expected_generated.isoformat().replace("+00:00", "Z")
+    if generated_at != expected_generated_str:
+        fail("current-findings.json generated_at does not match report provenance")
+
+    try:
+        expected = current_findings_payload(markdown, manifest)
+    except SystemExit as error:
+        fail(f"current-findings.json could not be derived from report evidence: {error}")
+
+    if finding_count != expected["finding_count"]:
+        fail("current-findings.json finding_count does not match current report findings")
+    if controls != expected["controls"]:
+        fail("current-findings.json controls do not match current report findings")
+    if reporting_fragments != expected["reporting_fragments"]:
+        fail("current-findings.json reporting_fragments do not match cited report sources")
+    if cited_article_count != expected["cited_article_count"]:
+        fail("current-findings.json cited_article_count does not match cited report sources")
+
+    return payload
+
+
 def validate_publication_surface(
     html: str,
     manifest_bytes: bytes,
@@ -1151,6 +1271,7 @@ def main() -> None:
     style_css = read_text(STYLE_CSS)
     archive_html = read_text(ARCHIVE_INDEX)
     evidence_manifest_text = read_text(EVIDENCE_MANIFEST)
+    current_findings_text = read_text(CURRENT_FINDINGS)
     publication_state_text = read_text(PUBLICATION_STATE)
     publication_history_text = read_text(PUBLICATION_HISTORY)
     publication_history_html = read_text(PUBLICATION_HISTORY_INDEX)
@@ -1223,6 +1344,12 @@ def main() -> None:
         evidence_manifest_text,
         require_current_schema=True,
         require_current_contract=args.require_current_contract,
+    )
+    validate_current_findings(
+        current_findings_text,
+        markdown,
+        metadata,
+        validated_manifest,
     )
     validate_publication_surface(
         html,

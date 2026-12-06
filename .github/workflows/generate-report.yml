@@ -363,7 +363,7 @@ jobs:
 
         python3 scripts/build_site.py
         make check-site
-        git add site/publication-state.json site/publication-history.json site/publication-history site/index.html site/archive
+        git add site/publication-state.json site/publication-history.json site/publication-history site/index.html site/archive site/current-findings.json
         if git diff --cached --quiet; then
           echo "Retained publication state is already current"
           exit 0
@@ -404,7 +404,7 @@ jobs:
             fi
             python3 scripts/build_site.py
             make check-site
-            git add site/publication-state.json site/publication-history.json site/publication-history site/index.html site/archive
+            git add site/publication-state.json site/publication-history.json site/publication-history site/index.html site/archive site/current-findings.json
             if git diff --cached --quiet; then
               echo "Retained publication state is already current"
               exit 0
@@ -445,7 +445,7 @@ jobs:
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add site/index.md site/index.html site/evidence-manifest.json site/publication-state.json site/publication-history.json site/publication-history site/archive
+        git add site/index.md site/index.html site/evidence-manifest.json site/publication-state.json site/publication-history.json site/publication-history site/archive site/current-findings.json
         if git diff --cached --quiet; then
           echo "No report changes to commit"
           exit 0
@@ -480,7 +480,7 @@ jobs:
           python3 scripts/build_site.py --archive-current
           make check-site
           python3 scripts/check_site_report.py --require-current-contract
-          git add site/index.md site/index.html site/evidence-manifest.json site/publication-state.json site/publication-history.json site/publication-history site/archive
+          git add site/index.md site/index.html site/evidence-manifest.json site/publication-state.json site/publication-history.json site/publication-history site/archive site/current-findings.json
           git commit --amend --no-edit
 
           if git push origin HEAD:"$GITHUB_REF_NAME"; then

@@ -38,6 +38,7 @@ DEFAULT_LIMITS: dict[str, int] = {
 SOURCE_PREFIX = "site/"
 REQUIRED_FILES = (
     "archive/index.html",
+    "current-findings.json",
     "evidence-manifest.json",
     "index.html",
     "index.md",
