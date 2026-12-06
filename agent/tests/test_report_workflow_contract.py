@@ -79,6 +79,33 @@ def test_release_workflows_use_the_owner_reporting_identity_verifier():
         assert "scripts/verify_reporting_identity_contract.py" not in workflow
 
 
+def test_release_workflows_use_the_owner_portfolio_primitives_verifier():
+    verifier = "python3 contracts/portfolio-primitives-verifier-v1.py"
+
+    for workflow_path in WORKFLOWS:
+        workflow = workflow_path.read_text()
+        steps = (
+            "Fetch canonical portfolio primitives verifier",
+            "Check portfolio primitives verifier drift",
+            "Fetch canonical portfolio primitives contract",
+            "Check portfolio primitives contract drift",
+            "Verify shared publication kit parity",
+        )
+        for step_name in steps:
+            assert workflow.count(step_name) == 1, (workflow_path.name, step_name)
+        indices = [workflow.index(step_name) for step_name in steps]
+        assert indices == sorted(indices), workflow_path.name
+
+        assert workflow.count(f"{verifier} fetch") == 2, workflow_path.name
+        assert workflow.count(f"{verifier} compare") == 2, workflow_path.name
+        assert workflow.count(f"{verifier} verify-publication-kit") == 1, workflow_path.name
+        assert (
+            workflow.count("python3 scripts/fetch_portfolio_primitives.py") == 2
+        ), workflow_path.name
+        assert "$RUNNER_TEMP/portfolio-primitives-verifier-v1.py" in workflow
+        assert "$RUNNER_TEMP/portfolio-primitives-v1.json" in workflow
+
+
 def test_report_generation_workflow_hardens_admission_concurrency_and_trailers():
     workflow = REPORT_WORKFLOW.read_text()
 

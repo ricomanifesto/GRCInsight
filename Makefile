@@ -22,6 +22,7 @@ check-site:
 	$(PYTHON) scripts/build_site.py --check
 	$(PYTHON) scripts/check_site_report.py
 	$(PYTHON) scripts/check_site_renderer.py
+	$(PYTHON) contracts/portfolio-primitives-verifier-v1.py verify-publication-kit --repo-root .
 
 static-artifact:
 	@test -n "$(REVISION)" && test -n "$(ARTIFACT_STORE)" && test -n "$(ARTIFACT_RECEIPTS)" || \

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -22,6 +23,12 @@ import public_site  # noqa: E402
 CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v1.json"
 VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v1.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+EXPECTED_CONTRACT_SHA256 = (
+    "1de2780b78f021633dc704646c1a806ff0fe71d8711e87bd589695c351fc017e"
+)
+EXPECTED_VERIFIER_SHA256 = (
+    "5eee8874f494d602a75dedbcd0036f5f16ecfed3e2b6acdc4e9a5fdc9f8dd3ae"
+)
 
 
 @pytest.mark.parametrize(
@@ -46,12 +53,16 @@ def test_grcinsight_epistemic_surface_contracts_on_committed_site() -> None:
     ]
     html = (REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
 
-    summary_match = re.search(r'<section[^>]*class="[^"]*\bexecutive-summary\b[^"]*"[^>]*>', html)
+    summary_match = re.search(
+        r'<section[^>]*class="[^"]*\bexecutive-summary\b[^"]*"[^>]*>', html
+    )
     review_map_match = re.search(
         r'<h2>Findings at a glance</h2>[\s\S]*?<nav[^>]*class="[^"]*\breview-map\b[^"]*"',
         html,
     )
-    evidence_match = re.search(r'<section[^>]*class="[^"]*\bevidence-section\b[^"]*"[^>]*>', html)
+    evidence_match = re.search(
+        r'<section[^>]*class="[^"]*\bevidence-section\b[^"]*"[^>]*>', html
+    )
     provenance_match = re.search(
         r'<section[^>]*class="[^"]*\breport-provenance\b[^"]*"[^>]*><h2>About this report</h2>',
         html,
@@ -73,7 +84,9 @@ def test_grcinsight_epistemic_surface_contracts_on_committed_site() -> None:
 
     # Finding evidence and SentryDigest #reporting- handoffs are present.
     assert 'class="finding-evidence"' in html
-    assert re.search(r'class="digest-handoff"[^>]*href="https://[^"]+#reporting-[0-9a-f]+"', html)
+    assert re.search(
+        r'class="digest-handoff"[^>]*href="https://[^"]+#reporting-[0-9a-f]+"', html
+    )
 
     # Closing provenance exposes the machine-readable evidence manifest link.
     provenance_section = html[provenance_match.start() :]
@@ -81,7 +94,9 @@ def test_grcinsight_epistemic_surface_contracts_on_committed_site() -> None:
 
 
 def test_public_site_rewrite_public_urls() -> None:
-    legacy_digest = "https://ricomanifesto.github.io/SentryDigest/archive/2026-12-05/#reporting-abc"
+    legacy_digest = (
+        "https://ricomanifesto.github.io/SentryDigest/archive/2026-12-05/#reporting-abc"
+    )
     legacy_grc = "https://ricomanifesto.github.io/GRCInsight/index.html"
     unrelated = "https://example.org/advisory/2026"
 
@@ -98,7 +113,9 @@ def test_public_site_rewrite_public_urls() -> None:
     assert unrelated in rewritten
 
 
-def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(tmp_path: Path) -> None:
+def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(
+    tmp_path: Path,
+) -> None:
     contract_bytes = CONTRACT_PATH.read_bytes()
 
     fetched_path = tmp_path / "canonical.json"
@@ -241,7 +258,9 @@ def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(tmp_pat
     temp_repo = tmp_path / "repo"
     shutil.copytree(REPO_ROOT / "publication", temp_repo / "publication")
     (temp_repo / "contracts").mkdir(parents=True)
-    shutil.copy2(CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v1.json")
+    shutil.copy2(
+        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v1.json"
+    )
     (temp_repo / "publication" / "README.md").write_text("tampered\n", encoding="utf-8")
 
     kit_drift = subprocess.run(
@@ -257,3 +276,131 @@ def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(tmp_pat
         check=False,
     )
     assert kit_drift.returncode == 3
+
+
+def test_portfolio_primitives_contract_and_verifier_digests_are_pinned() -> None:
+    assert (
+        hashlib.sha256(CONTRACT_PATH.read_bytes()).hexdigest()
+        == EXPECTED_CONTRACT_SHA256
+    )
+    assert (
+        hashlib.sha256(VERIFIER_PATH.read_bytes()).hexdigest()
+        == EXPECTED_VERIFIER_SHA256
+    )
+
+
+def test_fetch_portfolio_primitives_fallback_modes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import fetch_portfolio_primitives
+
+    contract_bytes = CONTRACT_PATH.read_bytes()
+    verifier_bytes = VERIFIER_PATH.read_bytes()
+    missing_primary = (tmp_path / "missing-primary.json").resolve().as_uri()
+    missing_secondary = (tmp_path / "missing-secondary.json").resolve().as_uri()
+
+    # 1. Primary file:// URL succeeds -> 0
+    primary_out = tmp_path / "primary.json"
+    code = fetch_portfolio_primitives.fetch_with_fallback(
+        artifact="contract",
+        canonical_output=primary_out,
+        canonical_url=CONTRACT_PATH.resolve().as_uri(),
+        secondary_url=missing_secondary,
+        rounds=1,
+        backoff_seconds=0.0,
+        attempts=1,
+        timeout_seconds=1.0,
+    )
+    assert code == 0
+    assert primary_out.read_bytes() == contract_bytes
+
+    # 2. Unavailable primary + valid secondary file:// URL succeeds -> 0
+    secondary_out = tmp_path / "secondary.json"
+    code = fetch_portfolio_primitives.fetch_with_fallback(
+        artifact="contract",
+        canonical_output=secondary_out,
+        canonical_url=missing_primary,
+        secondary_url=CONTRACT_PATH.resolve().as_uri(),
+        rounds=1,
+        backoff_seconds=0.0,
+        attempts=1,
+        timeout_seconds=1.0,
+    )
+    assert code == 0
+    assert secondary_out.read_bytes() == contract_bytes
+
+    # 2b. Unavailable primary + stale secondary file:// URL falls through to pinned copy -> 0
+    stale_secondary = tmp_path / "stale-secondary.json"
+    stale_secondary.write_bytes(contract_bytes + b"\n")
+    stale_out = tmp_path / "stale-out.json"
+    capsys.readouterr()
+    code = fetch_portfolio_primitives.fetch_with_fallback(
+        artifact="contract",
+        canonical_output=stale_out,
+        canonical_url=missing_primary,
+        secondary_url=stale_secondary.resolve().as_uri(),
+        pinned_artifact=CONTRACT_PATH,
+        rounds=1,
+        backoff_seconds=0.0,
+        attempts=1,
+        timeout_seconds=1.0,
+    )
+    captured = capsys.readouterr()
+    assert code == 0
+    assert stale_out.read_bytes() == contract_bytes
+    assert "::warning" in captured.err
+    stale_advisories = [
+        line for line in captured.err.splitlines() if line.startswith("{")
+    ]
+    assert len(stale_advisories) == 1
+    assert (
+        json.loads(stale_advisories[0])["code"] == "canonical_primitives_fetch_fallback"
+    )
+
+    # 3. Unavailable primary & secondary + intact pinned artifact -> writes pinned bytes and returns 0
+    capsys.readouterr()
+    pinned_out = tmp_path / "pinned-verifier.py"
+    code = fetch_portfolio_primitives.fetch_with_fallback(
+        artifact="verifier",
+        canonical_output=pinned_out,
+        canonical_url=missing_primary,
+        secondary_url=missing_secondary,
+        pinned_artifact=VERIFIER_PATH,
+        rounds=1,
+        backoff_seconds=0.0,
+        attempts=1,
+        timeout_seconds=1.0,
+    )
+    captured = capsys.readouterr()
+    assert code == 0
+    assert pinned_out.read_bytes() == verifier_bytes
+    assert "::warning" in captured.err
+    advisory_lines = [
+        line for line in captured.err.splitlines() if line.startswith("{")
+    ]
+    assert len(advisory_lines) == 1
+    advisory = json.loads(advisory_lines[0])
+    assert advisory["code"] == "canonical_primitives_fetch_fallback"
+    assert advisory["artifact"] == "verifier"
+    assert advisory["sha256"] == EXPECTED_VERIFIER_SHA256
+
+    # 4. Unavailable primary & secondary + tampered pinned_artifact -> returns 3 (DRIFT_EXIT_CODE)
+    tampered_path = tmp_path / "tampered-contract.json"
+    tampered_path.write_bytes(contract_bytes + b"\n")
+    tampered_out = tmp_path / "tampered-out.json"
+    capsys.readouterr()
+    code = fetch_portfolio_primitives.fetch_with_fallback(
+        artifact="contract",
+        canonical_output=tampered_out,
+        canonical_url=missing_primary,
+        secondary_url=missing_secondary,
+        pinned_artifact=tampered_path,
+        rounds=1,
+        backoff_seconds=0.0,
+        attempts=1,
+        timeout_seconds=1.0,
+    )
+    captured = capsys.readouterr()
+    assert code == fetch_portfolio_primitives.DRIFT_EXIT_CODE == 3
+    assert "::error" in captured.err
+    assert not tampered_out.exists()
