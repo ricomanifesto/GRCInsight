@@ -18,7 +18,7 @@ on:
 
 concurrency:
   group: grcinsight-report-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   LLM_MODEL: ${{ vars.LLM_MODEL || 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free' }}
@@ -136,6 +136,9 @@ jobs:
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
+        case "$LLM_MODEL" in
+          *:free) READMIT=true ;;
+        esac
         node publication/cli.js admit --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH" \
           --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --readmit "$READMIT"
 
@@ -179,7 +182,7 @@ jobs:
         ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
       run: |
         REPORT_ID="report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-        node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID" --handle "report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+        node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID"
         printf 'REPORT_ID=%s\n' "$REPORT_ID" >> "$GITHUB_OUTPUT"
 
     - name: Generate GRC report
@@ -442,6 +445,8 @@ jobs:
       env:
         FEED_URL: ${{ steps.feed-url.outputs.FEED_URL }}
         PUBLISHED_AT: ${{ steps.get-report.outputs.published_at }}
+        ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
+        ADMISSION_FEED: ${{ steps.admission.outputs.feed_url }}
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
@@ -451,7 +456,9 @@ jobs:
           exit 0
         fi
 
-        git commit -m "Update GRC intelligence report [automated]"
+        git commit \
+          -m "Update GRC intelligence report [automated]" \
+          -m "$(printf 'Admission-Key: %s\nAdmission-Feed: %s' "$ADMISSION_KEY" "${ADMISSION_FEED:-none}")"
 
         attempts=1
         max_attempts=3
@@ -512,19 +519,28 @@ jobs:
         exit 1
 
     # Completion and publication are separate: a known terminal report settles
-    # admission even if validation refuses it. Interruptions before that
-    # observation remain unresolved until re-admitted.
+    # admission even if validation refuses it. Early failures and cancellations
+    # before a terminal observation record an unresolved outcome.
     - name: Record generation outcome
-      if: always() && steps.start.outputs.REPORT_ID && steps.get-report.outputs.terminal == 'true'
+      if: always() && steps.start.outcome == 'success'
       env:
         ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
         BINDING: ${{ steps.admission.outputs.binding }}
+        TERMINAL: ${{ steps.get-report.outputs.terminal }}
+        GENERATE_OUTCOME: ${{ steps.generate.outcome }}
+        JOB_STATUS: ${{ job.status }}
         PUBLISHED: ${{ steps.publish.outputs.published }}
         RETAINED: ${{ steps.retain.outputs.retained }}
       run: |
-        if [ "$PUBLISHED" = "true" ]; then OUTCOME=published
-        elif [ "$RETAINED" = "true" ]; then OUTCOME=retained
-        else OUTCOME=not-published
+        if [ "$TERMINAL" = "true" ]; then
+          if [ "$PUBLISHED" = "true" ]; then OUTCOME=published
+          elif [ "$RETAINED" = "true" ]; then OUTCOME=retained
+          else OUTCOME=not-published
+          fi
+        elif [ "$GENERATE_OUTCOME" = "cancelled" ] || [ "$JOB_STATUS" = "cancelled" ]; then
+          OUTCOME=cancelled
+        else
+          OUTCOME=failed
         fi
         node publication/cli.js complete --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID" --outcome "$OUTCOME" --binding "$BINDING"
 

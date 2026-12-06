@@ -52,7 +52,7 @@ NEGATIVE_ROUTES = [
     "/package.json",
     "/test-results/",
     "/.git/HEAD",
-    "/.github/workflows/deploy-site.yml",
+    "/.github/workflows/publish-production.yml",
     "/node_modules/",
     "/AGENTS.md",
     "/.env",

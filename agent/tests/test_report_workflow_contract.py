@@ -13,7 +13,6 @@ from narrative_fixture import narrated
 from core.report_plan import load_report_plan
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEPLOY_SITE_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "deploy-site.yml"
 REPORT_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "generate-report.yml"
 CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SITE_REPORT_CHECK = REPO_ROOT / "scripts" / "check_site_report.py"
@@ -23,7 +22,7 @@ REPORTING_IDENTITY_CONTRACT = REPO_ROOT / "contracts" / "reporting-identity-v1.j
 PUBLICATION_HISTORY = REPO_ROOT / "site" / "publication-history.json"
 MODEL_SERVICE = REPO_ROOT / "agent" / "services" / "model_service.py"
 RENDERER_JS = REPO_ROOT / "site" / "static" / "renderer.js"
-WORKFLOWS = (CI_WORKFLOW, DEPLOY_SITE_WORKFLOW, REPORT_WORKFLOW)
+WORKFLOWS = (CI_WORKFLOW, REPORT_WORKFLOW)
 PUBLISHED_AT = datetime(2026, 6, 1, tzinfo=timezone.utc)
 DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
 
@@ -80,19 +79,21 @@ def test_release_workflows_use_the_owner_reporting_identity_verifier():
         assert "scripts/verify_reporting_identity_contract.py" not in workflow
 
 
-def test_static_site_deploys_main_branch_site_changes():
-    workflow = DEPLOY_SITE_WORKFLOW.read_text()
+def test_report_generation_workflow_hardens_admission_concurrency_and_trailers():
+    workflow = REPORT_WORKFLOW.read_text()
 
-    assert "push:" in workflow
-    assert "branches: [ main ]" in workflow
-    assert "- 'site/**'" in workflow
-    assert "workflow_dispatch:" in workflow
-    assert "group: github-pages" in workflow
-    assert "run: make check-site" in workflow
-    assert "playwright@1.62.1 screenshot" in workflow
-    assert "--color-scheme dark" in workflow
-    assert "--color-scheme light" in workflow
-    assert "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7" in workflow
+    assert "cancel-in-progress: false" in workflow
+    assert "cancel-in-progress: true" not in workflow
+    assert "*:free) READMIT=true ;;" in workflow
+    assert 'node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID"' in (
+        workflow
+    )
+    assert "--handle" not in workflow
+    assert "ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}" in workflow
+    assert "ADMISSION_FEED: ${{ steps.admission.outputs.feed_url }}" in workflow
+    assert "Admission-Key:" in workflow
+    assert "Admission-Feed:" in workflow
+    assert "if: always() && steps.start.outcome == 'success'" in workflow
 
 
 def test_report_generation_payload_treats_feed_url_as_data():

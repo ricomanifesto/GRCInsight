@@ -86,21 +86,29 @@ def test_terminal_observation_survives_composition_failure(
 
 def test_completion_runs_for_terminal_observation_despite_step_failure():
     block, shell = step("Record generation outcome")
-    assert "always()" in block
-    assert "steps.get-report.outputs.terminal == 'true'" in block
+    assert "if: always() && steps.start.outcome == 'success'" in block
+    assert "TERMINAL: ${{ steps.get-report.outputs.terminal }}" in block
+    assert "GENERATE_OUTCOME: ${{ steps.generate.outcome }}" in block
+    assert "JOB_STATUS: ${{ job.status }}" in block
     assert "OUTCOME=not-published" in shell
+    assert "OUTCOME=cancelled" in shell
+    assert "OUTCOME=failed" in shell
 
 
 @pytest.mark.parametrize(
-    "published,retained,expected",
+    "terminal,published,retained,generate_outcome,job_status,expected",
     [
-        ("", "", "not-published"),
-        ("true", "", "published"),
-        ("", "true", "retained"),
+        ("true", "", "", "success", "success", "not-published"),
+        ("true", "true", "", "success", "success", "published"),
+        ("true", "", "true", "success", "success", "retained"),
+        ("true", "", "", "cancelled", "cancelled", "not-published"),
+        ("", "", "", "cancelled", "failure", "cancelled"),
+        ("", "", "", "success", "cancelled", "cancelled"),
+        ("", "", "", "failure", "failure", "failed"),
     ],
 )
 def test_completion_records_publication_outcome_separately(
-    tmp_path, published, retained, expected
+    tmp_path, terminal, published, retained, generate_outcome, job_status, expected
 ):
     _, shell = step("Record generation outcome")
     node = tmp_path / "node"
@@ -113,8 +121,11 @@ def test_completion_records_publication_outcome_separately(
         env={
             **os.environ,
             "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "TERMINAL": terminal,
             "PUBLISHED": published,
             "RETAINED": retained,
+            "GENERATE_OUTCOME": generate_outcome,
+            "JOB_STATUS": job_status,
             "ADMISSION_KEY": "original-key",
             "BINDING": "feed-bytes",
             "GITHUB_RUN_ID": "retry-run",
@@ -133,3 +144,242 @@ def test_completion_records_publication_outcome_separately(
         "--binding",
         "feed-bytes",
     ]
+
+
+@pytest.mark.parametrize(
+    "llm_model,input_readmit,expected_readmit",
+    [
+        ("openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", "false", "true"),
+        ("openrouter/test/model", "false", "false"),
+        ("openrouter/test/model", "true", "true"),
+    ],
+)
+def test_admit_generation_enables_readmit_for_free_routes_only(
+    tmp_path, llm_model, input_readmit, expected_readmit
+):
+    _, shell = step("Admit generation")
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    git = fake_bin / "git"
+    git.write_text("#!/bin/sh\nexit 0\n")
+    git.chmod(0o755)
+    node = fake_bin / "node"
+    node.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > admit-args\n')
+    node.chmod(0o755)
+    subprocess.run(
+        ["bash", "-e", "-c", shell],
+        cwd=tmp_path,
+        check=True,
+        env={
+            **os.environ,
+            "PATH": f"{fake_bin}:{os.environ['PATH']}",
+            "LLM_MODEL": llm_model,
+            "READMIT": input_readmit,
+            "GITHUB_EVENT_NAME": "schedule",
+            "GITHUB_EVENT_PATH": "/tmp/event.json",
+            "GITHUB_RUN_ID": "77",
+            "GITHUB_RUN_ATTEMPT": "1",
+        },
+    )
+    args = (tmp_path / "admit-args").read_text().splitlines()
+    assert args == [
+        "publication/cli.js",
+        "admit",
+        "--event-name",
+        "schedule",
+        "--event-path",
+        "/tmp/event.json",
+        "--run-id",
+        "77",
+        "--run-attempt",
+        "1",
+        "--readmit",
+        expected_readmit,
+    ]
+
+
+def test_record_generation_start_omits_handle_and_exports_report_id(tmp_path):
+    _, shell = step("Record generation start")
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    node = fake_bin / "node"
+    node.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > invoked-args\n')
+    node.chmod(0o755)
+    output = tmp_path / "output"
+    output.touch()
+    subprocess.run(
+        ["bash", "-e", "-c", shell],
+        cwd=tmp_path,
+        check=True,
+        env={
+            **os.environ,
+            "PATH": f"{fake_bin}:{os.environ['PATH']}",
+            "ADMISSION_KEY": "digest:deadbeef",
+            "GITHUB_RUN_ID": "99",
+            "GITHUB_RUN_ATTEMPT": "2",
+            "GITHUB_OUTPUT": str(output),
+        },
+    )
+    args = (tmp_path / "invoked-args").read_text().splitlines()
+    assert args == [
+        "publication/cli.js",
+        "invoked",
+        "--key",
+        "digest:deadbeef",
+        "--run-id",
+        "99",
+    ]
+    assert output.read_text().splitlines() == ["REPORT_ID=report-99-2"]
+
+
+@pytest.mark.parametrize(
+    "admission_key,admission_feed,expected_feed",
+    [
+        (
+            "digest:0123456789abcdef0123456789abcdef01234567",
+            "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/payload/feed.xml",
+            "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/payload/feed.xml",
+        ),
+        ("run:12345", "", "none"),
+    ],
+)
+def test_commit_and_push_writes_and_preserves_admission_trailers(
+    tmp_path, admission_key, admission_feed, expected_feed
+):
+    block, shell = step("Commit and push report")
+    assert "ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}" in block
+    assert "ADMISSION_FEED: ${{ steps.admission.outputs.feed_url }}" in block
+
+    git_env = {
+        **os.environ,
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_AUTHOR_NAME": "Fixture",
+        "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+        "GIT_COMMITTER_NAME": "Fixture",
+        "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+    }
+
+    origin = tmp_path / "origin.git"
+    repo = tmp_path / "repo"
+    subprocess.run(
+        ["git", "init", "--bare", "--quiet", "--initial-branch=main", str(origin)],
+        env=git_env,
+        check=True,
+    )
+    subprocess.run(["git", "clone", "--quiet", str(origin), str(repo)], env=git_env, check=True)
+    for rel, text in (
+        ("site/index.md", "# Old report\n"),
+        ("site/index.html", "<html>old</html>\n"),
+        (
+            "site/evidence-manifest.json",
+            json.dumps(
+                {
+                    "generated_at": "2026-12-05T00:00:00Z",
+                    "requested_model": "openrouter/test/model:free",
+                    "resolved_model": "test/model:free",
+                    "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-05/",
+                }
+            )
+            + "\n",
+        ),
+        ("site/publication-state.json", '{"outcome":"published"}\n'),
+        ("site/publication-history.json", '{"events":[]}\n'),
+        ("site/publication-history/index.html", "<html>history</html>\n"),
+        ("site/archive/index.html", "<html>archive</html>\n"),
+        ("site/current-findings.json", '{"schema_version":1}\n'),
+    ):
+        path = repo / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    subprocess.run(["git", "add", "."], cwd=repo, env=git_env, check=True)
+    subprocess.run(
+        ["git", "commit", "--quiet", "--no-gpg-sign", "-m", "initial"],
+        cwd=repo,
+        env=git_env,
+        check=True,
+    )
+    subprocess.run(["git", "push", "--quiet", "origin", "main"], cwd=repo, env=git_env, check=True)
+
+    (repo / "site/index.md").write_text("# New report\n")
+    (repo / "site/index.html").write_text("<html>new</html>\n")
+
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    for tool in ("python3", "make"):
+        stub = fake_bin / tool
+        stub.write_text("#!/bin/sh\nexit 0\n")
+        stub.chmod(0o755)
+    real_git = subprocess.run(
+        ["which", "git"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    git_wrapper = fake_bin / "git"
+    git_wrapper.write_text(
+        f"#!/bin/sh\n"
+        f'if [ "$1" = "push" ] && [ ! -f "{tmp_path}/pushed-once" ]; then\n'
+        f'  touch "{tmp_path}/pushed-once"\n'
+        f"  exit 1\n"
+        f"fi\n"
+        f'exec "{real_git}" "$@"\n'
+    )
+    git_wrapper.chmod(0o755)
+
+    output = tmp_path / "output"
+    output.touch()
+    summary = tmp_path / "summary"
+    summary.touch()
+    subprocess.run(
+        ["bash", "-e", "-c", shell],
+        cwd=repo,
+        check=True,
+        env={
+            **git_env,
+            "PATH": f"{fake_bin}:{os.environ['PATH']}",
+            "GITHUB_REF_NAME": "main",
+            "GITHUB_OUTPUT": str(output),
+            "GITHUB_STEP_SUMMARY": str(summary),
+            "FEED_URL": "https://sentrydigest.ricomanifesto.com/feed.xml",
+            "LLM_MODEL": "openrouter/test/model:free",
+            "PUBLISHED_AT": "2026-12-05T00:00:00.000000Z",
+            "ADMISSION_KEY": admission_key,
+            "ADMISSION_FEED": admission_feed,
+        },
+    )
+    assert "published=true" in output.read_text()
+
+    commit_body = subprocess.run(
+        [real_git, "log", "-1", "--format=%B", "main"],
+        cwd=origin,
+        env=git_env,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert commit_body.strip() == (
+        "Update GRC intelligence report [automated]\n\n"
+        f"Admission-Key: {admission_key}\n"
+        f"Admission-Feed: {expected_feed}"
+    )
+
+    # Verify the exact git trailer query used by publication/src/admission.ts findAdmissionReport.
+    trailer_format = (
+        "%H%x1f%(trailers:key=Admission-Key,valueonly,separator=%x1d)"
+        "%x1f%(trailers:key=Admission-Feed,valueonly,separator=%x1d)%x1e"
+    )
+    trailer_log = subprocess.run(
+        [real_git, "log", "main", f"--format={trailer_format}", "--", "site/index.md"],
+        cwd=origin,
+        env=git_env,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    matches = [
+        parts[0]
+        for chunk in trailer_log.split("\x1e")
+        if len(parts := chunk.strip().split("\x1f")) == 3
+        and parts[0]
+        and parts[1] == admission_key
+        and parts[2] == expected_feed
+    ]
+    assert len(matches) == 1

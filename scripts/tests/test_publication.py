@@ -52,6 +52,7 @@ def test_publication_configuration_is_a_legal_activation_state():
         assert config["origins"][site]["emitted"] in ("legacy", "production")
     assert config["payload_builder"] == ["python3", "-B", "scripts/build_static_artifact.py"]
     assert "consumers" not in config
+    assert config["publication"] == {"mode": "active", "proof": "on"}
 
 
 def test_site_urls_come_from_the_emitted_origin():
@@ -132,13 +133,20 @@ def test_only_sentrydigest_releases_can_start_event_driven_generation():
 
 def test_admitted_events_send_the_snapshot_and_record_the_paid_call():
     workflow = _workflow("generate-report.yml")
+    assert "*:free) READMIT=true ;;" in workflow
     assert "ADMITTED_FEED_URL: ${{ steps.admission.outputs.feed_url }}" in workflow
     assert re.search(r'if \[ -n "\$ADMITTED_FEED_URL" \]; then\n\s+FEED_URL="\$ADMITTED_FEED_URL"', workflow)
     start = workflow.index("- name: Record generation start")
     generate = workflow.index("- name: Generate GRC report")
     evaluate = workflow.index("- name: Evaluate generated report")
     assert start < generate < evaluate
-    assert '--handle "report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"' in workflow
+    assert 'node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID"' in workflow
+    assert "--handle" not in workflow
+    assert 'REPORT_ID="report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"' in workflow
+    assert "ADMISSION_FEED: ${{ steps.admission.outputs.feed_url }}" in workflow
+    assert "Admission-Key:" in workflow
+    assert "Admission-Feed:" in workflow
+    assert "if: always() && steps.start.outcome == 'success'" in workflow
     assert "node publication/cli.js complete" in workflow
 
 
@@ -155,7 +163,8 @@ def test_retained_and_published_commits_reach_the_publisher():
     )
     assert "deploy-site.yml" not in workflow
     assert "Dispatch Pages deployment" not in workflow
-    assert "cancel-in-progress: true" in workflow
+    assert "cancel-in-progress: false" in workflow
+    assert "cancel-in-progress: true" not in workflow
 
 
 def test_publisher_workflow_is_explicit_and_serialized():

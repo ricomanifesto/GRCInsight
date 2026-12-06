@@ -60,7 +60,7 @@ SITE_FILES = {
 }
 OUTSIDE_FILES = {
     ".gitignore": "data/\n",
-    ".github/workflows/deploy-site.yml": "name: Deploy\n",
+    ".github/workflows/publish-production.yml": "name: Publish Production\n",
     "Makefile": "check-site:\n",
     "README.md": "# GRCInsight\n",
     "agent/core/report_plan.py": "PLAN = 1\n",
