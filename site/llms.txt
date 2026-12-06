@@ -37,3 +37,4 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 - [Rico Manifesto](https://ricomanifesto.com/llms.txt): Portfolio overview and project index.
 - [SentryDigest](https://sentrydigest.ricomanifesto.com/llms.txt): Upstream curated security news feed and dated reporting archive.
 - [SentryInsight](https://sentryinsight.ricomanifesto.com/llms.txt): Technical vulnerability and threat intelligence briefings.
+- [Security & GRC Notes](https://newsletter.ricomanifesto.com/): Email briefings combining active exploitation, governance shifts, and security radar.
