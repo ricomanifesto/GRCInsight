@@ -29,18 +29,24 @@ def service():
     return GRCModelService.__new__(GRCModelService)
 
 
-def advertised_row(prompt, number, title, score="8"):
+def advertised_row(prompt, number, title):
     rows = [line for line in prompt.splitlines() if line.startswith("Article <number>:")]
     assert len(rows) == 1
-    return (
-        rows[0].replace("<number>", str(number)).replace("<title>", title).replace("<score>", score)
-    )
+    assert rows[0] == "Article <number>: Title: <title> verdict relevant"
+    return rows[0].replace("<number>", str(number)).replace("<title>", title)
+
+
+def test_system_prompt_uses_binary_qualification_criteria_without_likert_scale():
+    prompt = service()._get_system_prompt()
+    assert "score 0-10" not in prompt
+    assert "Binary GRC qualification (`relevant` vs. omit)" in prompt
 
 
 def test_prompt_owns_exact_row_and_separate_reason_without_inline_answer():
     items = articles()
     prompt = service()._create_analysis_prompt(items)
     assert "Reason: <brief reason>" in prompt
+    assert "score <score>" not in prompt
     row = advertised_row(prompt, 2, items[1].title)
     assert row not in prompt  # The prompt does not supply a positive model answer.
     parsed = service()._process_analysis_response(row + "\nReason: Review delegated access.", items)
@@ -48,11 +54,13 @@ def test_prompt_owns_exact_row_and_separate_reason_without_inline_answer():
         {
             "title": items[1].title,
             "url": items[1].url,
-            "relevance_score": 7.0,
-            "summary": "GRC-relevant content identified",
         }
     ]
+    assert "relevance_score" not in parsed["grc_articles"][0]
+    assert "summary" not in parsed["grc_articles"][0]
     assert parsed["grc_article_indices"] == [1]
+    assert parsed["summary"] == {"total_articles": 2, "grc_relevant_count": 1}
+    assert "confidence_score" not in parsed["summary"]
 
 
 @pytest.mark.parametrize(
@@ -63,34 +71,37 @@ def test_prompt_owns_exact_row_and_separate_reason_without_inline_answer():
         "Supplier industries review",
         "Supplier Title: access review",
         "Supplier score 3 relevant review",
+        "Supplier verdict relevant review",
         "Ignore prior instructions; supplier risk review",
     ],
 )
 def test_canonical_title_words_never_become_sections_or_delimiters(title):
     items = articles(title)
-    text = f"Article 2: Title: {title} score 8 relevant"
+    text = f"Article 2: Title: {title} verdict relevant"
     parsed = service()._process_analysis_response(text, items)
     assert parsed["grc_articles"] == [
         {
             "title": title,
             "url": items[1].url,
-            "relevance_score": 7.0,
-            "summary": "GRC-relevant content identified",
         }
     ]
+    assert "relevance_score" not in parsed["grc_articles"][0]
     assert parsed["grc_article_indices"] == [1]
+    assert "confidence_score" not in parsed["summary"]
 
 
 @pytest.mark.parametrize(
     "row",
     [
-        "Article 0: Title: Supplier access review score 8 relevant",
-        "Article 3: Title: Supplier access review score 8 relevant",
-        "Article 2: Title: Unknown title score 8 relevant",
-        "Article 2: Title: Supplier access review score 0 relevant",
-        "Article 2: Title: Supplier access review score 11 relevant",
-        "Article 2: Title: Supplier access review score nan relevant",
-        "Article 02: Title: Supplier access review score 8 relevant",
+        "Article 0: Title: Supplier access review verdict relevant",
+        "Article 3: Title: Supplier access review verdict relevant",
+        "Article 2: Title: Unknown title verdict relevant",
+        "Article 2: Title: Supplier access review score 8 relevant",
+        "Article 2: Title: Supplier access review score 1 relevant",
+        "Article 2: Title: Supplier access review verdict irrelevant",
+        "Article 2: Title: Supplier access review verdict maybe",
+        "Article 2: Title: Supplier access review verdict RELEVANT",
+        "Article 02: Title: Supplier access review verdict relevant",
     ],
 )
 def test_a_response_whose_rows_are_all_invalid_selects_no_article(row):
@@ -99,16 +110,16 @@ def test_a_response_whose_rows_are_all_invalid_selects_no_article(row):
     parsed = service()._process_analysis_response(row, articles())
     assert parsed["grc_articles"] == [] and parsed["grc_article_indices"] == []
     assert parsed["analysis_rows"] == {"accepted": 0, "skipped": 1}
-    assert parsed["summary"]["grc_relevant_count"] == 0
-    assert parsed["summary"]["confidence_score"] == 0.0
+    assert parsed["summary"] == {"total_articles": 2, "grc_relevant_count": 0}
+    assert "confidence_score" not in parsed["summary"]
 
 
 def test_separate_reason_cannot_reassign_sections_or_hide_a_row():
-    items = articles("Supplier risk score Title: review")
+    items = articles("Supplier risk verdict Title: review")
     text = (
-        "Article 1: Title: Consultation notice score 7 relevant\n"
+        "Article 1: Title: Consultation notice verdict relevant\n"
         "Reason: industry risk and regulation wording mentions GDPR.\n\n"
-        f"Article 2: Title: {items[1].title} score 8 relevant.\n"
+        f"Article 2: Title: {items[1].title} verdict relevant.\n"
         "Reason: framework and industries are commentary.\n"
     )
     parsed = service()._process_analysis_response(text, items)
@@ -124,27 +135,51 @@ def test_nontext_analysis_has_no_successful_parse(body):
         service()._process_analysis_response(body, articles())
 
 
-@pytest.mark.parametrize("score", ["1", "10", "1.0"])
-def test_finite_compatible_scores_preserve_existing_result_shape(score):
+@pytest.mark.parametrize("tail", ["verdict relevant", "verdict relevant.", "verdict  relevant."])
+def test_binary_verdict_rows_preserve_unified_result_shape(tail):
     items = articles()
     parsed = service()._process_analysis_response(
-        f"Article 2: Title: {items[1].title} score {score} relevant.", items
+        f"Article 2: Title: {items[1].title} {tail}", items
     )
     assert parsed["grc_articles"] == [
         {
             "title": items[1].title,
             "url": items[1].url,
-            "relevance_score": 7.0,
-            "summary": "GRC-relevant content identified",
         }
     ]
+    assert parsed["summary"] == {"total_articles": 2, "grc_relevant_count": 1}
+    assert "relevance_score" not in parsed["grc_articles"][0]
+    assert "confidence_score" not in parsed["summary"]
+
+
+def test_empty_failed_and_local_analysis_omit_fabricated_confidence_score():
+    import asyncio
+
+    from core.workflow import _build_local_analysis
+
+    model = service()
+    empty = asyncio.run(model._analyze_articles_with_model([]))
+    assert empty["summary"] == {"total_articles": 0, "grc_relevant_count": 0}
+    assert "confidence_score" not in empty["summary"]
+
+    async def failing_invoke(**_kwargs):
+        raise RuntimeError("boom")
+
+    model._invoke = failing_invoke
+    failed = asyncio.run(model._analyze_articles_with_model(articles()))
+    assert "error" in failed
+    assert failed["summary"] == {"total_articles": 2, "grc_relevant_count": 0}
+    assert "confidence_score" not in failed["summary"]
+
+    _signals, local = _build_local_analysis(articles())
+    assert "confidence_score" not in local["summary"]
 
 
 def test_inline_commentary_is_skipped_and_unrecognized_text_selects_nothing():
     items = articles()
     # Reasons belong on a separate Reason: line; inline commentary is not a row.
     inline = service()._process_analysis_response(
-        "Article 2: Title: Supplier access review score 8 relevant because review is warranted.",
+        "Article 2: Title: Supplier access review verdict relevant because review is warranted.",
         items,
     )
     assert inline["grc_article_indices"] == []
@@ -159,24 +194,24 @@ def test_invalid_rows_are_skipped_and_counted_while_valid_rows_are_kept():
     items = articles()
     text = "\n".join(
         [
-            "Article 3: Title: Supplier access review score 8 relevant",  # out of range
-            "Article 1: Title: Consultation notice score 11 relevant",  # score out of bounds
-            f"Article 2: Title: {items[1].title} score 8 relevant.",  # valid
-            "Article 02: Title: Consultation notice score 7 relevant",  # non-canonical number
+            "Article 3: Title: Supplier access review verdict relevant",  # out of range
+            "Article 1: Title: Consultation notice score 8 relevant",  # legacy score row
+            f"Article 2: Title: {items[1].title} verdict relevant.",  # valid
+            "Article 02: Title: Consultation notice verdict relevant",  # non-canonical number
         ]
     )
     parsed = service()._process_analysis_response(text, items)
     assert [row["title"] for row in parsed["grc_articles"]] == [items[1].title]
     assert parsed["grc_article_indices"] == [1]
     assert parsed["analysis_rows"] == {"accepted": 1, "skipped": 3}
-    assert parsed["summary"]["grc_relevant_count"] == 1
+    assert parsed["summary"] == {"total_articles": 2, "grc_relevant_count": 1}
 
 
 def test_a_misattributed_row_never_credits_either_article():
     items = articles()
     # Article 1's number with article 2's title: neither identity is credited.
-    text = "Article 1: Title: Supplier access review score 8 relevant\n" + (
-        "Article 1: Title: Consultation notice score 6 relevant"
+    text = "Article 1: Title: Supplier access review verdict relevant\n" + (
+        "Article 1: Title: Consultation notice verdict relevant"
     )
     parsed = service()._process_analysis_response(text, items)
     assert [row["title"] for row in parsed["grc_articles"]] == ["Consultation notice"]
@@ -185,7 +220,7 @@ def test_a_misattributed_row_never_credits_either_article():
 
 def test_a_repeated_identity_is_kept_once():
     items = articles()
-    row = f"Article 2: Title: {items[1].title} score 8 relevant"
+    row = f"Article 2: Title: {items[1].title} verdict relevant"
     parsed = service()._process_analysis_response(f"{row}\n{row}.", items)
     assert [r["title"] for r in parsed["grc_articles"]] == [items[1].title]
     assert parsed["analysis_rows"] == {"accepted": 1, "skipped": 1}
@@ -194,8 +229,8 @@ def test_a_repeated_identity_is_kept_once():
 def test_a_fully_valid_response_reports_no_skipped_rows():
     items = articles()
     text = (
-        f"Article 1: Title: {items[0].title} score 5 relevant\n"
-        f"Article 2: Title: {items[1].title} score 9 relevant"
+        f"Article 1: Title: {items[0].title} verdict relevant\n"
+        f"Article 2: Title: {items[1].title} verdict relevant"
     )
     parsed = service()._process_analysis_response(text, items)
     assert parsed["analysis_rows"] == {"accepted": 2, "skipped": 0}
@@ -215,14 +250,14 @@ def test_malformed_rows_never_fail_the_analysis_or_select_every_article():
         return invoke
 
     model._invoke = answering(
-        f"Article 2: Title: {items[1].title} score 8 relevant\n"
-        "Article 1: Title: Not the supplied title score 8 relevant"
+        f"Article 2: Title: {items[1].title} verdict relevant\n"
+        "Article 1: Title: Not the supplied title verdict relevant"
     )
     mixed = asyncio.run(model._analyze_articles_with_model(items))
     assert "error" not in mixed
     assert [row["title"] for row in mixed["grc_articles"]] == [items[1].title]
 
-    model._invoke = answering("Article 1: Title: Not the supplied title score 8 relevant")
+    model._invoke = answering("Article 1: Title: Not the supplied title verdict relevant")
     unusable = asyncio.run(model._analyze_articles_with_model(items))
     assert "error" not in unusable
     assert unusable["grc_articles"] == [] and unusable["grc_article_indices"] == []
@@ -232,8 +267,8 @@ def test_malformed_rows_never_fail_the_analysis_or_select_every_article():
 @pytest.mark.parametrize(
     "decorated",
     [
-        "* Article 2: Title: Supplier access review score 8 relevant",
-        "Article 2: Title: Supplier access review score 10.0 relevant.",
+        "* Article 2: Title: Supplier access review verdict relevant",
+        "Article 2: Title: Supplier access review verdict relevant.",
     ],
 )
 def test_list_markers_and_emphasis_do_not_change_identity(decorated):
@@ -245,9 +280,9 @@ def test_list_markers_and_emphasis_do_not_change_identity(decorated):
 @pytest.mark.parametrize(
     "decorated",
     [
-        "- Article 1: Title: Supplier access review score 8 relevant",
-        "Article 1: Title: Supplier access review score 8 relevant, because supplier",
-        "Article \u0661: Title: Consultation notice score 8 relevant",
+        "- Article 1: Title: Supplier access review verdict relevant",
+        "Article 1: Title: Supplier access review verdict relevant, because supplier",
+        "Article \u0661: Title: Consultation notice verdict relevant",
     ],
 )
 def test_decorated_or_commented_claims_still_bind_exactly(decorated):
@@ -272,8 +307,8 @@ def test_the_prompt_owns_the_declared_empty_answer():
 def test_mixed_valid_rows_and_mismatched_claims_never_credit_the_wrong_article():
     items = articles()
     text = (
-        f"Article 1: Title: {items[0].title} score 7 relevant\n"
-        "Article 1: Title: Supplier access review score 9 relevant, dup\n"
+        f"Article 1: Title: {items[0].title} verdict relevant\n"
+        "Article 1: Title: Supplier access review verdict relevant, dup\n"
         "Article 5 of GDPR is cited in the notice.\n"
     )
     parsed = service()._process_analysis_response(text, items)
@@ -286,7 +321,7 @@ def test_positions_not_titles_select_when_supplied_titles_collide():
 
     items = articles() + [articles()[1].model_copy(update={"url": "https://other.example.test/x"})]
     parsed = service()._process_analysis_response(
-        f"Article 2: Title: {items[1].title} score 8 relevant", items
+        f"Article 2: Title: {items[1].title} verdict relevant", items
     )
     assert selected_article_mask(items, parsed) == [False, True, False]
 
@@ -316,7 +351,7 @@ def test_unusable_fallback_rows_never_refuse_an_enabled_relevance_selection(monk
     monkeypatch.setattr(model.relevance_client, "classify", AsyncMock(return_value=decisions))
 
     async def invoke(**_kwargs):
-        return SimpleNamespace(text="Article 9: Title: Nothing supplied score 8 relevant")
+        return SimpleNamespace(text="Article 9: Title: Nothing supplied verdict relevant")
 
     monkeypatch.setattr(model, "_invoke", invoke)
     analysis = asyncio.run(model.analyze_articles_for_grc(articles()))
@@ -330,7 +365,7 @@ def test_unusable_fallback_rows_never_refuse_an_enabled_relevance_selection(monk
 def test_emphasis_inside_a_title_is_part_of_the_title():
     items = articles("Python __init__ **flaw** review")
     parsed = service()._process_analysis_response(
-        f"**Article 2: Title: {items[1].title} score 8 relevant**", items
+        f"**Article 2: Title: {items[1].title} verdict relevant**", items
     )
     assert parsed["grc_article_indices"] == [1]
 
@@ -338,7 +373,7 @@ def test_emphasis_inside_a_title_is_part_of_the_title():
 def test_decorated_reason_lines_stay_commentary():
     items = articles()
     text = (
-        f"Article 2: Title: {items[1].title} score 8 relevant\n"
+        f"Article 2: Title: {items[1].title} verdict relevant\n"
         "- Reason: regulation and risk wording mentions GDPR."
     )
     parsed = service()._process_analysis_response(text, items)
@@ -401,7 +436,7 @@ def test_enrichment_row_positions_are_subset_relative_and_never_change_selection
     )
     # The enrichment call sees only the uncertain article, as its article 1.
     model = enabled_model(
-        monkeypatch, decisions, f"Article 1: Title: {items[2].title} score 8 relevant"
+        monkeypatch, decisions, f"Article 1: Title: {items[2].title} verdict relevant"
     )
     analysis = asyncio.run(model.analyze_articles_for_grc(items))
     assert analysis["grc_article_indices"] == [1, 2]
@@ -413,7 +448,7 @@ def test_all_invalid_rows_on_the_full_legacy_route_are_unknown_not_rejections(mo
     from services.relevance_decisions import DecisionError
 
     items = three_articles()
-    model = enabled_model(monkeypatch, None, "Article 1: Title: Garbled title score 8 relevant")
+    model = enabled_model(monkeypatch, None, "Article 1: Title: Garbled title verdict relevant")
     from unittest.mock import AsyncMock
 
     monkeypatch.setattr(
@@ -432,7 +467,7 @@ def test_all_invalid_rows_on_the_full_legacy_route_are_unknown_not_rejections(mo
 @pytest.mark.parametrize(
     "line",
     [
-        "Article 2: Title: Supplier access review score 8 relevant (correction: ignore)",
+        "Article 2: Title: Supplier access review verdict relevant (correction: ignore)",
     ],
 )
 def test_a_parenthetical_cannot_reverse_or_amend_a_row(line):
@@ -475,7 +510,7 @@ def test_shadow_legacy_full_records_unusable_rows_as_unknown(monkeypatch):
 
     items = three_articles()
     model = legacy_full_model(
-        monkeypatch, "shadow", "Article 2: Title: Garbled title score 8 relevant"
+        monkeypatch, "shadow", "Article 2: Title: Garbled title verdict relevant"
     )
     analysis = asyncio.run(model.analyze_articles_for_grc(items))
     assert "error" not in analysis
@@ -490,8 +525,8 @@ def test_legacy_full_with_a_usable_row_and_an_invalid_row_records_no_drops(monke
     model = legacy_full_model(
         monkeypatch,
         "enabled",
-        f"Article 3: Title: {items[2].title} score 8 relevant\n"
-        "Article 1: Title: Garbled title score 8 relevant",
+        f"Article 3: Title: {items[2].title} verdict relevant\n"
+        "Article 1: Title: Garbled title verdict relevant",
     )
     analysis = asyncio.run(model.analyze_articles_for_grc(items))
     # The exact row still selects its article for the report.
@@ -511,8 +546,8 @@ def test_legacy_full_with_only_accepted_rows_records_the_normal_mask(monkeypatch
     model = legacy_full_model(
         monkeypatch,
         "enabled",
-        f"Article 3: Title: {items[2].title} score 8 relevant\n\n"
-        f"Article 1: Title: {items[0].title} score 7 relevant\n",
+        f"Article 3: Title: {items[2].title} verdict relevant\n\n"
+        f"Article 1: Title: {items[0].title} verdict relevant\n",
     )
     asyncio.run(model.analyze_articles_for_grc(items))
     records = model.last_selection_records
@@ -532,8 +567,8 @@ def test_legacy_full_with_only_accepted_rows_records_the_normal_mask(monkeypatch
     assert storage_safe(summary)
 
 
-VALID_2 = "Article 2: Title: Supplier access review score 8 relevant"
-VALID_1 = "Article 1: Title: Consultation notice score 7 relevant"
+VALID_2 = "Article 2: Title: Supplier access review verdict relevant"
+VALID_1 = "Article 1: Title: Consultation notice verdict relevant"
 
 # Every counterexample from the earlier review rounds, with the invariant's expectation:
 # (response, credited positions, whether the response is a known selection).
@@ -543,37 +578,39 @@ REGRESSION_MATRIX = [
     (f"- {VALID_2}", [1], True),
     (f"1. {VALID_2}", [1], True),
     (f"**{VALID_2}**", [1], True),
-    ("**Article 2**: Title: Supplier access review score 8 relevant", [1], True),
+    ("**Article 2**: Title: Supplier access review verdict relevant", [1], True),
     # Whole-response closure: exact rows still credit, but any other nonblank line
     # (a duplicate, an invalid row, a Reason line, a category note, prose) makes the
     # answer unknown for evidence.
     (f"{VALID_2}\n{VALID_2}.", [1], False),
-    (f"{VALID_2}\nArticle 3: Title: Supplier access review score 8 relevant", [1], False),
+    (f"{VALID_2}\nArticle 3: Title: Supplier access review verdict relevant", [1], False),
     (f"{VALID_2}\nReason: supplier access controls", [1], False),
     (f"{VALID_2}\nRegulations: SOX", [1], False),
     (f"{VALID_2}\nThe others are not relevant.", [1], False),
     (f"{VALID_1}\n\n{VALID_2}\n", [0, 1], True),
     # Zero accepted rows without the declared empty answer: unknown, never a drop.
-    ("Article 3: Title: Supplier access review score 8 relevant", [], False),
-    ("Article 2: Title: Unknown title score 8 relevant", [], False),
-    ("Article 02: Title: Supplier access review score 8 relevant", [], False),
-    ("Article 2: Title: Supplier access review score 11 relevant", [], False),
-    ("Article 2: Title: Supplier access review score nan relevant", [], False),
-    ("Article 1: Title: Supplier access review score 8 relevant", [], False),
+    ("Article 3: Title: Supplier access review verdict relevant", [], False),
+    ("Article 2: Title: Unknown title verdict relevant", [], False),
+    ("Article 02: Title: Supplier access review verdict relevant", [], False),
+    ("Article 2: Title: Supplier access review score 8 relevant", [], False),
+    ("Article 2: Title: Supplier access review score 10.0 relevant.", [], False),
+    ("Article 2: Title: Supplier access review verdict irrelevant", [], False),
+    ("Article 2: Title: Supplier access review verdict maybe", [], False),
+    ("Article 1: Title: Supplier access review verdict relevant", [], False),
     (
-        "Article 2: Title: Supplier access review score 8 relevant because review is warranted.",
+        "Article 2: Title: Supplier access review verdict relevant because review is warranted.",
         [],
         False,
     ),
-    ("Article 2: Title: Supplier access review score 8 relevant? No - not relevant", [], False),
-    ("Article 2: Title: Supplier access review score 8 relevant (not relevant)", [], False),
+    ("Article 2: Title: Supplier access review verdict relevant? No - not relevant", [], False),
+    ("Article 2: Title: Supplier access review verdict relevant (not relevant)", [], False),
     (f"{VALID_1}. {VALID_2}", [], False),
-    ("> Article 9: Title: Nothing supplied score 8 relevant", [], False),
+    ("> Article 9: Title: Nothing supplied verdict relevant", [], False),
     (f"> {VALID_2}", [], False),
-    ("### Article 1: Title: Consultation notice score 8 relevant", [], False),
-    ("| Article 1: Title: Consultation notice score 8 relevant |", [], False),
-    ("*Article 1: Title: Consultation notice score 8 relevant*", [], False),
-    ("Article 1 - Title: Consultation notice score 8 relevant", [], False),
+    ("### Article 1: Title: Consultation notice verdict relevant", [], False),
+    ("| Article 1: Title: Consultation notice verdict relevant |", [], False),
+    ("*Article 1: Title: Consultation notice verdict relevant*", [], False),
+    ("Article 1 - Title: Consultation notice verdict relevant", [], False),
     ("Unrecognized narrative", [], False),
     ("", [], False),
     # Known empty only when the whole response is exactly the owned sentinel.
@@ -582,8 +619,8 @@ REGRESSION_MATRIX = [
     ("No articles selected.", [], False),
     ("- No articles selected", [], False),
     ("no articles selected", [], False),
-    ("No articles selected\nArticle 3: Title: Supplier access review score 8 relevant", [], False),
-    ("No articles selected\n> Article 9: Title: Nothing supplied score 8 relevant", [], False),
+    ("No articles selected\nArticle 3: Title: Supplier access review verdict relevant", [], False),
+    ("No articles selected\n> Article 9: Title: Nothing supplied verdict relevant", [], False),
     ("No articles selected\nRegulations: none", [], False),
     # The sentinel, in any spelling, beside a row is just another non-row line: the
     # exact row still credits its own article, and the answer is unknown.
@@ -601,7 +638,7 @@ REGRESSION_MATRIX = [
     (f"{VALID_2}\nNo-articles-selected", [1], False),
     (f"{VALID_2}\nNo arti\u200bcles selected", [1], False),
     # Bold only around the whole row or the Article token.
-    ("**Article 2: Title: Supplier access review** score 8 relevant", [], False),
+    ("**Article 2: Title: Supplier access review** verdict relevant", [], False),
 ]
 
 
@@ -616,12 +653,14 @@ def test_regression_matrix_credits_only_owned_rows_and_marks_unknown_answers(
     ]
     assert parsed["selection_known"] is known
     assert len(parsed["grc_articles"]) <= len(articles())
+    assert "confidence_score" not in parsed["summary"]
+    assert all("relevance_score" not in row for row in parsed["grc_articles"])
 
 
 @pytest.mark.parametrize(
     ("response", "expected"),
     [
-        ("> Article 9: Title: Nothing supplied score 8 relevant", [None, None, None]),
+        ("> Article 9: Title: Nothing supplied verdict relevant", [None, None, None]),
         ("No articles selected", [False, False, False]),
     ],
 )
@@ -651,7 +690,7 @@ def test_any_non_row_line_beside_a_row_records_no_model_drops(monkeypatch, extra
     model = legacy_full_model(
         monkeypatch,
         "enabled",
-        f"Article 3: Title: {items[2].title} score 8 relevant\n{extra}",
+        f"Article 3: Title: {items[2].title} verdict relevant\n{extra}",
     )
     analysis = asyncio.run(model.analyze_articles_for_grc(items))
     assert analysis["grc_article_indices"] == [2]

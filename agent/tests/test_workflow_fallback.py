@@ -67,7 +67,6 @@ def test_run_grc_analysis_endpoint_falls_back_when_model_is_unavailable(monkeypa
                 "summary": {
                     "total_articles": len(articles),
                     "grc_relevant_count": 0,
-                    "confidence_score": 0.0,
                 },
                 "analysis": {
                     "regulations_mentioned": [],
@@ -137,7 +136,6 @@ def test_run_grc_analysis_endpoint_marks_model_backed_reports(monkeypatch):
                 "summary": {
                     "total_articles": len(articles),
                     "grc_relevant_count": 1,
-                    "confidence_score": 0.9,
                 },
                 "analysis": {
                     "regulations_mentioned": [],
@@ -243,7 +241,6 @@ def test_run_grc_analysis_endpoint_rejects_router_alias_as_authorship(monkeypatc
                 "summary": {
                     "total_articles": len(articles),
                     "grc_relevant_count": 1,
-                    "confidence_score": 0.9,
                 },
                 "analysis": {},
             }
@@ -315,7 +312,6 @@ def test_run_grc_analysis_endpoint_skips_entries_without_linked_evidence(monkeyp
                 "summary": {
                     "total_articles": len(articles),
                     "grc_relevant_count": 0,
-                    "confidence_score": 0.9,
                 },
                 "analysis": {},
             }
@@ -410,7 +406,6 @@ def test_run_grc_analysis_endpoint_passes_request_model_config(monkeypatch):
                 "summary": {
                     "total_articles": len(articles),
                     "grc_relevant_count": 1,
-                    "confidence_score": 0.9,
                 },
                 "analysis": {
                     "regulations_mentioned": ["SEC"],

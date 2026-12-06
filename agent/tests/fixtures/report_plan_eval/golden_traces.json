@@ -1,0 +1,637 @@
+{
+  "schema": "grcinsight.report-plan-eval-corpus.v1",
+  "cases": [
+    {
+      "case_id": "valid_control_implication",
+      "description": "Clean control-implication report plan grounded in retained article evidence",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": true,
+      "expected_failed_check_ids": [],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "valid_regulatory_and_control_plan",
+      "description": "Clean report plan combining a primary regulatory-publisher change with a control implication",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        },
+        {
+          "title": "SEC adopts final cybersecurity incident reporting amendments",
+          "url": "https://www.sec.gov/rules/final/2026-cyber-incident-reporting",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#sec-cyber-reporting",
+          "snippet": "SEC adopts final cybersecurity incident reporting amendments The United States Securities and Exchange Commission adopted final rule amendments updating incident disclosure controls for registered issuers.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "The United States Securities and Exchange Commission adopted final rule amendments updating incident disclosure controls for registered issuers.",
+              "text": "The United States Securities and Exchange Commission adopted final rule amendments updating incident disclosure controls for registered issuers."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [
+          {
+            "source_id": 2,
+            "change": "adopted final rule amendments updating incident disclosure controls",
+            "jurisdiction": "United States",
+            "evidence_excerpt": "The United States Securities and Exchange Commission adopted final rule amendments updating incident disclosure controls for registered issuers."
+          }
+        ],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period pairs an administrative exposure on deployed gateway equipment with formal regulatory rulemaking. Northgate Networks disclosed an authentication issue affecting Northgate Edge Gateway appliances that leaves administrative consoles reachable online. Separately, SEC rulemaking in the United States updated incident disclosure controls for registered issuers. Accountable owners should confirm applicability across both control scope and disclosure governance.",
+              "source_ids": [1, 2]
+            }
+          ]
+        }
+      },
+      "expected_passed": true,
+      "expected_failed_check_ids": [],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "malformed_fenced_json",
+      "description": "Markdown-fenced pseudo-JSON fails json_object_valid and marks downstream checks not_evaluated",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_text": "```json\n{\"regulatory_changes\": [], \"control_implications\": []}\n```",
+      "expected_passed": false,
+      "expected_failed_check_ids": ["json_object_valid"],
+      "expected_not_evaluated_check_ids": [
+        "industry_impacts_empty",
+        "publishable_evidence_present",
+        "regulatory_publisher_and_excerpt_grounded",
+        "control_excerpt_verbatim_segment",
+        "focus_and_headline_contract",
+        "executive_citations_consistent",
+        "narrative_grounding_and_boundaries",
+        "canonical_parse_accepted"
+      ]
+    },
+    {
+      "case_id": "empty_selections_fail_closed",
+      "description": "Empty regulatory and control selections fail closed without publishable evidence",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": []
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": [
+        "publishable_evidence_present",
+        "executive_citations_consistent",
+        "canonical_parse_accepted"
+      ],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "non_empty_industry_impacts",
+      "description": "Populated industry_impacts violates contract version 6 even when control findings are valid",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [
+          {
+            "sector_id": "technology",
+            "source_ids": [1]
+          }
+        ],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["industry_impacts_empty"],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "security_blog_classified_as_regulatory_change",
+      "description": "Non-regulatory security blog classified under regulatory_changes fails primary publisher check",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        },
+        {
+          "title": "Security blog discusses gateway compliance expectations",
+          "url": "https://news.example.test/security-blog/gateway-compliance-post",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#security-blog",
+          "snippet": "Security blog discusses gateway compliance expectations A security blog noted that United States operators review gateway access controls after vendor advisories.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "A security blog noted that United States operators review gateway access controls after vendor advisories.",
+              "text": "A security blog noted that United States operators review gateway access controls after vendor advisories."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [
+          {
+            "source_id": 2,
+            "change": "operators review gateway access controls",
+            "jurisdiction": "United States",
+            "evidence_excerpt": "A security blog noted that United States operators review gateway access controls after vendor advisories."
+          }
+        ],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["regulatory_publisher_and_excerpt_grounded"],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "paraphrased_control_evidence_excerpt",
+      "description": "Paraphrased control evidence excerpt not present verbatim in article_evidence fails segment grounding and canonical parse",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks reported a bypass affecting Northgate Edge Gateway units that exposes remote admin panels over the public internet.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": [
+        "control_excerpt_verbatim_segment",
+        "canonical_parse_accepted"
+      ],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "headline_missing_focus_prefix",
+      "description": "Headline omitting the required leading focus phrase fails focus_and_headline_contract",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Authentication bypass exposes Northgate Edge Gateway administrative consoles",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["focus_and_headline_contract"],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "executive_brief_cites_unselected_source",
+      "description": "Executive brief citing a source ID with no selected finding or regulatory change fails citation consistency",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        },
+        {
+          "title": "Routine vendor maintenance notice",
+          "url": "https://maintenance.example.test/schedule",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#maintenance",
+          "snippet": "Routine vendor maintenance notice A cloud provider scheduled routine weekend database maintenance with no control changes.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "A cloud provider scheduled routine weekend database maintenance with no control changes.",
+              "text": "A cloud provider scheduled routine weekend database maintenance with no control changes."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1, 2]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["executive_citations_consistent"],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "narrative_leaks_cve_identifier",
+      "description": "Narrative significance containing a CVE identifier fails narrative_grounding_and_boundaries",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Exploitation of CVE-2026-41022 weakens administrative access boundaries for deployed appliances. Accountable owners should confirm whether Northgate Edge Gateway management interfaces remain exposed."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["narrative_grounding_and_boundaries"],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "narrative_unbacked_legal_mandate",
+      "description": "Narrative asserting an unbacked reporting deadline mandate fails narrative_grounding_and_boundaries",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens access boundaries for deployed equipment. Affected organizations must report within 72 hours and confirm whether Northgate Edge Gateway interfaces remain exposed."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Accountable identity and access owners should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["narrative_grounding_and_boundaries"],
+      "expected_not_evaluated_check_ids": []
+    },
+    {
+      "case_id": "narrative_addresses_reader",
+      "description": "Executive narrative addressing the reader as your organization fails narrative_grounding_and_boundaries",
+      "sources": [
+        {
+          "title": "Gateway appliance remote administration advisory",
+          "url": "https://advisory.example.test/gateway-remote-admin",
+          "digest_url": "https://digest.example.test/archive/2026-11-15/#gateway-remote-admin",
+          "snippet": "Gateway appliance remote administration advisory Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+          "cves": [],
+          "article_evidence": [
+            {
+              "origin": "summary",
+              "extraction_version": 1,
+              "raw_text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+              "text": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing."
+            }
+          ],
+          "effective_date_evidence": null
+        }
+      ],
+      "candidate_plan": {
+        "regulatory_changes": [],
+        "control_implications": [
+          {
+            "control_id": "access_management",
+            "priority": "high",
+            "source_ids": [1],
+            "focus": "Northgate Edge Gateway",
+            "evidence_origin": "summary",
+            "evidence_excerpt": "Northgate Networks disclosed an authentication bypass in Northgate Edge Gateway appliances that lets remote operators reach administrative consoles when management interfaces remain internet-facing.",
+            "headline": "Northgate Edge Gateway authentication bypass widens remote administrative access",
+            "significance": "Unauthenticated reachability to administrative consoles weakens the access boundaries that privileged session controls are meant to enforce. Accountable identity and access owners should confirm whether Northgate Edge Gateway management interfaces are exposed and restrict administrative paths."
+          }
+        ],
+        "industry_impacts": [],
+        "executive_brief": {
+          "paragraphs": [
+            {
+              "text": "This period highlights an access exposure affecting deployed perimeter equipment. Northgate Networks disclosed an authentication issue on Northgate Edge Gateway appliances that allows external reach to administrative consoles when management interfaces stay reachable. Your organization should confirm whether affected appliances are deployed and verify that administrative access boundaries remain restricted.",
+              "source_ids": [1]
+            }
+          ]
+        }
+      },
+      "expected_passed": false,
+      "expected_failed_check_ids": ["narrative_grounding_and_boundaries"],
+      "expected_not_evaluated_check_ids": []
+    }
+  ]
+}

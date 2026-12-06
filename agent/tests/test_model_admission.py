@@ -208,8 +208,8 @@ def test_direct_python_workflow_cannot_override_unowned_zero_price_policy(monkey
         index = len(payloads)
         payloads.append(payload)
         answer = (
-            "Article 1: Title: Fictional compliance notice score 8 relevant\n"
-            "Article 2: Title: Fictional supplier access incident score 8 relevant"
+            "Article 1: Title: Fictional compliance notice verdict relevant\n"
+            "Article 2: Title: Fictional supplier access incident verdict relevant"
             if index == 0
             else json.dumps(case["calibration_plan"])
         )

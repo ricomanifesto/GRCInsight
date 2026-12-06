@@ -208,7 +208,6 @@ def install_boundaries(
                 "summary": {
                     "total_articles": len(articles),
                     "grc_relevant_count": len(articles),
-                    "confidence_score": 0.9,
                 },
                 "analysis": {
                     "regulations_mentioned": [],

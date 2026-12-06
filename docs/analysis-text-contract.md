@@ -4,7 +4,7 @@ The analysis prompt requests an exact single-line row for each selected source,
 or one declared empty answer when it selects none:
 
 ```text
-Article <number>: Title: <title> score <score> relevant
+Article <number>: Title: <title> verdict relevant
 Reason: <brief reason>
 
 No articles selected
@@ -19,22 +19,23 @@ notes.
 ## What credits an article
 
 Only one closed grammar credits an article. A row credits article *n* only when it
-is `Article <n>: Title: <exact title of n> score <s> relevant`, optionally ending
+is `Article <n>: Title: <exact title of n> verdict relevant`, optionally ending
 with a period, optionally preceded by one list marker (`-`, `*`, `•`, `1.` or `1)`),
 and optionally wrapped in bold around the whole row (a terminal period goes inside
 the bold) or only the `Article <n>` token. `Article` and the number are separated
-by one space; whitespace around `Title:`, `score` and `relevant` is flexible. The
+by one space; whitespace around `Title:`, `verdict` and `relevant` is flexible. The
 number must name a supplied article without zero padding. The title is matched as
-a whole, so words such as risk, regulation, Title: or score inside it never act as
-delimiters; a supplied title with leading whitespace cannot be credited. `<s>` is 1 through 10
-(`10` or `10.0` at the top, decimals below 10); it is validated, not used. A
-repeated identity credits once.
+a whole, so words such as `risk`, `regulation`, `Title:`, `verdict`, `score`, or
+`relevant` inside it never act as delimiters; a supplied title with leading
+whitespace cannot be credited. A repeated identity credits once.
 
 Anything else credits nothing. A line beginning `Article <token>:` that does not
-fit the grammar (unknown number, another article's title, invalid score, text
-after `relevant`, two rows on one line) is counted as skipped; other unrecognized
-lines are ignored. Presentation variants are not enumerated beyond the grammar:
-correctness does not depend on recognizing an attempted row.
+fit the grammar (unknown number, another article's title, legacy numeric score
+rows such as `score 8 relevant`, non-`relevant` verdict words such as
+`verdict irrelevant` or `verdict maybe`, text after `relevant`, or two rows on
+one line) is counted as skipped; other unrecognized lines are ignored. Presentation
+variants are not enumerated beyond the grammar: correctness does not depend on
+recognizing an attempted row.
 
 Accepted rows carry their position in `grc_article_indices`, which selection uses
 before titles, so duplicate supplied titles cannot select the wrong article. The
@@ -81,9 +82,10 @@ Because a parsed analysis carries positions, the workflow and the analysis route
 report the GRC-relevant count as articles selected by the model or by local entity
 and risk signals, the same count the relevance pilot reports.
 
-The existing result keys are kept, including the legacy fixed relevance score of
-7.0 and the summary fields. Accepted rows add the article `url`, and the result
-adds `grc_article_indices`, `analysis_rows` and `selection_known`. Category notes
+Accepted rows return `{"title", "url"}` and `summary` returns
+`{"total_articles", "grc_relevant_count"}`, matching the decision route with no
+fabricated relevance score or confidence float. The result also includes
+`grc_article_indices`, `analysis_rows` and `selection_known`. Category notes
 (regulations and frameworks) are read from lines that are not selection claims,
 and from skipped claims inside a regulations section.
 This correction does not migrate to JSON analysis or change the report-plan schema,

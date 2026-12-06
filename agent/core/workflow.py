@@ -212,7 +212,6 @@ def _build_local_analysis(enriched_articles: List[ArticleInput]):
         "summary": {
             "total_articles": len(enriched_articles),
             "grc_relevant_count": grc_count,
-            "confidence_score": 0.35,
         },
         "analysis": {
             "regulations_mentioned": sorted(regulations),
