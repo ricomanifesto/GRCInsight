@@ -86,29 +86,38 @@ class RSSService:
         deadline = time.monotonic() + ENRICHMENT_TIMEOUT
         semaphore = asyncio.Semaphore(ARTICLE_ENRICH_CONCURRENCY)
 
-        async def enrich_one(article: ArticleInput) -> None:
+        async def _enrich_one(article: ArticleInput) -> None:
             async with semaphore:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     return
+                per_page_timeout = min(PAGE_FETCH_TIMEOUT, remaining)
                 try:
-                    content, truncated = await fetch_public_text(
-                        article.url,
-                        max_bytes=PAGE_BYTE_LIMIT,
-                        timeout=min(PAGE_FETCH_TIMEOUT, remaining),
-                    )
-                    article.content = content[:PAGE_CONTENT_LIMIT]
-                    article.content_origin = "publisher_page"
-                    article.content_truncated = truncated or len(content) > PAGE_CONTENT_LIMIT
+                    async with asyncio.timeout(per_page_timeout):
+                        content, truncated = await fetch_public_text(
+                            article.url,
+                            max_bytes=PAGE_BYTE_LIMIT,
+                            timeout=per_page_timeout,
+                        )
                 except Exception as error:
                     # Enrichment is optional; retain the item on policy/network failure.
                     logger.warning("Publisher enrichment unavailable: {}", type(error).__name__)
+                    return
+                article.content = content[:PAGE_CONTENT_LIMIT]
+                article.content_origin = "publisher_page"
+                article.content_truncated = truncated or len(content) > PAGE_CONTENT_LIMIT
 
+        tasks = [asyncio.create_task(_enrich_one(article)) for article in eligible]
         try:
             async with asyncio.timeout(ENRICHMENT_TIMEOUT):
-                await asyncio.gather(*(enrich_one(article) for article in eligible))
+                await asyncio.gather(*tasks)
         except TimeoutError:
             logger.warning("Publisher enrichment budget exhausted")
+        finally:
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
         return articles
 
     def _extract_content(self, entry) -> str:

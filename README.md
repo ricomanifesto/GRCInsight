@@ -124,7 +124,7 @@ RSS feeds and optional publisher-page enrichment accept HTTP or HTTPS on their d
 
 Enrichment has a ten-second total budget, including DNS and reading, and reads at most 64 KiB plus one byte to detect truncation before retaining the existing 5,000-character excerpt. A refused or failed enrichment leaves the feed item unchanged. Feed reads use the configured RSS timeout as a total budget and a separate 2 MiB limit. An oversized feed is refused instead of parsing partial XML. The production feed is the public SentryDigest feed configured in `configs/config.json`.
 
-The agent processes up to 50 feed entries per run and gives the whole enrichment step 30 seconds. Its HTTP interface caps request bodies at 2 MiB. Costly HTTP routes share an allowance of ten starts per minute and two concurrent operations per Python process. These limits apply to each worker separately. `LLM_MODEL` selects the server-owned model for Python execution. An omitted model uses the server configuration, and an unsupported choice is refused.
+The agent processes up to 50 feed entries per run and gives the whole enrichment step 30 seconds, fetching up to six publisher pages concurrently. Its HTTP interface caps request bodies at 2 MiB. Costly HTTP routes share an allowance of ten starts per minute and two concurrent operations per Python process. These limits apply to each worker separately. `LLM_MODEL` selects the server-owned model for Python execution. An omitted model uses the server configuration, and an unsupported choice is refused.
 
 ## Checks
 
