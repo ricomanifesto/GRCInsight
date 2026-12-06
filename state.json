@@ -7700,6 +7700,14 @@
       "at": "2026-12-06T13:09:38.615Z",
       "run_id": "47653301037",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:47653301037",
+      "at": "2026-12-06T13:13:38.236Z",
+      "binding": "none",
+      "outcome": "published",
+      "run_id": "47653301037",
+      "stage": "completed"
     }
   ],
   "schema_version": 1,
