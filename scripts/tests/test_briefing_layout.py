@@ -200,3 +200,8 @@ def test_publication_history_has_masthead_kicker_and_theme_toggle():
     assert 'href="../"' in html
     assert 'href="../archive/"' in html
     assert 'href="../publication-history.json"' in html
+    assert 'href="https://ricomanifesto.com/">Rico Manifesto</a>' in html
+    assert 'href="https://sentrydigest.ricomanifesto.com/">SentryDigest</a>' in html
+    assert 'href="https://sentryinsight.ricomanifesto.com/">SentryInsight</a>' in html
+    assert 'href="https://newsletter.ricomanifesto.com/"' in html
+    assert "Security &amp; GRC Notes</a>" in html

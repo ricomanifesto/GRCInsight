@@ -45,6 +45,11 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
     assert "[Virtual Event]" not in text
 
     origin = emitted_origin("GRCInsight")
+    assert build_site.NEWSLETTER_URL == "https://newsletter.ricomanifesto.com/"
+    newsletter_line = (
+        "- [Security & GRC Notes](https://newsletter.ricomanifesto.com/): "
+        "Email briefings combining active exploitation, governance shifts, and security radar."
+    )
     for expected in (
         origin,
         f"{origin}index.md",
@@ -56,6 +61,7 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
         "https://ricomanifesto.com/llms.txt",
         f"{emitted_origin('SentryDigest')}llms.txt",
         f"{emitted_origin('SentryInsight')}llms.txt",
+        newsletter_line,
     ):
         assert expected in text, expected
 
@@ -115,6 +121,10 @@ def test_root_index_html_includes_alternate_links_and_archive_detail_does_not():
     alt_llms = '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">'
     assert rendered_root.count(alt_md) == 1
     assert rendered_root.count(alt_llms) == 1
+    assert rendered_root.count(f'href="{build_site.NEWSLETTER_URL}"') == 1
+    assert rendered_root.count("Security &amp; GRC Notes</a>") == 1
+    assert f'href="{emitted_origin("SentryDigest")}">SentryDigest</a>' in rendered_root
+    assert f'href="{emitted_origin("SentryInsight")}">SentryInsight</a>' in rendered_root
     assert rendered_again == rendered_root
 
     archived_html = build_site.archive_detail_html(
@@ -123,6 +133,7 @@ def test_root_index_html_includes_alternate_links_and_archive_detail_does_not():
     )
     assert alt_md not in archived_html
     assert alt_llms not in archived_html
+    assert build_site.NEWSLETTER_URL not in archived_html
 
 
 def test_validate_llms_txt_accepts_valid_and_rejects_defects(tmp_path):
@@ -152,6 +163,12 @@ def test_validate_llms_txt_accepts_valid_and_rejects_defects(tmp_path):
             valid_text.replace(reports[0][0], "1999-01-01T00-00-00Z"), archive_dir
         )
 
+    with pytest.raises(SystemExit, match="Security & GRC Notes"):
+        check_site_report.validate_llms_txt(
+            valid_text.replace(build_site.NEWSLETTER_URL, "https://example.invalid/"),
+            archive_dir,
+        )
+
 
 def test_validate_site_identity_requires_alternate_links():
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
@@ -159,10 +176,15 @@ def test_validate_site_identity_requires_alternate_links():
     alt_md = '<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown Twin">'
     alt_llms = '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">'
 
+    check_site_report.validate_site_identity(html, sitemap)
     with pytest.raises(SystemExit, match="Markdown Twin"):
         check_site_report.validate_site_identity(html.replace(alt_md, ""), sitemap)
     with pytest.raises(SystemExit, match="LLM Context Index"):
         check_site_report.validate_site_identity(html.replace(alt_llms, ""), sitemap)
+    with pytest.raises(SystemExit, match="newsletter.ricomanifesto.com"):
+        check_site_report.validate_site_identity(
+            html.replace(build_site.NEWSLETTER_URL, "https://example.invalid/"), sitemap
+        )
 
 
 def test_llms_txt_is_required_in_static_artifact_workflow_and_site_readme():

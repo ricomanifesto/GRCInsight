@@ -75,6 +75,7 @@ PROVENANCE_BOUNDARY = '<section class="card report-provenance"><h2>About this re
 ARCHIVE_CONTEXT_START = "<!-- ARCHIVE_CONTEXT_START -->"
 ARCHIVE_CONTEXT_END = "<!-- ARCHIVE_CONTEXT_END -->"
 PUBLIC_SITE_URL = emitted_origin("GRCInsight")
+NEWSLETTER_URL = "https://newsletter.ricomanifesto.com/"
 DATED_DIGEST_HANDOFF_BOUNDARY = datetime(
     2026, 8, 14, 4, 49, 12, 35_399, tzinfo=timezone.utc
 )
@@ -352,7 +353,7 @@ def current_index_html(
         f"          {PUBLICATION_NOTICE_END}"
     )
     built = notice_region.sub(lambda _match: notice_node, built)
-    return with_root_alternate_links(built)
+    return with_root_footer_links(with_root_alternate_links(built))
 
 
 def with_root_alternate_links(html: str) -> str:
@@ -375,6 +376,49 @@ def with_root_alternate_links(html: str) -> str:
     if canonical_pattern.search(html):
         return canonical_pattern.sub(lambda m: f"{m.group(1)}{alternate_links}", html, count=1)
     return re.sub(r"[ \t]*</head>", f"{alternate_links}  </head>", html, count=1)
+
+
+def _portfolio_link_tags() -> str:
+    digest_origin = emitted_origin("SentryDigest")
+    insight_origin = emitted_origin("SentryInsight")
+    return (
+        f'<a href="{escape(digest_origin, quote=True)}">SentryDigest</a>'
+        f'<a href="{escape(insight_origin, quote=True)}">SentryInsight</a>'
+        f'<a href="{escape(NEWSLETTER_URL, quote=True)}" '
+        'title="Email briefings combining active exploitation, governance shifts, '
+        'and security radar">Security &amp; GRC Notes</a>'
+    )
+
+
+def root_footer_links_html() -> str:
+    return (
+        '<nav class="footer-links" aria-label="Report and portfolio links">'
+        '<a href="archive/">Report archive</a>'
+        '<a href="publication-history/">Publication history</a>'
+        '<a href="index.md">Markdown</a>'
+        f"{_portfolio_link_tags()}"
+        "</nav>"
+    )
+
+
+def portfolio_footer_links_html() -> str:
+    return (
+        '<nav class="footer-links" aria-label="Portfolio links">'
+        '<a href="https://ricomanifesto.com/">Rico Manifesto</a>'
+        f"{_portfolio_link_tags()}"
+        "</nav>"
+    )
+
+
+def with_root_footer_links(html: str) -> str:
+    """Ensure root index.html exposes report and sibling portfolio footer links."""
+    footer_links_pattern = re.compile(
+        r'<(?:span|nav)\b[^>]*\bclass="footer-links"[^>]*>.*?</(?:span|nav)>',
+        re.DOTALL,
+    )
+    if footer_links_pattern.search(html):
+        return footer_links_pattern.sub(lambda _m: root_footer_links_html(), html, count=1)
+    return html
 
 
 def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
@@ -451,6 +495,10 @@ def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
         "- [Rico Manifesto](https://ricomanifesto.com/llms.txt): Portfolio overview and project index.",
         f"- [SentryDigest]({digest_origin}llms.txt): Upstream curated security news feed and dated reporting archive.",
         f"- [SentryInsight]({insight_origin}llms.txt): Technical vulnerability and threat intelligence briefings.",
+        (
+            f"- [Security & GRC Notes]({NEWSLETTER_URL}): Email briefings combining active "
+            "exploitation, governance shifts, and security radar."
+        ),
         "",
     ]
     return "\n".join(lines).replace("\u2014", "-")
@@ -675,7 +723,7 @@ def publication_history_html(history: dict[str, object]) -> str:
       <p>This bounded journal begins <time datetime="{escape(history_started_raw, quote=True)}">{escape(display_timestamp(history_started))}</time> and retains the newest {history['max_entries']} terminal outcomes. Earlier outcomes were not reconstructed. {escape(schedule_clause(history))}</p>
       <ol class="publication-history-list">{"".join(items)}</ol>
     </main>
-    <footer class="app-footer"><div class="container"><span>GRCInsight publication history</span></div></footer>
+    <footer class="app-footer"><div class="container"><span>GRCInsight publication history</span>{portfolio_footer_links_html()}</div></footer>
     <script src="../static/app.js"></script>
   </body>
 </html>

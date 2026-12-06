@@ -42,6 +42,7 @@ from build_site import (  # noqa: E402
     ARCHIVE_CONTEXT_END,
     ARCHIVE_CONTEXT_START,
     DATED_DIGEST_HANDOFF_BOUNDARY,
+    NEWSLETTER_URL,
     current_findings_payload,
 )
 from public_site import emitted_origin  # noqa: E402
@@ -706,6 +707,8 @@ def validate_site_identity(html: str, sitemap_xml: str) -> None:
         f'<meta property="og:url" content="{PUBLIC_SITE_URL}">',
         '<meta name="twitter:card" content="summary_large_image">',
         'href="https://ricomanifesto.com/">Michael Rico</a>',
+        f'href="{NEWSLETTER_URL}"',
+        "Security &amp; GRC Notes</a>",
         "<noscript>",
     )
     for expected in expected_html:
@@ -1287,6 +1290,7 @@ def validate_llms_txt(llms_text: str, archive_dir: Path) -> None:
         "https://ricomanifesto.com/llms.txt",
         f"{emitted_origin('SentryDigest')}llms.txt",
         f"{emitted_origin('SentryInsight')}llms.txt",
+        f"[Security & GRC Notes]({NEWSLETTER_URL})",
     )
     for token in required_tokens:
         if token not in llms_text:
