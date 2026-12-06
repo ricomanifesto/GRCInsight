@@ -6,6 +6,8 @@ import tomllib
 
 import pytest
 
+from config.settings import Settings
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -24,6 +26,7 @@ def test_retired_go_lambda_and_dynamodb_stack_stays_removed():
         ".github/workflows/deploy-site.yml",
         ".github/workflows/lambda-report-generation.yml",
         "agent/tests/test_pages_dependencies.py",
+        "configs",
         "configs/terraform",
         "deployments",
         "docs/README-Lambda-Deployment.md",
@@ -80,3 +83,19 @@ def test_report_workflow_configuration_is_validated_before_generation(
     )
     assert (result.returncode == 0) is valid
     assert "dummy-test-key" not in result.stdout + result.stderr
+
+
+def test_readme_documents_workflow_feed_url_without_retired_configs():
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert "configs/config.json" not in readme
+    assert ".github/workflows/generate-report.yml" in readme
+    assert "--feed-url" in readme
+    assert "https://sentrydigest.ricomanifesto.com/feed.xml" in readme
+
+
+def test_cors_allowed_origins_defaults_to_production_origin(monkeypatch):
+    monkeypatch.delenv("CORS_ALLOWED_ORIGINS", raising=False)
+
+    settings = Settings(_env_file=None)  # ty: ignore[unknown-argument]
+    assert settings.cors_allowed_origins == ["https://grcinsight.ricomanifesto.com"]

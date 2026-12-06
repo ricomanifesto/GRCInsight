@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     ]
 
     # CORS configuration
-    cors_allowed_origins: List[str] = ["https://ricomanifesto.github.io"]
+    cors_allowed_origins: List[str] = ["https://grcinsight.ricomanifesto.com"]
 
     @field_validator("cors_allowed_origins")
     @classmethod
