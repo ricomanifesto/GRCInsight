@@ -7,16 +7,16 @@
   "expected_origin": "https://grcinsight.ricomanifesto.com/",
   "expected_repository": "ricomanifesto/GRCInsight",
   "kind": "release",
-  "payload_byte_total": 33923144,
-  "payload_digest": "9e63aab19426600c44a2fbd713be140293ef7eecd1f1c40879d34088e8755a6a",
-  "payload_file_count": 1562,
+  "payload_byte_total": 34089663,
+  "payload_digest": "51efd87930d3726eaa9b54f417cac946292ac980fd73a9a48b5a0c3ae212dba4",
+  "payload_file_count": 1563,
   "publication_mode": {
     "mode": "active",
     "proof": "on"
   },
-  "release_key": "8d91974dc0b5e661e41afaf7388bd191abe7c37709582ab7f3722c6c208f10cf",
+  "release_key": "0b92ba89a72083b2c831d40fe05f9f756cbb7a9e74f2ed3c0fc57ac00bfd3f6c",
   "schema_version": 1,
   "site": "GRCInsight",
-  "source_committed_at": "2026-12-06T13:13:36.000Z",
-  "source_revision": "6ed08221a32a8d29072a6f1ebcd97391f847c69e"
+  "source_committed_at": "2026-12-06T19:30:22.000Z",
+  "source_revision": "311c6b9cde9d59fde0f3b267ac0a35787ecae07d"
 }

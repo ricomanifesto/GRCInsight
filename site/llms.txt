@@ -1,0 +1,39 @@
+# GRCInsight
+
+> Audit-ready governance, risk, and compliance intelligence derived from curated security reporting, with verified direct-quote grounding and bounded control-area findings.
+
+GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and control owners at https://grcinsight.ricomanifesto.com/.
+
+## Scope and Verification Boundaries
+
+- Control catalog: Access management, Vulnerability management, Incident response, Third-party risk, Data protection, Change management, Monitoring and detection, Governance and accountability (mapped to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 reference controls as review aids, not compliance determinations).
+- Grounding contract: New reports use report_plan contract v6 with verbatim direct-quote extraction from retained source receipts, exact source-title/URL linking, and whole-report recomposition checks.
+- Publication discipline: Only model-backed reports with attested upstream model provenance and complete source records are published. Refused runs retain the last verified report and record a safe refusal category in publication-state.json.
+- Review priorities are inferred review orderings based on quoted evidence, not measured severity or legal applicability.
+
+## Current Report and Machine Endpoints
+
+- [Latest Report (Markdown)](https://grcinsight.ricomanifesto.com/index.md): Current published GRC intelligence report in Markdown.
+- [Current Findings (JSON)](https://grcinsight.ricomanifesto.com/current-findings.json): Schema v1 summary of active control areas, finding count, and canonical reporting-identity-v1 fragments.
+- [Evidence Manifest (JSON)](https://grcinsight.ricomanifesto.com/evidence-manifest.json): Retained source titles, URLs, CVEs, report_plan, model provenance, and dated SentryDigest issue handoff.
+- [Publication State (JSON)](https://grcinsight.ricomanifesto.com/publication-state.json): Latest publish or retention outcome bound to the current evidence manifest digest.
+- [Publication History (JSON)](https://grcinsight.ricomanifesto.com/publication-history.json): Bounded newest-first journal of up to 30 terminal publication outcomes.
+
+## Recent Archive Issues (Markdown)
+
+- [2026-12-06T13-13-03Z](https://grcinsight.ricomanifesto.com/archive/2026-12-06T13-13-03Z/report.md): GRC Intelligence Report - 2026-12-06 (2026-12-06T13:13:03.678578Z)
+- [2026-12-05T21-17-07Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T21-17-07Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T21:17:07.130892Z)
+- [2026-12-05T18-21-37Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T18-21-37Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T18:21:37.688633Z)
+- [2026-12-05T15-20-09Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T15-20-09Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T15:20:09.835133Z)
+- [2026-12-05T13-13-23Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T13-13-23Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T13:13:23.203505Z)
+- [2026-12-05T12-23-56Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T12-23-56Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T12:23:56.359085Z)
+- [2026-12-05T09-17-56Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T09-17-56Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T09:17:56.952765Z)
+- [2026-12-05T06-24-48Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T06-24-48Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T06:24:48.391791Z)
+- [2026-12-05T00-37-40Z](https://grcinsight.ricomanifesto.com/archive/2026-12-05T00-37-40Z/report.md): GRC Intelligence Report - 2026-12-05 (2026-12-05T00:37:40.786626Z)
+- [2026-12-04T21-20-19Z](https://grcinsight.ricomanifesto.com/archive/2026-12-04T21-20-19Z/report.md): GRC Intelligence Report - 2026-12-04 (2026-12-04T21:20:19.118664Z)
+
+## Related Portfolio Context
+
+- [Rico Manifesto](https://ricomanifesto.com/llms.txt): Portfolio overview and project index.
+- [SentryDigest](https://sentrydigest.ricomanifesto.com/llms.txt): Upstream curated security news feed and dated reporting archive.
+- [SentryInsight](https://sentryinsight.ricomanifesto.com/llms.txt): Technical vulnerability and threat intelligence briefings.
