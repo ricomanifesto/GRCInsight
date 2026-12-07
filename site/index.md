@@ -1,20 +1,20 @@
-# GRC Intelligence Report - 2026-12-06
-**Generated:** 2026-12-06T23:54:06.935989Z
+# GRC Intelligence Report - 2026-12-07
+**Generated:** 2026-12-07T06:24:18.399425Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/faa5e41a5b454661fb9a0dc97a0d233263a661f3/site/feed.xml)
-**Source Issue:** [SentryDigest 2026-12-06](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/346f8ad49f9dbdbeca6fc912df4c06f9b5ac3e80/site/feed.xml)
+**Source Issue:** [SentryDigest 2026-12-07](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 43
+**GRC-Relevant Articles:** 42
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
 **Requested Route:** openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-Active exploitation of critical vulnerabilities in Veeam Service Provider Console, Ping Identity PingIDM, JetBrains TeamCity On-Premises, and Acronis Backup plugin for cPanel has prompted CISA to add these flaws to its Known Exploited Vulnerabilities catalog, imposing urgent patching deadlines for federal agencies and signaling elevated risk for all users. The convergence of identity management, build automation, and backup infrastructure under active attack weakens vulnerability management assurance across multiple control domains. Vulnerability management owners should verify emergency patching completion and assess exposure of unpatched instances. [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html); [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html); [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/); [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html)
+Active exploitation of critical vulnerabilities in widely used infrastructure has been confirmed by CISA and the Canadian Centre for Cyber Security, affecting Veeam Service Provider Console, Ping Identity PingIDM, Microsoft Azure API Management, JetBrains TeamCity, and Acronis Backup plugins. These additions to the Known Exploited Vulnerabilities catalog require immediate vulnerability management action to identify exposed assets, apply patches, and verify remediation across the environment. [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html); [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog); [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/); [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html)
 
-A third-party vendor breach at Liberty Mutual resulting in customer data extortion and an FBI advisory on AI-powered attack automation collectively expose gaps in supplier assurance and detection velocity. The Liberty Mutual incident demonstrates how vendor compromise can bypass organizational controls, while the FBI warning indicates that manual monitoring cannot match automated attack speed. Third-party risk owners should review vendor access and data protection commitments, and monitoring owners should accelerate automated detection and response capabilities. [Liberty Mutual investigates data breach after hackers email customers](https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/); [FBI urges automated defenses against AI-powered cyberattacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/)
+Third-party risk and monitoring priorities are elevated by a data breach at Liberty Mutual via a vendor and an FBI warning that AI-powered attack automation is accelerating. The Liberty Mutual incident demonstrates that supplier access controls and data protection assurances may be insufficient, while the FBI advisory indicates that detection and response automation must be evaluated to match the speed of automated threats. [Liberty Mutual investigates data breach after hackers email customers](https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/); [FBI urges automated defenses against AI-powered cyberattacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Veeam Service Provider Console flaws actively exploited
+### Service Provider Console weakens vulnerability management
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Active exploitation of patched vulnerabilities in the Veeam Service Provider Console weakens vulnerability management assurance by demonstrating that remediation gaps persist. The vulnerability management owner should confirm that all instances have been updated to version 9.3.0.35057 and that no compromise occurred prior to patching.
+**Why it matters:** Active exploitation of patched vulnerabilities in Veeam Service Provider Console indicates that vulnerability management controls may not be detecting or remediating exposed assets promptly. The vulnerability and asset owners should confirm whether deployed Veeam consoles are updated to version 9.3.0.35057 and whether any compromise has occurred.
 
-**Source evidence:** “The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057” [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html)
+**Source evidence:** “The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 &#40;CVSS score: 9.0&#41; - A vulnerability allowing arbitrary file write on the management server, which…” [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Ping Identity PingIDM added to CISA exploited vulnerabilities catalog
+### Ping Identity PingIDM weakens vulnerability management
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Inclusion of Ping Identity PingIDM flaws in the CISA KEV catalog extends mandatory remediation deadlines for federal agencies and signals active exploitation risk. The vulnerability management owner should verify that affected PingIDM and Azure API Management instances are patched within the prescribed timeframe.
+**Why it matters:** CISA's addition of PingIDM and Azure API Management flaws to the KEV catalog signals active exploitation of identity and API management platforms. Vulnerability and asset owners should identify affected PingIDM and Azure API Management deployments and apply required patches per BOD 26-04 timelines.
 
-**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Friday added three flaws impacting Ping Identity PingIDM &#40;formerly ForgeRock Identity Management&#41; and Microsoft Azure API Management to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, giving federal agencies time till December 7, 2026, to patch them.” [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html)
+**Source evidence:** “CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-80325 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability CVE-2026-80326 Ping Identity PingIDM Improper Preservation of Permissions Vulnerability CVE-2026-139934 Microsoft Azure API Management Incorrect Authorization Vulnerability” [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -54,25 +54,25 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### JetBrains TeamCity On-Premises exploited to hijack build agents
+### JetBrains TeamCity On-Premises exposes access management
 
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
+**Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** Exploitation of JetBrains TeamCity On-Premises to hijack build agents exposes software supply chain integrity risks. The vulnerability management owner should confirm that all TeamCity instances are patched and that build agent isolation controls are validated.
+**Why it matters:** Exploitation of TeamCity build agents demonstrates that access management controls for CI/CD infrastructure may be insufficient to prevent unauthorized takeover. Identity and access owners should verify that TeamCity instances are patched and that build agent permissions are restricted to least privilege.
 
-**Source evidence:** “Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents” [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/)
+**Source evidence:** “Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…” [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/)
 
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
-### Acronis Backup plugin for cPanel added to CISA exploited vulnerabilities catalog
+### Acronis Backup plugin for cPanel and WHM exposes third-party risk
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Active exploitation of the Acronis Backup plugin for cPanel and WHM highlights third-party risk in hosting management ecosystems. The third-party risk owner should assess exposure of Acronis plugins in the environment and ensure vendor patches are applied.
+**Why it matters:** Active exploitation of the Acronis backup plugin highlights supply chain risk from widely deployed hosting automation tools. Supplier risk owners should assess whether their environments include the affected Acronis plugins and obtain remediation assurance from the vendor or hosting provider.
 
 **Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager &#40;WHM&#41; and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html)
 
@@ -82,25 +82,25 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Third-party vendor breach triggers Liberty Mutual data extortion
+### Third-party vendor weakens data protection
 
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+**Review priority:** High · Data protection · Owner: Data and privacy owners
 
-**Why it matters:** A data breach via a third-party vendor leading to customer data extortion underscores supply chain accountability gaps. The third-party risk owner should review vendor access scope, data handling assurances, and incident notification obligations.
+**Why it matters:** A data breach via a third-party vendor resulting in customer notification by an extortion group indicates that data protection controls over supplier access may be insufficient. Data and privacy owners should review the vendor's data handling assurances and confirm whether personal information was adequately protected.
 
 **Source evidence:** “Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information” [Liberty Mutual investigates data breach after hackers email customers](https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/)
 
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
 
-### Artificial intelligence automates cyberattacks prompting FBI defense advisory
+### AI-powered cyberattacks extend monitoring
 
 **Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
 
-**Why it matters:** FBI warning that AI-powered attack automation outpaces manual defenses challenges monitoring and detection coverage. The monitoring owner should evaluate detection rule updates and automated response playbooks to match attack velocity.
+**Why it matters:** The FBI's warning about AI-driven attack automation suggests that current monitoring and detection capabilities may not keep pace with accelerated threat activity. Detection and monitoring owners should evaluate whether telemetry and alerting can identify automated attack patterns and whether response automation is feasible.
 
 **Source evidence:** “The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks” [FBI urges automated defenses against AI-powered cyberattacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/)
 
@@ -112,15 +112,15 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 ## Source Highlights
 
-- [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-c73bbbf48813)
-- [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-161b9f91c0fe)
-- [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-759baee8b3a1)
-- [Exposing a Vulnerable Keycloak Server to the Internet, \(Fri, Dec 4th\)](https://isc.sans.edu/diary/rss/33576) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-d896f99dd4cb)
-- [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-b9e90edbbeed)
-- [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-7dc9a163ecc1)
-- [ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers](https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-674808351629)
-- [Wireshark 5.0.0 Released, \(Sun, Dec 6th\)](https://isc.sans.edu/diary/rss/33578) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-dbaedacd105c)
-- [Liberty Mutual investigates data breach after hackers email customers](https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-af75c21e0ebf)
-- [Principal Financial Group hit by cyberattack, takes systems offline](https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-0b5574bdcccb)
-- [FBI urges automated defenses against AI-powered cyberattacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-94f3bf2a7f05)
-- [Monash IVF data breach exposes fertility, patient data](https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-e0730224fe35)
+- [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-c73bbbf48813)
+- [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-161b9f91c0fe)
+- [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-759baee8b3a1)
+- [Exposing a Vulnerable Keycloak Server to the Internet, \(Fri, Dec 4th\)](https://isc.sans.edu/diary/rss/33576) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-d896f99dd4cb)
+- [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-b9e90edbbeed)
+- [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7dc9a163ecc1)
+- [ISC Stormcast For Monday, December 7th, 2026 https://isc.sans.edu/podcastdetail/10206, \(Mon, Dec 7th\)](https://isc.sans.edu/diary/rss/33580) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-6923da59a88a)
+- [ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers](https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-674808351629)
+- [Wireshark 5.0.0 Released, \(Sun, Dec 6th\)](https://isc.sans.edu/diary/rss/33578) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-dbaedacd105c)
+- [Liberty Mutual investigates data breach after hackers email customers](https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-af75c21e0ebf)
+- [Principal Financial Group hit by cyberattack, takes systems offline](https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-0b5574bdcccb)
+- [FBI urges automated defenses against AI-powered cyberattacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-94f3bf2a7f05)
