@@ -10,103 +10,127 @@
         "source_ids": [
           1
         ],
-        "focus": "Microsoft Azure API Management",
+        "focus": "TeamViewer",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials…",
-        "headline": "Microsoft Azure API Management flaw exploited to steal API credentials",
-        "significance": "Active exploitation of an Azure API Management flaw undermines vulnerability management controls by demonstrating that critical cloud API surfaces can be compromised before patches are applied. The accountable owner should confirm affected Azure APIM instances are identified and mitigated per CISA directive."
+        "evidence_excerpt": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
+        "headline": "TeamViewer releases security updates for critical vulnerability chain",
+        "significance": "A maximum-severity vulnerability chain in TeamViewer remote access software could allow unauthenticated code execution, weakening endpoint and remote access controls. The accountable owner should confirm that all TeamViewer instances are updated to the latest patched version and that remote access policies are reviewed."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          2
+          3
         ],
         "focus": "Microsoft Exchange Server",
         "evidence_origin": "summary",
         "evidence_excerpt": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects…",
-        "headline": "Microsoft Exchange Server zero-day exploited via Outlook Web Access",
-        "significance": "A zero-day vulnerability in Exchange Server with no available patch weakens vulnerability management controls by exposing on-premises email systems to client-side code execution. The accountable owner should verify mitigations are applied and monitor for exploitation attempts."
+        "headline": "Microsoft Exchange Server zero-day under active attack with no patch",
+        "significance": "An unpatched Exchange zero-day allowing session hijacking via malicious email weakens email security controls and requires immediate compensating measures. The accountable owner should verify that mitigations such as blocking OWA access or implementing network controls are deployed and tested."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           4
         ],
-        "focus": "Service Provider Console",
+        "focus": "Apache Submarine",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
-        "headline": "Service Provider Console flaws under active exploitation",
-        "significance": "Active exploitation of patched Veeam vulnerabilities highlights third-party risk where supplier remediation timelines may not align with organizational deployment. The accountable owner should confirm Veeam Service Provider Console instances are updated to version 9.3.0.35057 or later."
+        "evidence_excerpt": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication. At a high level, the issue allows authorization rules on the API to be bypassed…",
+        "headline": "Apache Submarine critical authentication bypass disclosed with no patch planned",
+        "significance": "A critical authentication bypass in Apache Submarine machine learning platform with no planned patch exposes API authorization controls to bypass. The accountable owner should assess whether Submarine is deployed, evaluate compensating controls, and document risk acceptance if patching is unavailable."
       },
       {
-        "control_id": "access_management",
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Veeam Service Provider Console",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+        "headline": "Veeam Service Provider Console vulnerabilities actively exploited",
+        "significance": "Active exploitation of patched Veeam Service Provider Console flaws indicates delayed remediation in managed service environments. The accountable owner should confirm that all Veeam consoles are updated to version 9.3.0.35057 and that third-party managed service providers have applied the patches."
+      },
+      {
+        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           6
         ],
-        "focus": "JetBrains TeamCity On-Premises",
+        "focus": "Ping Identity PingIDM",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
-        "headline": "JetBrains TeamCity On-Premises flaw exploited to hijack build agents",
-        "significance": "Exploitation of TeamCity to hijack build agents compromises access management controls by enabling unauthorized control over CI/CD pipelines. The accountable owner should review TeamCity access controls and build agent isolation."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
-          9
-        ],
-        "focus": "Acronis Backup plugin for cPanel and WebHost Manager (WHM)",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
-        "headline": "Acronis Backup plugin for cPanel and WebHost Manager (WHM) added to KEV catalog",
-        "significance": "Inclusion of Acronis Backup plugin in the KEV catalog signals active exploitation of a widely deployed hosting management tool. The accountable owner should verify whether Acronis Backup plugins are present in the environment and assess supplier patch availability."
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)…",
+        "headline": "Ping Identity PingIDM flaws added to CISA KEV catalog with patch deadline",
+        "significance": "CISA's KEV addition for PingIDM and Azure API Management with a December 7 deadline mandates accelerated patching for federal agencies and signals elevated risk for all users. The accountable owner should verify that PingIDM and Azure API Management assets are patched within the required timeframe and that evidence is retained."
       },
       {
         "control_id": "data_protection",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          10
+          12
         ],
-        "focus": "NRG Energy",
+        "focus": "DoorDash",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…",
-        "headline": "NRG Energy discloses data breach exposing customer personal information",
-        "significance": "A confirmed data breach at a Fortune 500 utility company demonstrates data protection control failures resulting in personal information exposure. The accountable owner should review data inventory, access controls, and breach notification readiness."
+        "evidence_excerpt": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…",
+        "headline": "DoorDash hack exposes 274 million email addresses",
+        "significance": "The exposure of 274 million email addresses from a DoorDash breach expands the credential stuffing and phishing threat surface for consumer and corporate identities. The accountable owner should review email address exposure impact, update credential monitoring, and assess third-party data handling assurances."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA has ordered federal agencies to mitigate actively exploited flaws in Microsoft Azure API Management and Ping Identity PingIDM while adding them to the Known Exploited Vulnerabilities catalog, and a zero-day in Microsoft Exchange Server remains unpatched with active exploitation. These developments indicate that core identity, API, and email infrastructure are under immediate threat before patches are widely deployed. Vulnerability management owners must prioritize asset identification and emergency mitigation for these platforms.",
+          "text": "CISA added three critical vulnerabilities to its Known Exploited Vulnerabilities catalog, requiring federal agencies to patch Ping Identity PingIDM and Microsoft Azure API Management flaws by December 7, 2026, while an unpatched Microsoft Exchange zero-day and actively exploited Veeam Service Provider Console flaws persist. This convergence of mandated deadlines and ongoing attacks elevates vulnerability management and third-party risk assurance priorities for control owners.",
           "source_ids": [
-            1,
-            2
+            3,
+            5,
+            6
           ]
         },
         {
-          "text": "Active exploitation of vulnerabilities in Veeam Service Provider Console, JetBrains TeamCity, and Acronis Backup plugins demonstrates that widely used third-party management and CI/CD tools are being targeted to gain persistent access. Concurrently, the NRG Energy data breach confirms that personal data exposure remains a consequential outcome. Third-party risk and data protection owners should verify supplier patch deployment and review data access controls.",
+          "text": "Separately, TeamViewer released patches for a maximum-severity vulnerability chain, Apache Submarine disclosed a critical authentication bypass with no patch planned, and DoorDash suffered a breach exposing 274 million email addresses. These developments extend the scope of required compensating controls, supplier assurance reviews, and data protection validation across remote access, machine learning, and consumer data platforms.",
           "source_ids": [
+            1,
             4,
-            6,
-            9,
-            10
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-07T12:19:43.073628Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8a84262ade8f53592b3ecc5f75db9b012bb83263/site/feed.xml",
+  "generated_at": "2026-12-07T18:15:30.655608Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5c8a10d0af09bd6550d473785328770b932935fc/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-07",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-38986ea40c4c",
+      "cves": [
+        "CVE-2026-125690"
+      ],
+      "snippet": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network. TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
+          "text": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
+          "text": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network."
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
       "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
@@ -228,30 +252,6 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-759baee8b3a1",
-      "cves": [
-        "CVE-2026-136858"
-      ],
-      "snippet": "Critical JetBrains TeamCity flaw exploited to hijack build agents Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents… Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
-          "text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
-          "text": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
       "title": "Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)",
       "url": "https://isc.sans.edu/diary/rss/33576",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-d896f99dd4cb",
@@ -302,91 +302,89 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7dc9a163ecc1",
-      "cves": [
-        "CVE-2026-87887"
-      ],
-      "snippet": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extensi",
+      "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+      "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-940dbabdc7e3",
+      "cves": [],
+      "snippet": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get… How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fa",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
-          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+          "raw_text": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get…",
+          "text": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…",
-          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been…"
+          "raw_text": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get…",
+          "text": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "NRG Energy discloses data breach exposing customer information",
-      "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-b8d919b7dd64",
+      "title": "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7d1d0f431817",
       "cves": [],
-      "snippet": "NRG Energy discloses data breach exposing customer information Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers… Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…",
+      "snippet": "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions. An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…",
-          "text": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…"
+          "raw_text": "An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions.",
+          "text": "An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…",
-          "text": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…"
+          "raw_text": "An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions.",
+          "text": "An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-948a6179fce4",
+      "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+      "url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-26976d8653f2",
       "cves": [],
-      "snippet": "Microsoft warns of Exchange Server zero-day exploited in attacks On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users… On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users…",
+      "snippet": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions… Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users…",
-          "text": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users…"
+          "raw_text": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions…",
+          "text": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users…",
-          "text": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users…"
+          "raw_text": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions…",
+          "text": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
-      "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-3b2f09876948",
+      "title": "DoorDash hack allegedly exposed 274 million email addresses",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-ba472f60314b",
       "cves": [],
-      "snippet": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications… Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tige",
+      "snippet": "DoorDash hack allegedly exposed 274 million email addresses Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week… Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications…",
-          "text": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications…"
+          "raw_text": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…",
+          "text": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications…",
-          "text": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications…"
+          "raw_text": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…",
+          "text": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…"
         }
       ],
       "effective_date_evidence": null

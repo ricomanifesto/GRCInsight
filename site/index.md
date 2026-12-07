@@ -1,20 +1,20 @@
 # GRC Intelligence Report - 2026-12-07
-**Generated:** 2026-12-07T12:19:43.073628Z
+**Generated:** 2026-12-07T18:15:30.655608Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8a84262ade8f53592b3ecc5f75db9b012bb83263/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5c8a10d0af09bd6550d473785328770b932935fc/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-07](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 42
+**GRC-Relevant Articles:** 43
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
 **Requested Route:** openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-CISA has ordered federal agencies to mitigate actively exploited flaws in Microsoft Azure API Management and Ping Identity PingIDM while adding them to the Known Exploited Vulnerabilities catalog, and a zero-day in Microsoft Exchange Server remains unpatched with active exploitation. These developments indicate that core identity, API, and email infrastructure are under immediate threat before patches are widely deployed. Vulnerability management owners must prioritize asset identification and emergency mitigation for these platforms. [CISA warns of actively exploited Microsoft Azure vulnerability](https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/); [New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available](https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html)
+CISA added three critical vulnerabilities to its Known Exploited Vulnerabilities catalog, requiring federal agencies to patch Ping Identity PingIDM and Microsoft Azure API Management flaws by December 7, 2026, while an unpatched Microsoft Exchange zero-day and actively exploited Veeam Service Provider Console flaws persist. This convergence of mandated deadlines and ongoing attacks elevates vulnerability management and third-party risk assurance priorities for control owners. [New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available](https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html); [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html); [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html)
 
-Active exploitation of vulnerabilities in Veeam Service Provider Console, JetBrains TeamCity, and Acronis Backup plugins demonstrates that widely used third-party management and CI/CD tools are being targeted to gain persistent access. Concurrently, the NRG Energy data breach confirms that personal data exposure remains a consequential outcome. Third-party risk and data protection owners should verify supplier patch deployment and review data access controls. [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html); [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/); [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html); [NRG Energy discloses data breach exposing customer information](https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/)
+Separately, TeamViewer released patches for a maximum-severity vulnerability chain, Apache Submarine disclosed a critical authentication bypass with no patch planned, and DoorDash suffered a breach exposing 274 million email addresses. These developments extend the scope of required compensating controls, supplier assurance reviews, and data protection validation across remote access, machine learning, and consumer data platforms. [TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution](https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html); [Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned](https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html); [DoorDash hack allegedly exposed 274 million email addresses](https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,25 +26,11 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Microsoft Azure API Management flaw exploited to steal API credentials
+### Microsoft Exchange Server zero-day under active attack with no patch
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Active exploitation of an Azure API Management flaw undermines vulnerability management controls by demonstrating that critical cloud API surfaces can be compromised before patches are applied. The accountable owner should confirm affected Azure APIM instances are identified and mitigated per CISA directive.
-
-**Source evidence:** “The US Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; ordered government agencies to mitigate a Microsoft Azure API Management &#40;APIM&#41; flaw &#40;tracked as CVE-2026-139934&#41; that has been exploited to steal API credentials…” [CISA warns of actively exploited Microsoft Azure vulnerability](https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### Microsoft Exchange Server zero-day exploited via Outlook Web Access
-
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** A zero-day vulnerability in Exchange Server with no available patch weakens vulnerability management controls by exposing on-premises email systems to client-side code execution. The accountable owner should verify mitigations are applied and monitor for exploitation attempts.
+**Why it matters:** An unpatched Exchange zero-day allowing session hijacking via malicious email weakens email security controls and requires immediate compensating measures. The accountable owner should verify that mitigations such as blocking OWA access or implementing network controls are deployed and tested.
 
 **Source evidence:** “Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 &#40;CVSS score: 9.3&#41;, affects…” [New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available](https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html)
 
@@ -54,11 +40,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Service Provider Console flaws under active exploitation
+### Veeam Service Provider Console vulnerabilities actively exploited
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Active exploitation of patched Veeam vulnerabilities highlights third-party risk where supplier remediation timelines may not align with organizational deployment. The accountable owner should confirm Veeam Service Provider Console instances are updated to version 9.3.0.35057 or later.
+**Why it matters:** Active exploitation of patched Veeam Service Provider Console flaws indicates delayed remediation in managed service environments. The accountable owner should confirm that all Veeam consoles are updated to version 9.3.0.35057 and that third-party managed service providers have applied the patches.
 
 **Source evidence:** “The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 &#40;CVSS score: 9.0&#41; - A vulnerability allowing arbitrary file write on the management server, which…” [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html)
 
@@ -68,41 +54,55 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### JetBrains TeamCity On-Premises flaw exploited to hijack build agents
+### Ping Identity PingIDM flaws added to CISA KEV catalog with patch deadline
 
-**Review priority:** High · Access management · Owner: Identity and access owner
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Exploitation of TeamCity to hijack build agents compromises access management controls by enabling unauthorized control over CI/CD pipelines. The accountable owner should review TeamCity access controls and build agent isolation.
+**Why it matters:** CISA's KEV addition for PingIDM and Azure API Management with a December 7 deadline mandates accelerated patching for federal agencies and signals elevated risk for all users. The accountable owner should verify that PingIDM and Azure API Management assets are patched within the required timeframe and that evidence is retained.
 
-**Source evidence:** “Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…” [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/)
+**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Friday added three flaws impacting Ping Identity PingIDM &#40;formerly ForgeRock Identity Management&#41; and Microsoft Azure API Management to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 &#40;CVSS score: 9.3&#41;…” [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html)
 
-**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
-**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Acronis Backup plugin for cPanel and WebHost Manager &#40;WHM&#41; added to KEV catalog
+### TeamViewer releases security updates for critical vulnerability chain
 
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Inclusion of Acronis Backup plugin in the KEV catalog signals active exploitation of a widely deployed hosting management tool. The accountable owner should verify whether Acronis Backup plugins are present in the environment and assess supplier patch availability.
+**Why it matters:** A maximum-severity vulnerability chain in TeamViewer remote access software could allow unauthenticated code execution, weakening endpoint and remote access controls. The accountable owner should confirm that all TeamViewer instances are updated to the latest patched version and that remote access policies are reviewed.
 
-**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager &#40;WHM&#41; and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 &#40;CVSS score: 7.5&#41;, has been…” [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html)
+**Source evidence:** “TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. "Successful exploitation could allow an attacker to execute code on affected devices over a network.” [TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution](https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html)
 
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### NRG Energy discloses data breach exposing customer personal information
+### Apache Submarine critical authentication bypass disclosed with no patch planned
 
-**Review priority:** Medium · Data protection · Owner: Data and privacy owners
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** A confirmed data breach at a Fortune 500 utility company demonstrates data protection control failures resulting in personal information exposure. The accountable owner should review data inventory, access controls, and breach notification readiness.
+**Why it matters:** A critical authentication bypass in Apache Submarine machine learning platform with no planned patch exposes API authorization controls to bypass. The accountable owner should assess whether Submarine is deployed, evaluate compensating controls, and document risk acceptance if patching is unavailable.
 
-**Source evidence:** “Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers…” [NRG Energy discloses data breach exposing customer information](https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/)
+**Source evidence:** “Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication. At a high level, the issue allows authorization rules on the API to be bypassed…” [Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned](https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html)
+
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+
+### DoorDash hack exposes 274 million email addresses
+
+**Review priority:** High · Data protection · Owner: Data and privacy owners
+
+**Why it matters:** The exposure of 274 million email addresses from a DoorDash breach expands the credential stuffing and phishing threat surface for consumer and corporate identities. The accountable owner should review email address exposure impact, update credential monitoring, and assess third-party data handling assurances.
+
+**Source evidence:** “Breach notification service Have I Been Pwned &#40;HIBP&#41; received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week…” [DoorDash hack allegedly exposed 274 million email addresses](https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/)
 
 **Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
@@ -112,15 +112,15 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 ## Source Highlights
 
+- [TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution](https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-38986ea40c4c)
 - [CISA warns of actively exploited Microsoft Azure vulnerability](https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-9c2be9c0187f)
 - [New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available](https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7ba5cdccf5e3)
 - [Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned](https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-a41179952f24)
 - [Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks](https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-c73bbbf48813)
 - [CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-161b9f91c0fe)
-- [Critical JetBrains TeamCity flaw exploited to hijack build agents](https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-759baee8b3a1)
 - [Exposing a Vulnerable Keycloak Server to the Internet, \(Fri, Dec 4th\)](https://isc.sans.edu/diary/rss/33576) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-d896f99dd4cb)
 - [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-b9e90edbbeed)
-- [Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign](https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7dc9a163ecc1)
-- [NRG Energy discloses data breach exposing customer information](https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-b8d919b7dd64)
-- [Microsoft warns of Exchange Server zero-day exploited in attacks](https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-948a6179fce4)
-- [Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor](https://thehackernews.com/2026/12/patchwork-hackers-target-123.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-3b2f09876948)
+- [⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More](https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-940dbabdc7e3)
+- [Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7d1d0f431817)
+- [Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem](https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-26976d8653f2)
+- [DoorDash hack allegedly exposed 274 million email addresses](https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-ba472f60314b)
