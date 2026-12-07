@@ -10,35 +10,35 @@
         "source_ids": [
           1
         ],
-        "focus": "Veeam Service Provider Console",
-        "evidence_origin": "content",
-        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057",
-        "headline": "Veeam Service Provider Console flaws actively exploited",
-        "significance": "Active exploitation of patched vulnerabilities in the Veeam Service Provider Console weakens vulnerability management assurance by demonstrating that remediation gaps persist. The vulnerability management owner should confirm that all instances have been updated to version 9.3.0.35057 and that no compromise occurred prior to patching."
+        "focus": "Service Provider Console",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
+        "headline": "Service Provider Console weakens vulnerability management",
+        "significance": "Active exploitation of patched vulnerabilities in Veeam Service Provider Console indicates that vulnerability management controls may not be detecting or remediating exposed assets promptly. The vulnerability and asset owners should confirm whether deployed Veeam consoles are updated to version 9.3.0.35057 and whether any compromise has occurred."
       },
       {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
-          2
-        ],
-        "focus": "Ping Identity PingIDM",
-        "evidence_origin": "content",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.",
-        "headline": "Ping Identity PingIDM added to CISA exploited vulnerabilities catalog",
-        "significance": "Inclusion of Ping Identity PingIDM flaws in the CISA KEV catalog extends mandatory remediation deadlines for federal agencies and signals active exploitation risk. The vulnerability management owner should verify that affected PingIDM and Azure API Management instances are patched within the prescribed timeframe."
-      },
-      {
-        "control_id": "vulnerability_management",
+        "control_id": "access_management",
         "priority": "high",
         "source_ids": [
           3
         ],
         "focus": "JetBrains TeamCity On-Premises",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents",
-        "headline": "JetBrains TeamCity On-Premises exploited to hijack build agents",
-        "significance": "Exploitation of JetBrains TeamCity On-Premises to hijack build agents exposes software supply chain integrity risks. The vulnerability management owner should confirm that all TeamCity instances are patched and that build agent isolation controls are validated."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents…",
+        "headline": "JetBrains TeamCity On-Premises exposes access management",
+        "significance": "Exploitation of TeamCity build agents demonstrates that access management controls for CI/CD infrastructure may be insufficient to prevent unauthorized takeover. Identity and access owners should verify that TeamCity instances are patched and that build agent permissions are restricted to least privilege."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Ping Identity PingIDM",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-80325 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability CVE-2026-80326 Ping Identity PingIDM Improper Preservation of Permissions Vulnerability CVE-2026-139934 Microsoft Azure API Management Incorrect Authorization Vulnerability",
+        "headline": "Ping Identity PingIDM weakens vulnerability management",
+        "significance": "CISA's addition of PingIDM and Azure API Management flaws to the KEV catalog signals active exploitation of identity and API management platforms. Vulnerability and asset owners should identify affected PingIDM and Azure API Management deployments and apply required patches per BOD 26-04 timelines."
       },
       {
         "control_id": "third_party_risk",
@@ -46,71 +46,71 @@
         "source_ids": [
           6
         ],
-        "focus": "Acronis Backup plugin for cPanel",
-        "evidence_origin": "content",
+        "focus": "Acronis Backup plugin for cPanel and WHM",
+        "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
-        "headline": "Acronis Backup plugin for cPanel added to CISA exploited vulnerabilities catalog",
-        "significance": "Active exploitation of the Acronis Backup plugin for cPanel and WHM highlights third-party risk in hosting management ecosystems. The third-party risk owner should assess exposure of Acronis plugins in the environment and ensure vendor patches are applied."
+        "headline": "Acronis Backup plugin for cPanel and WHM exposes third-party risk",
+        "significance": "Active exploitation of the Acronis backup plugin highlights supply chain risk from widely deployed hosting automation tools. Supplier risk owners should assess whether their environments include the affected Acronis plugins and obtain remediation assurance from the vendor or hosting provider."
       },
       {
-        "control_id": "third_party_risk",
-        "priority": "medium",
+        "control_id": "data_protection",
+        "priority": "high",
         "source_ids": [
-          9
+          10
         ],
         "focus": "third-party vendor",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "evidence_excerpt": "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information",
-        "headline": "Third-party vendor breach triggers Liberty Mutual data extortion",
-        "significance": "A data breach via a third-party vendor leading to customer data extortion underscores supply chain accountability gaps. The third-party risk owner should review vendor access scope, data handling assurances, and incident notification obligations."
+        "headline": "Third-party vendor weakens data protection",
+        "significance": "A data breach via a third-party vendor resulting in customer notification by an extortion group indicates that data protection controls over supplier access may be insufficient. Data and privacy owners should review the vendor's data handling assurances and confirm whether personal information was adequately protected."
       },
       {
         "control_id": "monitoring",
         "priority": "medium",
         "source_ids": [
-          11
+          12
         ],
-        "focus": "artificial intelligence",
-        "evidence_origin": "content",
+        "focus": "AI-powered cyberattacks",
+        "evidence_origin": "summary",
         "evidence_excerpt": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks",
-        "headline": "Artificial intelligence automates cyberattacks prompting FBI defense advisory",
-        "significance": "FBI warning that AI-powered attack automation outpaces manual defenses challenges monitoring and detection coverage. The monitoring owner should evaluate detection rule updates and automated response playbooks to match attack velocity."
+        "headline": "AI-powered cyberattacks extend monitoring",
+        "significance": "The FBI's warning about AI-driven attack automation suggests that current monitoring and detection capabilities may not keep pace with accelerated threat activity. Detection and monitoring owners should evaluate whether telemetry and alerting can identify automated attack patterns and whether response automation is feasible."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in Veeam Service Provider Console, Ping Identity PingIDM, JetBrains TeamCity On-Premises, and Acronis Backup plugin for cPanel has prompted CISA to add these flaws to its Known Exploited Vulnerabilities catalog, imposing urgent patching deadlines for federal agencies and signaling elevated risk for all users. The convergence of identity management, build automation, and backup infrastructure under active attack weakens vulnerability management assurance across multiple control domains. Vulnerability management owners should verify emergency patching completion and assess exposure of unpatched instances.",
+          "text": "Active exploitation of critical vulnerabilities in widely used infrastructure has been confirmed by CISA and the Canadian Centre for Cyber Security, affecting Veeam Service Provider Console, Ping Identity PingIDM, Microsoft Azure API Management, JetBrains TeamCity, and Acronis Backup plugins. These additions to the Known Exploited Vulnerabilities catalog require immediate vulnerability management action to identify exposed assets, apply patches, and verify remediation across the environment.",
           "source_ids": [
             1,
-            2,
+            5,
             3,
             6
           ]
         },
         {
-          "text": "A third-party vendor breach at Liberty Mutual resulting in customer data extortion and an FBI advisory on AI-powered attack automation collectively expose gaps in supplier assurance and detection velocity. The Liberty Mutual incident demonstrates how vendor compromise can bypass organizational controls, while the FBI warning indicates that manual monitoring cannot match automated attack speed. Third-party risk owners should review vendor access and data protection commitments, and monitoring owners should accelerate automated detection and response capabilities.",
+          "text": "Third-party risk and monitoring priorities are elevated by a data breach at Liberty Mutual via a vendor and an FBI warning that AI-powered attack automation is accelerating. The Liberty Mutual incident demonstrates that supplier access controls and data protection assurances may be insufficient, while the FBI advisory indicates that detection and response automation must be evaluated to match the speed of automated threats.",
           "source_ids": [
-            9,
-            11
+            10,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-06T23:54:06.935989Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/faa5e41a5b454661fb9a0dc97a0d233263a661f3/site/feed.xml",
+  "generated_at": "2026-12-07T06:24:18.399425Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/346f8ad49f9dbdbeca6fc912df4c06f9b5ac3e80/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-06",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/",
+  "digest_issue_date": "2026-12-07",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-c73bbbf48813",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-c73bbbf48813",
       "cves": [
         "CVE-2026-58072"
       ],
@@ -134,7 +134,7 @@
     {
       "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
       "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-161b9f91c0fe",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-161b9f91c0fe",
       "cves": [
         "CVE-2026-80325"
       ],
@@ -158,7 +158,7 @@
     {
       "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
       "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-759baee8b3a1",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-759baee8b3a1",
       "cves": [
         "CVE-2026-136858"
       ],
@@ -182,7 +182,7 @@
     {
       "title": "Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)",
       "url": "https://isc.sans.edu/diary/rss/33576",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-d896f99dd4cb",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-d896f99dd4cb",
       "cves": [
         "CVE-2026-114938"
       ],
@@ -206,7 +206,7 @@
     {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-b9e90edbbeed",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-b9e90edbbeed",
       "cves": [
         "CVE-2026-80325",
         "CVE-2026-80326",
@@ -232,7 +232,7 @@
     {
       "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
       "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-7dc9a163ecc1",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-7dc9a163ecc1",
       "cves": [
         "CVE-2026-87887"
       ],
@@ -254,9 +254,31 @@
       "effective_date_evidence": null
     },
     {
+      "title": "ISC Stormcast For Monday, December 7th, 2026 https://isc.sans.edu/podcastdetail/10206, (Mon, Dec 7th)",
+      "url": "https://isc.sans.edu/diary/rss/33580",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-6923da59a88a",
+      "cves": [],
+      "snippet": "ISC Stormcast For Monday, December 7th, 2026 https://isc.sans.edu/podcastdetail/10206, (Mon, Dec 7th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
       "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-674808351629",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-674808351629",
       "cves": [],
       "snippet": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment… An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment…",
       "article_evidence": [
@@ -278,7 +300,7 @@
     {
       "title": "Wireshark 5.0.0 Released, (Sun, Dec 6th)",
       "url": "https://isc.sans.edu/diary/rss/33578",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-dbaedacd105c",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-dbaedacd105c",
       "cves": [],
       "snippet": "Wireshark 5.0.0 Released, (Sun, Dec 6th) A new major Wireshark version was released: version 5. A new major Wireshark version was released: version 5.",
       "article_evidence": [
@@ -300,7 +322,7 @@
     {
       "title": "Liberty Mutual investigates data breach after hackers email customers",
       "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-af75c21e0ebf",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-af75c21e0ebf",
       "cves": [],
       "snippet": "Liberty Mutual investigates data breach after hackers email customers Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information… Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information…",
       "article_evidence": [
@@ -322,7 +344,7 @@
     {
       "title": "Principal Financial Group hit by cyberattack, takes systems offline",
       "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-0b5574bdcccb",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-0b5574bdcccb",
       "cves": [],
       "snippet": "Principal Financial Group hit by cyberattack, takes systems offline Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days… Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days…",
       "article_evidence": [
@@ -344,7 +366,7 @@
     {
       "title": "FBI urges automated defenses against AI-powered cyberattacks",
       "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-94f3bf2a7f05",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-07/#reporting-94f3bf2a7f05",
       "cves": [],
       "snippet": "FBI urges automated defenses against AI-powered cyberattacks The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks… The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks…",
       "article_evidence": [
@@ -359,28 +381,6 @@
           "extraction_version": 1,
           "raw_text": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks…",
           "text": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these attacks…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Monash IVF data breach exposes fertility, patient data",
-      "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-06/#reporting-e0730224fe35",
-      "cves": [],
-      "snippet": "Monash IVF data breach exposes fertility, patient data Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients… Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients…",
-          "text": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients…",
-          "text": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients…"
         }
       ],
       "effective_date_evidence": null
