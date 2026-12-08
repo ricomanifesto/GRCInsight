@@ -289,6 +289,13 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid
 .history-section { overflow-wrap: anywhere; }
 .history-findings { margin: 0 0 18px; padding-left: 20px; max-width: 78ch; }
 .history-findings > li { margin: 8px 0; color: var(--ink); }
+.history-related { margin: 22px 0 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.history-related h3 { margin: 0 0 8px; font-size: 19px; }
+.history-disclosure { max-width: 78ch; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.history-threads { margin: 0; padding-left: 20px; max-width: 78ch; }
+.history-threads > li { margin: 8px 0; color: var(--ink); }
+.history-basis { color: var(--ink); font-weight: 600; }
+.history-trajectory { color: var(--accent); font-weight: 600; }
 .history-sources { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
 .history-section time, .history-shell time { color: var(--ink); }
 .history-shell h2 { margin: 0 0 6px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
