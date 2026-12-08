@@ -5,6 +5,10 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://grcinsight.ricomanifesto.com/archive/</loc>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://grcinsight.ricomanifesto.com/publication-history/</loc>
     <changefreq>daily</changefreq>
   </url>
