@@ -749,7 +749,11 @@ def validate_site_identity(html: str, sitemap_xml: str) -> None:
         fail(f"sitemap.xml is invalid XML: {error}")
     namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locations = [element.text for element in sitemap.findall("s:url/s:loc", namespace)]
-    if locations != [PUBLIC_SITE_URL, f"{PUBLIC_SITE_URL}publication-history/"]:
+    if locations != [
+        PUBLIC_SITE_URL,
+        f"{PUBLIC_SITE_URL}archive/",
+        f"{PUBLIC_SITE_URL}publication-history/",
+    ]:
         fail("sitemap.xml does not match the canonical GRCInsight public routes")
 
 

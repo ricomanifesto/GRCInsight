@@ -181,7 +181,11 @@ def test_json_parses_and_sitemap_lists_only_resolvable_root_pages(current, addre
             "sm:url/sm:loc", namespace
         )
     ]
-    assert locations == [PUBLIC_ROOT, f"{PUBLIC_ROOT}publication-history/"]
+    assert locations == [
+        PUBLIC_ROOT,
+        f"{PUBLIC_ROOT}archive/",
+        f"{PUBLIC_ROOT}publication-history/",
+    ]
     for location in locations:
         status, _, _ = _get(address, f"/{location[len(PUBLIC_ROOT):]}")
         assert status == 200, location
