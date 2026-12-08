@@ -688,6 +688,12 @@
       "run_id": "48057679318",
       "source_revision": "3b28e5d07a6c8eaca6437c1307e3bf74b651e983",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:3b28e5d07a6c8eaca6437c1307e3bf74b651e983",
+      "at": "2026-12-08T12:15:27.734Z",
+      "run_id": "48057679318",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
