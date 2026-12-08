@@ -1,4 +1,4 @@
-"""Source history across archived reports: first citations and sources by control.
+"""Source history across archived reports: first citations, 30-day threads, and sources by control.
 
 Everything here is a mechanical projection of archived report plans. The
 comparable history is the set of archived reports whose structured plan
@@ -15,6 +15,18 @@ from typing import Any, Iterable, Sequence
 from urllib.parse import urlsplit
 
 from core.report_plan import CONTROLS
+from core.reporting_connections import (
+    BASIS_RANK,
+    EPISTEMIC_DISCLOSURE,
+    MAX_CONNECTIONS_PER_ITEM,
+    AnchorProfile,
+    ConnectionItem,
+    corpus_anchor_doc_counts,
+    evaluate_connection,
+    extract_cves,
+    extract_profile,
+    safe_canonical_url,
+)
 
 WINDOW = timedelta(days=30)
 UTC = timezone.utc
@@ -37,6 +49,9 @@ EXCLUSION_TEXT = {
 class Source:
     url: str
     title: str
+    cves: tuple[str, ...] = ()
+    summary: str = ""
+    referenced_urls: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -45,6 +60,7 @@ class Finding:
     control_id: str
     label: str
     sources: tuple[Source, ...]
+    summary: str = ""
 
 
 @dataclass(frozen=True)
@@ -76,9 +92,22 @@ class SourceStatus:
 
 
 @dataclass(frozen=True)
+class RelatedCoverage:
+    report: Report
+    finding: Finding
+    source: Source
+    basis: str
+    epistemic_label: str
+    days_apart: int
+    shared_terms: tuple[str, ...]
+    corroborating_terms: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class FindingCoverage:
     finding: Finding
     sources: tuple[SourceStatus, ...]
+    related: tuple[RelatedCoverage, ...] = ()
 
     @property
     def has_new_source(self) -> bool:
@@ -94,6 +123,10 @@ class CurrentCoverage:
     @property
     def new_findings(self) -> int:
         return sum(1 for finding in self.findings if finding.has_new_source)
+
+    @property
+    def related_findings(self) -> int:
+        return sum(1 for finding in self.findings if finding.related)
 
 
 @dataclass(frozen=True)
@@ -132,6 +165,30 @@ class WindowView:
 # ----- Building the corpus -----
 
 
+def _source_summary(entry: dict[str, Any]) -> str:
+    raw_evidence = entry.get("article_evidence")
+    if isinstance(raw_evidence, list):
+        for item in raw_evidence:
+            if isinstance(item, dict) and item.get("origin") == "summary":
+                text = item.get("text")
+                if isinstance(text, str) and text.strip():
+                    return text.strip()
+        for item in raw_evidence:
+            if isinstance(item, dict):
+                text = item.get("text")
+                if isinstance(text, str) and text.strip():
+                    return text.strip()
+    snippet = entry.get("snippet")
+    return snippet.strip() if isinstance(snippet, str) else ""
+
+
+def _source_referenced_urls(entry: dict[str, Any]) -> tuple[str, ...]:
+    raw_refs = entry.get("referenced_urls")
+    if not isinstance(raw_refs, list):
+        return ()
+    return tuple(item.strip() for item in raw_refs if isinstance(item, str) and item.strip())
+
+
 def findings_from_plan(
     groups: Sequence[Sequence[Any]], sources: Sequence[Any]
 ) -> tuple[Finding, ...]:
@@ -147,15 +204,26 @@ def findings_from_plan(
                 if not isinstance(url, str) or not url:
                     continue
                 title = entry.get("title")
+                raw_cves = entry.get("cves") if isinstance(entry.get("cves"), list) else ()
+                cves = tuple(sorted(extract_cves((), [str(cve) for cve in raw_cves])))
                 cited.setdefault(
-                    url, Source(url=url, title=title if isinstance(title, str) else url)
+                    url,
+                    Source(
+                        url=url,
+                        title=title if isinstance(title, str) else url,
+                        cves=cves,
+                        summary=_source_summary(entry),
+                        referenced_urls=_source_referenced_urls(entry),
+                    ),
                 )
+        excerpt = getattr(first, "evidence_excerpt", "")
         findings.append(
             Finding(
                 number=number,
                 control_id=first.control_id,
                 label=first.headline or first.focus,
                 sources=tuple(cited.values()),
+                summary=excerpt.strip() if isinstance(excerpt, str) else "",
             )
         )
     return tuple(findings)
@@ -191,10 +259,192 @@ def first_citations(
     return by_url, by_control
 
 
+def _finding_connection_item(
+    report: Report, finding: Finding, source: Source | None = None
+) -> ConnectionItem:
+    if source is not None:
+        url = source.url
+        extra_titles = (source.title,) if source.title and source.title != finding.label else ()
+        summary_parts = [part for part in (finding.summary, source.summary) if part]
+        cves = source.cves
+        referenced_urls = source.referenced_urls
+    else:
+        url = finding.sources[0].url if finding.sources else ""
+        extra_titles = tuple(
+            dict.fromkeys(s.title for s in finding.sources if s.title and s.title != finding.label)
+        )
+        summary_parts = [
+            part for part in (finding.summary, *(s.summary for s in finding.sources)) if part
+        ]
+        cves = tuple(sorted({cve for s in finding.sources for cve in s.cves}))
+        referenced_urls = tuple(
+            dict.fromkeys(ref for s in finding.sources for ref in s.referenced_urls)
+        )
+    return ConnectionItem(
+        url=url,
+        title=finding.label,
+        summary=" ".join(dict.fromkeys(summary_parts)),
+        published_at=report.generated,
+        cves=cves,
+        referenced_urls=referenced_urls,
+        extra_titles=extra_titles,
+    )
+
+
+def _finding_label_anchors(finding: Finding) -> frozenset[str]:
+    profile = extract_profile(ConnectionItem(url="", title=finding.label, summary=finding.summary))
+    return frozenset(profile.title_anchors)
+
+
+def _source_title_anchors(sources: Sequence[Source]) -> frozenset[str]:
+    anchors: set[str] = set()
+    for source in sources:
+        if not source.title:
+            continue
+        profile = extract_profile(
+            ConnectionItem(url=source.url, title=source.title, summary=source.summary)
+        )
+        anchors.update(profile.title_anchors)
+    return frozenset(anchors)
+
+
+def _inferred_thread_corroborated_across_finding_and_source(
+    shared_terms: Sequence[str],
+    current_finding: Finding,
+    prior_finding: Finding,
+    prior_source: Source,
+) -> bool:
+    """Require finding-focus and source-title corroboration to prevent roundup bleed."""
+    shared_keys: set[str] = set()
+    for term in shared_terms:
+        shared_keys.update(extract_profile(ConnectionItem(url="", title=term)).all_anchors)
+    if not shared_keys:
+        return False
+
+    current_label_anchors = _finding_label_anchors(current_finding)
+    if current_label_anchors and not (shared_keys & current_label_anchors):
+        return False
+
+    prior_label_anchors = _finding_label_anchors(prior_finding)
+    if prior_label_anchors and not (shared_keys & prior_label_anchors):
+        return False
+
+    current_source_titles = _source_title_anchors(current_finding.sources)
+    prior_source_titles = _source_title_anchors((prior_source,))
+    if len(shared_keys) == 1:
+        return bool(shared_keys & current_source_titles) and bool(shared_keys & prior_source_titles)
+    return bool(shared_keys & (current_source_titles | prior_source_titles))
+
+
+def _related_30d_for_current(
+    current: Report,
+    ordered_earlier: Sequence[Report],
+) -> dict[int, tuple[RelatedCoverage, ...]]:
+    window_start = current.generated - WINDOW
+    earlier_30d = [
+        report for report in ordered_earlier if window_start <= report.generated < current.generated
+    ]
+    if not earlier_30d or not current.findings:
+        return {}
+
+    # One candidate entry per distinct canonical source URL (earliest citation in 30d window).
+    candidates_by_url: dict[str, tuple[Report, Finding, Source, ConnectionItem, AnchorProfile]] = {}
+    corpus_profiles_by_url: dict[str, AnchorProfile] = {}
+
+    for report in earlier_30d:
+        for finding in report.findings:
+            for source in finding.sources:
+                canonical = safe_canonical_url(source.url) or source.url
+                if canonical in candidates_by_url:
+                    continue
+                item = _finding_connection_item(report, finding, source)
+                profile = extract_profile(item)
+                candidates_by_url[canonical] = (report, finding, source, item, profile)
+                corpus_profiles_by_url[canonical] = profile
+
+    for finding in current.findings:
+        for source in finding.sources:
+            canonical = safe_canonical_url(source.url) or source.url
+            if canonical not in corpus_profiles_by_url:
+                item = _finding_connection_item(current, finding, source)
+                corpus_profiles_by_url[canonical] = extract_profile(item)
+
+    corpus_size, anchor_counts = corpus_anchor_doc_counts(corpus_profiles_by_url.values())
+    related_by_finding: dict[int, tuple[RelatedCoverage, ...]] = {}
+
+    for finding in current.findings:
+        current_urls = {safe_canonical_url(source.url) or source.url for source in finding.sources}
+        current_item = _finding_connection_item(current, finding)
+        current_profile = extract_profile(current_item)
+
+        matches_by_target: dict[tuple[str, int], RelatedCoverage] = {}
+        for cand_url, (
+            cand_report,
+            cand_finding,
+            cand_source,
+            cand_item,
+            cand_profile,
+        ) in candidates_by_url.items():
+            if cand_url in current_urls:
+                continue
+            evaluation = evaluate_connection(
+                current_item,
+                cand_item,
+                source_profile=current_profile,
+                target_profile=cand_profile,
+                corpus_size=corpus_size,
+                anchor_doc_counts=anchor_counts,
+            )
+            if (
+                not evaluation.connected
+                or evaluation.basis is None
+                or evaluation.days_apart is None
+            ):
+                continue
+            if evaluation.basis == "inferred_30d_thread" and not (
+                _inferred_thread_corroborated_across_finding_and_source(
+                    evaluation.shared_terms, finding, cand_finding, cand_source
+                )
+            ):
+                continue
+            rel = RelatedCoverage(
+                report=cand_report,
+                finding=cand_finding,
+                source=cand_source,
+                basis=evaluation.basis,
+                epistemic_label=evaluation.epistemic_label or evaluation.basis,
+                days_apart=evaluation.days_apart,
+                shared_terms=evaluation.shared_terms,
+                corroborating_terms=evaluation.corroborating_terms,
+            )
+            target_key = (cand_report.key, cand_finding.number)
+            existing = matches_by_target.get(target_key)
+            if existing is None or BASIS_RANK[rel.basis] < BASIS_RANK[existing.basis]:
+                matches_by_target[target_key] = rel
+
+        ranked = sorted(
+            matches_by_target.values(),
+            key=lambda rel: (
+                BASIS_RANK[rel.basis],
+                0 if rel.finding.control_id != finding.control_id else 1,
+                rel.days_apart,
+                -rel.report.generated.timestamp(),
+                rel.report.key,
+                rel.finding.number,
+            ),
+        )[:MAX_CONNECTIONS_PER_ITEM]
+        if ranked:
+            related_by_finding[finding.number] = tuple(ranked)
+
+    return related_by_finding
+
+
 def current_coverage(current: Report, reports: Iterable[Report]) -> CurrentCoverage:
     """Compare the current report with every strictly earlier comparable report."""
     earlier = [report for report in reports if report.generated < current.generated]
-    by_url, _ = first_citations(earlier)
+    ordered_earlier = _ordered(earlier)
+    by_url, _ = first_citations(ordered_earlier)
+    related_by_finding = _related_30d_for_current(current, ordered_earlier)
     rows = tuple(
         FindingCoverage(
             finding=finding,
@@ -202,13 +452,13 @@ def current_coverage(current: Report, reports: Iterable[Report]) -> CurrentCover
                 SourceStatus(source=source, earlier=by_url.get(source.url))
                 for source in finding.sources
             ),
+            related=related_by_finding.get(finding.number, ()),
         )
         for finding in current.findings
     )
     ordered = tuple(row for row in rows if row.has_new_source) + tuple(
         row for row in rows if not row.has_new_source
     )
-    ordered_earlier = _ordered(earlier)
     return CurrentCoverage(
         findings=ordered,
         earlier_reports=len(ordered_earlier),
@@ -347,6 +597,70 @@ def _plural(count: int, one: str, many: str) -> str:
     return f"{count} {one if count == 1 else many}"
 
 
+def _related_finding_href(rel: RelatedCoverage, prefix: str) -> str | None:
+    if rel.finding.number not in rel.report.anchors:
+        return None
+    return f"{prefix}{rel.report.key}/#finding-{rel.finding.number}"
+
+
+def _related_coverage_html(current: Report, coverage: CurrentCoverage) -> str:
+    rows_with_related = sorted(
+        (row for row in coverage.findings if row.related),
+        key=lambda row: row.finding.number,
+    )
+    if not rows_with_related:
+        return ""
+    thread_items = []
+    for row in rows_with_related:
+        number = row.finding.number
+        label = escape(row.finding.label)
+        heading = f'<a href="#finding-{number}">{label}</a>' if number in current.anchors else label
+        current_control = _control(row.finding.control_id)
+        rel_lines = []
+        for rel in row.related:
+            href = _related_finding_href(rel, "archive/")
+            target_label = escape(rel.finding.label)
+            target = (
+                f'<a href="{escape(href, quote=True)}">{target_label}</a>' if href else target_label
+            )
+            when = _time(rel.report.generated, _minute(rel.report.generated))
+            delta = f"{_plural(rel.days_apart, 'day', 'days')} earlier"
+            prior_control = _control(rel.finding.control_id)
+            if rel.finding.control_id != row.finding.control_id:
+                control_note = (
+                    f'<span class="history-trajectory">'
+                    f"{escape(prior_control)} → {escape(current_control)}"
+                    f"</span>"
+                )
+            else:
+                control_note = f"under {escape(prior_control)}"
+            terms = ", ".join(escape(term) for term in rel.shared_terms)
+            if rel.basis == "same_cve":
+                detail = f"distinct source; shared CVE: {terms}"
+            elif rel.basis == "cites_prior_source":
+                detail = "distinct source; cites prior source"
+            else:
+                anchor_word = "anchor" if len(rel.shared_terms) == 1 else "anchors"
+                detail = (
+                    f"potentially related within 30 days; distinct source; "
+                    f"shared {anchor_word}: {terms}"
+                )
+            rel_lines.append(
+                f'<li><span class="history-basis">{escape(rel.epistemic_label)}</span>: '
+                f"{target} ({when}, {delta}; {control_note}; {detail}).</li>"
+            )
+        thread_items.append(
+            f'<li>{heading}<ul class="history-sources">{"".join(rel_lines)}</ul></li>'
+        )
+    return (
+        '<div class="history-related" aria-labelledby="related-coverage-title">'
+        '<h3 id="related-coverage-title">Related earlier coverage within 30 days</h3>'
+        f'<p class="history-disclosure">{escape(EPISTEMIC_DISCLOSURE)}</p>'
+        f'<ul class="history-threads">{"".join(thread_items)}</ul>'
+        "</div>"
+    )
+
+
 def earlier_coverage_html(current: Report, reports: Iterable[Report]) -> str:
     coverage = current_coverage(current, reports)
     total = len(current.findings)
@@ -393,12 +707,14 @@ def earlier_coverage_html(current: Report, reports: Iterable[Report]) -> str:
         f"{'cites' if coverage.new_findings == 1 else 'cite'} at least one source that no earlier report "
         "in the comparable retained history cited."
     )
+    related_html = _related_coverage_html(current, coverage)
     # A briefing card: result first, method last, listed by the contents index.
     return (
         '<section class="card history-section" aria-labelledby="earlier-coverage-title">'
         '<h2 id="earlier-coverage-title">Earlier coverage</h2>'
         f"<p>{summary}</p>"
         f'<ol class="history-findings">{"".join(items)}</ol>'
+        f"{related_html}"
         f"<p>{scope}</p>"
         '<p><a href="archive/#sources-by-control">Sources by control, last 30 days</a></p>'
         "</section>"

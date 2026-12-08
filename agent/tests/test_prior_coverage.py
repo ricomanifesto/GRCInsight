@@ -568,3 +568,155 @@ def test_generate_report_cli_forwards_archive_dir_and_workflow_passes_it(tmp_pat
     workflow_yml = (REPO_ROOT / ".github/workflows/generate-report.yml").read_text(encoding="utf-8")
     assert "--archive-dir" in workflow_yml
     assert "site/archive" in workflow_yml
+
+
+def test_load_prior_coverage_surfaces_bounded_30d_glinet_thread_without_leaking_prose(tmp_path):
+    anchor = datetime(2026, 12, 6, 13, 13, 3, tzinfo=timezone.utc)
+    nov_ts = datetime(2026, 11, 23, 12, 23, 12, tzinfo=timezone.utc)
+    too_old_ts = datetime(2026, 11, 5, 12, 0, 0, tzinfo=timezone.utc)
+
+    _write_snapshot(
+        tmp_path,
+        nov_ts,
+        sources=[
+            {
+                "title": "Hackers Exploited GL.iNet Cloud Flaw to Install Malware on Routers and KVM Devices",
+                "url": "https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html",
+                "cves": [],
+                "snippet": (
+                    "Hackers exploited a vulnerability in GL.iNet's GoodCloud remote management "
+                    "service to install malware on some customer routers and KVM devices. "
+                    "PRIOR_SNIPPET_PROSE_MUST_NOT_LEAK"
+                ),
+            }
+        ],
+        control_implications=[
+            _finding(
+                "third_party_risk",
+                [1],
+                focus="GL.iNet GoodCloud remote management service",
+                excerpt="PRIOR_EXCERPT_PROSE_MUST_NOT_LEAK",
+            )
+        ],
+    )
+    # Past 30-day window: must abstain from inferred thread matching.
+    _write_snapshot(
+        tmp_path,
+        too_old_ts,
+        sources=[
+            {
+                "title": "Older GL.iNet router advisory",
+                "url": "https://news.example.invalid/old-glinet",
+                "cves": [],
+                "snippet": "GL.iNet router firmware security notice.",
+            }
+        ],
+        control_implications=[
+            _finding("vulnerability_management", [1], focus="GL.iNet router firmware")
+        ],
+    )
+    # Generic security terms only: must abstain.
+    _write_snapshot(
+        tmp_path,
+        datetime(2026, 11, 28, 12, 0, 0, tzinfo=timezone.utc),
+        sources=[
+            {
+                "title": "Hackers exploit cloud flaw to install malware on routers and devices",
+                "url": "https://news.example.invalid/generic-routers",
+                "cves": [],
+                "snippet": "Critical vulnerability in cloud remote management service during breach.",
+            }
+        ],
+        control_implications=[_finding("monitoring", [1], focus="cloud flaw on routers")],
+    )
+
+    current_evidence = [
+        {
+            "title": "GL.iNet admits using reverse shells on routers during breach response",
+            "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+            "cves": [],
+            "snippet": (
+                "GL.iNet has confirmed it initiated reverse-shell connections to customer routers "
+                "while responding to a November security breach."
+            ),
+        }
+    ]
+
+    results = load_prior_coverage(tmp_path, current_evidence, before_timestamp=anchor)
+    assert len(results) == 1
+    entry = results[0]
+    assert entry["archive_id"] == _archive_slug(nov_ts)
+    assert entry["matched_source_ids"] == [1]
+    assert entry["matched_urls"] == []
+    assert entry["matched_cves"] == []
+    assert entry["control_ids"] == ["third_party_risk"]
+    assert entry["finding_count"] == 1
+    assert entry["match_basis"] == "inferred_30d_thread"
+    assert entry["days_apart"] == 13
+    assert entry["shared_terms"] == ["GL.iNet"]
+
+    serialized = json.dumps(results)
+    for forbidden in (
+        "thehackernews.com",
+        "PRIOR_SNIPPET_PROSE_MUST_NOT_LEAK",
+        "PRIOR_EXCERPT_PROSE_MUST_NOT_LEAK",
+        "GoodCloud",
+        "old-glinet",
+    ):
+        assert forbidden not in serialized
+
+    block = format_prior_coverage_block(results, current_evidence)
+    assert "BEGIN PRIOR ARCHIVE CONTEXT (EDITORIAL DELTA ORIENTATION ONLY)" in block
+    assert "inferred_30d_thread" in block
+    assert "GL.iNet" in block
+    assert "third_party_risk" in block
+    assert "thehackernews.com" not in block
+    assert "MUST NOT" in block
+
+
+def test_format_prior_coverage_block_drops_foreign_shared_terms_for_inferred_entries():
+    evidence = [
+        {
+            "title": "GL.iNet admits using reverse shells on routers during breach response",
+            "url": "https://example.test/current-glinet",
+            "cves": [],
+            "snippet": "GL.iNet confirmed reverse-shell connections to customer routers.",
+        }
+    ]
+    crafted = [
+        {
+            "archive_id": "2026-11-23T12-23-12Z",
+            "published_at": "2026-11-23T12:23:12Z",
+            "matched_source_ids": [1, 42],
+            "matched_urls": ["https://foreign.example/drop-me"],
+            "matched_cves": [],
+            "control_ids": ["third_party_risk", "bogus_control"],
+            "finding_count": 1,
+            "match_basis": "inferred_30d_thread",
+            "days_apart": 13,
+            "shared_terms": ["GL.iNet", "InjectedEntity", "GoodCloud"],
+            "prior_headline": "MUST_NOT_SURVIVE",
+        },
+        {
+            "archive_id": "2026-11-22T12-00-00Z",
+            "published_at": "2026-11-22T12:00:00Z",
+            "matched_source_ids": [1],
+            "matched_urls": [],
+            "matched_cves": [],
+            "control_ids": ["third_party_risk"],
+            "finding_count": 1,
+            "match_basis": "inferred_30d_thread",
+            "days_apart": 14,
+            "shared_terms": ["OnlyForeignEntity"],
+        },
+    ]
+
+    block = format_prior_coverage_block(crafted, evidence)
+    assert "GL.iNet" in block
+    assert "InjectedEntity" not in block
+    assert "GoodCloud" not in block
+    assert "OnlyForeignEntity" not in block
+    assert "2026-11-22T12-00-00Z" not in block
+    assert "foreign.example" not in block
+    assert "bogus_control" not in block
+    assert "MUST_NOT_SURVIVE" not in block

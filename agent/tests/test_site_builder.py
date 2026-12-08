@@ -803,3 +803,300 @@ def test_build_cache_recovers_from_corrupt_file_unwritable_path_and_prunes_stale
     assert pruned_outputs == namespace["expected_outputs"](*inputs, cache_path=None)
     pruned_cache = json.loads(cache_path.read_text(encoding="utf-8"))
     assert len(pruned_cache["entries"]) == 1
+
+
+# ----- 30-day cross-control related coverage -----
+
+
+def test_earlier_coverage_connects_cross_control_30d_glinet_thread_across_distinct_urls():
+    sh = history_module()
+    nov_report = sh.Report(
+        key="2026-11-23T12-23-12Z",
+        generated=at("2026-11-23T12:23:12"),
+        findings=(
+            sh.Finding(
+                number=3,
+                control_id="third_party_risk",
+                label="GL.iNet GoodCloud remote management service compromise installs malware",
+                summary=(
+                    "Hackers exploited a vulnerability in GL.iNet's GoodCloud remote management "
+                    "service to install malware on some customer routers and KVM devices."
+                ),
+                sources=(
+                    sh.Source(
+                        url="https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html",
+                        title="Hackers Exploited GL.iNet Cloud Flaw to Install Malware on Routers and KVM Devices",
+                        summary=(
+                            "Hackers exploited a vulnerability in GL.iNet's GoodCloud remote "
+                            "management service to install malware on some customer routers and KVM devices."
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({3}),
+    )
+    dec_same_url_report = sh.Report(
+        key="2026-12-05T18-21-37Z",
+        generated=at("2026-12-05T18:21:37"),
+        findings=(
+            sh.Finding(
+                number=4,
+                control_id="incident_response",
+                label="GL.iNet initiated reverse-shell connections during breach response",
+                summary=(
+                    "GL.iNet has confirmed it initiated reverse-shell connections to customer "
+                    "routers while responding to a November security breach."
+                ),
+                sources=(
+                    sh.Source(
+                        url="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+                        title="GL.iNet admits using reverse shells on routers during breach response",
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({4}),
+    )
+    current_report = sh.Report(
+        key="2026-12-06T13-13-03Z",
+        generated=at("2026-12-06T13:13:03"),
+        findings=(
+            sh.Finding(
+                number=6,
+                control_id="incident_response",
+                label="GL.iNet reverse-shell connections initiated during breach response",
+                summary=(
+                    "GL.iNet has confirmed it initiated reverse-shell connections to customer "
+                    "routers while responding to a November security breach."
+                ),
+                sources=(
+                    sh.Source(
+                        url="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+                        title="GL.iNet admits using reverse shells on routers during breach response",
+                        summary=(
+                            "GL.iNet has confirmed it initiated reverse-shell connections to customer "
+                            "routers while responding to a November security breach."
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({6}),
+    )
+
+    coverage = sh.current_coverage(
+        current_report, [nov_report, dec_same_url_report, current_report]
+    )
+    assert coverage.new_findings == 0
+    (finding_cov,) = coverage.findings
+    assert finding_cov.sources[0].earlier.report.key == "2026-12-05T18-21-37Z"
+    assert len(finding_cov.related) == 1
+    rel = finding_cov.related[0]
+    assert rel.report.key == "2026-11-23T12-23-12Z"
+    assert rel.finding.number == 3
+    assert rel.finding.control_id == "third_party_risk"
+    assert rel.basis == "inferred_30d_thread"
+    assert rel.days_apart == 13
+    assert rel.shared_terms == ("GL.iNet",)
+
+    html = sh.earlier_coverage_html(
+        current_report, [nov_report, dec_same_url_report, current_report]
+    )
+    assert "Related earlier coverage within 30 days" in html
+    assert 'href="archive/2026-11-23T12-23-12Z/#finding-3"' in html
+    assert "GL.iNet GoodCloud remote management service compromise installs malware" in html
+    assert "Third-party risk" in html and "Incident response" in html
+    assert "13 days earlier" in html
+    assert "distinct source" in html
+    assert "GL.iNet" in html
+    assert "Past 30 days" not in html
+    # Exact same-URL citation remains intact and separated from related coverage.
+    assert 'href="archive/2026-12-05T18-21-37Z/#finding-4"' in html
+    assert (
+        html.index('<ol class="history-findings">')
+        < html.index("Related earlier coverage within 30 days")
+        < html.index("Compared with the")
+    )
+
+
+def test_earlier_coverage_abstains_past_30_days_and_on_generic_security_terms():
+    sh = history_module()
+    too_old = sh.Report(
+        key="2026-11-05T12-00-00Z",
+        generated=at("2026-11-05T12:00:00"),
+        findings=(
+            sh.Finding(
+                number=1,
+                control_id="third_party_risk",
+                label="GL.iNet cloud flaw affects customer routers",
+                summary="GL.iNet confirmed hackers exploited routers.",
+                sources=(
+                    sh.Source(
+                        url="https://news.example.test/old-glinet",
+                        title="Hackers exploit GL.iNet cloud flaw on routers",
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({1}),
+    )
+    generic_recent = sh.Report(
+        key="2026-11-25T12-00-00Z",
+        generated=at("2026-11-25T12:00:00"),
+        findings=(
+            sh.Finding(
+                number=2,
+                control_id="vulnerability_management",
+                label="Hackers exploit cloud flaw to install malware on routers and devices",
+                summary="Critical vulnerability in cloud remote management service during active breach.",
+                sources=(
+                    sh.Source(
+                        url="https://news.example.test/generic-router",
+                        title="Hackers exploit cloud flaw to install malware on routers and devices",
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({2}),
+    )
+    current = sh.Report(
+        key="2026-12-06T12-00-00Z",
+        generated=at("2026-12-06T12:00:00"),
+        findings=(
+            sh.Finding(
+                number=1,
+                control_id="incident_response",
+                label="GL.iNet reverse-shell connections initiated during breach response",
+                summary="GL.iNet initiated reverse-shell connections to customer routers during breach response.",
+                sources=(
+                    sh.Source(
+                        url="https://news.example.test/current-glinet",
+                        title="GL.iNet admits using reverse shells on routers during breach response",
+                    ),
+                ),
+            ),
+            sh.Finding(
+                number=2,
+                control_id="monitoring",
+                label="Hackers exploit cloud flaw in critical router devices during breach response",
+                summary="Security users warned as active attacks confirm critical vulnerability.",
+                sources=(
+                    sh.Source(
+                        url="https://news.example.test/generic-followup",
+                        title="Hackers exploit cloud flaw in critical router devices during breach response",
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({1, 2}),
+    )
+    coverage = sh.current_coverage(current, [too_old, generic_recent, current])
+    assert all(row.related == () for row in coverage.findings)
+    html = sh.earlier_coverage_html(current, [too_old, generic_recent, current])
+    assert "Related earlier coverage within 30 days" not in html
+
+
+def test_earlier_coverage_supports_same_cve_and_cites_prior_source_bases():
+    sh = history_module()
+    prior = sh.Report(
+        key="2026-12-01T12-00-00Z",
+        generated=at("2026-12-01T12:00:00"),
+        findings=(
+            sh.Finding(
+                number=1,
+                control_id="vulnerability_management",
+                label="TeamCity server exposes build agents",
+                sources=(
+                    sh.Source(
+                        url="https://news.example.test/teamcity-initial",
+                        title="Initial TeamCity advisory",
+                        cves=("CVE-2026-136858",),
+                    ),
+                ),
+            ),
+            sh.Finding(
+                number=2,
+                control_id="governance",
+                label="Initial infrastructure disruption notice",
+                sources=(
+                    sh.Source(
+                        url="https://news.example.test/disruption-initial",
+                        title="Initial disruption report",
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({1, 2}),
+    )
+    current = sh.Report(
+        key="2026-12-05T12-00-00Z",
+        generated=at("2026-12-05T12:00:00"),
+        findings=(
+            sh.Finding(
+                number=1,
+                control_id="change_management",
+                label="TeamCity build agents hijacked",
+                sources=(
+                    sh.Source(
+                        url="https://example.com/teamcity-followup",
+                        title="Follow-up TeamCity exploitation",
+                        cves=("CVE-2026-136858",),
+                    ),
+                ),
+            ),
+            sh.Finding(
+                number=2,
+                control_id="incident_response",
+                label="Root-cause update for infrastructure disruption",
+                sources=(
+                    sh.Source(
+                        url="https://example.com/disruption-followup",
+                        title="Root-cause update",
+                        referenced_urls=("https://news.example.test/disruption-initial#details",),
+                    ),
+                ),
+            ),
+        ),
+        anchors=frozenset({1, 2}),
+    )
+    coverage = sh.current_coverage(current, [prior, current])
+    by_num = {row.finding.number: row.related for row in coverage.findings}
+    assert by_num[1][0].basis == "same_cve"
+    assert by_num[1][0].shared_terms == ("CVE-2026-136858",)
+    assert by_num[2][0].basis == "cites_prior_source"
+    assert by_num[2][0].shared_terms == ("https://news.example.test/disruption-initial",)
+    html = sh.earlier_coverage_html(current, [prior, current])
+    assert "Shared CVE coverage (30d)" in html
+    assert "Cited prior coverage (30d)" in html
+
+
+def test_real_dec6_build_connects_glinet_finding_to_nov23_third_party_risk(monkeypatch):
+    namespace = builder_namespace()
+    dec6_dir = namespace["ARCHIVE_DIR"] / "2026-12-06T13-13-03Z"
+    markdown = namespace["read_text"](dec6_dir / "report.md")
+    template = namespace["read_text"](namespace["INDEX_HTML"])
+    monkeypatch.setitem(
+        namespace["expected_outputs"].__globals__,
+        "EVIDENCE_MANIFEST",
+        dec6_dir / "evidence-manifest.json",
+    )
+    history = json.loads(namespace["PUBLICATION_HISTORY"].read_text(encoding="utf-8"))
+    outputs = namespace["expected_outputs"](markdown, template, None, history)
+    page = outputs[namespace["INDEX_HTML"]]
+    block = page.split('aria-labelledby="earlier-coverage-title"')[1].split(PROVENANCE)[0]
+
+    assert "Related earlier coverage within 30 days" in block
+    assert 'href="archive/2026-11-23T12-23-12Z/#finding-3"' in block
+    assert "GL.iNet GoodCloud remote management service compromise installs malware" in block
+    assert "Third-party risk" in block
+    assert "Incident response" in block
+    assert "13 days earlier" in block
+    # Unrelated findings must not receive spurious related-thread matches.
+    related_part = block.split("Related earlier coverage within 30 days", 1)[1]
+    assert "Cryptography weaknesses confirmed by AI researchers" not in related_part
+    assert "Autonomous artificial intelligence" not in related_part
+    assert "Ping Identity PingIDM added to CISA KEV catalog" not in related_part
+    assert "ForgeRock" not in related_part
+    assert "OpenEMR" not in related_part
+    assert "Azure" not in related_part

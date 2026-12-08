@@ -61,10 +61,11 @@ ARCHIVE_DIR = SITE_DIR / "archive"
 RENDERER_JS = SITE_DIR / "static" / "renderer.js"
 BUILD_SITE_PY = Path(__file__).resolve()
 REPORT_PLAN_PY = REPO_ROOT / "agent" / "core" / "report_plan.py"
+REPORTING_CONNECTIONS_PY = REPO_ROOT / "agent" / "core" / "reporting_connections.py"
 SOURCE_HISTORY_PY = REPO_ROOT / "scripts" / "source_history.py"
 SITE_BUILD_CACHE_PATH = REPO_ROOT / ".cache" / "site-build-v1.json"
 SITE_BUILD_CACHE_ENV = "GRCINSIGHT_SITE_CACHE_PATH"
-SITE_BUILD_CACHE_VERSION = "site-build-cache/v1"
+SITE_BUILD_CACHE_VERSION = "site-build-cache/v2"
 _CACHE_DISABLED_VALUES = frozenset({"", "0", "false", "no", "none", "off"})
 _USE_DEFAULT_CACHE = object()
 REPORT_START = "<!-- REPORT_CONTENT_START -->"
@@ -851,6 +852,7 @@ def _cache_base_hasher():
         _hash_part(hasher, "schema", SITE_BUILD_CACHE_VERSION.encode("utf-8"))
         _hash_part(hasher, "build_site.py", BUILD_SITE_PY.read_bytes())
         _hash_part(hasher, "report_plan.py", REPORT_PLAN_PY.read_bytes())
+        _hash_part(hasher, "reporting_connections.py", REPORTING_CONNECTIONS_PY.read_bytes())
         _hash_part(hasher, "source_history.py", SOURCE_HISTORY_PY.read_bytes())
         _hash_part(hasher, "renderer.js", RENDERER_JS.read_bytes())
         origins_bytes = json.dumps(
@@ -910,7 +912,17 @@ def _serialize_cache_entry(entry: _CachedReport) -> dict[str, object]:
                     "number": finding.number,
                     "control_id": finding.control_id,
                     "label": finding.label,
-                    "sources": [[source.url, source.title] for source in finding.sources],
+                    "summary": finding.summary,
+                    "sources": [
+                        {
+                            "url": source.url,
+                            "title": source.title,
+                            "cves": list(source.cves),
+                            "summary": source.summary,
+                            "referenced_urls": list(source.referenced_urls),
+                        }
+                        for source in finding.sources
+                    ],
                 }
                 for finding in entry.findings
             ],
@@ -953,30 +965,51 @@ def _deserialize_cache_entry(raw: object) -> _CachedReport | None:
             number = item.get("number")
             control_id = item.get("control_id")
             label = item.get("label")
+            finding_summary = item.get("summary", "")
             raw_sources = item.get("sources")
             if (
                 not _is_strict_int(number)
                 or not isinstance(control_id, str)
                 or not isinstance(label, str)
+                or not isinstance(finding_summary, str)
                 or not isinstance(raw_sources, list)
             ):
                 return None
             sources: list[source_history.Source] = []
             for source in raw_sources:
+                if not isinstance(source, dict):
+                    return None
+                s_url = source.get("url")
+                s_title = source.get("title")
+                s_cves = source.get("cves", [])
+                s_summary = source.get("summary", "")
+                s_refs = source.get("referenced_urls", [])
                 if (
-                    not isinstance(source, list)
-                    or len(source) != 2
-                    or not isinstance(source[0], str)
-                    or not isinstance(source[1], str)
+                    not isinstance(s_url, str)
+                    or not isinstance(s_title, str)
+                    or not isinstance(s_cves, list)
+                    or not all(isinstance(cve, str) for cve in s_cves)
+                    or not isinstance(s_summary, str)
+                    or not isinstance(s_refs, list)
+                    or not all(isinstance(ref, str) for ref in s_refs)
                 ):
                     return None
-                sources.append(source_history.Source(url=source[0], title=source[1]))
+                sources.append(
+                    source_history.Source(
+                        url=s_url,
+                        title=s_title,
+                        cves=tuple(s_cves),
+                        summary=s_summary,
+                        referenced_urls=tuple(s_refs),
+                    )
+                )
             findings.append(
                 source_history.Finding(
                     number=number,
                     control_id=control_id,
                     label=label,
                     sources=tuple(sources),
+                    summary=finding_summary,
                 )
             )
         if not all(_is_strict_int(anchor) for anchor in raw_anchors):
