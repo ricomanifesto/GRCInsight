@@ -8,99 +8,29 @@
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          1
+          2
         ],
-        "focus": "TeamViewer",
+        "focus": "Microsoft Exchange Server",
         "evidence_origin": "summary",
-        "evidence_excerpt": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
-        "headline": "TeamViewer releases security updates for critical vulnerability chain",
-        "significance": "The critical vulnerability in TeamViewer could allow remote code execution on affected devices. Vulnerability and asset owners should confirm that all TeamViewer instances have been updated to the patched version and that no unpatched systems remain exposed."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          3
-        ],
-        "focus": "Microsoft Azure API Management",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials…",
-        "headline": "Microsoft Azure API Management enables API credential theft",
-        "significance": "Active exploitation of the Azure API Management flaw compromises API credentials used for service integration. Supplier risk owners should verify that Microsoft has applied the platform-side fix and assess whether any organizational API credentials were exposed."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "Apache Submarine",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication.",
-        "headline": "Apache Submarine allows API access restriction bypass",
-        "significance": "The unpatched Apache Submarine vulnerability enables bypass of API authorization rules, leaving machine learning platforms exposed. Vulnerability and asset owners should identify any Submarine deployments and implement compensating controls until a patch is available."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          5
-        ],
-        "focus": "Veeam Service Provider Console",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which…",
-        "headline": "Veeam Service Provider Console faces active exploitation after patch release",
-        "significance": "Active exploitation of patched Veeam vulnerabilities indicates delayed remediation in managed service environments. Supplier risk owners should confirm that all Veeam Service Provider Console instances have been updated to version 9.3.0.35057 and review supplier assurance evidence."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "medium",
-        "source_ids": [
-          7
-        ],
-        "focus": "Keycloak",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "About two weeks ago, the \"Java4Shell\" vulnerability was announced and patched (CVE-2026-114938). This memory corruption vulnerability in Java&#;x26;#;39;s BASE64 decoder can be exploited by passing specially crafted BASE64 strings to a Java application. Web applications do, of course, love to use BASE64, and are often exposed. One application specifically identified as vulnerable and exploitable was Keycloak.",
-        "headline": "Keycloak faces Java4Shell BASE64 decoder exploit",
-        "significance": "Keycloak identity management servers exposed to the internet are exploitable via the Java4Shell vulnerability. Identity and access owners should verify that Keycloak instances have been patched and that internet-exposed instances are protected by additional controls."
-      },
-      {
-        "control_id": "incident_response",
-        "priority": "high",
-        "source_ids": [
-          12
-        ],
-        "focus": "Artex abuse",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.",
-        "headline": "Artex abuse prompts FBI advisory recommending automated credential revocation",
-        "significance": "The FBI advises that human-speed containment is insufficient for Artex abuse, requiring automated credential revocation and isolation. Incident response leads should evaluate whether current procedures support machine-speed containment and update playbooks accordingly."
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies.",
+        "headline": "CISA adds Microsoft Exchange Server vulnerability to KEV catalog with federal directive",
+        "significance": "Active exploitation of a cross-site scripting flaw in Microsoft Exchange triggers a binding operational directive for federal agencies, extending accountability to all Exchange operators. Vulnerability and asset owners should identify affected assets and verify remediation or compensating controls with their owners."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Critical vulnerabilities in widely deployed remote access, cloud API, and backup management platforms are under active exploitation, prompting CISA to order federal agencies to mitigate Azure API Management flaws and add Veeam and Exchange vulnerabilities to the Known Exploited Vulnerabilities catalog. TeamViewer has released patches for a maximum-severity remote code execution flaw, while the Canadian Centre for Cyber Security warns that patched Veeam Service Provider Console flaws continue to be exploited. Vulnerability and asset owners must prioritize patching and verify supplier remediation across these high-value targets.",
+          "text": "Critical vulnerabilities in widely deployed remote access, identity management, cloud API, and backup platforms are under active exploitation, triggering federal directives and supplier warnings that extend accountability beyond government agencies. CISA has added Microsoft Exchange, Azure API Management, and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities catalog with binding patch deadlines, while TeamViewer released a maximum-severity fix and Apache disclosed a critical unpatched ML platform flaw. Veeam backup console vulnerabilities are being actively exploited despite patches being available since August. These developments collectively weaken vulnerability management, third-party risk, and access management assurance across cloud, identity, and data protection dependencies.",
           "source_ids": [
-            1,
-            3,
-            5
-          ]
-        },
-        {
-          "text": "An unpatched critical flaw in Apache Submarine learning platform allows API authorization bypass with no fix planned, requiring compensating controls. The Java4Shell vulnerability exposes internet-facing Keycloak identity servers to memory corruption attacks. The FBI advises that automated credential revocation and system isolation are necessary to contain machine-speed Artex abuse, signaling that traditional response timelines are inadequate. Access management and incident response owners should assess patching status for Keycloak, implement mitigations for Submarine, and evaluate automation of containment procedures.",
-          "source_ids": [
-            4,
-            7,
-            12
+            2
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-08T00:26:20.371270Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5d06ef330b6dad9173a82a4ead0cbfe5b8243f1b/site/feed.xml",
+  "generated_at": "2026-12-08T06:18:20.814949Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/e7a318128c5243936c7fb2c48cd96b71049a3cc0/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-08",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/",
@@ -276,6 +206,50 @@
       "effective_date_evidence": null
     },
     {
+      "title": "ISC Stormcast For Tuesday, December 8th, 2026 https://isc.sans.edu/podcastdetail/10208, (Tue, Dec 8th)",
+      "url": "https://isc.sans.edu/diary/rss/33586",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-061d2c5ee873",
+      "cves": [],
+      "snippet": "ISC Stormcast For Tuesday, December 8th, 2026 https://isc.sans.edu/podcastdetail/10208, (Tue, Dec 8th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AARP takes systems offline over AI-related security concerns",
+      "url": "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-372747007977",
+      "cves": [],
+      "snippet": "AARP takes systems offline over AI-related security concerns AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services… AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services…",
+          "text": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services…",
+          "text": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "CISA Adds Critical Azure API Flaw to KEV Catalog",
       "url": "https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-844d5a02c4c4",
@@ -337,50 +311,6 @@
           "extraction_version": 1,
           "raw_text": "Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers…",
           "text": "Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Shoulders I Have Stood Upon, (Mon, Dec 7th)",
-      "url": "https://isc.sans.edu/diary/rss/33584",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-b822830290cd",
-      "cves": [],
-      "snippet": "Shoulders I Have Stood Upon, (Mon, Dec 7th) All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants and needing to be the shoulders other stand on. And every time I say it, one of the sets of shoulders I think about is Johannes. All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants a",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants and needing to be the shoulders other stand on. And every time I say it, one of the sets of shoulders I think about is Johannes.",
-          "text": "All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants and needing to be the shoulders other stand on. And every time I say it, one of the sets of shoulders I think about is Johannes."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants and needing to be the shoulders other stand on. And every time I say it, one of the sets of shoulders I think about is Johannes.",
-          "text": "All of us have an origin story and some of those are interesting to others. But all of them are important, because they help shape who we are now. We build upon what we experience and those who work with us. I often talk about standing on the shoulders of giants and needing to be the shoulders other stand on. And every time I say it, one of the sets of shoulders I think about is Johannes."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "FBI: Artex Won't Wait for Human-Speed Containment Measures",
-      "url": "https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-e925b63703b4",
-      "cves": [],
-      "snippet": "FBI: Artex Won't Wait for Human-Speed Containment Measures A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks. A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.",
-          "text": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.",
-          "text": "A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks."
         }
       ],
       "effective_date_evidence": null
