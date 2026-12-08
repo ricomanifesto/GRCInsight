@@ -1,21 +1,22 @@
 {
   "schema_version": 1,
-  "report_date": "2026-12-07",
-  "generated_at": "2026-12-07T18:15:30.655608Z",
+  "report_date": "2026-12-08",
+  "generated_at": "2026-12-08T00:26:20.371270Z",
   "report_url": "https://grcinsight.ricomanifesto.com/",
   "finding_count": 6,
   "controls": [
-    "data_protection",
+    "access_management",
+    "incident_response",
     "third_party_risk",
     "vulnerability_management"
   ],
   "cited_article_count": 6,
   "reporting_fragments": [
-    "reporting-161b9f91c0fe",
     "reporting-38986ea40c4c",
-    "reporting-7ba5cdccf5e3",
     "reporting-a41179952f24",
-    "reporting-ba472f60314b",
-    "reporting-c73bbbf48813"
+    "reporting-c73bbbf48813",
+    "reporting-d896f99dd4cb",
+    "reporting-e925b63703b4",
+    "reporting-ec032da732ad"
   ]
 }
