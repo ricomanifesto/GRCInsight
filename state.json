@@ -812,6 +812,12 @@
       "run_id": "48301153351",
       "source_revision": "11c6c71dfdec7a125f73107fd76f10e6cba9e596",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:11c6c71dfdec7a125f73107fd76f10e6cba9e596",
+      "at": "2026-12-09T12:24:25.714Z",
+      "run_id": "48301153351",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
