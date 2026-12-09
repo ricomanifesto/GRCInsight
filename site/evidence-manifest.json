@@ -5,106 +5,119 @@
     "regulatory_changes": [],
     "control_implications": [
       {
-        "control_id": "governance",
+        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          3
+          1
         ],
-        "focus": "usage policy",
+        "focus": "classic ASP.NET",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography.",
-        "headline": "Usage policy bars AI-assisted cryptanalysis development",
-        "significance": "The policy change alters the permissible use of a major generative AI service, affecting governance controls over AI-enabled cryptographic risk. Governance owners should confirm that acceptable-use policies and third-party AI service agreements reflect this restriction."
+        "evidence_excerpt": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled.",
+        "headline": "Classic ASP.NET faces active exploitation within hours",
+        "significance": "Active exploitation within 24 hours of disclosure means vulnerability management controls must detect and remediate critical flaws before attackers weaponize them. The accountable owner should confirm that asset inventory covers all IIS servers with ASP.NET enabled and that emergency patching procedures were triggered immediately."
       },
       {
-        "control_id": "third_party_risk",
-        "priority": "medium",
+        "control_id": "monitoring",
+        "priority": "high",
         "source_ids": [
-          5
+          7
         ],
-        "focus": "three Asian financial centers",
+        "focus": "SystemKiller tool",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
-        "headline": "Three Asian financial centers prompt regulatory urgency for security upgrades",
-        "significance": "Coordinated attacks on financial hubs signal elevated third-party risk for institutions with exposures in those markets. Supplier risk owners should verify that counterparties in affected regions have implemented recommended security enhancements."
+        "evidence_excerpt": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files",
+        "headline": "SystemKiller tool disables security products before encryption",
+        "significance": "A Microsoft-signed tool that disables security controls from 30 vendors indicates monitoring controls may not detect defense evasion when signed binaries are abused. The accountable owner should confirm that telemetry captures security product tampering and that alerting covers unexpected service termination across the endpoint fleet."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          6
-        ],
-        "focus": "security holes in Windows",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
-        "headline": "Security holes in Windows exceed remediation capacity for patch management",
-        "significance": "The volume of patches and active exploitation of a zero-day increase the likelihood that vulnerability management processes will miss critical updates. Vulnerability owners should prioritize assets running Exchange and verify emergency patching procedures."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          9
-        ],
-        "focus": "Apereo Central Authentication Service (CAS)",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
-        "headline": "Apereo Central Authentication Service (CAS) exposes authentication secrets via LLM-assisted attacks",
-        "significance": "Compromise of a widely deployed SSO platform demonstrates that identity infrastructure is a direct target for AI-augmented attacks. Access management owners should review CAS configurations, monitor for anomalous authentication patterns, and validate secret rotation procedures."
-      },
-      {
-        "control_id": "incident_response",
-        "priority": "medium",
-        "source_ids": [
           11
         ],
-        "focus": "cybersecurity incident affecting PTx",
+        "focus": "Commerce Cloud software",
         "evidence_origin": "summary",
-        "evidence_excerpt": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
-        "headline": "Cybersecurity incident affecting PTx disrupts manufacturing operations and customer orders",
-        "significance": "Operational disruption at a major manufacturer illustrates the business impact of incidents affecting specialized industrial subsidiaries. Incident response leads should confirm that containment playbooks cover precision agriculture technology environments and that communication plans address customer order delays."
+        "evidence_excerpt": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway",
+        "headline": "Commerce Cloud software receives maximum severity patches",
+        "significance": "Maximum-severity flaws in core commerce and API gateway components require immediate vulnerability management attention due to their direct exposure to business-critical transactions. The accountable owner should confirm that all SAP Commerce Cloud and Kyma API Gateway instances are identified and that patch deployment is tracked to completion."
       },
       {
-        "control_id": "monitoring",
-        "priority": "medium",
+        "control_id": "data_protection",
+        "priority": "high",
         "source_ids": [
           12
         ],
-        "focus": "widely used MCP servers",
+        "focus": "ASP.NET application's cryptographic keys",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
-        "headline": "Widely used MCP servers enable AI system manipulation and network infiltration",
-        "significance": "The prevalence of vulnerable MCP servers expands the attack surface for AI supply chain compromises. Monitoring owners should ensure telemetry covers MCP server interactions and that detection rules flag anomalous AI model behavior."
+        "evidence_excerpt": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in.",
+        "headline": "ASP.NET application's cryptographic keys face exposure via HTTP.sys memory leak",
+        "significance": "Memory leakage of cryptographic keys undermines data protection controls and enables unauthenticated remote code execution without credential theft. The accountable owner should confirm that key rotation procedures exist for ASP.NET applications on IIS and that compensating controls limit exposure while patches are deployed."
+      },
+      {
+        "control_id": "change_management",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "SQL Server performance and stability",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday",
+        "headline": "SQL Server performance and stability improve after Windows update fix",
+        "significance": "Windows updates causing database instability indicate change management controls must validate patch impacts on critical business systems before deployment. The accountable owner should confirm that pre-deployment testing covers SQL Server workloads and that rollback procedures were executed for affected instances."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Microsoft's December Patch Tuesday released updates for more than 1,300 vulnerabilities including two actively exploited zero-days, while a separate LLM-assisted campaign compromised Apereo CAS single sign-on instances at three organizations. These concurrent events increase pressure on vulnerability management and access management controls to prioritize remediation and detect credential theft.",
+          "text": "Active exploitation of a critical ASP.NET vulnerability within 24 hours of disclosure, a novel WordPress plugin supply chain attack poisoning notification feeds to create rogue administrators, and a Microsoft-signed ransomware tool disabling security products from 30 vendors collectively demonstrate that the window for control validation has collapsed to days or hours. These events require vulnerability management, third-party risk, and monitoring owners to confirm that emergency patching, supplier feed integrity checks, and security product tampering detection are operational.",
           "source_ids": [
-            6,
-            9
+            1,
+            7
           ]
         },
         {
-          "text": "Anthropic updated its usage policy to prohibit Claude AI models from developing cryptographic attacks, and researchers disclosed over 100 vulnerabilities in MCP servers that could allow manipulation of AI systems. These developments require governance and monitoring owners to reassess AI supply chain assurances and detection coverage for emerging AI infrastructure threats.",
+          "text": "Maximum-severity patches for SAP Commerce Cloud and Kyma API Gateway, memory leakage exposing ASP.NET cryptographic keys via HTTP.sys, and Windows updates destabilizing SQL Server further expand the remediation burden across enterprise applications and infrastructure. Vulnerability management, data protection, and change management owners should verify that affected assets are inventoried, key rotation procedures are tested, and patch validation covers database workloads before deployment.",
           "source_ids": [
-            3,
-            12
+            11,
+            12,
+            4
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-09T06:31:13.065730Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/d40ff6544dfcf58ef3302d7457c7a96fcbfa8a20/site/feed.xml",
+  "generated_at": "2026-12-09T12:30:31.785673Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f981751015406c81d08e37d7da26acb4ed749e75/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-09",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-39733d752a9c",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core… A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…",
+          "text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…",
+          "text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Siemens Mendix OIDC Provider",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
@@ -128,229 +141,195 @@
         "CVE-2026-133559",
         "CVE-2026-133567",
         "CVE-2026-134586",
-        "CVE-2026-134901",
-        "CVE-2026-140180"
+        "CVE-2026-134901"
       ],
       "snippet": "CISA Malcolm View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts. The following versions of CISA Malcolm are affected: Malcolm <=v26.10.0 (CVE-2026-117672, CVE-2026-129519, CVE-2026-130431, CVE-2026-131908, CVE-2026-133559, CVE-2026-133567, CVE-2026-134586, CVE-2026-134901, CVE-2026-140180, CVE-2026-140264) CVSS Vendor Equipment v3 9.3 CISA Malcolm 7 Vulnerabilities Generation of Error Message Containing Sensitive Information, Unintended Proxy or Intermediary ('Confused Deputy'), Improper Certificate Validation, Improper Neutralization",
       "article_evidence": [],
       "effective_date_evidence": null
     },
     {
-      "title": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
-      "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-c9cc78adb520",
+      "title": "Microsoft resolves SQL Server issues caused by Windows updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-2ac9dec25972",
       "cves": [],
-      "snippet": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security… Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting to",
+      "snippet": "Microsoft resolves SQL Server issues caused by Windows updates Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday… Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…",
-          "text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…"
+          "raw_text": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday…",
+          "text": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…",
-          "text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…"
+          "raw_text": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday…",
+          "text": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "ISC Stormcast For Wednesday, December 9th, 2026 https://isc.sans.edu/podcastdetail/10210, (Wed, Dec 9th)",
-      "url": "https://isc.sans.edu/diary/rss/33590",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-98c6614ec3e9",
+      "title": "The Top 5 Predictions for AI Penetration Testing in 2027",
+      "url": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-bfb90c4e807a",
       "cves": [],
-      "snippet": "ISC Stormcast For Wednesday, December 9th, 2026 https://isc.sans.edu/podcastdetail/10210, (Wed, Dec 9th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "snippet": "The Top 5 Predictions for AI Penetration Testing in 2027 For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual… For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discov",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+          "raw_text": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual…",
+          "text": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+          "raw_text": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual…",
+          "text": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6f0082e300f1",
+      "title": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts",
+      "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-73e283f9ebc9",
       "cves": [],
-      "snippet": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security. Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+      "snippet": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. \"The attackers did not modify plugin source code on WordPress.org. Instead, the threat actors poisoned the remote notification feeds… Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaSc",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
-          "text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security."
+          "raw_text": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. \"The attackers did not modify plugin source code on WordPress.org. Instead, the threat actors poisoned the remote notification feeds…",
+          "text": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. \"The attackers did not modify plugin source code on WordPress.org. Instead, the threat actors poisoned the remote notification feeds…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
-          "text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security."
+          "raw_text": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. \"The attackers did not modify plugin source code on WordPress.org. Instead, the threat actors poisoned the remote notification feeds…",
+          "text": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. \"The attackers did not modify plugin source code on WordPress.org. Instead, the threat actors poisoned the remote notification feeds…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-33f6785d4735",
+      "title": "Emperador ransomware uses new SystemKiller tool to disable security",
+      "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-e8f6b91cd577",
       "cves": [],
-      "snippet": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes. Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulne",
+      "snippet": "Emperador ransomware uses new SystemKiller tool to disable security A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files… A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
-          "text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes."
+          "raw_text": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files…",
+          "text": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
-          "text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes."
+          "raw_text": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files…",
+          "text": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-433d32e698dd",
+      "title": "Ivanti warns of max-severity ITSM remote code execution flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-ce10220cd058",
       "cves": [],
-      "snippet": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)… Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+      "snippet": "Ivanti warns of max-severity ITSM remote code execution flaw ​Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems… ​Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems…",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft fixes boot issues caused by recent Windows updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-54eb9a245505",
+      "cves": [],
+      "snippet": "Microsoft fixes boot issues caused by recent Windows updates Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026… Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
-          "text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…"
+          "raw_text": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026…",
+          "text": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
-          "text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…"
+          "raw_text": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026…",
+          "text": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-466f8486f418",
-      "cves": [],
-      "snippet": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\" December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+      "title": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-ad9199cb8584",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals… A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
-          "text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\""
+          "raw_text": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals…",
+          "text": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
-          "text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\""
+          "raw_text": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals…",
+          "text": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "AI-assisted hackers stole auth secrets in Apereo CAS attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f74b2f751269",
+      "title": "SAP patches max severity flaws in Commerce Cloud, API Gateway",
+      "url": "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-2cac1da9bf1d",
       "cves": [],
-      "snippet": "AI-assisted hackers stole auth secrets in Apereo CAS attacks A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution… A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+      "snippet": "SAP patches max severity flaws in Commerce Cloud, API Gateway SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway… SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
-          "text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…"
+          "raw_text": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway…",
+          "text": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
-          "text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…"
+          "raw_text": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway…",
+          "text": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
-      "url": "https://isc.sans.edu/diary/rss/33588",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-13201af30ecf",
+      "title": "IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers",
+      "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-3afb3ea31079",
       "cves": [],
-      "snippet": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities. Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+      "snippet": "IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in. Microsoft fixed the flaw, tracked as… A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstr",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
-          "text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities."
+          "raw_text": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in. Microsoft fixed the flaw, tracked as…",
+          "text": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in. Microsoft fixed the flaw, tracked as…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
-          "text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
-      "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f50e5b00b3a8",
-      "cves": [],
-      "snippet": "AGCO cyberattack disrupts manufacturing, delays customer orders AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders… AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
-          "text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
-          "text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-1140079e590b",
-      "cves": [],
-      "snippet": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks. Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
-          "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
-          "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
+          "raw_text": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in. Microsoft fixed the flaw, tracked as…",
+          "text": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in. Microsoft fixed the flaw, tracked as…"
         }
       ],
       "effective_date_evidence": null
