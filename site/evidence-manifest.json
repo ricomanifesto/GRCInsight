@@ -6,101 +6,99 @@
     "control_implications": [
       {
         "control_id": "governance",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
           3
         ],
-        "focus": "Anthropic usage policy",
+        "focus": "usage policy",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
-        "headline": "Anthropic usage policy updates safeguards against AI-assisted cryptanalysis",
-        "significance": "The policy change signals a supplier-level control shift that may affect cryptographic assurance for dependent systems. Governance owners should confirm whether their risk models assume unchanged AI behavior and request updated assurance evidence from Anthropic."
+        "evidence_excerpt": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography.",
+        "headline": "Usage policy bars AI-assisted cryptanalysis development",
+        "significance": "The policy change alters the permissible use of a major generative AI service, affecting governance controls over AI-enabled cryptographic risk. Governance owners should confirm that acceptable-use policies and third-party AI service agreements reflect this restriction."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "three Asian financial centers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+        "headline": "Three Asian financial centers prompt regulatory urgency for security upgrades",
+        "significance": "Coordinated attacks on financial hubs signal elevated third-party risk for institutions with exposures in those markets. Supplier risk owners should verify that counterparties in affected regions have implemented recommended security enhancements."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          4
+          6
         ],
-        "focus": "December's release",
+        "focus": "security holes in Windows",
         "evidence_origin": "summary",
-        "evidence_excerpt": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
-        "headline": "December's release includes patches for two zero-days under active exploitation",
-        "significance": "Active exploitation of zero-days elevates remediation urgency for vulnerability management owners. They should confirm asset coverage for the affected .Net components and verify that compensating controls are in place until patches are applied."
+        "evidence_excerpt": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
+        "headline": "Security holes in Windows exceed remediation capacity for patch management",
+        "significance": "The volume of patches and active exploitation of a zero-day increase the likelihood that vulnerability management processes will miss critical updates. Vulnerability owners should prioritize assets running Exchange and verify emergency patching procedures."
       },
       {
         "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          5
+          9
         ],
         "focus": "Apereo Central Authentication Service (CAS)",
         "evidence_origin": "summary",
         "evidence_excerpt": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
-        "headline": "Apereo Central Authentication Service (CAS) compromised by LLM-assisted attack framework",
-        "significance": "Compromise of a widely used SSO platform via AI-assisted techniques weakens authentication assurance for dependent organizations. Access management owners should verify whether their CAS deployments are affected and review privileged session controls for anomalous token use."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "medium",
-        "source_ids": [
-          8
-        ],
-        "focus": "MCP servers",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
-        "headline": "MCP servers expose more than 100 vulnerabilities enabling AI manipulation and network infiltration",
-        "significance": "The scale of vulnerabilities in MCP servers creates a broad attack surface for AI supply chain dependencies. Vulnerability management owners should inventory MCP server usage and assess patch availability or compensating controls."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          10
-        ],
-        "focus": "ExtendThemes WordPress plugins",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
-        "headline": "ExtendThemes WordPress plugins poisoned by supply-chain attack creating rogue administrator accounts",
-        "significance": "Supply-chain compromise of legitimate plugin updates undermines trust in third-party code sources. Third-party risk owners should review ExtendThemes plugin usage, verify update integrity processes, and confirm monitoring for unauthorized admin creation."
+        "headline": "Apereo Central Authentication Service (CAS) exposes authentication secrets via LLM-assisted attacks",
+        "significance": "Compromise of a widely deployed SSO platform demonstrates that identity infrastructure is a direct target for AI-augmented attacks. Access management owners should review CAS configurations, monitor for anomalous authentication patterns, and validate secret rotation procedures."
       },
       {
         "control_id": "incident_response",
-        "priority": "high",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "cybersecurity incident affecting PTx",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+        "headline": "Cybersecurity incident affecting PTx disrupts manufacturing operations and customer orders",
+        "significance": "Operational disruption at a major manufacturer illustrates the business impact of incidents affecting specialized industrial subsidiaries. Incident response leads should confirm that containment playbooks cover precision agriculture technology environments and that communication plans address customer order delays."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
         "source_ids": [
           12
         ],
-        "focus": "Texas Workforce Commission unemployment benefits portal",
+        "focus": "widely used MCP servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
-        "headline": "Texas Workforce Commission unemployment benefits portal offline after account hijack reports",
-        "significance": "Extended outage of a critical public service portal following credential theft tests incident response readiness. Incident response owners should confirm containment procedures for identity theft scenarios and verify evidence retention for account takeover investigations."
+        "evidence_excerpt": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+        "headline": "Widely used MCP servers enable AI system manipulation and network infiltration",
+        "significance": "The prevalence of vulnerable MCP servers expands the attack surface for AI supply chain compromises. Monitoring owners should ensure telemetry covers MCP server interactions and that detection rules flag anomalous AI model behavior."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of zero-days in Microsoft products, compromise of Apereo CAS via AI-assisted frameworks, a supply-chain attack on ExtendThemes WordPress plugins, and the Texas Workforce Commission portal outage following account hijacks collectively demand immediate validation of vulnerability management, access management, third-party risk, and incident response controls.",
+          "text": "Microsoft's December Patch Tuesday released updates for more than 1,300 vulnerabilities including two actively exploited zero-days, while a separate LLM-assisted campaign compromised Apereo CAS single sign-on instances at three organizations. These concurrent events increase pressure on vulnerability management and access management controls to prioritize remediation and detect credential theft.",
           "source_ids": [
-            4,
-            5,
-            10,
-            12
+            6,
+            9
           ]
         },
         {
-          "text": "Anthropic's policy update to block AI-assisted cryptanalysis and the discovery of over 100 vulnerabilities in MCP servers highlight emerging risks in AI supply chains that require governance and vulnerability management owners to reassess dependency assumptions and scanning coverage.",
+          "text": "Anthropic updated its usage policy to prohibit Claude AI models from developing cryptographic attacks, and researchers disclosed over 100 vulnerabilities in MCP servers that could allow manipulation of AI systems. These developments require governance and monitoring owners to reassess AI supply chain assurances and detection coverage for emerging AI infrastructure threats.",
           "source_ids": [
             3,
-            8
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-09T00:35:53.540870Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c7a8a0daaea3d1f309618365d7c74850ee9ffc7a/site/feed.xml",
+  "generated_at": "2026-12-09T06:31:13.065730Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/d40ff6544dfcf58ef3302d7457c7a96fcbfa8a20/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-09",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/",
@@ -135,6 +133,94 @@
       ],
       "snippet": "CISA Malcolm View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts. The following versions of CISA Malcolm are affected: Malcolm <=v26.10.0 (CVE-2026-117672, CVE-2026-129519, CVE-2026-130431, CVE-2026-131908, CVE-2026-133559, CVE-2026-133567, CVE-2026-134586, CVE-2026-134901, CVE-2026-140180, CVE-2026-140264) CVSS Vendor Equipment v3 9.3 CISA Malcolm 7 Vulnerabilities Generation of Error Message Containing Sensitive Information, Unintended Proxy or Intermediary ('Confused Deputy'), Improper Certificate Validation, Improper Neutralization",
       "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
+      "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-c9cc78adb520",
+      "cves": [],
+      "snippet": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security… Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting to",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…",
+          "text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…",
+          "text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ISC Stormcast For Wednesday, December 9th, 2026 https://isc.sans.edu/podcastdetail/10210, (Wed, Dec 9th)",
+      "url": "https://isc.sans.edu/diary/rss/33590",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-98c6614ec3e9",
+      "cves": [],
+      "snippet": "ISC Stormcast For Wednesday, December 9th, 2026 https://isc.sans.edu/podcastdetail/10210, (Wed, Dec 9th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6f0082e300f1",
+      "cves": [],
+      "snippet": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security. Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+          "text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+          "text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-33f6785d4735",
+      "cves": [],
+      "snippet": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes. Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulne",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
+          "text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
+          "text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes."
+        }
+      ],
       "effective_date_evidence": null
     },
     {
@@ -265,94 +351,6 @@
           "extraction_version": 1,
           "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
           "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Massive GitHub Infostealer Campaign Faked Legitimacy for Months",
-      "url": "https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-d0c18a1b7896",
-      "cves": [],
-      "snippet": "Massive GitHub Infostealer Campaign Faked Legitimacy for Months A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day. A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day.",
-          "text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day.",
-          "text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ExtendThemes supply chain attack creates rogue WordPress admins",
-      "url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-67eacec2ed8a",
-      "cves": [],
-      "snippet": "ExtendThemes supply chain attack creates rogue WordPress admins A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts… A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
-          "text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
-          "text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Microsoft releases Windows 10 KB5134642 extended security update",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6af1902a1093",
-      "cves": [],
-      "snippet": "Microsoft releases Windows 10 KB5134642 extended security update Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes… Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…",
-          "text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…",
-          "text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Texas Workforce Commission down for days amid account hijack reports",
-      "url": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-7c15fd53a01f",
-      "cves": [],
-      "snippet": "Texas Workforce Commission down for days amid account hijack reports The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings… The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
-          "text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
-          "text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…"
         }
       ],
       "effective_date_evidence": null
