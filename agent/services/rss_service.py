@@ -9,6 +9,11 @@ from loguru import logger
 
 from models.api import ArticleInput, MAX_ARTICLES, validate_article_batch
 from config.settings import settings
+from core.exploitation_signals import (
+    ExploitationSignalsError,
+    ExploitationSignalsSnapshot,
+    parse_exploitation_signals,
+)
 from services.public_fetch import fetch_public_text
 
 # Publisher pages fetched for empty feed items are kept up to this length.
@@ -16,6 +21,8 @@ PAGE_CONTENT_LIMIT = 5000
 PAGE_BYTE_LIMIT = 65536
 PAGE_FETCH_TIMEOUT = 10.0
 FEED_BYTE_LIMIT = 2 * 1024 * 1024
+SIGNALS_BYTE_LIMIT = 1 * 1024 * 1024
+SIGNALS_FETCH_TIMEOUT = 10.0
 ENRICHMENT_TIMEOUT = 30.0
 ARTICLE_ENRICH_CONCURRENCY = 6
 
@@ -75,6 +82,35 @@ class RSSService:
         except Exception as e:
             logger.error(f"Error fetching RSS feed: {e}")
             return {"error": "RSS feed fetch failed", "entries": []}
+
+    async def fetch_exploitation_signals(
+        self, signals_url: str
+    ) -> ExploitationSignalsSnapshot | None:
+        """Fetch and validate an optional exploitation-signals-v1 sidecar snapshot.
+
+        Unavailable or malformed sidecar payloads degrade safely to ``None`` so a
+        sidecar outage never blocks report generation, while the parser itself
+        remains strictly fail-closed.
+        """
+        target = str(signals_url or "").strip()
+        if not target:
+            return None
+        try:
+            response_text, truncated = await fetch_public_text(
+                target,
+                max_bytes=SIGNALS_BYTE_LIMIT,
+                timeout=min(self.timeout, SIGNALS_FETCH_TIMEOUT),
+            )
+            if truncated:
+                logger.warning("Exploitation signals sidecar exceeded response byte limit")
+                return None
+            return parse_exploitation_signals(response_text)
+        except ExploitationSignalsError as error:
+            logger.warning("Exploitation signals sidecar failed validation: {}", error)
+            return None
+        except Exception as error:
+            logger.warning("Exploitation signals sidecar unavailable: {}", type(error).__name__)
+            return None
 
     async def enrich_articles(self, articles: List[ArticleInput]) -> List[ArticleInput]:
         """Enrich articles with additional content."""

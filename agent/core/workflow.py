@@ -24,6 +24,7 @@ from models.api import (
     ArticleRecord,
     MAX_ARTICLES,
 )
+from config.settings import settings
 from services.rss_service import RSSService
 from services.model_service import GRCModelService
 from services.regulatory_sources import enrich_regulatory_sources
@@ -31,6 +32,7 @@ from core.article_evidence import capture_article_evidence
 from core.content_policy import contains_virtual_event
 from core.article_selection import article_text, selected_article_mask, workflow_selected
 from core.entities import analyze_article_grc_content, detect_risk_categories
+from core.exploitation_signals import ExploitationSignalsSnapshot, has_active_exploitation_cue
 from core.prior_coverage import load_prior_coverage
 from core.report_evidence import is_regulatory_publisher
 from core.reporting_identity import (
@@ -117,13 +119,54 @@ def _sentrydigest_item_url(feed_home_url: str, issue_date: str, article_url: str
         raise ValueError(str(error)) from error
 
 
+_ROUTINE_CVE_RANK = 4
+
+
+def _cve_priority_rank(
+    cve: str,
+    exploitation_signals: ExploitationSignalsSnapshot | None,
+    *,
+    has_cue: bool,
+) -> int:
+    """Rank CVEs so attested wild/confirmed exploitation precedes routine feed order."""
+    if exploitation_signals is not None:
+        tier = exploitation_signals.tier_for(cve)
+        if tier == "going_wild":
+            return 0
+        if tier == "confirmed_exploited":
+            return 1
+        if has_cue:
+            return 2
+        if tier == "weaponization_watch":
+            return 3
+        return _ROUTINE_CVE_RANK
+    return 2 if has_cue else _ROUTINE_CVE_RANK
+
+
 def _build_source_evidence(
     enriched_articles: List[ArticleInput],
+    exploitation_signals: ExploitationSignalsSnapshot | None = None,
 ) -> List[Dict[str, Any]]:
     """Build bounded current-source evidence for report-specific claims."""
     evidence: List[Dict[str, Any]] = []
+    article_has_cue: List[bool] = []
+    article_ranks: List[int] = []
     for article in enriched_articles:
         text = "\n".join(filter(None, [article.title, article.summary, article.content]))
+        cves = _extract_cves(text)
+        has_cue = has_active_exploitation_cue(text)
+        if exploitation_signals is not None and len(cves) > 1:
+            cves = sorted(
+                cves,
+                key=lambda cve: _cve_priority_rank(cve, exploitation_signals, has_cue=has_cue),
+            )
+        article_has_cue.append(has_cue)
+        article_ranks.append(
+            min(
+                (_cve_priority_rank(cve, exploitation_signals, has_cue=has_cue) for cve in cves),
+                default=_ROUTINE_CVE_RANK,
+            )
+        )
         evidence.append(
             {
                 "title": article.title,
@@ -133,13 +176,13 @@ def _build_source_evidence(
                 "article_evidence": capture_article_evidence(
                     summary=article.summary, content=article.content
                 ),
-                "cves": _extract_cves(text),
+                "cves": cves,
             }
         )
 
-    selected_indices = []
-    selected_index_set = set()
-    selected_cves = set()
+    selected_indices: List[int] = []
+    selected_index_set: set[int] = set()
+    selected_cves: set[str] = set()
 
     def add(index: int) -> bool:
         if len(selected_indices) >= SOURCE_EVIDENCE_LIMIT or index in selected_index_set:
@@ -148,8 +191,34 @@ def _build_source_evidence(
         selected_index_set.add(index)
         return True
 
-    # Preserve evidence for distinct CVEs across the entire feed. Repeated
-    # coverage of one CVE must not consume the bounded evidence budget.
+    # Pass 1a: prioritize articles covering attested wild/confirmed CVEs,
+    # explicit active-exploitation cues, or weaponization-watch CVEs before
+    # routine feed entries can exhaust REPORT_CVE_LIMIT.
+    prioritized_indices = sorted(
+        (
+            index
+            for index, item in enumerate(evidence)
+            if item["cves"] and article_ranks[index] < _ROUTINE_CVE_RANK
+        ),
+        key=lambda index: (article_ranks[index], index),
+    )
+    for index in prioritized_indices:
+        if len(selected_cves) >= REPORT_CVE_LIMIT:
+            break
+        has_cue = article_has_cue[index]
+        prioritized_cves = [
+            cve
+            for cve in evidence[index]["cves"]
+            if cve not in selected_cves
+            and _cve_priority_rank(cve, exploitation_signals, has_cue=has_cue) < _ROUTINE_CVE_RANK
+        ]
+        if prioritized_cves and add(index):
+            selected_cves.update(prioritized_cves[: REPORT_CVE_LIMIT - len(selected_cves)])
+        if len(selected_indices) >= REPORT_CVE_EVIDENCE_LIMIT:
+            break
+
+    # Pass 1b: preserve evidence for distinct routine CVEs across the feed.
+    # Repeated coverage of one CVE must not consume the bounded evidence budget.
     for index, item in enumerate(evidence):
         if len(selected_cves) >= REPORT_CVE_LIMIT:
             break
@@ -162,15 +231,24 @@ def _build_source_evidence(
     for index in range(len(evidence)):
         add(index)
 
-    selected = [evidence[index] for index in selected_indices]
-    allowed_cves: set[str] = set()
-    for item in selected:
+    selected = [(index, evidence[index]) for index in selected_indices]
+    cve_best_rank: dict[str, tuple[int, int]] = {}
+    cve_seen_counter = 0
+    for orig_index, item in selected:
+        has_cue = article_has_cue[orig_index]
         for cve in item["cves"]:
-            if len(allowed_cves) >= REPORT_CVE_LIMIT:
-                break
-            allowed_cves.add(cve)
+            rank = _cve_priority_rank(cve, exploitation_signals, has_cue=has_cue)
+            if cve not in cve_best_rank:
+                cve_best_rank[cve] = (rank, cve_seen_counter)
+                cve_seen_counter += 1
+            elif rank < cve_best_rank[cve][0]:
+                cve_best_rank[cve] = (rank, cve_best_rank[cve][1])
+
+    ranked_cves = sorted(cve_best_rank, key=lambda cve: cve_best_rank[cve])
+    allowed_cves = set(ranked_cves[:REPORT_CVE_LIMIT])
+
     bounded_evidence = []
-    for item in selected:
+    for _orig_index, item in selected:
         identity_cves = _extract_cves(f'{item["title"]}\n{item["url"]}')
         retained_cves = [cve for cve in item["cves"] if cve in allowed_cves]
         retained_cves.extend(cve for cve in identity_cves if cve not in retained_cves)
@@ -414,6 +492,7 @@ async def run_grc_analysis_endpoint(
     model_deadline: float | None = None,
     archive_dir: Path | str | None = None,
     current_manifest_path: Path | str | None = None,
+    cve_signals_url: str | None = None,
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -551,10 +630,21 @@ async def run_grc_analysis_endpoint(
         relevance_diagnostics = _relevance_diagnostics(model_service)
 
         grc_article_count = analysis_results.get("summary", {}).get("grc_relevant_count", 0)
+        effective_signals_url = (
+            settings.cve_signals_url if cve_signals_url is None else cve_signals_url
+        ).strip()
+        exploitation_signals: ExploitationSignalsSnapshot | None = None
+        if effective_signals_url:
+            fetch_signals = getattr(rss_service, "fetch_exploitation_signals", None)
+            if callable(fetch_signals):
+                exploitation_signals = await fetch_signals(effective_signals_url)
         source_evidence = await enrich_regulatory_sources(
-            _build_source_evidence(enriched_articles), model_deadline=model_deadline
+            _build_source_evidence(enriched_articles, exploitation_signals=exploitation_signals),
+            model_deadline=model_deadline,
         )
         analysis_results["source_evidence"] = source_evidence
+        if exploitation_signals is not None:
+            analysis_results["exploitation_signals"] = exploitation_signals
 
         # Build per-article output
         selected = selected_article_mask(enriched_articles, analysis_results)

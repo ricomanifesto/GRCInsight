@@ -20,6 +20,7 @@ from core.runtime import get_report_id
 from core.article_evidence import eligible_article_segments
 from core.article_selection import selected_article_mask
 from core.entities import analyze_article_grc_content, detect_risk_categories
+from core.exploitation_signals import ExploitationSignalsSnapshot, has_active_exploitation_cue
 from core.prior_coverage import format_prior_coverage_block
 from core.report_plan import (
     CONTROLS,
@@ -118,6 +119,55 @@ def _markdown_link_destination(value: Any) -> str:
 
 # The whole response, exactly, when the analysis selects no article.
 EMPTY_ANALYSIS_ANSWER = "No articles selected"
+
+
+def _format_active_exploitation_guidance(
+    analysis_data: Dict[str, Any],
+    source_evidence: List[Dict[str, Any]],
+    allowed_cves: set[str],
+) -> str:
+    """Format concise, source-bounded guidance when active exploitation signals are present."""
+    raw_signals = analysis_data.get("exploitation_signals")
+    matched_signals = (
+        raw_signals.active_signals_for(allowed_cves)[:REPORT_CVE_LIMIT]
+        if isinstance(raw_signals, ExploitationSignalsSnapshot)
+        else []
+    )
+    has_source_cue = any(
+        has_active_exploitation_cue(
+            " ".join(
+                filter(
+                    None,
+                    [
+                        str(evidence.get("title", "")),
+                        str(evidence.get("snippet", "")),
+                        *eligible_article_segments(evidence).values(),
+                    ],
+                )
+            )
+        )
+        for evidence in source_evidence
+    )
+    if not matched_signals and not has_source_cue:
+        return ""
+
+    lines = ["\n\nActive Exploitation Signals:"]
+    for signal in matched_signals:
+        kev_flag = "yes" if signal.cisa_kev.listed else "no"
+        euvd_flag = "yes" if signal.enisa_euvd.exploited else "no"
+        lines.append(
+            f"- {signal.cve_id}: {signal.tier_label} "
+            f"(CISA KEV listed: {kev_flag}; ENISA EUVD exploited: {euvd_flag})"
+        )
+    lines.append(
+        "When a retained source excerpt documents active in-the-wild exploitation, CISA KEV listing, "
+        "or emergency patching or compensating mitigation for an exposed service, consider "
+        'control_id "active_exploitation_response" with priority "high". Keep executive_brief, '
+        "headline, and significance grounded strictly in each cited source's own words: never "
+        "write CVE identifiers, CVSS scores, unquoted telemetry numbers, or obligation words "
+        "(such as must, mandatory, deadline, or required to) unless the cited source uses that language."
+    )
+    return "\n".join(lines)
 
 
 def _named_regulations(line: str) -> list[str]:
@@ -790,8 +840,11 @@ The application shows each finding with these accountable functions and evidence
 industry_impacts must be empty in this contract. A sector label alone establishes no sector-specific consequence; the report omits that section rather than adding unsupported relevance or repeating the control findings.
 
 All source references must use the supplied source numbers. Use empty arrays instead of inventing unsupported selections. A publishable report needs at least one evidenced control finding or regulatory change; if evidence is insufficient return empty selections so publication fails closed. Do not invent counts, entities or legal dates. The application renders exact source links, including every label escape and URL character, and the publication layer adds those values from retained metadata."""
+        active_guidance = _format_active_exploitation_guidance(
+            analysis_data, source_evidence, allowed_cves
+        )
         prior_block = format_prior_coverage_block(prior_coverage, source_evidence)
-        return prompt + prior_block if prior_block else prompt
+        return prompt + active_guidance + prior_block
 
     def _process_analysis_response(
         self, response_content: str, original_articles: List[ArticleInput]

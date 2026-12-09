@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     # RSS configuration
     rss_timeout: int = 30
     rss_max_retries: int = 3
+    cve_signals_url: str = ""
 
     # Analysis configuration
     analysis_focus_areas: List[str] = [

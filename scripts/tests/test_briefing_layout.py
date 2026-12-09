@@ -22,11 +22,12 @@ from core.report_plan import (  # noqa: E402
 from core.report_plan import load_report_plan  # noqa: E402
 
 
-def briefing():
+def briefing(generated_at: str = "2026-12-10T15:22:02Z"):
     plan = parse_report_plan(json.dumps(PLAN), SOURCES)
     body = render_report_plan(plan, SOURCES, include_digest=True)
+    report_date = generated_at[:10]
     markdown = (
-        "# GRC Intelligence Report - 2026-10-29\n**Generated:** 2026-10-29T15:22:02Z\n\n" + body
+        f"# GRC Intelligence Report - {report_date}\n**Generated:** {generated_at}\n\n" + body
     )
     manifest = {"report_contract_version": 6, "report_plan": plan, "sources": SOURCES}
     return BUILDER["render_report"](markdown, manifest), BUILDER["review_map_rows"](
@@ -86,10 +87,16 @@ def test_overview_exhibits_rank_findings_and_show_control_coverage():
         assert f'href="#finding-{index}"' in overview
         assert f'<span class="finding-index">{index:02d}</span>' in overview
     assert '<p class="exhibit-label">Exhibit 2</p>' in overview
-    assert "Findings span 4 of 8 control areas" in overview
+    assert f"Findings span 4 of {len(CONTROLS)} control areas" in overview
     for label, *_rest in CONTROLS.values():
         assert f'<th scope="row">{label}</th>' in overview
-    assert overview.count('class="coverage-cell is-empty"') == 8 * 3 - 4
+    assert overview.count('class="coverage-cell is-empty"') == len(CONTROLS) * 3 - 4
+
+    historical_html, _ = briefing(generated_at="2026-10-29T15:22:02Z")
+    historical_overview = section(historical_html, "Findings at a glance")
+    assert "Findings span 4 of 8 control areas" in historical_overview
+    assert '<th scope="row">Active exploitation response</th>' not in historical_overview
+    assert historical_overview.count('class="coverage-cell is-empty"') == 8 * 3 - 4
 
 
 def test_each_finding_becomes_a_numbered_briefing_block():

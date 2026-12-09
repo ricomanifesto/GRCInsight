@@ -49,6 +49,11 @@ DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
 DEFAULT_MAX_TOKENS = 8000
 DEFAULT_FOCUS_AREAS = ("governance", "compliance", "risk")
 VALID_RELEVANCE_MODES = frozenset({"off", "shadow", "enabled"})
+_SENTRYDIGEST_PUBLIC_FEED_URL = "https://sentrydigest.ricomanifesto.com/feed.xml"
+_SENTRYDIGEST_PUBLIC_SIGNALS_URL = "https://sentrydigest.ricomanifesto.com/cve-signals.json"
+_SENTRYDIGEST_RAW_FEED_RE = re.compile(
+    r"^https://raw\.githubusercontent\.com/ricomanifesto/SentryDigest/([0-9a-f]{40})/feed\.xml$"
+)
 
 
 @dataclass(frozen=True)
@@ -62,6 +67,7 @@ class RuntimeConfig:
     deadline_seconds: float | None = None
     archive_dir: Path | None = None
     current_manifest: Path | None = None
+    cve_signals_url: str = ""
 
 
 def default_report_id(now: datetime | None = None) -> str:
@@ -91,6 +97,34 @@ def _validate_feed_url(feed_url: str) -> str:
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         raise ValueError("Invalid feed URL; expected http(s) URL without whitespace")
     return feed_url
+
+
+def default_cve_signals_url(feed_url: str) -> str:
+    """Derive the sibling SentryDigest cve-signals.json URL for known feed URLs."""
+    if feed_url == _SENTRYDIGEST_PUBLIC_FEED_URL:
+        return _SENTRYDIGEST_PUBLIC_SIGNALS_URL
+    match = _SENTRYDIGEST_RAW_FEED_RE.fullmatch(feed_url)
+    if match is not None:
+        sha = match.group(1)
+        return (
+            f"https://raw.githubusercontent.com/ricomanifesto/SentryDigest/{sha}/cve-signals.json"
+        )
+    return ""
+
+
+def _validate_cve_signals_url(url: str) -> str:
+    if not isinstance(url, str):
+        raise ValueError(
+            "Invalid CVE_SIGNALS_URL; expected empty string or http(s) URL without whitespace"
+        )
+    if url == "":
+        return ""
+    try:
+        return _validate_feed_url(url)
+    except ValueError:
+        raise ValueError(
+            "Invalid CVE_SIGNALS_URL; expected empty string or http(s) URL without whitespace"
+        ) from None
 
 
 def _validate_bounded_float(
@@ -125,6 +159,7 @@ def validate_runtime_config(
     feed_url: str | None = None,
     archive_dir: Path | None = None,
     current_manifest: Path | None = None,
+    cve_signals_url: str | None = None,
 ) -> RuntimeConfig:
     """Validate model, relevance, token cap, deadline, and feed inputs fail-closed."""
     if feed_url is not None:
@@ -180,6 +215,14 @@ def validate_runtime_config(
             raise ValueError("Invalid deadline_seconds; expected positive finite number")
         validated_deadline = float(deadline_seconds)
 
+    resolved_signals_url = ""
+    if "CVE_SIGNALS_URL" in env:
+        resolved_signals_url = _validate_cve_signals_url(env["CVE_SIGNALS_URL"])
+    if cve_signals_url is not None:
+        resolved_signals_url = _validate_cve_signals_url(cve_signals_url)
+    elif "CVE_SIGNALS_URL" not in env:
+        resolved_signals_url = default_cve_signals_url(feed_url or "")
+
     areas = tuple(focus_areas) if focus_areas is not None else DEFAULT_FOCUS_AREAS
     return RuntimeConfig(
         model=validated_model,
@@ -191,6 +234,7 @@ def validate_runtime_config(
         deadline_seconds=validated_deadline,
         archive_dir=archive_dir,
         current_manifest=current_manifest,
+        cve_signals_url=resolved_signals_url,
     )
 
 
@@ -331,11 +375,13 @@ def _apply_runtime_settings(
         "grc_relevance_min_probability": settings.grc_relevance_min_probability,
         "grc_relevance_timeout_seconds": settings.grc_relevance_timeout_seconds,
         "openrouter_api_key": settings.openrouter_api_key,
+        "cve_signals_url": settings.cve_signals_url,
     }
     settings.llm_model = runtime_config.model
     settings.grc_relevance_mode = runtime_config.relevance_mode  # type: ignore[assignment]
     settings.grc_relevance_min_probability = runtime_config.relevance_min_probability
     settings.grc_relevance_timeout_seconds = runtime_config.relevance_timeout_seconds
+    settings.cve_signals_url = runtime_config.cve_signals_url
     if "OPENROUTER_API_KEY" in env:
         settings.openrouter_api_key = env["OPENROUTER_API_KEY"]
     return previous
@@ -440,6 +486,14 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional current evidence-manifest.json for unchanged-evidence deduplication",
     )
+    parser.add_argument(
+        "--cve-signals-url",
+        default=None,
+        help=(
+            "Optional exploitation-signals-v1 JSON URL "
+            "(empty string disables automatic SentryDigest derivation)"
+        ),
+    )
     return parser
 
 
@@ -458,6 +512,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
             feed_url=args.feed_url,
             archive_dir=args.archive_dir,
             current_manifest=args.current_manifest,
+            cve_signals_url=args.cve_signals_url,
         )
     except ValueError as exc:
         print(f"Configuration validation failed: {exc}", file=sys.stderr)

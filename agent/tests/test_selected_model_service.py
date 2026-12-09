@@ -171,13 +171,13 @@ def test_fixed_report_rehearsal_request_is_independent_of_ambient_date():
     assert first["prompt_date"] == second["prompt_date"] == "2026-11-04"
     assert (
         first["request_sha256"]
-        == "5147963d79d90f78b500646b7125ee353bb75435a4e898313054018b375593c8"
+        == "414975e8367d6e48e1cc78fc668dee56ecdd825da57bc9e0d444b59145bf98ca"
     )
     assert (
         first["wire_request_sha256"]
-        == "78bdc537414af0bd54c7b411ff458ec1320f1d6580a6db0b4ff92046889e4f18"
+        == "1ef986e67e3760363fb31ba85eb793577aea41425c45bf446c73fde60674885b"
     )
-    assert first["wire_request_bytes"] == 15239
+    assert first["wire_request_bytes"] == 16005
     assert first["conservative_input_bound"] == sum(
         first[key]
         for key in (

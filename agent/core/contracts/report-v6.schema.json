@@ -47,7 +47,8 @@
               "data_protection",
               "change_management",
               "monitoring",
-              "governance"
+              "governance",
+              "active_exploitation_response"
             ]
           },
           "priority": {

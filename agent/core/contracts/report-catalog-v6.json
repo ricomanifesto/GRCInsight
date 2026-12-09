@@ -141,6 +141,22 @@
         "trigger": "If an assumption no longer holds, record an accountable decision to change the control or accept the resulting uncertainty."
       },
       "reference_controls": "ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)"
+    },
+    "active_exploitation_response": {
+      "label": "Active exploitation response",
+      "implication": "Assess whether emergency remediation, temporary mitigation and post-exposure verification controls address active exploitation.",
+      "action": "Verify emergency patching or compensating mitigations, required service restarts and pre-patch exposure checks with accountable owners.",
+      "review": {
+        "owner": "Vulnerability, platform and incident response owners",
+        "question": "Can affected internet-facing or reachable services be patched or isolated within emergency timelines and checked for pre-patch compromise?",
+        "evidence": "exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review"
+      },
+      "decision": {
+        "step": "verify emergency remediation, compensating mitigation and pre-patch exposure checks",
+        "implication": "An active-exploitation decision depends on whether exposed services are remediated or shielded quickly and checked for compromise before patch deployment.",
+        "trigger": "If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles."
+      },
+      "reference_controls": "ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)"
     }
   },
   "decision_frames": {
@@ -163,7 +179,8 @@
     "response": {
       "controls": [
         "incident_response",
-        "monitoring"
+        "monitoring",
+        "active_exploitation_response"
       ],
       "judgment": "Decide whether detection and response evidence is sufficient for the reported activity before relying on response readiness.",
       "purpose": "Start by testing visibility, containment and response ownership for"
