@@ -1,0 +1,373 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Microsoft Internet Information Services (IIS) servers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…",
+        "headline": "Microsoft Internet Information Services (IIS) servers face active exploitation within hours",
+        "significance": "Active exploitation of a critical IIS flaw within hours of disclosure weakens assurance that emergency patching and compensating controls can be deployed before compromise. The vulnerability and platform owners should confirm exposed internet-facing IIS servers are patched or isolated and pre-patch compromise is assessed."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "IIS/ASP.NET configurations",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…",
+        "headline": "IIS/ASP.NET configurations enable memory theft and remote code execution",
+        "significance": "The IIS2Bleed vulnerability allowing unauthenticated memory reads and potential RCE exposes IIS/ASP.NET configurations to data theft and system compromise. The vulnerability and asset owners should identify affected Windows servers with IIS/ASP.NET and verify remediation or compensating controls."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Cloud infrastructure provider Latitude.sh",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
+        "headline": "Cloud infrastructure provider Latitude.sh suffers breach disrupting customer servers",
+        "significance": "The Latitude.sh bare metal host breach disrupting customer management platforms and virtual machines demonstrates supplier compromise cascading to tenant environments. The supplier risk owner should review Latitude.sh access scope, control responsibilities, and evidence of remediation assurance."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "GNU C Library (glibc)",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through…",
+        "headline": "GNU C Library (glibc) contains decades-old privilege escalation flaw",
+        "significance": "The 26-year-old glibc flaw affecting major Linux distributions allows local privilege escalation through setuid programs, requiring patching across diverse Linux assets. The vulnerability and asset owners should inventory affected Ubuntu and Debian systems and confirm fixed package deployment."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "agentic AI",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42.",
+        "headline": "Agentic AI targets healthcare at machine speed",
+        "significance": "Adversaries using agentic AI to target healthcare at machine speed challenges detection coverage for AI-driven clinical systems and patient data access. The detection and monitoring owner should review telemetry for clinical AI systems and test detection of automated healthcare threats."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "cyber espionage campaign",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye.",
+        "headline": "Cyber espionage campaign targets critical sectors across Central Asia",
+        "significance": "The Caspian Raven cyber espionage campaign targeting energy, defense, government, and aviation organizations indicates persistent state-aligned threat activity against critical infrastructure. The detection and monitoring owner should assess threat intelligence coverage for Caspian Raven indicators and validate alerting on targeted sector activity."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of critical Microsoft IIS vulnerabilities, including the NemesIIS flaw exploited within hours of disclosure and the IIS2Bleed memory-read vulnerability, demands immediate emergency patching and compromise assessment for internet-facing servers. The SANS Infocon elevation to YELLOW underscores the wormable risk. Vulnerability and platform owners must verify emergency mitigations are deployed and pre-patch exposure is investigated across all IIS/ASP.NET assets.",
+          "source_ids": [
+            1,
+            3
+          ]
+        },
+        {
+          "text": "A bare metal cloud provider breach cascading to customer servers, a Russia-linked espionage campaign targeting critical sectors across Central Asia, and adversaries weaponizing agentic AI against healthcare at machine speed collectively expand the attack surface beyond traditional boundaries. These developments require supplier risk owners to validate third-party assurance, monitoring owners to extend detection coverage for AI-driven and state-aligned threats, and vulnerability owners to address decades-old library flaws in Linux estates.",
+          "source_ids": [
+            5,
+            10,
+            11,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-09T21:24:46.615000Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/337f7a7a994e7ccaf34a31c9e0ee1722091f6f9b/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-09",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-39733d752a9c",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core… A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…",
+          "text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…",
+          "text": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Patch Tuesday - December 2026",
+      "url": "https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-3e52e58bd0f5",
+      "cves": [
+        "CVE-2026-145693",
+        "CVE-2026-20961",
+        "CVE-2026-139934",
+        "CVE-2026-135312"
+      ],
+      "snippet": "Patch Tuesday - December 2026 Microsoft is publishing 1,329 own-product vulnerabilities on December 2026 Patch Tuesday, including 811 vulnerabilities in Windows. December has historically been a quieter month where Microsoft often avoided publishing large swathes of updates, but as 2026 draws to a close, that now seems like a quaint tradition from the distant past. Nothing published today is known to be exploited, although Microsoft has published two exploited vulnerabilities out of band since last Patch Tuesday. Microsoft is aware of public disclosure for two other vulnerabilities published today. Exchange OWA: zero-day spoofing By its very nature, Microsoft Exchange must expect to receive ",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+      "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-c9e11de9164c",
+      "cves": [
+        "CVE-2026-145705"
+      ],
+      "snippet": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations… A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…",
+          "text": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…",
+          "text": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-180c455b0154",
+      "cves": [
+        "CVE-2026-136270"
+      ],
+      "snippet": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through… A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through…",
+          "text": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through…",
+          "text": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Bare metal host Latitude.sh breach led to customer server hacks",
+      "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-e796232c43d6",
+      "cves": [],
+      "snippet": "Bare metal host Latitude.sh breach led to customer server hacks Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines… Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
+          "text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
+          "text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-a09bb12f9ff0",
+      "cves": [],
+      "snippet": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale. Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+          "text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+          "text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
+      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-671702f3fca8",
+      "cves": [],
+      "snippet": "ClickFix attacks install OpenCode AI agent to steal victim’s data A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems… A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…",
+          "text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…",
+          "text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NemesIIS - patch your Microsoft IIS servers immediately, (Wed, Dec 9th)",
+      "url": "https://isc.sans.edu/diary/rss/33592",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-73fb1886a0be",
+      "cves": [],
+      "snippet": "NemesIIS - patch your Microsoft IIS servers immediately, (Wed, Dec 9th) EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW. EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW.",
+          "text": "EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW.",
+          "text": "EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Threat Hunting With Cloudflare's GraphQL Analytics API, (Wed, Dec 9th)",
+      "url": "https://isc.sans.edu/diary/rss/33594",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f012440ab613",
+      "cves": [],
+      "snippet": "Threat Hunting With Cloudflare's GraphQL Analytics API, (Wed, Dec 9th) How can you know if you are being targeted with attacks like NemesIIS if you have a CloudFlare Web Application Firewall (WAF)? Everything in this diary assumes one thing about your setup. Your site sits behind a WAF, and the origin server only accepts requests that come through it. By origin, I mean the server that actually hosts the site. Anything that tries to reach the origin on its own IP address, on another port or by any other route around the WAF gets no answer. If that is not the case yet, the GraphQL datasets will be missing whatever an attacker chooses to send directly. The techniques below lose most of their va",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "How can you know if you are being targeted with attacks like NemesIIS if you have a CloudFlare Web Application Firewall (WAF)? Everything in this diary assumes one thing about your setup. Your site sits behind a WAF, and the origin server only accepts requests that come through it. By origin, I mean the server that actually hosts the site. Anything that tries to reach the origin on its own IP address, on another port or by any other route around the WAF gets no answer. If that is not the case yet, the GraphQL datasets will be missing whatever an attacker chooses to send directly. The techniques below lose most of their value in that situation, so it is worth closing that gap first. The What to Do section near the end explains how to close it and how to check it from the outside.",
+          "text": "How can you know if you are being targeted with attacks like NemesIIS if you have a CloudFlare Web Application Firewall (WAF)? Everything in this diary assumes one thing about your setup. Your site sits behind a WAF, and the origin server only accepts requests that come through it. By origin, I mean the server that actually hosts the site. Anything that tries to reach the origin on its own IP address, on another port or by any other route around the WAF gets no answer. If that is not the case yet, the GraphQL datasets will be missing whatever an attacker chooses to send directly. The techniques below lose most of their value in that situation, so it is worth closing that gap first. The What"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "How can you know if you are being targeted with attacks like NemesIIS if you have a CloudFlare Web Application Firewall (WAF)? Everything in this diary assumes one thing about your setup. Your site sits behind a WAF, and the origin server only accepts requests that come through it. By origin, I mean the server that actually hosts the site. Anything that tries to reach the origin on its own IP address, on another port or by any other route around the WAF gets no answer. If that is not the case yet, the GraphQL datasets will be missing whatever an attacker chooses to send directly. The techniques below lose most of their value in that situation, so it is worth closing that gap first. The What to Do section near the end explains how to close it and how to check it from the outside.",
+          "text": "How can you know if you are being targeted with attacks like NemesIIS if you have a CloudFlare Web Application Firewall (WAF)? Everything in this diary assumes one thing about your setup. Your site sits behind a WAF, and the origin server only accepts requests that come through it. By origin, I mean the server that actually hosts the site. Anything that tries to reach the origin on its own IP address, on another port or by any other route around the WAF gets no answer. If that is not the case yet, the GraphQL datasets will be missing whatever an attacker chooses to send directly. The techniques below lose most of their value in that situation, so it is worth closing that gap first. The What"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "How Agentic AI Is Changing the Healthcare Cyberthreat Landscape",
+      "url": "https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-bf5e23c06e1b",
+      "cves": [],
+      "snippet": "How Agentic AI Is Changing the Healthcare Cyberthreat Landscape Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42. Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42.",
+          "text": "Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42.",
+          "text": "Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
+      "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-be42a82a217a",
+      "cves": [],
+      "snippet": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye. Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye.",
+          "text": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye.",
+          "text": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "'Dolos' AI Attack Hides Malicious Instructions Inside Images",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-d061c1910498",
+      "cves": [],
+      "snippet": "'Dolos' AI Attack Hides Malicious Instructions Inside Images The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents. The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents.",
+          "text": "The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents.",
+          "text": "The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
