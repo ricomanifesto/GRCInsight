@@ -6,7 +6,7 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 
 ## Scope and Verification Boundaries
 
-- Control catalog: Access management, Vulnerability management, Incident response, Third-party risk, Data protection, Change management, Monitoring and detection, Governance and accountability (mapped to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 reference controls as review aids, not compliance determinations).
+- Control catalog: Access management, Vulnerability management, Incident response, Third-party risk, Data protection, Change management, Monitoring and detection, Governance and accountability, Active exploitation response (mapped to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 reference controls as review aids, not compliance determinations).
 - Grounding contract: New reports use report_plan contract v6 with verbatim direct-quote extraction from retained source receipts, exact source-title/URL linking, and whole-report recomposition checks.
 - Publication discipline: Only model-backed reports with attested upstream model provenance and complete source records are published. Refused runs retain the last verified report and record a safe refusal category in publication-state.json.
 - Review priorities are inferred review orderings based on quoted evidence, not measured severity or legal applicability.
@@ -21,6 +21,7 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 
 ## Recent Archive Issues (Markdown)
 
+- [2026-12-09T21-24-46Z](https://grcinsight.ricomanifesto.com/archive/2026-12-09T21-24-46Z/report.md): GRC Intelligence Report - 2026-12-09 (2026-12-09T21:24:46.615000Z)
 - [2026-12-09T12-30-31Z](https://grcinsight.ricomanifesto.com/archive/2026-12-09T12-30-31Z/report.md): GRC Intelligence Report - 2026-12-09 (2026-12-09T12:30:31.785673Z)
 - [2026-12-09T06-31-13Z](https://grcinsight.ricomanifesto.com/archive/2026-12-09T06-31-13Z/report.md): GRC Intelligence Report - 2026-12-09 (2026-12-09T06:31:13.065730Z)
 - [2026-12-09T00-35-53Z](https://grcinsight.ricomanifesto.com/archive/2026-12-09T00-35-53Z/report.md): GRC Intelligence Report - 2026-12-09 (2026-12-09T00:35:53.540870Z)
@@ -30,7 +31,6 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 - [2026-12-08T00-26-20Z](https://grcinsight.ricomanifesto.com/archive/2026-12-08T00-26-20Z/report.md): GRC Intelligence Report - 2026-12-08 (2026-12-08T00:26:20.371270Z)
 - [2026-12-07T18-15-30Z](https://grcinsight.ricomanifesto.com/archive/2026-12-07T18-15-30Z/report.md): GRC Intelligence Report - 2026-12-07 (2026-12-07T18:15:30.655608Z)
 - [2026-12-07T12-19-43Z](https://grcinsight.ricomanifesto.com/archive/2026-12-07T12-19-43Z/report.md): GRC Intelligence Report - 2026-12-07 (2026-12-07T12:19:43.073628Z)
-- [2026-12-07T06-24-18Z](https://grcinsight.ricomanifesto.com/archive/2026-12-07T06-24-18Z/report.md): GRC Intelligence Report - 2026-12-07 (2026-12-07T06:24:18.399425Z)
 
 ## Related Portfolio Context
 

@@ -477,7 +477,10 @@
     'Change management',
     'Monitoring and detection',
     'Governance and accountability',
+    'Active exploitation response',
   ];
+  const ACTIVE_EXPLOITATION_AREA = 'Active exploitation response';
+  const ACTIVE_EXPLOITATION_CATALOG_START = Date.parse('2026-12-09T13:00:00Z');
   const PRIORITY_LEVELS = ['High', 'Medium', 'Low'];
   const FINDING_FIELDS = [
     'Review priority',
@@ -561,18 +564,30 @@
     return `${stats.high} of ${stats.findings} findings carry high review priority`;
   }
 
-  function coverageTitle(rows, stats) {
+  function coverageControlAreas(rows, generatedAt) {
+    if (rows.some(row => row.control === ACTIVE_EXPLOITATION_AREA)) {
+      return CONTROL_AREAS;
+    }
+    const parsed = generatedAt ? Date.parse(generatedAt) : Number.NaN;
+    if (!Number.isNaN(parsed) && parsed < ACTIVE_EXPLOITATION_CATALOG_START) {
+      return CONTROL_AREAS.filter(area => area !== ACTIVE_EXPLOITATION_AREA);
+    }
+    return CONTROL_AREAS;
+  }
+
+  function coverageTitle(rows, stats, areas) {
     const counts = new Map();
     rows.forEach(row => counts.set(row.control, (counts.get(row.control) || 0) + 1));
     const ranked = Array.from(counts).sort((a, b) => b[1] - a[1]);
-    let title = `Findings span ${stats.areas} of ${CONTROL_AREAS.length} control areas`;
+    let title = `Findings span ${stats.areas} of ${areas.length} control areas`;
     if (ranked.length && ranked[0][1] > 1 && (ranked.length === 1 || ranked[0][1] > ranked[1][1])) {
       title += `; ${ranked[0][0].toLowerCase()} has the most, with ${ranked[0][1]}`;
     }
     return title;
   }
 
-  function renderOverview(rows, stats) {
+  function renderOverview(rows, stats, generatedAt) {
+    const areas = coverageControlAreas(rows, generatedAt);
     const findingRows = rows.map((row, index) => {
       const level = row.priority.toLowerCase();
       const title = escapeHtml(row.headline || row.focus);
@@ -592,7 +607,7 @@
       const key = `${row.control}|${row.priority}`;
       cells.set(key, (cells.get(key) || 0) + 1);
     });
-    const coverageRows = CONTROL_AREAS.map(area => {
+    const coverageRows = areas.map(area => {
       const counts = PRIORITY_LEVELS.map(level => cells.get(`${area}|${level}`) || 0);
       const total = counts.reduce((sum, count) => sum + count, 0);
       const tds = counts.map(count => count
@@ -601,7 +616,7 @@
       return `<tr class="${total ? 'review-map-group' : 'is-quiet'}"><th scope="row">${escapeHtml(area)}</th>${tds}<td class="coverage-total">${total || '–'}</td></tr>`;
     }).join('');
     const coverageExhibit = `<figure class="exhibit exhibit-coverage"><p class="exhibit-label">Exhibit 2</p>` +
-      `<h3 class="exhibit-title">${escapeHtml(coverageTitle(rows, stats))}</h3>` +
+      `<h3 class="exhibit-title">${escapeHtml(coverageTitle(rows, stats, areas))}</h3>` +
       `<div class="exhibit-table"><table class="coverage-table"><thead><tr><th scope="col">Control area</th>${PRIORITY_LEVELS.map(level => `<th scope="col">${level}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${coverageRows}</tbody></table></div>` +
       `<figcaption class="exhibit-note">Counts are findings in this report, grouped by the report's control catalog. An empty row means no finding this period, not an absence of risk.</figcaption></figure>`;
     return `<section class="card briefing-overview"><h2>Findings at a glance</h2><nav class="review-map" aria-label="Review map">${findingsExhibit}${coverageExhibit}</nav></section>`;
@@ -682,7 +697,7 @@
     }).join('');
   }
 
-  function renderReportSections(markdown, reviewMap = []) {
+  function renderReportSections(markdown, reviewMap = [], generatedAt = '') {
     // Historical source bytes remain unchanged. Make their classification limit
     // visible without claiming a modern evidence check ran at publication.
     markdown = normalizeReportMarkdown(markdown).replace(
@@ -723,7 +738,7 @@
           return `<section class="card evidence-section">${renderFindingBlocks(part)}</section>`;
         }
         if (hasMap && part.startsWith('<h2>Executive Summary</h2>')) {
-          return `<section class="card executive-summary">${renderSummary(part, stats)}</section>${renderOverview(reviewMap, stats)}`;
+          return `<section class="card executive-summary">${renderSummary(part, stats)}</section>${renderOverview(reviewMap, stats, generatedAt)}`;
         }
         return `<section class="card">${part}</section>`;
       })
@@ -732,7 +747,7 @@
 
   function renderReportDocument(markdown, reviewMap = [], origins = {}) {
     const report = parseReportDocument(markdown);
-    const html = renderReportSections(report.bodyMarkdown, reviewMap) + renderReportMetadata(report.metadata);
+    const html = renderReportSections(report.bodyMarkdown, reviewMap, report.metadata.generated) + renderReportMetadata(report.metadata);
     // Only reader link targets change. Stored markdown, evidence, labels and
     // timestamps remain publication-era records, including their original URLs.
     return html.replace(/href="([^"]*)"/g, (attribute, url) => {
