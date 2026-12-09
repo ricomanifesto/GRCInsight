@@ -1,0 +1,359 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "governance",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "usage policy",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography.",
+        "headline": "Usage policy bars AI-assisted cryptanalysis development",
+        "significance": "The policy change alters the permissible use of a major generative AI service, affecting governance controls over AI-enabled cryptographic risk. Governance owners should confirm that acceptable-use policies and third-party AI service agreements reflect this restriction."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "three Asian financial centers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+        "headline": "Three Asian financial centers prompt regulatory urgency for security upgrades",
+        "significance": "Coordinated attacks on financial hubs signal elevated third-party risk for institutions with exposures in those markets. Supplier risk owners should verify that counterparties in affected regions have implemented recommended security enhancements."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "security holes in Windows",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
+        "headline": "Security holes in Windows exceed remediation capacity for patch management",
+        "significance": "The volume of patches and active exploitation of a zero-day increase the likelihood that vulnerability management processes will miss critical updates. Vulnerability owners should prioritize assets running Exchange and verify emergency patching procedures."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          9
+        ],
+        "focus": "Apereo Central Authentication Service (CAS)",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+        "headline": "Apereo Central Authentication Service (CAS) exposes authentication secrets via LLM-assisted attacks",
+        "significance": "Compromise of a widely deployed SSO platform demonstrates that identity infrastructure is a direct target for AI-augmented attacks. Access management owners should review CAS configurations, monitor for anomalous authentication patterns, and validate secret rotation procedures."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "cybersecurity incident affecting PTx",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+        "headline": "Cybersecurity incident affecting PTx disrupts manufacturing operations and customer orders",
+        "significance": "Operational disruption at a major manufacturer illustrates the business impact of incidents affecting specialized industrial subsidiaries. Incident response leads should confirm that containment playbooks cover precision agriculture technology environments and that communication plans address customer order delays."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "widely used MCP servers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+        "headline": "Widely used MCP servers enable AI system manipulation and network infiltration",
+        "significance": "The prevalence of vulnerable MCP servers expands the attack surface for AI supply chain compromises. Monitoring owners should ensure telemetry covers MCP server interactions and that detection rules flag anomalous AI model behavior."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Microsoft's December Patch Tuesday released updates for more than 1,300 vulnerabilities including two actively exploited zero-days, while a separate LLM-assisted campaign compromised Apereo CAS single sign-on instances at three organizations. These concurrent events increase pressure on vulnerability management and access management controls to prioritize remediation and detect credential theft.",
+          "source_ids": [
+            6,
+            9
+          ]
+        },
+        {
+          "text": "Anthropic updated its usage policy to prohibit Claude AI models from developing cryptographic attacks, and researchers disclosed over 100 vulnerabilities in MCP servers that could allow manipulation of AI systems. These developments require governance and monitoring owners to reassess AI supply chain assurances and detection coverage for emerging AI infrastructure threats.",
+          "source_ids": [
+            3,
+            12
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-09T06:31:13.065730Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/d40ff6544dfcf58ef3302d7457c7a96fcbfa8a20/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-09",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Siemens Mendix OIDC Provider",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f54fdd5b22ab",
+      "cves": [
+        "CVE-2026-124981"
+      ],
+      "snippet": "Siemens Mendix OIDC Provider View CSAF Summary Mendix OIDC Provider contains a token verification vulnerability that could allow an remote attack to hijack an Account. Siemens has released new versions for the affected products and recommends to update to the latest versions. The following versions of Siemens Mendix OIDC Provider are affected: Mendix OIDC Provider (Mendix 10 compatible) vers:intdot/<6.0.0 (CVE-2026-124981) Mendix OIDC Provider (Mendix 11 compatible) vers:intdot/<6.0.0 (CVE-2026-124981) Mendix OIDC Provider (Mendix 9 compatible) vers:intdot/<4.3.0 (CVE-2026-124981) CVSS Vendor Equipment v3 8.7 Siemens Mendix OIDC Provider (Mendix 10 compatible) 1 Vulnerability Improper Verifi",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Malcolm",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6d64b457e445",
+      "cves": [
+        "CVE-2026-117672",
+        "CVE-2026-129519",
+        "CVE-2026-130431",
+        "CVE-2026-131908",
+        "CVE-2026-133559",
+        "CVE-2026-133567",
+        "CVE-2026-134586",
+        "CVE-2026-134901",
+        "CVE-2026-140180"
+      ],
+      "snippet": "CISA Malcolm View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts. The following versions of CISA Malcolm are affected: Malcolm <=v26.10.0 (CVE-2026-117672, CVE-2026-129519, CVE-2026-130431, CVE-2026-131908, CVE-2026-133559, CVE-2026-133567, CVE-2026-134586, CVE-2026-134901, CVE-2026-140180, CVE-2026-140264) CVSS Vendor Equipment v3 9.3 CISA Malcolm 7 Vulnerabilities Generation of Error Message Containing Sensitive Information, Unintended Proxy or Intermediary ('Confused Deputy'), Improper Certificate Validation, Improper Neutralization",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
+      "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-c9cc78adb520",
+      "cves": [],
+      "snippet": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security… Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting to",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…",
+          "text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…",
+          "text": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ISC Stormcast For Wednesday, December 9th, 2026 https://isc.sans.edu/podcastdetail/10210, (Wed, Dec 9th)",
+      "url": "https://isc.sans.edu/diary/rss/33590",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-98c6614ec3e9",
+      "cves": [],
+      "snippet": "ISC Stormcast For Wednesday, December 9th, 2026 https://isc.sans.edu/podcastdetail/10210, (Wed, Dec 9th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6f0082e300f1",
+      "cves": [],
+      "snippet": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security. Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+          "text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
+          "text": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-33f6785d4735",
+      "cves": [],
+      "snippet": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes. Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulne",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
+          "text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.",
+          "text": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-433d32e698dd",
+      "cves": [],
+      "snippet": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)… Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+          "text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+          "text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-466f8486f418",
+      "cves": [],
+      "snippet": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\" December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+          "text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\""
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+          "text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\""
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI-assisted hackers stole auth secrets in Apereo CAS attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f74b2f751269",
+      "cves": [],
+      "snippet": "AI-assisted hackers stole auth secrets in Apereo CAS attacks A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution… A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+          "text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+          "text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+      "url": "https://isc.sans.edu/diary/rss/33588",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-13201af30ecf",
+      "cves": [],
+      "snippet": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities. Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+          "text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+          "text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+      "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f50e5b00b3a8",
+      "cves": [],
+      "snippet": "AGCO cyberattack disrupts manufacturing, delays customer orders AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders… AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+          "text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+          "text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-1140079e590b",
+      "cves": [],
+      "snippet": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks. Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+          "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+          "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
