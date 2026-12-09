@@ -5,68 +5,112 @@
     "regulatory_changes": [],
     "control_implications": [
       {
-        "control_id": "incident_response",
-        "priority": "high",
+        "control_id": "governance",
+        "priority": "medium",
         "source_ids": [
           3
         ],
-        "focus": "Nestlé cyberattack investigation",
+        "focus": "Anthropic usage policy",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data…",
-        "headline": "Nestlé cyberattack investigation reveals claimed breach and data theft",
-        "significance": "The reported breach and data theft challenge incident response readiness and evidence preservation. The incident response lead should confirm containment procedures and retained logs for the claimed access."
+        "evidence_excerpt": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+        "headline": "Anthropic usage policy updates safeguards against AI-assisted cryptanalysis",
+        "significance": "The policy change signals a supplier-level control shift that may affect cryptographic assurance for dependent systems. Governance owners should confirm whether their risk models assume unchanged AI behavior and request updated assurance evidence from Anthropic."
       },
       {
         "control_id": "vulnerability_management",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
           4
         ],
-        "focus": "Mirai IoT/OT botnet dominance",
+        "focus": "December's release",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem.",
-        "headline": "Mirai IoT/OT botnet dominance exposes persistent edge device weaknesses",
-        "significance": "The dominant botnet activity indicates widespread unpatched vulnerabilities in edge devices. The vulnerability and asset owners should identify affected assets and verify remediation or compensating controls."
+        "evidence_excerpt": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+        "headline": "December's release includes patches for two zero-days under active exploitation",
+        "significance": "Active exploitation of zero-days elevates remediation urgency for vulnerability management owners. They should confirm asset coverage for the affected .Net components and verify that compensating controls are in place until patches are applied."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Apereo Central Authentication Service (CAS)",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+        "headline": "Apereo Central Authentication Service (CAS) compromised by LLM-assisted attack framework",
+        "significance": "Compromise of a widely used SSO platform via AI-assisted techniques weakens authentication assurance for dependent organizations. Access management owners should verify whether their CAS deployments are affected and review privileged session controls for anomalous token use."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          5
+          8
         ],
-        "focus": "Zero-day attacks MSP defense layers",
+        "focus": "MCP servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems",
-        "headline": "Zero-day attacks MSP defense layers address patch gaps with layered controls",
-        "significance": "The absence of vendor patches for zero-day exploits requires layered defensive controls. The vulnerability and asset owners should verify that detection, containment, and recovery layers are implemented and tested."
+        "evidence_excerpt": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+        "headline": "MCP servers expose more than 100 vulnerabilities enabling AI manipulation and network infiltration",
+        "significance": "The scale of vulnerabilities in MCP servers creates a broad attack surface for AI supply chain dependencies. Vulnerability management owners should inventory MCP server usage and assess patch availability or compensating controls."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          10
+        ],
+        "focus": "ExtendThemes WordPress plugins",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
+        "headline": "ExtendThemes WordPress plugins poisoned by supply-chain attack creating rogue administrator accounts",
+        "significance": "Supply-chain compromise of legitimate plugin updates undermines trust in third-party code sources. Third-party risk owners should review ExtendThemes plugin usage, verify update integrity processes, and confirm monitoring for unauthorized admin creation."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "high",
+        "source_ids": [
+          12
+        ],
+        "focus": "Texas Workforce Commission unemployment benefits portal",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
+        "headline": "Texas Workforce Commission unemployment benefits portal offline after account hijack reports",
+        "significance": "Extended outage of a critical public service portal following credential theft tests incident response readiness. Incident response owners should confirm containment procedures for identity theft scenarios and verify evidence retention for account takeover investigations."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "A claimed breach at Nestlé by two hacking groups, the persistent dominance of the Mirai botnet against edge devices, and guidance on zero-day defense layers for managed service providers collectively signal heightened pressure on incident response, vulnerability management, and detection capabilities. Control owners should verify that response procedures, asset visibility, and layered defenses address these active threats.",
+          "text": "Active exploitation of zero-days in Microsoft products, compromise of Apereo CAS via AI-assisted frameworks, a supply-chain attack on ExtendThemes WordPress plugins, and the Texas Workforce Commission portal outage following account hijacks collectively demand immediate validation of vulnerability management, access management, third-party risk, and incident response controls.",
+          "source_ids": [
+            4,
+            5,
+            10,
+            12
+          ]
+        },
+        {
+          "text": "Anthropic's policy update to block AI-assisted cryptanalysis and the discovery of over 100 vulnerabilities in MCP servers highlight emerging risks in AI supply chains that require governance and vulnerability management owners to reassess dependency assumptions and scanning coverage.",
           "source_ids": [
             3,
-            4,
-            5
+            8
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-08T18:25:19.921938Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/01a3ee51ec0064b0fb789188cc9366f0a5b958b9/site/feed.xml",
+  "generated_at": "2026-12-09T00:35:53.540870Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c7a8a0daaea3d1f309618365d7c74850ee9ffc7a/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-08",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/",
+  "digest_issue_date": "2026-12-09",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "Siemens Mendix OIDC Provider",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-f54fdd5b22ab",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f54fdd5b22ab",
       "cves": [
         "CVE-2026-124981"
       ],
@@ -77,7 +121,7 @@
     {
       "title": "CISA Malcolm",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-6d64b457e445",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6d64b457e445",
       "cves": [
         "CVE-2026-117672",
         "CVE-2026-129519",
@@ -94,132 +138,223 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Nestlé investigates cyberattack claimed by two hacking groups",
-      "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-5ab3877327ab",
+      "title": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-433d32e698dd",
       "cves": [],
-      "snippet": "Nestlé investigates cyberattack claimed by two hacking groups Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data… Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data…",
+      "snippet": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)… Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data…",
-          "text": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data…"
+          "raw_text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+          "text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data…",
-          "text": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data…"
+          "raw_text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…",
+          "text": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC)…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Mirai's IoT/OT Threat Dominance Exposes Persistent Security Gaps",
-      "url": "https://www.darkreading.com/ics-ot-security/mirais-iot-ot-threat-dominance-security-gaps",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-40bf3e8d8156",
+      "title": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-466f8486f418",
       "cves": [],
-      "snippet": "Mirai's IoT/OT Threat Dominance Exposes Persistent Security Gaps The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem. The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem.",
+      "snippet": "Microsoft Closes 2026 With 1,300+ Patch Tuesday Fixes December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\" December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem.",
-          "text": "The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem."
+          "raw_text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+          "text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\""
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem.",
-          "text": "The decade-old botnet accounted for 92.9% of unique payloads against edge devices in a recent 12-month period, demonstrating fundamental weaknesses in the ecosystem."
+          "raw_text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\"",
+          "text": "December's release included patches for two zero-days under active exploitation and a critical .Net flaw dubbed \"NemesIIS.\""
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-607006a094ee",
+      "title": "AI-assisted hackers stole auth secrets in Apereo CAS attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f74b2f751269",
       "cves": [],
-      "snippet": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems… Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems…",
+      "snippet": "AI-assisted hackers stole auth secrets in Apereo CAS attacks A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution… A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems…",
-          "text": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems…"
+          "raw_text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+          "text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems…",
-          "text": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems…"
+          "raw_text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…",
+          "text": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Siemens Desigo CC, Siveillance Control",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-98768d50f223",
+      "title": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+      "url": "https://isc.sans.edu/diary/rss/33588",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-13201af30ecf",
       "cves": [],
-      "snippet": "Siemens Desigo CC, Siveillance Control View CSAF Summary On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938). The vulnerability is a heap-based out-of-bounds write that could allow a remote, unauthenticated attacker to cause memory corruption and potentially execute arbitrary code. For your system to be exposed to this vulnerability, all of the following conditions must be met: - An affected JVM. Including Java runtimes bundled inside products. - Intel and AMD chips are affected in case they support a x86-",
-      "article_evidence": [],
+      "snippet": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities. Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+          "text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+          "text": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities."
+        }
+      ],
       "effective_date_evidence": null
     },
     {
-      "title": "CEFALY Connected",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-18015ed04b3d",
+      "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+      "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f50e5b00b3a8",
       "cves": [],
-      "snippet": "CEFALY Connected View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to either take control of the active connection or impersonate a legitimate device. The following versions of CEFALY Connected are affected: Connected vers:all/* (CVE-2026-3414) CVSS Vendor Equipment v3 8.1 CEFALY Connected 1 Vulnerability Use of Hard-coded Credentials Background Critical Infrastructure Sectors: Healthcare and Public Health Countries/Areas Deployed: North America, Europe, Australia Company Headquarters Location: Belgium Vulnerabilities CVE-2026-3414 CEFALY Connected uses a 6-digit Bluetooth pairing PIN that is unique to each device but does not change between pairing sess",
-      "article_evidence": [],
+      "snippet": "AGCO cyberattack disrupts manufacturing, delays customer orders AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders… AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+          "text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…",
+          "text": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders…"
+        }
+      ],
       "effective_date_evidence": null
     },
     {
-      "title": "Siemens Industrial Edge Management Pro/Virtual",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-40db6e542283",
+      "title": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/insecure-vibe-coded-mcp-servers-jeopardizing-ai-ecosystem",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-1140079e590b",
       "cves": [],
-      "snippet": "Siemens Industrial Edge Management Pro/Virtual View CSAF Summary Siemens is currently assessing the impact of Java4Shell (CVE-2026-114938) on Industrial Edge. Please check your Industrial Edge Management (IEM) setup and the underlying hardware. For your system to be exposed to this vulnerability, all of the following conditions must be met: - An affected JVM. Including Java runtimes bundled inside products. - Intel and AMD chips are affected in case they support a x86-64 CPU architecture with AVX-512 VBMI - Untrusted Base64 reaching Base64.getDecoded() or getUrlDecoded() - A JIT-compiled decoder Siemens has released new versions for the affected products and recommends to update to the lates",
-      "article_evidence": [],
+      "snippet": "Insecure, Vibe-Coded MCP Servers Are Jeopardizing the AI Ecosystem Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks. Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+          "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks.",
+          "text": "Researchers found more than 100 vulnerabilities in widely used MCP servers, which can give threat actors the ability to manipulate AI systems and infiltrate corporate networks."
+        }
+      ],
       "effective_date_evidence": null
     },
     {
-      "title": "Schneider Electric Oracle Java SE and OpenJDK",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-04",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-5ea1c4d2f6bb",
+      "title": "Massive GitHub Infostealer Campaign Faked Legitimacy for Months",
+      "url": "https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-d0c18a1b7896",
       "cves": [],
-      "snippet": "Schneider Electric Oracle Java SE and OpenJDK View CSAF Summary Schneider Electric is aware of a vulnerability (Java4Shell) affecting certain versions of the Java Runtime Environment, including Oracle Java SE and OpenJDK-based distributions. Java is a widely used software platform that enables applications to run across different operating systems and environments. Our cybersecurity team is actively investigating the impact of the vulnerabilities on Schneider Electric products and will regularly update this document as information becomes available, and until further notice. Failure to apply the remediations or mitigations described below may risk compromise of the affected products, which c",
-      "article_evidence": [],
+      "snippet": "Massive GitHub Infostealer Campaign Faked Legitimacy for Months A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day. A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day.",
+          "text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day.",
+          "text": "A sprawling Mops Stealer campaign spent months building up fake GitHub activity before unleashing more than 3,500 malicious repositories in less than a day."
+        }
+      ],
       "effective_date_evidence": null
     },
     {
-      "title": "Siemens Mendix Runtime",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-a7b11cc482d5",
+      "title": "ExtendThemes supply chain attack creates rogue WordPress admins",
+      "url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-67eacec2ed8a",
       "cves": [],
-      "snippet": "Siemens Mendix Runtime View CSAF Summary The products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions. Siemens has released new versions for several affected products and recommends to update to the latest versions. Siemens is preparing further fixes and recommends mitigations for products where fixes are not or not yet available. The following versions of Siemens Mendix Runtime are affected: Mendix Runtime V10 vers:all/* (CVE-2026-135278) Mendix Runtime V11 vers:intdot/<11.17.0 (CVE-2026-135278) Mendix Runtime V11.12 vers:intdot/<11.12.9 (CV",
-      "article_evidence": [],
+      "snippet": "ExtendThemes supply chain attack creates rogue WordPress admins A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts… A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
+          "text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…",
+          "text": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts…"
+        }
+      ],
       "effective_date_evidence": null
     },
     {
-      "title": "Siemens Industrial Edge",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-06",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-30859d0c9653",
+      "title": "Microsoft releases Windows 10 KB5134642 extended security update",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-6af1902a1093",
       "cves": [],
-      "snippet": "Siemens Industrial Edge View CSAF Summary Siemens is currently assessing the impact of NGINX2Root (CVE-2026-123007, CVE-2026-123633, CVE-2026-123634, CVE-2026-121810, CVE-2026-113425) on Industrial Edge. Siemens is preparing fixes and recommends specific mitigations for products where fixes are not or not yet available. The following versions of Siemens Industrial Edge are affected: Industrial Edge Cloud Device (IECD) vers:all/* (CVE-2026-113425, CVE-2026-121810, CVE-2026-123007, CVE-2026-123633, CVE-2026-123634) Industrial Edge Device Kit - arm64 vers:all/* (CVE-2026-113425, CVE-2026-121810, CVE-2026-123007, CVE-2026-123633, CVE-2026-123634) Industrial Edge Device Kit - x86-64 vers:all/* (C",
-      "article_evidence": [],
+      "snippet": "Microsoft releases Windows 10 KB5134642 extended security update Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes… Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…",
+          "text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…",
+          "text": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes…"
+        }
+      ],
       "effective_date_evidence": null
     },
     {
-      "title": "A patching playbook built from 500+ merged fixes",
-      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-08/#reporting-36c77eddb00c",
+      "title": "Texas Workforce Commission down for days amid account hijack reports",
+      "url": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-7c15fd53a01f",
       "cves": [],
-      "snippet": "A patching playbook built from 500+ merged fixes Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation. We created the playbook using lessons we’ve learned from our work on Patch the Planet, which has produced over 500 merged fixes for critical open-source software like PHP, Node.js, SQLite, and OpenSSL. At its core are plugins that streamline the essential workflows involved in patching: reproducing bugs, proving repairs, checking for regressions, and packaging evidence for reviewers. Befor",
-      "article_evidence": [],
+      "snippet": "Texas Workforce Commission down for days amid account hijack reports The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings… The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
+          "text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…",
+          "text": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings…"
+        }
+      ],
       "effective_date_evidence": null
     }
   ]
