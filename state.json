@@ -5370,6 +5370,17 @@
       "release_key": "bbf1a87eb28be5b3fc5dba4c2adc4a0d52df0a69d54a2b5ea7d082dfd0d245a5",
       "release_ref": "7581935bba454c0f5da1dd0a6c7600dbfa074463",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-10T00:49:18.292Z",
+      "kind": "release",
+      "payload_digest": "b0bb76fbc81bf9ee23f0cbeddd5602c3eb93862ebd5453b1f644cec34f51e4c6",
+      "proof": "on",
+      "release_key": "0d4bcbf7f58e49402ed51c24eefecb194e0e9b49e772c7d54e29f521e9582f8d",
+      "release_ref": "646178f3e8d74bd53b7ab1e8774e4d1e8e384f48",
+      "source_revision": "5c63b565584ff48e0814d84f90e066410bbeff59",
+      "stage": "released",
+      "tree_digest": "b1f64a97c2fca4524e8687b6f1afbeacb03ff8675abcfbadbe8af7566ea08b18"
     }
   ],
   "schema_version": 2,
