@@ -973,6 +973,16 @@
       "at": "2026-12-10T03:20:52.241Z",
       "run_id": "48463594933",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:ce4dd19bb507d2b6b2f0d1408126330bc8ba6b0f",
+      "at": "2026-12-10T03:22:19.237Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "f4b4e0760aace35fef8ec0f9aef340c72256f91cd4a370f0d09d1925a818700f",
+      "outcome": "unchanged",
+      "release_key": "9369b61a52007cbaa92cccff189b7ea2c0581c7c8bfcfaa5b7f87f92f6731fcf",
+      "run_id": "48463594933",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
