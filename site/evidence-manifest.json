@@ -8,105 +8,153 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          2
+          4
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "CISA Known Exploited Vulnerabilities Catalog",
         "evidence_origin": "summary",
         "evidence_excerpt": "CISA has added six new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-23871 Meta Platforms WhatsApp Improper Input Validation Vulnerability CVE-2026-52910 Linux Kernel BPF Reuseport Race Condition Vulnerability CVE-2026-131530 Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability CVE-2026-142748 Microsoft .NET Framework Code Injection Vulnerability CVE-2026-144435 F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability CVE-2026-145717 F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds six actively exploited vulnerabilities",
-        "significance": "The catalog expansion confirms active exploitation across multiple vendor platforms, weakening patch prioritization assumptions. Vulnerability and platform owners should verify emergency remediation status for listed components and confirm pre-patch compromise checks are complete."
+        "headline": "CISA Known Exploited Vulnerabilities Catalog adds six actively exploited flaws",
+        "significance": "The catalog update confirms active exploitation across multiple vendor products, requiring emergency remediation verification. Control owners should confirm affected asset inventory and emergency patching status for each listed vulnerability."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          9
+          1
         ],
-        "focus": "IIS servers",
+        "focus": "F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-        "headline": "IIS servers face active NemesIIS exploitation",
-        "significance": "Observed in-the-wild exploitation of NemesIIS on IIS servers extends the exposure window for internet-facing web applications. Vulnerability and platform owners should confirm emergency patch deployment and validate whether pre-patch compromise occurred."
+        "evidence_excerpt": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. \"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set…",
+        "headline": "F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team faces active exploitation",
+        "significance": "Active exploitation of F5 access policy and AI management components demands immediate exposure assessment. Control owners should verify emergency mitigations and check for pre-patch compromise on internet-facing instances."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Cisco Secure Email Gateway",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to…",
+        "headline": "Cisco Secure Email Gateway flaw grants full root access under active exploitation",
+        "significance": "Active exploitation of a critical email gateway flaw allows unauthenticated root access. Control owners should confirm emergency patch deployment and validate email gateway integrity for signs of compromise."
+      },
+      {
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
           3
         ],
-        "focus": "TeamViewer Remote, Tensor, or ONE clients",
+        "focus": "Microsoft Internet Information Services (IIS)",
         "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: TeamViewer disclosed and patched CVE-2026-125690 on December 7, 2026, a critical vulnerability chain that lets an unauthenticated threat actor execute code on devices running vulnerable TeamViewer Remote, Tensor, or ONE clients, with no user interaction. Successful exploitation can allow unauthenticated remote code execution over a network without user interaction. TeamViewer devices are reached through TeamViewer's cloud by ID, not through an inbound firewall port, so blocking inbound traffic does not reduce exposure. Upgrading the client removes the vulnerability. Removing the client, stopping its service, or blocking its outbound connections to TeamViewer's servers removes",
-        "headline": "TeamViewer Remote, Tensor, or ONE clients receive critical RCE patch",
-        "significance": "Critical unauthenticated RCE in widely deployed remote access clients removes network perimeter assumptions for exposure. Vulnerability and asset owners should verify client upgrade completion across all endpoints and validate service restart requirements."
+        "evidence_excerpt": "CVE-2026-142748, a remote code execution flaw affecting Microsoft's Internet Information Services (IIS), could have a broad reach across the tech ecosystem.",
+        "headline": "Microsoft Internet Information Services (IIS) NemesIIS flaw under active exploitation",
+        "significance": "A remote code execution flaw in widely deployed IIS web servers is actively exploited. Control owners should prioritize patch verification and assess pre-patch exposure for internet-facing IIS instances."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          4
+          5
         ],
-        "focus": "Microsoft Windows",
+        "focus": "TeamViewer Remote, Tensor, or ONE clients",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations…",
-        "headline": "Microsoft Windows exposes ASP.NET keys via IIS2Bleed flaw",
-        "significance": "Unauthenticated memory read and ASP.NET key theft via IIS2Bleed undermines server confidentiality and enables potential remote code execution. Vulnerability and asset owners should identify affected Windows IIS configurations and apply mitigations or patches."
+        "evidence_excerpt": "TeamViewer disclosed and patched CVE-2026-125690 on December 7, 2026, a critical vulnerability chain that lets an unauthenticated threat actor execute code on devices running vulnerable TeamViewer Remote, Tensor, or ONE clients, with no user interaction. Successful exploitation can allow unauthenticated remote code execution over a network without user interaction. TeamViewer devices are reached through TeamViewer's cloud by ID, not through an inbound firewall port, so blocking inbound traffic does not reduce exposure. Upgrading the client removes the vulnerability. Removing the client, stopping its service, or blocking its outbound connections to TeamViewer's servers removes",
+        "headline": "TeamViewer Remote, Tensor, or ONE clients receive critical RCE vulnerability chain patch",
+        "significance": "A critical zero-click RCE chain in TeamViewer clients requires immediate upgrade across all endpoints. Control owners should verify client version compliance and assess exposure given cloud-based reachability bypassing perimeter controls."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          6
+          12
         ],
-        "focus": "HCP Terraform cloud services",
+        "focus": "Ivanti IT Service Management (ITSM)",
         "evidence_origin": "summary",
-        "evidence_excerpt": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…",
-        "headline": "HCP Terraform cloud services suffer unauthorized access breach",
-        "significance": "Unauthorized access to Terraform cloud infrastructure suspends service availability and risks customer environment integrity. Supplier risk owners should review HashiCorp access scope, request breach impact evidence, and assess alternative infrastructure-as-code controls."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
-          10
-        ],
-        "focus": "Cloud infrastructure provider Latitude.sh",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
-        "headline": "Cloud infrastructure provider Latitude.sh breach affects customer servers",
-        "significance": "Bare metal host compromise leading to customer server hacks demonstrates infrastructure provider risk propagation. Supplier risk owners should confirm Latitude.sh exposure scope, evaluate customer system impact, and verify containment measures."
+        "evidence_excerpt": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET…",
+        "headline": "Ivanti IT Service Management (ITSM) targeted one day after CVSS 10.0 RCE patch release",
+        "significance": "Rapid exploitation attempts against Ivanti ITSM immediately following a maximum-severity patch indicate high attacker interest. Control owners should confirm patch deployment completeness and investigate for successful pre-patch compromise."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA's addition of six vulnerabilities to the Known Exploited Vulnerabilities Catalog confirms active exploitation across Microsoft, Cisco, F5, and Linux kernel components. Huntress reports observed NemesIIS exploitation targeting IIS servers, while TeamViewer disclosed a critical unauthenticated remote code execution chain in its remote access clients. These developments elevate review priority for emergency remediation and pre-patch compromise verification across internet-facing and widely deployed services.",
+          "text": "CISA added six vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation, including flaws in F5 BIG-IP APM, Cisco Secure Email Gateway, Microsoft IIS, and Linux kernel components. This catalog update signals emergency remediation priority for control owners across multiple vendor ecosystems. Control owners should verify affected asset inventories and emergency patching status for each listed vulnerability.",
           "source_ids": [
+            4,
+            1,
             2,
-            9,
             3
           ]
         },
         {
-          "text": "HashiCorp suspended HCP Terraform cloud services after detecting unauthorized access to its environment, and Latitude.sh suffered a cyberattack disrupting customer virtual machines. Meanwhile, the IIS2Bleed vulnerability in Microsoft Windows allows unauthenticated memory reads and ASP.NET key theft on IIS servers. Owners should verify supplier assurance evidence, assess infrastructure-as-code control alternatives, and identify affected Windows IIS configurations for remediation.",
+          "text": "Separately, a critical zero-click RCE chain in TeamViewer clients and immediate post-patch exploitation attempts against Ivanti IT Service Management demand urgent upgrade verification and pre-patch compromise assessment. Both vulnerabilities allow unauthenticated remote code execution with significant reachability. Control owners should confirm TeamViewer client version compliance and investigate Ivanti ITSM instances for signs of successful exploitation.",
           "source_ids": [
-            6,
-            10,
-            4
+            5,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-10T00:47:54.715562Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a53a0fea4c8c5e05e0afe73c1f6f07d2e1045d0e/site/feed.xml",
+  "generated_at": "2026-12-10T09:24:47.179822Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/18b5575b69929db6eb4fb9a88ea9005f986f2be0/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-10",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-dfc768aefd1c",
+      "cves": [
+        "CVE-2026-144435"
+      ],
+      "snippet": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. \"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set… Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. \"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set…",
+          "text": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. \"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. \"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set…",
+          "text": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. \"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-35c3cef3576b",
+      "cves": [
+        "CVE-2026-131530"
+      ],
+      "snippet": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to… Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), i",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to…",
+          "text": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to…",
+          "text": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation",
       "url": "https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation",
@@ -233,159 +281,111 @@
       "effective_date_evidence": null
     },
     {
-      "title": "HashiCorp confirms Terraform cloud breach, suspends services",
-      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-3fc67faed671",
+      "title": "Microsoft confirms Bluetooth issues after December Windows updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-60e890dcc80c",
       "cves": [],
-      "snippet": "HashiCorp confirms Terraform cloud breach, suspends services IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week… IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…",
+      "snippet": "Microsoft confirms Bluetooth issues after December Windows updates Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices… Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…",
-          "text": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…"
+          "raw_text": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices…",
+          "text": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…",
-          "text": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…"
+          "raw_text": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices…",
+          "text": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
-      "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-2e140b33a217",
-      "cves": [
-        "CVE-2026-142748"
-      ],
-      "snippet": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42. Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
-          "text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
-          "text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Fortra Confirms Cobalt Strike Disruption Was a Cyberattack",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-ea8321b9a202",
+      "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+      "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-f956fb7669a3",
       "cves": [],
-      "snippet": "Fortra Confirms Cobalt Strike Disruption Was a Cyberattack The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component. The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component.",
+      "snippet": "Texas, Maryland confirm cyber incidents as unemployment sites go dark The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states… The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component.",
-          "text": "The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component."
+          "raw_text": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states…",
+          "text": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component.",
-          "text": "The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component."
+          "raw_text": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states…",
+          "text": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
-      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-43711e9b8a94",
-      "cves": [
-        "CVE-2026-142748"
-      ],
-      "snippet": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch. Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Bare metal host Latitude.sh breach led to customer server hacks",
-      "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-e796232c43d6",
+      "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-8e409a758871",
       "cves": [],
-      "snippet": "Bare metal host Latitude.sh breach led to customer server hacks Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines… Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
+      "snippet": "Critical NemesIIS Microsoft flaw now widely exploited in attacks Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday… Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
-          "text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…"
+          "raw_text": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday…",
+          "text": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…",
-          "text": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…"
+          "raw_text": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday…",
+          "text": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-a09bb12f9ff0",
+      "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+      "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-162952dfcef9",
       "cves": [],
-      "snippet": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale. Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+      "snippet": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client's address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation… A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HT",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
-          "text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale."
+          "raw_text": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client's address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation…",
+          "text": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client's address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
-          "text": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale."
+          "raw_text": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client's address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation…",
+          "text": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client's address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
-      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-671702f3fca8",
+      "title": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-37d2927d0d82",
       "cves": [],
-      "snippet": "ClickFix attacks install OpenCode AI agent to steal victim’s data A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems… A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…",
+      "snippet": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET… Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation att",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…",
-          "text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…"
+          "raw_text": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET…",
+          "text": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…",
-          "text": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems…"
+          "raw_text": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET…",
+          "text": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET…"
         }
       ],
       "effective_date_evidence": null
