@@ -1,20 +1,20 @@
-# GRC Intelligence Report - 2026-12-09
-**Generated:** 2026-12-09T21:24:46.615000Z
+# GRC Intelligence Report - 2026-12-10
+**Generated:** 2026-12-10T00:47:54.715562Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/337f7a7a994e7ccaf34a31c9e0ee1722091f6f9b/site/feed.xml)
-**Source Issue:** [SentryDigest 2026-12-09](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a53a0fea4c8c5e05e0afe73c1f6f07d2e1045d0e/site/feed.xml)
+**Source Issue:** [SentryDigest 2026-12-10](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 44
+**GRC-Relevant Articles:** 45
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
 **Requested Route:** openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-Active exploitation of critical Microsoft IIS vulnerabilities, including the NemesIIS flaw exploited within hours of disclosure and the IIS2Bleed memory-read vulnerability, demands immediate emergency patching and compromise assessment for internet-facing servers. The SANS Infocon elevation to YELLOW underscores the wormable risk. Vulnerability and platform owners must verify emergency mitigations are deployed and pre-patch exposure is investigated across all IIS/ASP.NET assets. [Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure](https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html); [Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/)
+CISA's addition of six vulnerabilities to the Known Exploited Vulnerabilities Catalog confirms active exploitation across Microsoft, Cisco, F5, and Linux kernel components. Huntress reports observed NemesIIS exploitation targeting IIS servers, while TeamViewer disclosed a critical unauthenticated remote code execution chain in its remote access clients. These developments elevate review priority for emergency remediation and pre-patch compromise verification across internet-facing and widely deployed services. [CISA Adds Six Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog); [Exploitation of NemesIIS \(CVE-2026-142748\) Targets IIS Servers Running ASP.NET](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet); [TeamViewer patches critical remote code execution vulnerability chain](https://fieldeffect.com/blog/teamviewer-critical-rce-vulnerability-chain)
 
-A bare metal cloud provider breach cascading to customer servers, a Russia-linked espionage campaign targeting critical sectors across Central Asia, and adversaries weaponizing agentic AI against healthcare at machine speed collectively expand the attack surface beyond traditional boundaries. These developments require supplier risk owners to validate third-party assurance, monitoring owners to extend detection coverage for AI-driven and state-aligned threats, and vulnerability owners to address decades-old library flaws in Linux estates. [Bare metal host Latitude.sh breach led to customer server hacks](https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/); [How Agentic AI Is Changing the Healthcare Cyberthreat Landscape](https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/); [Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign](https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html); [26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian](https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html)
+HashiCorp suspended HCP Terraform cloud services after detecting unauthorized access to its environment, and Latitude.sh suffered a cyberattack disrupting customer virtual machines. Meanwhile, the IIS2Bleed vulnerability in Microsoft Windows allows unauthenticated memory reads and ASP.NET key theft on IIS servers. Owners should verify supplier assurance evidence, assess infrastructure-as-code control alternatives, and identify affected Windows IIS configurations for remediation. [HashiCorp confirms Terraform cloud breach, suspends services](https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/); [Bare metal host Latitude.sh breach led to customer server hacks](https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/); [Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Microsoft Internet Information Services &#40;IIS&#41; servers face active exploitation within hours
+### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds six actively exploited vulnerabilities
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of a critical IIS flaw within hours of disclosure weakens assurance that emergency patching and compensating controls can be deployed before compromise. The vulnerability and platform owners should confirm exposed internet-facing IIS servers are patched or isolated and pre-patch compromise is assessed.
+**Why it matters:** The catalog expansion confirms active exploitation across multiple vendor platforms, weakening patch prioritization assumptions. Vulnerability and platform owners should verify emergency remediation status for listed components and confirm pre-patch compromise checks are complete.
 
-**Source evidence:** “A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 &#40;CVSS score: 9.8&#41;, a case of unauthenticated remote code execution affecting Microsoft Internet Information Services &#40;IIS&#41; servers that have ASP.NET enabled. .NET 5+ and .NET Core…” [Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure](https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html)
+**Source evidence:** “CISA has added six new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-23871 Meta Platforms WhatsApp Improper Input Validation Vulnerability CVE-2026-52910 Linux Kernel BPF Reuseport Race Condition Vulnerability CVE-2026-131530 Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability CVE-2026-142748 Microsoft .NET Framework Code Injection Vulnerability CVE-2026-144435 F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability CVE-2026-145717 F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code &#40;'Eval Injection'&#41; Vulnerability” [CISA Adds Six Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,13 +40,27 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### IIS/ASP.NET configurations enable memory theft and remote code execution
+### IIS servers face active NemesIIS exploitation
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** Observed in-the-wild exploitation of NemesIIS on IIS servers extends the exposure window for internet-facing web applications. Vulnerability and platform owners should confirm emergency patch deployment and validate whether pre-patch compromise occurred.
+
+**Source evidence:** “Huntress is seeing exploitation of NemesIIS &#40;CVE-2026-142748&#41; on IIS servers. Here is what we observed, how to hunt for it, and what to patch.” [Exploitation of NemesIIS \(CVE-2026-142748\) Targets IIS Servers Running ASP.NET](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### TeamViewer Remote, Tensor, or ONE clients receive critical RCE patch
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** The IIS2Bleed vulnerability allowing unauthenticated memory reads and potential RCE exposes IIS/ASP.NET configurations to data theft and system compromise. The vulnerability and asset owners should identify affected Windows servers with IIS/ASP.NET and verify remediation or compensating controls.
+**Why it matters:** Critical unauthenticated RCE in widely deployed remote access clients removes network perimeter assumptions for exposure. Vulnerability and asset owners should verify client upgrade completion across all endpoints and validate service restart requirements.
 
-**Source evidence:** “A new vulnerability dubbed IIS2Bleed &#40;CVE-2026-145705&#41; in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution &#40;RCE&#41; under certain IIS/ASP.NET configurations…” [Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/)
+**Source evidence:** “At a glance: TeamViewer disclosed and patched CVE-2026-125690 on December 7, 2026, a critical vulnerability chain that lets an unauthenticated threat actor execute code on devices running vulnerable TeamViewer Remote, Tensor, or ONE clients, with no user interaction. Successful exploitation can allow unauthenticated remote code execution over a network without user interaction. TeamViewer devices are reached through TeamViewer's cloud by ID, not through an inbound firewall port, so blocking inbound traffic does not reduce exposure. Upgrading the client removes the vulnerability. Removing the client, stopping its service, or blocking its outbound connections to TeamViewer's servers removes” [TeamViewer patches critical remote code execution vulnerability chain](https://fieldeffect.com/blog/teamviewer-critical-rce-vulnerability-chain)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -54,11 +68,25 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Cloud infrastructure provider Latitude.sh suffers breach disrupting customer servers
+### HCP Terraform cloud services suffer unauthorized access breach
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** The Latitude.sh bare metal host breach disrupting customer management platforms and virtual machines demonstrates supplier compromise cascading to tenant environments. The supplier risk owner should review Latitude.sh access scope, control responsibilities, and evidence of remediation assurance.
+**Why it matters:** Unauthorized access to Terraform cloud infrastructure suspends service availability and risks customer environment integrity. Supplier risk owners should review HashiCorp access scope, request breach impact evidence, and assess alternative infrastructure-as-code controls.
+
+**Source evidence:** “IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week…” [HashiCorp confirms Terraform cloud breach, suspends services](https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/)
+
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### Cloud infrastructure provider Latitude.sh breach affects customer servers
+
+**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+
+**Why it matters:** Bare metal host compromise leading to customer server hacks demonstrates infrastructure provider risk propagation. Supplier risk owners should confirm Latitude.sh exposure scope, evaluate customer system impact, and verify containment measures.
 
 **Source evidence:** “Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines…” [Bare metal host Latitude.sh breach led to customer server hacks](https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/)
 
@@ -68,41 +96,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Agentic AI targets healthcare at machine speed
+### Microsoft Windows exposes ASP.NET keys via IIS2Bleed flaw
 
-**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Adversaries using agentic AI to target healthcare at machine speed challenges detection coverage for AI-driven clinical systems and patient data access. The detection and monitoring owner should review telemetry for clinical AI systems and test detection of automated healthcare threats.
+**Why it matters:** Unauthenticated memory read and ASP.NET key theft via IIS2Bleed undermines server confidentiality and enables potential remote code execution. Vulnerability and asset owners should identify affected Windows IIS configurations and apply mitigations or patches.
 
-**Source evidence:** “Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window. The post How Agentic AI Is Changing the Healthcare Cyberthreat Landscape appeared first on Unit 42.” [How Agentic AI Is Changing the Healthcare Cyberthreat Landscape](https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/)
-
-**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
-
-**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
-
-### Cyber espionage campaign targets critical sectors across Central Asia
-
-**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
-
-**Why it matters:** The Caspian Raven cyber espionage campaign targeting energy, defense, government, and aviation organizations indicates persistent state-aligned threat activity against critical infrastructure. The detection and monitoring owner should assess threat intelligence coverage for Caspian Raven indicators and validate alerting on targeted sector activity.
-
-**Source evidence:** “Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research &#40;CPR&#41; under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye.” [Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign](https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html)
-
-**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
-
-**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
-
-### GNU C Library &#40;glibc&#41; contains decades-old privilege escalation flaw
-
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** The 26-year-old glibc flaw affecting major Linux distributions allows local privilege escalation through setuid programs, requiring patching across diverse Linux assets. The vulnerability and asset owners should inventory affected Ubuntu and Debian systems and confirm fixed package deployment.
-
-**Source evidence:** “A flaw in the GNU C Library &#40;glibc&#41; that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 &#40;CVSS score: 7.8&#41;, the issue affects glibc versions 2.2 through…” [26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian](https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html)
+**Source evidence:** “A new vulnerability dubbed IIS2Bleed &#40;CVE-2026-145705&#41; in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution &#40;RCE&#41; under certain IIS/ASP.NET configurations…” [Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -112,15 +112,15 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 ## Source Highlights
 
-- [Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure](https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-39733d752a9c)
-- [Patch Tuesday - December 2026](https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-3e52e58bd0f5)
-- [Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-c9e11de9164c)
-- [26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian](https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-180c455b0154)
-- [Bare metal host Latitude.sh breach led to customer server hacks](https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-e796232c43d6)
-- [Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed](https://blog.cloudflare.com/new-security-audit-skill/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-a09bb12f9ff0)
-- [ClickFix attacks install OpenCode AI agent to steal victim’s data](https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-671702f3fca8)
-- [NemesIIS - patch your Microsoft IIS servers immediately, \(Wed, Dec 9th\)](https://isc.sans.edu/diary/rss/33592) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-73fb1886a0be)
-- [Threat Hunting With Cloudflare's GraphQL Analytics API, \(Wed, Dec 9th\)](https://isc.sans.edu/diary/rss/33594) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-f012440ab613)
-- [How Agentic AI Is Changing the Healthcare Cyberthreat Landscape](https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-bf5e23c06e1b)
-- [Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign](https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-be42a82a217a)
-- ['Dolos' AI Attack Hides Malicious Instructions Inside Images](https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-09/#reporting-d061c1910498)
+- [Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation](https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-a7de4049d7db)
+- [CISA Adds Six Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-c7da010ead1f)
+- [TeamViewer patches critical remote code execution vulnerability chain](https://fieldeffect.com/blog/teamviewer-critical-rce-vulnerability-chain) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-2b84208d23f5)
+- [Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-c9e11de9164c)
+- [26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian](https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-180c455b0154)
+- [HashiCorp confirms Terraform cloud breach, suspends services](https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-3fc67faed671)
+- [NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-2e140b33a217)
+- [Fortra Confirms Cobalt Strike Disruption Was a Cyberattack](https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-ea8321b9a202)
+- [Exploitation of NemesIIS \(CVE-2026-142748\) Targets IIS Servers Running ASP.NET](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-43711e9b8a94)
+- [Bare metal host Latitude.sh breach led to customer server hacks](https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-e796232c43d6)
+- [Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed](https://blog.cloudflare.com/new-security-audit-skill/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-a09bb12f9ff0)
+- [ClickFix attacks install OpenCode AI agent to steal victim’s data](https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-671702f3fca8)
