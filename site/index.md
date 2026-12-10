@@ -1,20 +1,22 @@
 # GRC Intelligence Report - 2026-12-10
-**Generated:** 2026-12-10T12:29:58.455822Z
+**Generated:** 2026-12-10T22:07:59.318800Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2109aa33c992c2ad1919ccaff0f8426c7bbc24c2/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/69ef0141bcf5b6949e273fe21002788dee7e375b/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-10](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 44
+**GRC-Relevant Articles:** 45
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
 **Requested Route:** openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-CISA added six actively exploited vulnerabilities to its Known Exploited Vulnerabilities Catalog, including flaws in Cisco Secure Email Gateway, F5 BIG-IP APM and AI Guardrails, and Microsoft IIS, signaling immediate remediation pressure for control owners. Cisco disclosed active root exploitation via a crafted email, while F5 confirmed exploitation of both APM RCE and AI Guardrails SSRF flaws. Microsoft IIS faces a critical remote code execution flaw under active exploitation. Control owners should verify emergency patching status and pre-patch compromise checks for internet-facing instances. [CISA Adds Six Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog); [Cisco Secure Email Gateway CVE-2026-131530 Exploited for Root](https://socradar.io/blog/cisco-secure-email-gateway-cve-2026-131530-exploited/); [F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability](https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html); [Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation](https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation); [F5 Confirms Exploitation of BIG-IP APM RCE and AI Guardrails Flaw](https://socradar.io/blog/f5-big-ip-apm-cve-2026-145717-ai-guardrails-exploited/)
+Active exploitation of critical authentication bypass and remote code execution vulnerabilities in widely deployed network security appliances from Fortinet, Palo Alto Networks, and Cisco, as well as in Microsoft IIS web servers, combined with CISA's addition of four vulnerabilities to the Known Exploited Vulnerabilities catalog, demands immediate emergency patching and compromise assessment across internet-facing infrastructure. [Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation](https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html); [Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls](https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html); [NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/); [CISA Adds Four Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog); [Cisco Secure Email Gateway CVE-2026-131530 Exploited for Root](https://socradar.io/blog/cisco-secure-email-gateway-cve-2026-131530-exploited/)
 
-Scope: 5 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
+A new industrial control systems malware named TurnTag has been used to manipulate Rockwell Automation controllers in U.S. water utility attacks, signaling expanding operational technology threat activity that requires OT-specific monitoring and incident response readiness. [New TurnTag ICS malware changed settings in attacks on water utilities](https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/)
+
+Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
 ## Sourced Regulatory Changes
 
@@ -24,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### CISA Known Exploited Vulnerabilities Catalog extends emergency remediation scope with six new entries
+### Fortinet FortiManager and FortiAnalyzer authentication bypass under active exploitation
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** The addition of six actively exploited vulnerabilities to the CISA KEV catalog expands the mandatory remediation scope for federal and aligned enterprises. The accountable owner should confirm that all listed vulnerabilities are tracked in the vulnerability management program and that emergency patching timelines are met.
+**Why it matters:** This active exploitation of a critical authentication bypass in widely used network management appliances weakens perimeter defense assurance. The accountable owner should confirm emergency patching or compensating mitigations are applied and verify no pre-patch compromise occurred.
 
-**Source evidence:** “CISA has added six new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-23871 Meta Platforms WhatsApp Improper Input Validation Vulnerability CVE-2026-52910 Linux Kernel BPF Reuseport Race Condition Vulnerability CVE-2026-131530 Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability CVE-2026-142748 Microsoft .NET Framework Code Injection Vulnerability CVE-2026-144435 F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability CVE-2026-145717 F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code &#40;'Eval Injection'&#41; Vulnerability” [CISA Adds Six Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog)
+**Source evidence:** “A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 &#40;CVSS score: 9.6&#41;, the flaw refers to a case of authentication bypass in the administrative interface.” [Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation](https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -38,11 +40,53 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Cisco Secure Email Gateway exposes root exploit via crafted email
+### Palo Alto Networks PAN-OS software improper signature validation under active exploitation
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of a root command flaw in the email gateway weakens perimeter assurance and demands immediate verification of patch deployment. The accountable owner should confirm emergency patching status and pre-patch compromise checks for internet-facing instances.
+**Why it matters:** Active exploitation of a SAML signature validation flaw in firewall software undermines identity federation controls. The accountable owner should confirm emergency patch deployment and review authentication logs for signs of compromise.
+
+**Source evidence:** “Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 &#40;CVSS score: 8.3&#41;, has been described as an improper signature validation flaw.” [Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls](https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### Microsoft IIS .NET Framework critical unauthenticated RCE flaw actively exploited
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** A critical unauthenticated remote code execution flaw in Microsoft IIS .NET Framework under active exploitation weakens web server assurance. The accountable owner should confirm emergency patching and validate that no pre-patch compromise persists.
+
+**Source evidence:** “Analysis of CVE-2026-142748 &#40;NemesIIS&#41;, a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.” [NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds four actively exploited vulnerabilities
+
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
+
+**Why it matters:** The KEV catalog expansion adds four actively exploited vulnerabilities to the federal remediation directive, increasing the scope of mandatory vulnerability management. The accountable owner should confirm asset inventory covers all affected products and that remediation timelines align with directive requirements.
+
+**Source evidence:** “CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive &#40;BOD&#41; 26-04:” [CISA Adds Four Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog)
+
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+
+### Cisco Secure Email Gateway anti-spam engine flaw exploited for root access
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** Active exploitation of a root command execution flaw in the email gateway anti-spam engine bypasses perimeter email security controls. The accountable owner should confirm emergency patching, review email logs for suspicious messages, and verify no unauthorized root access occurred.
 
 **Source evidence:** “Attackers are exploiting CVE-2026-131530, a flaw in the Anti-Spam engine of Cisco Secure Email Gateway that lets an unauthenticated attacker run commands as root by sending a single crafted email. Cisco disclosed the bug on December 9, 2026, saying its Product Security Incident Response Team &#40;PSIRT&#41; became aware of active exploitation this month. CISA added…” [Cisco Secure Email Gateway CVE-2026-131530 Exploited for Root](https://socradar.io/blog/cisco-secure-email-gateway-cve-2026-131530-exploited/)
 
@@ -52,41 +96,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### F5 BIG-IP Access Policy Manager &#40;APM&#41;, AI Guardrails, and AI Red Team weakens access controls via active exploitation
+### TurnTag ICS malware manipulates Rockwell Automation controllers in water sector attacks
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of two F5 vulnerabilities, including an AI Guardrails SSRF and an APM RCE, weakens identity and access assurance for critical infrastructure. The accountable owner should confirm emergency mitigation deployment and validate configuration settings for exposed interfaces.
+**Why it matters:** ICS malware actively manipulating Rockwell Automation controllers in water utilities indicates targeted operational technology compromise. The accountable owner should confirm OT monitoring coverage, review controller configuration integrity, and validate incident response procedures for ICS environments.
 
-**Source evidence:** “Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager &#40;APM&#41;, AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 &#40;CVSS v3 score: 6.5/CVSS v4 score: 8.5&#41;, which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team. "When the CAI&#95;MODERATOR&#95;ALLOW&#95;WORKFLOW&#95;PRIVATE&#95;URL configuration is set…” [F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability](https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### Microsoft Internet Information Services &#40;IIS&#41; exposes remote code execution under active exploitation
-
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
-
-**Why it matters:** Active exploitation of a critical IIS remote code execution flaw weakens web server assurance across the technology ecosystem. The accountable owner should verify emergency patching of affected IIS instances and review pre-patch exposure logs.
-
-**Source evidence:** “CVE-2026-142748, a remote code execution flaw affecting Microsoft's Internet Information Services &#40;IIS&#41;, could have a broad reach across the tech ecosystem.” [Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation](https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### F5 BIG-IP Access Policy Manager &#40;APM&#41; and AI Guardrails confirms exploitation of critical RCE and SSRF flaws
-
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
-
-**Why it matters:** F5's confirmation of active exploitation for both a critical APM RCE and an AI Guardrails SSRF validates the urgency for emergency response. The accountable owner should verify that compensating mitigations are in place and that pre-patch compromise assessments are completed.
-
-**Source evidence:** “F5 has confirmed attacks on two vulnerabilities: a critical unauthenticated code execution flaw in BIG-IP Access Policy Manager &#40;APM&#41; and a server-side request forgery &#40;SSRF&#41; bug in its AI Guardrails and AI Red Team products. F5 says it has learned that both have been exploited, but it has not described the attacks, named an actor…” [F5 Confirms Exploitation of BIG-IP APM RCE and AI Guardrails Flaw](https://socradar.io/blog/f5-big-ip-apm-cve-2026-145717-ai-guardrails-exploited/)
+**Source evidence:** “A new industrial control systems &#40;ICS&#41; malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…” [New TurnTag ICS malware changed settings in attacks on water utilities](https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -96,15 +112,15 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 ## Source Highlights
 
+- [Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation](https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-9c4e2559dc96)
+- [Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls](https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-7439ef6d511e)
+- [NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-2e140b33a217)
+- [CISA Adds Four Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-dc2b27ca8fad)
 - [Cisco Secure Email Gateway CVE-2026-131530 Exploited for Root](https://socradar.io/blog/cisco-secure-email-gateway-cve-2026-131530-exploited/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-32c8bd3798ed)
-- [F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability](https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-dfc768aefd1c)
-- [Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation](https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-a7de4049d7db)
-- [CISA Adds Six Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-c7da010ead1f)
-- [Unpatched critical vulnerabilities in orjson](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-c9c8a96fca11)
-- [ChatGPT web and Codex are experiencing outages, OpenAI is rolling out a fix](https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-37d33bf973e6)
-- [IIS2Bleed \(CVE-2026-145705\) Leaks IIS machineKeys, Opens Path to RCE](https://socradar.io/blog/iis2bleed-cve-2026-145705-http-sys-iis-machinekey-leak/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-43396aac61ac)
-- [Glucose Monitor Bugs Could Open Door to Fatal Overdoses](https://www.darkreading.com/vulnerabilities-threats/glucose-monitor-bugs-fatal-overdoses) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-f0a3a819ef2f)
-- [The Hacker's Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It](https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-7e27685ee076)
-- [F5 Confirms Exploitation of BIG-IP APM RCE and AI Guardrails Flaw](https://socradar.io/blog/f5-big-ip-apm-cve-2026-145717-ai-guardrails-exploited/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-b8596e950e8e)
-- [Microsoft fixes printing issues triggered by security updates](https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-e5778afaf4b2)
-- [Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs](https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-1019b80de5e9)
+- [Breaking the Document-Service Boundary: SSRF and Remote Code Execution in Zimbra \(Part 3\)](https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-567c1d5e6b7c)
+- [Researchers Trick Offensive AI Agents Into Playing Video Games](https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-058f590ad89f)
+- [New TurnTag ICS malware changed settings in attacks on water utilities](https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-34d4aebbbdc0)
+- [Who Knew DNA Could Secure Data Storage?](https://www.darkreading.com/endpoint-security/who-knew-dna-good-secure-data-storage) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-a7217cf8e0bd)
+- [From first alert to verified outcome: How to operationalize Microsoft Perception](https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-d643e297380a)
+- [NemesIIS Update: What are our honeypots seeing so far \(CVE-2026-142748\), \(Thu, Dec 10th\)](https://isc.sans.edu/diary/rss/33600) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-bb433345cad3)
+- [Microsoft releases emergency patch for new IIS zero-day exploited in attacks](https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-10/#reporting-65410d09bff0)
