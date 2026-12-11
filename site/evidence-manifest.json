@@ -8,13 +8,13 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          2
+          1
         ],
-        "focus": "Fortinet FortiManager and FortiAnalyzer",
+        "focus": "Internet Information Services (IIS)",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…",
-        "headline": "Fortinet FortiManager and FortiAnalyzer exposes authentication bypass under active exploitation",
-        "significance": "Active exploitation of an authentication bypass in administrative interfaces weakens assurance of privileged access controls. The accountable owner should confirm emergency patching or compensating mitigations for all internet-facing FortiManager and FortiAnalyzer instances and verify pre-patch compromise checks."
+        "evidence_excerpt": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence.",
+        "headline": "Internet Information Services (IIS) receives emergency patch for actively exploited remote code execution",
+        "significance": "Active exploitation of IIS requires immediate verification that emergency patches are applied and that pre-patch compromise checks are completed. The accountable owner should confirm patch deployment status and review credential rotation for affected servers."
       },
       {
         "control_id": "active_exploitation_response",
@@ -22,11 +22,11 @@
         "source_ids": [
           3
         ],
-        "focus": "Palo Alto Networks PAN-OS software",
+        "focus": "Fortinet FortiManager and FortiAnalyzer",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…",
-        "headline": "Palo Alto Networks PAN-OS software exposes improper signature validation under active exploitation",
-        "significance": "Active exploitation of a SAML signature validation flaw weakens assurance of single sign-on and federation controls. The accountable owner should confirm emergency patching or compensating mitigations for all PAN-OS firewalls and verify pre-patch compromise checks."
+        "evidence_excerpt": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface.",
+        "headline": "Fortinet FortiManager and FortiAnalyzer face active exploitation of authentication bypass",
+        "significance": "Active exploitation of FortiManager and FortiAnalyzer authentication bypass demands emergency patching and validation of administrative access controls. The accountable owner should confirm patch deployment and review administrative session logs for anomalies."
       },
       {
         "control_id": "active_exploitation_response",
@@ -34,11 +34,11 @@
         "source_ids": [
           4
         ],
-        "focus": "Microsoft IIS .NET Framework",
+        "focus": "Palo Alto Networks PAN-OS software",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance.",
-        "headline": "Microsoft IIS .NET Framework exposes critical unauthenticated RCE flaw under active exploitation",
-        "significance": "Active exploitation of an unauthenticated remote code execution flaw in IIS weakens assurance of web server integrity. The accountable owner should confirm emergency patching or compensating mitigations for all affected IIS servers and verify pre-patch compromise checks."
+        "evidence_excerpt": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw.",
+        "headline": "Palo Alto Networks PAN-OS software receives emergency patch for actively exploited SAML flaw",
+        "significance": "Active exploitation of PAN-OS SAML validation flaw requires immediate patch deployment and verification of firewall integrity. The accountable owner should confirm patch status and review SAML authentication logs for unauthorized access."
       },
       {
         "control_id": "active_exploitation_response",
@@ -46,67 +46,91 @@
         "source_ids": [
           5
         ],
-        "focus": "Known Exploited Vulnerabilities Catalog",
+        "focus": "Microsoft IIS .NET Framework",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:",
-        "headline": "Known Exploited Vulnerabilities Catalog adds four actively exploited vulnerabilities including Fortinet and Palo Alto flaws",
-        "significance": "CISA KEV listing with Binding Operational Directive 26-04 extends federal emergency remediation requirements to four actively exploited vulnerabilities. The accountable owner should confirm alignment of internal remediation timelines with directive expectations and verify coverage for all affected assets."
+        "evidence_excerpt": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
+        "headline": "Microsoft IIS .NET Framework undergoes analysis for actively exploited unauthenticated RCE",
+        "significance": "The NemesIIS campaign demonstrates rapid exploitation progression requiring immediate patch application and post-exploitation hunting. The accountable owner should confirm patch deployment and initiate compromise assessment for IIS servers."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          9
+          6
+        ],
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited vulnerabilities",
+        "significance": "CISA KEV catalog additions trigger Binding Operational Directive requirements for federal agencies and signal urgency for all organizations. The accountable owner should verify remediation status for each listed vulnerability and align with directive timelines."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          10
         ],
         "focus": "Fortinet FortiGate firewalls",
         "evidence_origin": "summary",
         "evidence_excerpt": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…",
-        "headline": "Fortinet FortiGate firewalls reveals compromise of 238 devices in ransomware campaign",
-        "significance": "Evidence of 238 compromised FortiGate firewalls in a ransomware campaign weakens assurance of network perimeter integrity. The accountable owner should confirm emergency credential rotation, compromise assessment, and containment for all FortiGate devices."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          11
-        ],
-        "focus": "Microsoft IIS servers",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish",
-        "headline": "Microsoft IIS servers shows rapid exploitation progression after patch disclosure",
-        "significance": "Rapid post-patch exploitation progression on IIS servers weakens assurance of patch deployment effectiveness. The accountable owner should confirm emergency patching completion, post-patch compromise checks, and monitoring for persistence mechanisms."
+        "headline": "Fortinet FortiGate firewalls compromised in global ransomware campaign",
+        "significance": "Compromise of hundreds of FortiGate firewalls indicates systemic credential theft and network breach risk. The accountable owner should verify firewall integrity, rotate credentials, and assess supply chain exposure for managed firewalls."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA has added four actively exploited vulnerabilities to its Known Exploited Vulnerabilities Catalog under Binding Operational Directive 26-04, covering Fortinet FortiManager and FortiAnalyzer authentication bypass, Palo Alto PAN-OS SAML signature validation flaw, Microsoft Windows path equivalence issue, and JetBrains TeamCity authorization bypass. This federal directive signals urgency for emergency remediation across critical infrastructure and enterprise assets. Concurrent vendor disclosures confirm active exploitation of the Fortinet and Palo Alto flaws, while Microsoft has released emergency patches for the IIS remote code execution vulnerability.",
+          "text": "Active exploitation of Microsoft IIS, Palo Alto Networks PAN-OS, and Fortinet FortiManager and FortiAnalyzer has prompted emergency patches and a CISA Known Exploited Vulnerabilities Catalog update with Binding Operational Directive 26-04. Control owners must verify emergency patch deployment, conduct pre-patch compromise checks, and align remediation with directive timelines across all affected internet-facing services.",
           "source_ids": [
-            5,
-            2,
+            1,
             3,
-            4
+            4,
+            5,
+            6
           ]
         },
         {
-          "text": "An exposed ransomware staging server revealed compromise of 238 Fortinet FortiGate firewalls across 27 countries, demonstrating large-scale credential theft and network breach activity. Separately, threat actors rapidly evolved exploitation of the Microsoft IIS NemesIIS vulnerability within days of patch release, progressing from reconnaissance to credential harvesting and persistence deployment. These campaigns indicate that patching alone may not prevent post-exploitation activity.",
+          "text": "A ransomware campaign has compromised 238 Fortinet FortiGate firewalls across 27 countries, revealing systemic credential theft and network breach exposure. Control owners should validate firewall integrity, enforce credential rotation, and assess third-party managed firewall assurances.",
           "source_ids": [
-            9,
-            11
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-11T03:27:07.272269Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/504ac3963ddcbdf045c2086d0ce49e702700c7c4/site/feed.xml",
+  "generated_at": "2026-12-11T06:36:06.695617Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7681902dd99e0e8669b99187d4addbb9e645a70e/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-11",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
+      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-95ba4e296d00",
+      "cves": [
+        "CVE-2026-105519"
+      ],
+      "snippet": "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms… Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms…",
+          "text": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms…",
+          "text": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
       "url": "https://isc.sans.edu/diary/rss/33604",
@@ -352,28 +376,6 @@
           "extraction_version": 1,
           "raw_text": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish persistence. The activity showed extensive automation, potentially involving AI-assisted tools, but Field Effect has not identified the use of a specific framework or attributed the activity to a single threat actor. Patching CVE-2026-142748 prevents new exploitation through the vulnerability but does not remove web shells or established persistence, or invalidate stolen ASP.NET machine keys. Compromised servers require additional investigation, credential and key rotation where exposure is identified, and recovery.",
           "text": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Researchers Trick Offensive AI Agents Into Playing Video Games",
-      "url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-058f590ad89f",
-      "cves": [],
-      "snippet": "Researchers Trick Offensive AI Agents Into Playing Video Games The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond. The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
-          "text": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
-          "text": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond."
         }
       ],
       "effective_date_evidence": null
