@@ -8,13 +8,25 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          5
+          2
         ],
-        "focus": "Known Exploited Vulnerabilities Catalog",
+        "focus": "Fortinet FortiManager and FortiAnalyzer",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:",
-        "headline": "Known Exploited Vulnerabilities Catalog adds four actively exploited vulnerabilities",
-        "significance": "The addition of four vulnerabilities to the CISA KEV catalog signals active exploitation requiring emergency remediation. Vulnerability and platform owners should confirm affected assets are identified and emergency patching or compensating mitigations are applied."
+        "evidence_excerpt": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…",
+        "headline": "Fortinet FortiManager and FortiAnalyzer exposes authentication bypass under active exploitation",
+        "significance": "Active exploitation of an authentication bypass in administrative interfaces weakens assurance of privileged access controls. The accountable owner should confirm emergency patching or compensating mitigations for all internet-facing FortiManager and FortiAnalyzer instances and verify pre-patch compromise checks."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "Palo Alto Networks PAN-OS software",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…",
+        "headline": "Palo Alto Networks PAN-OS software exposes improper signature validation under active exploitation",
+        "significance": "Active exploitation of a SAML signature validation flaw weakens assurance of single sign-on and federation controls. The accountable owner should confirm emergency patching or compensating mitigations for all PAN-OS firewalls and verify pre-patch compromise checks."
       },
       {
         "control_id": "active_exploitation_response",
@@ -24,70 +36,71 @@
         ],
         "focus": "Microsoft IIS .NET Framework",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
-        "headline": "Microsoft IIS .NET Framework exposes critical unauthenticated RCE flaw",
-        "significance": "The critical unauthenticated RCE in Microsoft IIS .NET Framework allows remote code execution without authentication. Vulnerability and platform owners should verify emergency patching and check for pre-patch compromise."
+        "evidence_excerpt": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance.",
+        "headline": "Microsoft IIS .NET Framework exposes critical unauthenticated RCE flaw under active exploitation",
+        "significance": "Active exploitation of an unauthenticated remote code execution flaw in IIS weakens assurance of web server integrity. The accountable owner should confirm emergency patching or compensating mitigations for all affected IIS servers and verify pre-patch compromise checks."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          12
+          5
         ],
-        "focus": "TurnTag ICS malware",
+        "focus": "Known Exploited Vulnerabilities Catalog",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…",
-        "headline": "TurnTag ICS malware targets U.S. water sector controllers",
-        "significance": "TurnTag ICS malware actively manipulates Rockwell Automation controllers in water utilities, indicating critical infrastructure targeting. Asset owners should confirm monitoring coverage and incident response readiness for ICS environments."
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:",
+        "headline": "Known Exploited Vulnerabilities Catalog adds four actively exploited vulnerabilities including Fortinet and Palo Alto flaws",
+        "significance": "CISA KEV listing with Binding Operational Directive 26-04 extends federal emergency remediation requirements to four actively exploited vulnerabilities. The accountable owner should confirm alignment of internal remediation timelines with directive expectations and verify coverage for all affected assets."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          8
+          9
         ],
         "focus": "Fortinet FortiGate firewalls",
         "evidence_origin": "summary",
         "evidence_excerpt": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…",
-        "headline": "Fortinet FortiGate firewalls compromised in ransomware campaign",
-        "significance": "The compromise of 238 FortiGate firewalls across 27 countries demonstrates active credential theft and network breach for ransomware. Vulnerability and asset owners should verify FortiGate configurations and check for unauthorized access."
+        "headline": "Fortinet FortiGate firewalls reveals compromise of 238 devices in ransomware campaign",
+        "significance": "Evidence of 238 compromised FortiGate firewalls in a ransomware campaign weakens assurance of network perimeter integrity. The accountable owner should confirm emergency credential rotation, compromise assessment, and containment for all FortiGate devices."
       },
       {
-        "control_id": "monitoring",
-        "priority": "medium",
+        "control_id": "active_exploitation_response",
+        "priority": "high",
         "source_ids": [
-          10
+          11
         ],
-        "focus": "NemesIIS exploitation campaign",
+        "focus": "Microsoft IIS servers",
         "evidence_origin": "summary",
         "evidence_excerpt": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish",
-        "headline": "NemesIIS exploitation campaign progresses to persistence attempts",
-        "significance": "Post-patch exploitation of NemesIIS shows rapid progression to persistence and credential theft, indicating patching alone may not remove existing compromises. Monitoring and incident response owners should verify detection of post-exploitation activity and validate credential rotation."
+        "headline": "Microsoft IIS servers shows rapid exploitation progression after patch disclosure",
+        "significance": "Rapid post-patch exploitation progression on IIS servers weakens assurance of patch deployment effectiveness. The accountable owner should confirm emergency patching completion, post-patch compromise checks, and monitoring for persistence mechanisms."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA added four actively exploited vulnerabilities to its Known Exploited Vulnerabilities Catalog, covering Fortinet, Palo Alto, Microsoft Windows, and JetBrains TeamCity, while a critical unauthenticated RCE in Microsoft IIS .NET Framework and new TurnTag ICS malware targeting U.S. water sector controllers indicate widespread active exploitation across enterprise and critical infrastructure. These developments demand immediate emergency response coordination across vulnerability management, platform operations, and industrial control system owners.",
+          "text": "CISA has added four actively exploited vulnerabilities to its Known Exploited Vulnerabilities Catalog under Binding Operational Directive 26-04, covering Fortinet FortiManager and FortiAnalyzer authentication bypass, Palo Alto PAN-OS SAML signature validation flaw, Microsoft Windows path equivalence issue, and JetBrains TeamCity authorization bypass. This federal directive signals urgency for emergency remediation across critical infrastructure and enterprise assets. Concurrent vendor disclosures confirm active exploitation of the Fortinet and Palo Alto flaws, while Microsoft has released emergency patches for the IIS remote code execution vulnerability.",
           "source_ids": [
             5,
-            4,
-            12
+            2,
+            3,
+            4
           ]
         },
         {
-          "text": "An exposed ransomware server revealed 238 compromised FortiGate firewalls across 27 countries, and post-patch NemesIIS exploitation rapidly progressed to persistence, credential theft, and web shell deployment, showing that disclosure and patching do not automatically remove established footholds. Asset owners must verify pre-patch compromise indicators, validate credential rotation, and ensure monitoring detects post-exploitation activity.",
+          "text": "An exposed ransomware staging server revealed compromise of 238 Fortinet FortiGate firewalls across 27 countries, demonstrating large-scale credential theft and network breach activity. Separately, threat actors rapidly evolved exploitation of the Microsoft IIS NemesIIS vulnerability within days of patch release, progressing from reconnaissance to credential harvesting and persistence deployment. These campaigns indicate that patching alone may not prevent post-exploitation activity.",
           "source_ids": [
-            8,
-            10
+            9,
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-11T00:39:18.420243Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/04dc579db0b476b007e6adb4146e82e3b9e574dd/site/feed.xml",
+  "generated_at": "2026-12-11T03:27:07.272269Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/504ac3963ddcbdf045c2086d0ce49e702700c7c4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-11",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/",
@@ -232,6 +245,28 @@
       "effective_date_evidence": null
     },
     {
+      "title": "ISC Stormcast For Friday, December 11th, 2026 https://isc.sans.edu/podcastdetail/10214, (Fri, Dec 11th)",
+      "url": "https://isc.sans.edu/diary/rss/33606",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-9f343d9731d0",
+      "cves": [],
+      "snippet": "ISC Stormcast For Friday, December 11th, 2026 https://isc.sans.edu/podcastdetail/10214, (Fri, Dec 11th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "NemesiIIS Malware Upload, (Thu, Dec 10th)",
       "url": "https://isc.sans.edu/diary/rss/33602",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-c0d91ec868b7",
@@ -339,28 +374,6 @@
           "extraction_version": 1,
           "raw_text": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
           "text": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
-      "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-34d4aebbbdc0",
-      "cves": [],
-      "snippet": "New TurnTag ICS malware changed settings in attacks on water utilities A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers… A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…",
-          "text": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…",
-          "text": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers…"
         }
       ],
       "effective_date_evidence": null
