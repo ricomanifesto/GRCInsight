@@ -1159,6 +1159,16 @@
       "at": "2026-12-11T00:37:08.310Z",
       "run_id": "48683082053",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:fb02305c3fa3e3b24f9d7aaf7c4f2b8e80a818de",
+      "at": "2026-12-11T00:39:58.028Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "bfdbbfedd33478b5bc4a6e6f1a7a645665c68fc9cba9dc8cf3423e23cf23d5ad",
+      "outcome": "published",
+      "release_key": "6b4bf55e81779d7dab83eb0d81b64398d4cdd2210554a120857f9d4714c4a786",
+      "run_id": "48683082053",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
