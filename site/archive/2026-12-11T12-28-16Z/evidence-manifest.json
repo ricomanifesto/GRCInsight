@@ -1,0 +1,375 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Internet Information Services (IIS) flaw",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication.",
+        "headline": "Internet Information Services (IIS) flaw permits unauthenticated access bypass",
+        "significance": "Active exploitation of an IIS flaw bypasses access restrictions, weakening authentication controls for web applications. The accountable owner should verify emergency patching of affected IIS servers and check for pre-patch compromise."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "Fortinet FortiManager and FortiAnalyzer",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…",
+        "headline": "Fortinet FortiManager and FortiAnalyzer authentication bypass allows unauthenticated code execution",
+        "significance": "Active exploitation of an authentication bypass in management interfaces exposes administrative control of security appliances. The accountable owner should confirm emergency patching of FortiManager and FortiAnalyzer instances and review administrative access logs for anomalies."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "Palo Alto Networks PAN-OS software",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…",
+        "headline": "Palo Alto Networks PAN-OS software SAML validation flaw enables authentication bypass",
+        "significance": "Active exploitation of a SAML signature validation flaw undermines firewall authentication integrity. The accountable owner should confirm patching of PAN-OS devices and validate SAML authentication configurations."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Microsoft IIS .NET Framework",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
+        "headline": "Microsoft IIS .NET Framework unauthenticated RCE flaw permits remote code execution",
+        "significance": "Active exploitation of an unauthenticated RCE in IIS .NET Framework threatens web application integrity. The accountable owner should confirm emergency patching of affected IIS servers and inspect for post-exploitation activity."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "4,300 internal repositories",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident…",
+        "headline": "4,300 internal repositories breached in May 2026 incident",
+        "significance": "Breach of GitHub internal repositories indicates supply chain compromise risk for dependent organizations. The accountable owner should assess third-party code dependencies and request supplier assurance evidence."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          9
+        ],
+        "focus": "BIG-IP APM",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks…",
+        "headline": "BIG-IP APM zero-day vulnerabilities exploited in attacks",
+        "significance": "Active exploitation of zero-day vulnerabilities in F5 BIG-IP APM and AI modules exposes traffic management and AI security controls. The accountable owner should confirm emergency patching of affected F5 appliances and validate AI security module configurations."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of critical internet-facing systems including Microsoft IIS, Fortinet FortiManager, Palo Alto Networks PAN-OS, and F5 BIG-IP APM demands immediate emergency patching and pre-patch compromise verification across affected infrastructure.",
+          "source_ids": [
+            1,
+            3,
+            4,
+            5,
+            9
+          ]
+        },
+        {
+          "text": "A breach of GitHub internal repositories highlights third-party supply chain risk, requiring owners to assess code dependencies and seek supplier assurance evidence.",
+          "source_ids": [
+            7
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-11T12:28:16.393253Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/20df06f863540fb4775f9d9621fc1469a01de9ed/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-11",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day",
+      "url": "https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-aff60341f8be",
+      "cves": [
+        "CVE-2026-105519"
+      ],
+      "snippet": "CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the… CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated at",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…",
+          "text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…",
+          "text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+      "url": "https://isc.sans.edu/diary/rss/33604",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-31f4553f1469",
+      "cves": [
+        "CVE-2024-12847"
+      ],
+      "snippet": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th) Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date. Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
+          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
+          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-9c4e2559dc96",
+      "cves": [
+        "CVE-2026-147577"
+      ],
+      "snippet": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated… A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…",
+          "text": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…",
+          "text": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
+      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-7439ef6d511e",
+      "cves": [
+        "CVE-2026-0342"
+      ],
+      "snippet": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an… Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an im",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…",
+          "text": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…",
+          "text": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
+      "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-2e140b33a217",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42. Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
+          "text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
+          "text": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack",
+      "url": "https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-f5483d2441f5",
+      "cves": [
+        "CVE-2026-147577",
+        "CVE-2026-0342"
+      ],
+      "snippet": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks… Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
+          "text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
+          "text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "GitHub says hackers breached 4,300 internal repos in May incident",
+      "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-3eb49802400e",
+      "cves": [],
+      "snippet": "GitHub says hackers breached 4,300 internal repos in May incident In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident… In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident…",
+          "text": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident…",
+          "text": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Post-quantum Readiness Starts With Visibility: What Rapid7 Vulnerability Management Can Already Show You",
+      "url": "https://www.rapid7.com/blog/post/post-quantum-readiness-starts-with-visibility-what-rapid7-vulnerability-management-can-already-show-you",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-0dc3bec0db5c",
+      "cves": [],
+      "snippet": "Post-quantum Readiness Starts With Visibility: What Rapid7 Vulnerability Management Can Already Show You The NSA’s December 2, 2026 Cybersecurity Advisory, “Immediate Actions to Push Toward Post-Quantum,” has moved post-quantum cryptography (PQC) readiness higher up the agenda for security leaders. The advisory calls on owners, operators, and vendors of National Security Systems (NSS), as defined in NIST SP 800-59, to immediately accelerate their transition to PQC and begin identifying where current cryptographic dependencies create longer-term exposure. The guidance places particular emphasis on systems that protect data requiring long-term confidentiality, support mission-critical function",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-b54d0e4b953a",
+      "cves": [],
+      "snippet": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks… F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks…",
+          "text": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks…",
+          "text": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-78a5104c9a35",
+      "cves": [],
+      "snippet": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting… A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting…",
+          "text": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting…",
+          "text": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft confirms Windows Hello issues after December updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-a828ae62b0d8",
+      "cves": [],
+      "snippet": "Microsoft confirms Windows Hello issues after December updates Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update… Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…",
+          "text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…",
+          "text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-a7d28d7e83f4",
+      "cves": [],
+      "snippet": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link… GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…",
+          "text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…",
+          "text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
