@@ -8,13 +8,25 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
+          6
+        ],
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited vulnerabilities",
+        "significance": "The KEV Catalog expansion triggers Binding Operational Directive 26-04 requirements for federal enterprises, elevating accountability for emergency remediation of affected internet-facing services. Control owners should verify emergency patching or compensating mitigations and pre-patch compromise checks for all listed vulnerabilities."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
           1
         ],
         "focus": "Internet Information Services (IIS)",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence.",
-        "headline": "Internet Information Services (IIS) receives emergency patch for actively exploited remote code execution",
-        "significance": "Active exploitation of IIS requires immediate verification that emergency patches are applied and that pre-patch compromise checks are completed. The accountable owner should confirm patch deployment status and review credential rotation for affected servers."
+        "evidence_excerpt": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms…",
+        "headline": "Internet Information Services (IIS) receives emergency patch for actively exploited RCE",
+        "significance": "Microsoft issued an out-of-band update for an actively exploited IIS remote code execution flaw, requiring immediate verification of patch deployment and pre-patch exposure assessment. Control owners should confirm emergency patching status and review service restart validation for affected ASP.NET applications."
       },
       {
         "control_id": "active_exploitation_response",
@@ -24,9 +36,9 @@
         ],
         "focus": "Fortinet FortiManager and FortiAnalyzer",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface.",
+        "evidence_excerpt": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed. Tracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface. \"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated…",
         "headline": "Fortinet FortiManager and FortiAnalyzer face active exploitation of authentication bypass",
-        "significance": "Active exploitation of FortiManager and FortiAnalyzer authentication bypass demands emergency patching and validation of administrative access controls. The accountable owner should confirm patch deployment and review administrative session logs for anomalies."
+        "significance": "An authentication bypass in FortiManager and FortiAnalyzer administrative interfaces is under active exploitation, demanding urgent mitigation and verification of administrative access controls. Control owners should confirm emergency patching or isolation of affected management interfaces and review privileged session logs for unauthorized access."
       },
       {
         "control_id": "active_exploitation_response",
@@ -34,11 +46,11 @@
         "source_ids": [
           4
         ],
-        "focus": "Palo Alto Networks PAN-OS software",
+        "focus": "PAN-OS software",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw.",
-        "headline": "Palo Alto Networks PAN-OS software receives emergency patch for actively exploited SAML flaw",
-        "significance": "Active exploitation of PAN-OS SAML validation flaw requires immediate patch deployment and verification of firewall integrity. The accountable owner should confirm patch status and review SAML authentication logs for unauthorized access."
+        "evidence_excerpt": "Palo Alto Networks has disclosed details of a critical security flaw in PAN-OS software that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-0342 (CVSS score: 8.3), has been described as an improper signature validation flaw. \"An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS software allows an…",
+        "headline": "PAN-OS software SAML flaw actively exploited allowing firewall disruption",
+        "significance": "An improper signature validation in PAN-OS SAML authentication is actively exploited, potentially disrupting firewall operations and requiring immediate SAML configuration review. Control owners should verify emergency patch deployment, validate SAML authentication integrity, and check for unauthorized administrative changes."
       },
       {
         "control_id": "active_exploitation_response",
@@ -49,58 +61,33 @@
         "focus": "Microsoft IIS .NET Framework",
         "evidence_origin": "summary",
         "evidence_excerpt": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42.",
-        "headline": "Microsoft IIS .NET Framework undergoes analysis for actively exploited unauthenticated RCE",
-        "significance": "The NemesIIS campaign demonstrates rapid exploitation progression requiring immediate patch application and post-exploitation hunting. The accountable owner should confirm patch deployment and initiate compromise assessment for IIS servers."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          6
-        ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-0342 Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability CVE-2026-105519 Microsoft Windows Improper Resolution of Path Equivalence Vulnerability CVE-2026-136858 JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-147577 Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited vulnerabilities",
-        "significance": "CISA KEV catalog additions trigger Binding Operational Directive requirements for federal agencies and signal urgency for all organizations. The accountable owner should verify remediation status for each listed vulnerability and align with directive timelines."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          10
-        ],
-        "focus": "Fortinet FortiGate firewalls",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…",
-        "headline": "Fortinet FortiGate firewalls compromised in global ransomware campaign",
-        "significance": "Compromise of hundreds of FortiGate firewalls indicates systemic credential theft and network breach risk. The accountable owner should verify firewall integrity, rotate credentials, and assess supply chain exposure for managed firewalls."
+        "headline": "Microsoft IIS .NET Framework critical unauthenticated RCE actively exploited",
+        "significance": "A second critical unauthenticated RCE in Microsoft IIS .NET Framework (NemesIIS) is actively exploited, compounding exposure for IIS deployments. Control owners should confirm patching for both IIS vulnerabilities, verify ASP.NET Forms usage scope, and assess pre-patch compromise indicators."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of Microsoft IIS, Palo Alto Networks PAN-OS, and Fortinet FortiManager and FortiAnalyzer has prompted emergency patches and a CISA Known Exploited Vulnerabilities Catalog update with Binding Operational Directive 26-04. Control owners must verify emergency patch deployment, conduct pre-patch compromise checks, and align remediation with directive timelines across all affected internet-facing services.",
+          "text": "CISA added four actively exploited vulnerabilities to its Known Exploited Vulnerabilities Catalog, including flaws in Microsoft IIS, Palo Alto PAN-OS, Fortinet FortiManager and FortiAnalyzer, and JetBrains TeamCity, triggering Binding Operational Directive 26-04 requirements for federal enterprises. This elevates accountability for emergency patching and pre-patch compromise verification across affected internet-facing services.",
           "source_ids": [
+            6,
             1,
             3,
-            4,
-            5,
-            6
+            4
           ]
         },
         {
-          "text": "A ransomware campaign has compromised 238 Fortinet FortiGate firewalls across 27 countries, revealing systemic credential theft and network breach exposure. Control owners should validate firewall integrity, enforce credential rotation, and assess third-party managed firewall assurances.",
+          "text": "Separately, Microsoft released emergency patches for two critical IIS RCE vulnerabilities (NemesIIS and another), Fortinet and Palo Alto disclosed actively exploited authentication bypass and SAML flaws, and a 12-year-old Netgear router vulnerability remains exploited. Control owners should verify emergency remediation status and pre-patch exposure checks for all affected assets.",
           "source_ids": [
-            10
+            5
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-11T06:36:06.695617Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7681902dd99e0e8669b99187d4addbb9e645a70e/site/feed.xml",
+  "generated_at": "2026-12-11T09:27:09.664756Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6d84188a4caf233c9f4c054e1f0ef230c545020b/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-11",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/",
@@ -108,13 +95,13 @@
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
-      "title": "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
+      "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
       "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-95ba4e296d00",
       "cves": [
         "CVE-2026-105519"
       ],
-      "snippet": "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms… Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: ",
+      "snippet": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms… Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a ",
       "article_evidence": [
         {
           "origin": "summary",
@@ -269,113 +256,111 @@
       "effective_date_evidence": null
     },
     {
-      "title": "ISC Stormcast For Friday, December 11th, 2026 https://isc.sans.edu/podcastdetail/10214, (Fri, Dec 11th)",
-      "url": "https://isc.sans.edu/diary/rss/33606",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-9f343d9731d0",
+      "title": "Microsoft confirms Windows Hello issues after December updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-a828ae62b0d8",
       "cves": [],
-      "snippet": "ISC Stormcast For Friday, December 11th, 2026 https://isc.sans.edu/podcastdetail/10214, (Fri, Dec 11th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "snippet": "Microsoft confirms Windows Hello issues after December updates Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update… Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+          "raw_text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…",
+          "text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+          "raw_text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…",
+          "text": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "NemesiIIS Malware Upload, (Thu, Dec 10th)",
-      "url": "https://isc.sans.edu/diary/rss/33602",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-c0d91ec868b7",
+      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-a7d28d7e83f4",
       "cves": [],
-      "snippet": "NemesiIIS Malware Upload, (Thu, Dec 10th) Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary. Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary.",
+      "snippet": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link… GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and ",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary.",
-          "text": "Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary."
+          "raw_text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…",
+          "text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary.",
-          "text": "Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary."
+          "raw_text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…",
+          "text": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
-      "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-3452fe20104f",
+      "title": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+      "url": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-c01f44f4e613",
       "cves": [],
-      "snippet": "Exposed ransomware server reveals 238 compromised FortiGate firewalls An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks… An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…",
+      "snippet": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and iOS updates. The lab has not attributed the attacks to any customer of the… The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report publishe",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…",
-          "text": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…"
+          "raw_text": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and iOS updates. The lab has not attributed the attacks to any customer of the…",
+          "text": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and iOS updates. The lab has not attributed the attacks to any customer of the…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…",
-          "text": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks…"
+          "raw_text": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and iOS updates. The lab has not attributed the attacks to any customer of the…",
+          "text": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and iOS updates. The lab has not attributed the attacks to any customer of the…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-d9c92f87278d",
+      "title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
+      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-92816ec7acd8",
       "cves": [],
-      "snippet": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances… Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances…",
+      "snippet": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify and remediate potential… Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving ",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances…",
-          "text": "Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances…"
+          "raw_text": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify and remediate potential…",
+          "text": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify and remediate potential…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances…",
-          "text": "Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances…"
+          "raw_text": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify and remediate potential…",
+          "text": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify and remediate potential…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "NemesIIS: How the campaign evolved",
-      "url": "https://fieldeffect.com/blog/nemesiis-how-the-campaign-evolved",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-cc78b31bda3d",
-      "cves": [
-        "CVE-2026-142748"
-      ],
-      "snippet": "NemesIIS: How the campaign evolved At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with ",
+      "title": "Hackers reportedly breach US Cyber Command, target Pentagon",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-70e95a10eac1",
+      "cves": [],
+      "snippet": "Hackers reportedly breach US Cyber Command, target Pentagon Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks… Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish persistence. The activity showed extensive automation, potentially involving AI-assisted tools, but Field Effect has not identified the use of a specific framework or attributed the activity to a single threat actor. Patching CVE-2026-142748 prevents new exploitation through the vulnerability but does not remove web shells or established persistence, or invalidate stolen ASP.NET machine keys. Compromised servers require additional investigation, credential and key rotation where exposure is identified, and recovery.",
-          "text": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish"
+          "raw_text": "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks…",
+          "text": "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish persistence. The activity showed extensive automation, potentially involving AI-assisted tools, but Field Effect has not identified the use of a specific framework or attributed the activity to a single threat actor. Patching CVE-2026-142748 prevents new exploitation through the vulnerability but does not remove web shells or established persistence, or invalidate stolen ASP.NET machine keys. Compromised servers require additional investigation, credential and key rotation where exposure is identified, and recovery.",
-          "text": "At a glance: Following Microsoft's December 8 disclosure and patch, exploitation of NemesIIS (CVE-2026-142748) rapidly progressed from automated execution checks to server reconnaissance, credential searches, malware delivery, and attempts to establish persistence on Microsoft IIS servers. Field Effect observed code execution within IIS worker processes without child processes, automated WinSxS path enumeration, searches for application secrets, cloud credentials and ASP.NET machine keys, and multiple payload delivery methods, including Base64 reconstruction and TDGate remote access tooling. Threat actors also attempted to deploy web shells, interfere with security tools, and establish"
+          "raw_text": "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks…",
+          "text": "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks…"
         }
       ],
       "effective_date_evidence": null
