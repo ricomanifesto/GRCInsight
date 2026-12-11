@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-11
-**Generated:** 2026-12-11T18:30:07.631444Z
+**Generated:** 2026-12-11T21:20:29.920977Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a470de903d0aecde8cbab3149c9740a4ed39ab92/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7b5bb74ca4e8ab4749549cf393ab2cf8ae22fb5f/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-11](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 45
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Multiple critical vulnerabilities in internet-facing systems are under active exploitation, including an IIS zero-day bypassing access restrictions, a Vite build tool flaw deploying command-and-control frameworks, and confirmed authentication bypasses in FortiManager and PAN-OS management planes. Emergency patches and vendor IOCs are available, while runtime sensors offer real-time blocking for IIS workloads. Control owners must prioritize emergency patching, compensating mitigations, and pre-patch compromise verification for exposed services. [CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day](https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/); [Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data](https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html); [FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack](https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/); [Preventing Active NemesIIS \(CVE-2026-142748\) Exploitation with the Wiz Runtime Sensor](https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor)
+Active exploitation of Microsoft IIS, FortiManager, and PAN-OS vulnerabilities, combined with a new CISA Known Exploited Vulnerabilities catalog addition, demands immediate emergency patching and pre-patch compromise verification across internet-facing services. Federal agencies face additional urgency under Binding Operational Directive 26-04 requiring rapid remediation of KEV-listed flaws. [NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited \(Updated Dec 11\)](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/); [CISA Adds One Known Exploited Vulnerability to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog); [FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack](https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/)
 
-Browser-enforced rejection of P-256 CA keys starting March 2027 mandates cryptographic migration for TLS certificates, requiring automated key rotation planning. Concurrently, law enforcement seizure of ransomware infrastructure linked to BlackSuit disrupts threat actor operations but may drive affiliate migration. Control owners should advance post-quantum certificate transition and refresh ransomware incident response playbooks with current threat intelligence. [Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography](https://blog.cloudflare.com/pq-your-domain/); [Police seize Chaos ransomware sites, confirm link to BlackSuit](https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/)
+A third-party payment provider breach exposing 500,000 passenger records and a Czech government ministry taking IT systems offline to contain a serious cyberattack highlight third-party risk exposure and the need for tested incident response containment. Control owners should validate supplier assurance evidence and containment readiness. [Ryanair data breach at payment provider impacts 500,000 passengers](https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/); [Czech government shuts down IT systems to contain cyberattack](https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Internet Information Services &#40;IIS&#41; flaw enables unauthenticated access bypass
+### Microsoft IIS flaws are actively exploited
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of an IIS flaw bypassing access restrictions threatens internet-facing web applications. The accountable owner should confirm emergency patching or compensating mitigations for affected IIS servers and verify pre-patch compromise checks.
+**Why it matters:** Active exploitation of IIS vulnerabilities requires emergency patching and pre-patch compromise verification. The accountable owner should confirm emergency patching status and pre-patch compromise review.
 
-**Source evidence:** “CVE-2026-105519 is an Internet Information Services &#40;IIS&#41; flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…” [CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day](https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/)
+**Source evidence:** “Analysis of Microsoft IIS flaws CVE-2026-142748 &#40;NemesIIS&#41;, CVE-2026-145705 &#40;IIS2Bleed&#41; and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited &#40;Updated Dec 11&#41; appeared first on Unit 42.” [NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited \(Updated Dec 11\)](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Vite frontend build tool exploited to deploy Havoc C2 framework
+### Binding Operational Directive &#40;BOD&#41; 26-04 requires rapid remediation
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of a development tool supply chain compromises build integrity and deploys persistent command-and-control. The accountable owner should verify build pipeline integrity and deploy compensating controls for Vite usage.
+**Why it matters:** The directive mandates prioritized remediation of KEV-listed vulnerabilities for federal agencies. The accountable owner should confirm vulnerability prioritization aligns with KEV catalog updates.
 
-**Source evidence:** “Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control &#40;C2&#41; framework on compromised hosts. The vulnerability in question is CVE-2026-140097 &#40;CVSS score: 9.1&#41;, an improper escaping vulnerability in Vite that could be exploited to achieve…” [Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data](https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html)
+**Source evidence:** “CISA has added one new vulnerability to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive &#40;BOD&#41; 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch &#40;FCEB&#41; agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically” [CISA Adds One Known Exploited Vulnerability to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -54,11 +54,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### FortiManager authentication bypass allows unauthenticated code execution
+### FortiManager authentication bypass is confirmed exploited
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Confirmed exploitation of network management plane authentication bypass exposes administrative control. The accountable owner should apply vendor patches, review published IOCs for compromise evidence, and validate management plane access controls.
+**Why it matters:** Confirmed exploitation of an authentication bypass in FortiManager demands emergency patching and IOC verification. The accountable owner should verify emergency patching status and IOC detection coverage.
 
 **Source evidence:** “Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise &#40;IOCs&#41; from the attacks. Palo Alto Networks…” [FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack](https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/)
 
@@ -68,41 +68,27 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Active NemesIIS exploitation attempts stopped in real time
+### Third-party payment service provider exposes personal information
 
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+**Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Real-time blocking capability for active IIS exploitation reduces emergency patching pressure. The accountable owner should evaluate compensating controls for IIS workloads and confirm sensor coverage for internet-facing servers.
+**Why it matters:** A third-party data breach affecting 500,000 passengers underscores the need for supplier assurance and data protection controls. The accountable owner should review supplier access scope and remediation assurance evidence.
 
-**Source evidence:** “Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.” [Preventing Active NemesIIS \(CVE-2026-142748\) Exploitation with the Wiz Runtime Sensor](https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor)
+**Source evidence:** “Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers…” [Ryanair data breach at payment provider impacts 500,000 passengers](https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/)
 
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Post-quantum cryptography migration accelerated by browser rejection of P-256 CA keys
+### IT systems taken offline to contain cyberattack
 
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
+**Review priority:** High · Incident response · Owner: Incident response lead
 
-**Why it matters:** Browser-enforced rejection of P-256 CA keys creates a hard deadline for certificate cryptographic agility. The accountable owner should plan certificate transition and validate automation for large-scale key rotation before March 2027.
+**Why it matters:** Government IT shutdown demonstrates incident response containment measures. The accountable owner should review containment procedures and evidence preservation capabilities.
 
-**Source evidence:** “Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.” [Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography](https://blog.cloudflare.com/pq-your-domain/)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### Ransomware gang infrastructure seized by law enforcement
-
-**Review priority:** Medium · Incident response · Owner: Incident response lead
-
-**Why it matters:** Law enforcement disruption of ransomware infrastructure reduces immediate threat but may trigger affiliate migration. The accountable owner should review threat intelligence for related indicators and update incident response playbooks for ransomware scenarios.
-
-**Source evidence:** “In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office &#40;LKA&#41; said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…” [Police seize Chaos ransomware sites, confirm link to BlackSuit](https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/)
+**Source evidence:** “The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as "very serious and powerful."…” [Czech government shuts down IT systems to contain cyberattack](https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/)
 
 **Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
 
@@ -110,17 +96,31 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
 
+### Internet Information Services &#40;IIS&#41; deployments receive security updates
+
+**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
+
+**Why it matters:** Microsoft patch release for IIS vulnerabilities requires vulnerability management owners to verify deployment across affected assets. The accountable owner should confirm patch deployment status and any exception tracking.
+
+**Source evidence:** “On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services &#40;IIS&#41; deployments:” [Understanding the IIS vulnerabilities: How they differ and what to fix](https://fieldeffect.com/blog/iis-vulnerabilities-differences-mitigations)
+
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+
 ## Source Highlights
 
-- [Exploit-Agnostic WebShell Detections: How Rapid7 Caught NemesIIS \(CVE-2026-142748\) on Day Zero](https://www.rapid7.com/blog/post/ra-exploit-agnostic-webshell-detections-how-rapid7-caught-nemesiis-cve-2026-142748-on-day-zero) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-7e666c856145)
+- [NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited \(Updated Dec 11\)](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-2e140b33a217)
 - [The Best Gift You Can Give This Holiday Season: A Secure Network, \(Thu, Dec 10th\)](https://isc.sans.edu/diary/rss/33604) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-31f4553f1469)
-- [CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day](https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-aff60341f8be)
-- [Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data](https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-05135b739b79)
-- [Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers](https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-c88ce3ac6b97)
+- [CISA Adds One Known Exploited Vulnerability to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-747319368ff0)
 - [FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack](https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-f5483d2441f5)
+- [Ryanair data breach at payment provider impacts 500,000 passengers](https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-1b26112c146f)
+- [Logitech Harmony cloud outage leaves TV remotes unusable for days](https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-cc540a0c6027)
+- [Understanding the IIS vulnerabilities: How they differ and what to fix](https://fieldeffect.com/blog/iis-vulnerabilities-differences-mitigations) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-a9151d7c942f)
+- [NemesIIS Exploits Using Cmd-X Headers For Command Execution - Moving back to Infocon "Green", \(Fri, Dec 11th\)](https://isc.sans.edu/diary/rss/33616) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-0338ff82f9ec)
+- [NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys](https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-39a082dd1c14)
+- [GitHub Tightens Security For Development Workflows, But Threats Persist](https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-0ba5e5d8c094)
+- [Czech government shuts down IT systems to contain cyberattack](https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-7d1b3c3c2e08)
 - [Unpatched critical orjson Python library flaws allow code execution](https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-4e4babceed0b)
-- [FL Studio tells users 'please update' to fix code execution flaw](https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-d0778446be3f)
-- [Police seize Chaos ransomware sites, confirm link to BlackSuit](https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-0d050d0a2e11)
-- [ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal](https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-370ab31be7e8)
-- [Preventing Active NemesIIS \(CVE-2026-142748\) Exploitation with the Wiz Runtime Sensor](https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-dffa5176fdbf)
-- [Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography](https://blog.cloudflare.com/pq-your-domain/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-136ecec649a4)
