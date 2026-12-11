@@ -6680,6 +6680,17 @@
       "release_key": "a723a4027cf64da483c3dd43f347e2d54339491b92e795305c872462824c7daf",
       "release_ref": "fe935a920e72dc4c4535633049732eeb3f7b5ef9",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-11T18:31:37.065Z",
+      "kind": "release",
+      "payload_digest": "cd80c1ec46d77f15ac62185193aa2de2ec6cc79fd718c0a6b801a183c2da99b7",
+      "proof": "on",
+      "release_key": "60ae2af5e999a64480bee38d5c36c21883de49b1e51afe0726f8c8154c431b33",
+      "release_ref": "15169b720eefead64dc77961c16373f60165e4af",
+      "source_revision": "a416fd4ab49797cb22abaeb5dbab28cd2fc74021",
+      "stage": "released",
+      "tree_digest": "c65d17bb84d0946783927a1906e114f073b708e9435bec8eaa060d479905fb24"
     }
   ],
   "schema_version": 2,
