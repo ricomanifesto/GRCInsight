@@ -1,0 +1,377 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "Internet Information Services (IIS) flaw",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…",
+        "headline": "Internet Information Services (IIS) flaw enables unauthenticated access bypass",
+        "significance": "Active exploitation of an IIS flaw bypassing access restrictions threatens internet-facing web applications. The accountable owner should confirm emergency patching or compensating mitigations for affected IIS servers and verify pre-patch compromise checks."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "Vite frontend build tool",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…",
+        "headline": "Vite frontend build tool exploited to deploy Havoc C2 framework",
+        "significance": "Active exploitation of a development tool supply chain compromises build integrity and deploys persistent command-and-control. The accountable owner should verify build pipeline integrity and deploy compensating controls for Vite usage."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "FortiManager authentication bypass",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
+        "headline": "FortiManager authentication bypass allows unauthenticated code execution",
+        "significance": "Confirmed exploitation of network management plane authentication bypass exposes administrative control. The accountable owner should apply vendor patches, review published IOCs for compromise evidence, and validate management plane access controls."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          11
+        ],
+        "focus": "active NemesIIS exploitation attempts",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.",
+        "headline": "Active NemesIIS exploitation attempts stopped in real time",
+        "significance": "Real-time blocking capability for active IIS exploitation reduces emergency patching pressure. The accountable owner should evaluate compensating controls for IIS workloads and confirm sensor coverage for internet-facing servers."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "post-quantum cryptography migration",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.",
+        "headline": "Post-quantum cryptography migration accelerated by browser rejection of P-256 CA keys",
+        "significance": "Browser-enforced rejection of P-256 CA keys creates a hard deadline for certificate cryptographic agility. The accountable owner should plan certificate transition and validate automation for large-scale key rotation before March 2027."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "medium",
+        "source_ids": [
+          9
+        ],
+        "focus": "ransomware gang",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…",
+        "headline": "Ransomware gang infrastructure seized by law enforcement",
+        "significance": "Law enforcement disruption of ransomware infrastructure reduces immediate threat but may trigger affiliate migration. The accountable owner should review threat intelligence for related indicators and update incident response playbooks for ransomware scenarios."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Multiple critical vulnerabilities in internet-facing systems are under active exploitation, including an IIS zero-day bypassing access restrictions, a Vite build tool flaw deploying command-and-control frameworks, and confirmed authentication bypasses in FortiManager and PAN-OS management planes. Emergency patches and vendor IOCs are available, while runtime sensors offer real-time blocking for IIS workloads. Control owners must prioritize emergency patching, compensating mitigations, and pre-patch compromise verification for exposed services.",
+          "source_ids": [
+            3,
+            4,
+            6,
+            11
+          ]
+        },
+        {
+          "text": "Browser-enforced rejection of P-256 CA keys starting March 2027 mandates cryptographic migration for TLS certificates, requiring automated key rotation planning. Concurrently, law enforcement seizure of ransomware infrastructure linked to BlackSuit disrupts threat actor operations but may drive affiliate migration. Control owners should advance post-quantum certificate transition and refresh ransomware incident response playbooks with current threat intelligence.",
+          "source_ids": [
+            12,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-11T18:30:07.631444Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a470de903d0aecde8cbab3149c9740a4ed39ab92/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-11",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Exploit-Agnostic WebShell Detections: How Rapid7 Caught NemesIIS (CVE-2026-142748) on Day Zero",
+      "url": "https://www.rapid7.com/blog/post/ra-exploit-agnostic-webshell-detections-how-rapid7-caught-nemesiis-cve-2026-142748-on-day-zero",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-7e666c856145",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Exploit-Agnostic WebShell Detections: How Rapid7 Caught NemesIIS (CVE-2026-142748) on Day Zero Overview On December 8, 2026, Microsoft published a security advisory for CVE-2026-142748 (NemesIIS), a critical unauthenticated remote code execution vulnerability affecting ASP.NET on Microsoft .NET Framework (CVSSv3.1 9.8, CWE-94). Following reports of in-the-wild exploitation on December 9 and its addition to the CISA Known Exploited Vulnerabilities (KEV) catalog, Rapid7 observed active exploitation across customer environments. Rapid7’s existing behavioral detections identified and escalated this activity from day zero without requiring CVE-specific rule updates. Across more than 80 customer i",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+      "url": "https://isc.sans.edu/diary/rss/33604",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-31f4553f1469",
+      "cves": [
+        "CVE-2024-12847"
+      ],
+      "snippet": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th) Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date. Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
+          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
+          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day",
+      "url": "https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-aff60341f8be",
+      "cves": [
+        "CVE-2026-105519"
+      ],
+      "snippet": "CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the… CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated at",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…",
+          "text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…",
+          "text": "CVE-2026-105519 is an Internet Information Services (IIS) flaw that Microsoft says is already under active exploitation, and the company released out-of-band Windows updates to fix it on December 10, 2026. The bug lets an unauthenticated attacker get past configuration-based access restrictions on ASP.NET applications that use Forms authentication. Depending on what those restrictions protect, the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-05135b739b79",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "snippet": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve… Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-an",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…",
+          "text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…",
+          "text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-c88ce3ac6b97",
+      "cves": [
+        "CVE-2026-145705"
+      ],
+      "snippet": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents… Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents…",
+          "text": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents…",
+          "text": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack",
+      "url": "https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-f5483d2441f5",
+      "cves": [
+        "CVE-2026-147577",
+        "CVE-2026-0342"
+      ],
+      "snippet": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks… Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
+          "text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
+          "text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Unpatched critical orjson Python library flaws allow code execution",
+      "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-4e4babceed0b",
+      "cves": [],
+      "snippet": "Unpatched critical orjson Python library flaws allow code execution Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code… Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code…",
+          "text": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code…",
+          "text": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FL Studio tells users 'please update' to fix code execution flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-d0778446be3f",
+      "cves": [],
+      "snippet": "FL Studio tells users 'please update' to fix code execution flaw Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026… Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026…",
+          "text": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026…",
+          "text": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+      "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-0d050d0a2e11",
+      "cves": [],
+      "snippet": "Police seize Chaos ransomware sites, confirm link to BlackSuit In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown… In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…",
+          "text": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…",
+          "text": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-370ab31be7e8",
+      "cves": [],
+      "snippet": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorporate modular architectures, layered communications, and custom obfuscation to maintain persistence and increase the complexity of analysis and detection. The post ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal appeared first on Microsoft Security Blog. To support their objective of gaining long-term access to target systems for intelligence collection, Russian state ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorporate modular architectures, layered communications, and custom obfuscation to maintain persistence and increase the complexity of analysis and detection. The post ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal appeared first on Microsoft Security Blog.",
+          "text": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorporate modular architectures, layered communications, and custom obfuscation to maintain persistence and increase the complexity of analysis and detection. The post ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorporate modular architectures, layered communications, and custom obfuscation to maintain persistence and increase the complexity of analysis and detection. The post ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal appeared first on Microsoft Security Blog.",
+          "text": "To support their objective of gaining long-term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET-based espionage frameworks that incorporate modular architectures, layered communications, and custom obfuscation to maintain persistence and increase the complexity of analysis and detection. The post ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal appeared first on Microsoft Security Blog."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Preventing Active NemesIIS (CVE-2026-142748) Exploitation with the Wiz Runtime Sensor",
+      "url": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-dffa5176fdbf",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Preventing Active NemesIIS (CVE-2026-142748) Exploitation with the Wiz Runtime Sensor Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots. Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.",
+          "text": "Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.",
+          "text": "Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-11/#reporting-136ecec649a4",
+      "cves": [],
+      "snippet": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security. Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.",
+          "text": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.",
+          "text": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
