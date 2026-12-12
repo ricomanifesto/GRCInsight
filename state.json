@@ -7346,6 +7346,126 @@
       "source_revision": "a5057a458af6c5d50c237d69566ef00d89cb50bc",
       "stage": "released",
       "tree_digest": "ae1bdf327cdcdff78ca55094baf08e5b44bae5fa91de50bdf5c6f530e5c2c2ea"
+    },
+    {
+      "at": "2026-12-12T15:22:40.043Z",
+      "proof": {
+        "absent": [
+          {
+            "path": "_publication/build.js",
+            "status": 404
+          },
+          {
+            "path": "vercel.json",
+            "status": 404
+          }
+        ],
+        "checked_at": "2026-12-12T15:22:39.565Z",
+        "failures": [],
+        "listing_digest": "4e363ee6a11470b9491f85fa556ae1c9c3dce0a25ed6c8225ad24a2619ed8b12",
+        "ok": true,
+        "origin": "https://grcinsight.ricomanifesto.com/",
+        "receipt": {
+          "environment": "production",
+          "git_commit_sha": "143b791e039321710ed37743f86b64cff3786f64",
+          "git_ref": "vercel-production",
+          "production_host": "grcinsight.ricomanifesto.com",
+          "release_key": "531ec39d9f0ddd4cf042a9c39a856cb74dd960eb6c002c9d2d215670fd2c7bb6",
+          "repository": "ricomanifesto/GRCInsight",
+          "schema_version": 1
+        },
+        "samples": [
+          {
+            "headers": {
+              "age": "21",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "text/html; charset=utf-8",
+              "etag": "W/\"0496a0f553beddc8da91495fa9232ccc\""
+            },
+            "ok": true,
+            "path": "index.html",
+            "status": 200,
+            "url": "https://grcinsight.ricomanifesto.com/"
+          },
+          {
+            "headers": {
+              "age": "21",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "application/json; charset=utf-8",
+              "etag": "\"303074d59210e95bc13df4b01ee28b6f\""
+            },
+            "ok": true,
+            "path": "publication-state.json",
+            "status": 200,
+            "url": "https://grcinsight.ricomanifesto.com/publication-state.json"
+          },
+          {
+            "headers": {
+              "age": "21",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "text/html; charset=utf-8",
+              "etag": "W/\"bd289c26fc97f361709ea4b573ee6aae\""
+            },
+            "ok": true,
+            "path": "archive/2026-12-12T15-20-27Z/index.html",
+            "status": 200,
+            "url": "https://grcinsight.ricomanifesto.com/archive/2026-12-12T15-20-27Z/"
+          },
+          {
+            "headers": {
+              "age": "20",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "application/xml; charset=utf-8",
+              "etag": "\"c5829454ebf71450a67a56ae41c4e324\""
+            },
+            "ok": true,
+            "path": "sitemap.xml",
+            "status": 200,
+            "url": "https://grcinsight.ricomanifesto.com/sitemap.xml"
+          },
+          {
+            "headers": {
+              "age": "20",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "text/css; charset=utf-8",
+              "etag": "W/\"c949ed087cdce79f2ba2bf03946d0b31\""
+            },
+            "ok": true,
+            "path": "static/style.css",
+            "status": 200,
+            "url": "https://grcinsight.ricomanifesto.com/static/style.css"
+          },
+          {
+            "headers": {
+              "age": "0",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "text/plain; charset=utf-8",
+              "etag": "W/\"faf045a72c4ab243f62f74d060890756\""
+            },
+            "ok": true,
+            "path": "_release/served-inventory.txt",
+            "status": 200
+          },
+          {
+            "headers": {
+              "age": "0",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "content-type": "application/json; charset=utf-8",
+              "etag": "\"90bb89947d52dca97846d6154fbbfbf5\""
+            },
+            "ok": true,
+            "path": "_release/descriptor.json",
+            "status": 200
+          }
+        ],
+        "served_digest": "f4b9bc237aa27f4230fc51f9878ede0dde85892346518bc27a1b94e716aecf56",
+        "served_file_count": 1650,
+        "served_release_key": "531ec39d9f0ddd4cf042a9c39a856cb74dd960eb6c002c9d2d215670fd2c7bb6",
+        "tls": true
+      },
+      "release_key": "531ec39d9f0ddd4cf042a9c39a856cb74dd960eb6c002c9d2d215670fd2c7bb6",
+      "release_ref": "143b791e039321710ed37743f86b64cff3786f64",
+      "stage": "serving"
     }
   ],
   "schema_version": 2,
