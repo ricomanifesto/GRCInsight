@@ -11,10 +11,10 @@
           1
         ],
         "focus": "ASP.NET on .NET Framework",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender.",
-        "headline": "ASP.NET on .NET Framework, exposes active exploitation",
-        "significance": "Active exploitation of ASP.NET on .NET Framework weakens assurance of internet-facing web applications. Vulnerability and platform owners should confirm emergency patching status and pre-patch compromise checks for affected servers."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+        "headline": "ASP.NET on .NET Framework faces active exploitation",
+        "significance": "Active exploitation of internet-facing web frameworks weakens vulnerability management and monitoring controls. The accountable owner should confirm emergency patching status and pre-patch compromise checks for affected ASP.NET and IIS deployments."
       },
       {
         "control_id": "active_exploitation_response",
@@ -22,11 +22,11 @@
         "source_ids": [
           4
         ],
-        "focus": "Known Exploited Vulnerabilities Catalog",
-        "evidence_origin": "content",
-        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities Catalog, adds actively exploited vulnerability",
-        "significance": "Inclusion of Vite vulnerability in the KEV Catalog extends federal remediation requirements under BOD 26-04. Vulnerability and asset owners should verify asset exposure and remediation timelines for affected development pipelines."
+        "focus": "Binding Operational Directive 26-04",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically",
+        "headline": "Binding Operational Directive 26-04 establishes vulnerability management requirements",
+        "significance": "The directive mandates federal agencies to prioritize KEV remediation, changing vulnerability management accountability. Owners should confirm alignment with BOD 26-04 timelines and KEV tracking coverage for affected assets."
       },
       {
         "control_id": "active_exploitation_response",
@@ -35,72 +35,72 @@
           5
         ],
         "focus": "FortiManager",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks.",
-        "headline": "FortiManager, confirms exploitation of authentication bypass",
-        "significance": "Confirmed exploitation of FortiManager authentication bypass weakens network management layer assurance. Platform and incident response owners should verify emergency mitigation deployment and IOC scanning across managed devices."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
+        "headline": "FortiManager suffers confirmed exploitation",
+        "significance": "Vendor-confirmed exploitation of management plane authentication bypass exposes administrative control surfaces. Owners should verify emergency patching, IOC scanning, and credential rotation for affected FortiManager instances."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          7
+        ],
+        "focus": "internet-facing IIS servers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
+        "headline": "Internet-facing IIS servers compromised in global campaign",
+        "significance": "Large-scale compromise of internet-facing IIS servers demonstrates lateral movement risk to internal networks. Owners should confirm network segmentation monitoring and post-exploitation detection coverage for affected web servers."
       },
       {
         "control_id": "third_party_risk",
         "priority": "high",
         "source_ids": [
-          8
+          11
         ],
         "focus": "HCP Terraform service",
-        "evidence_origin": "content",
-        "evidence_excerpt": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it.",
-        "headline": "HCP Terraform service, confirms breach affecting customers",
-        "significance": "Breach of managed infrastructure-as-code platform exposes supply chain dependencies. Supplier risk owners should confirm affected tenant scope, assurance evidence from HashiCorp, and escalation contacts for ongoing outage."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for…",
+        "headline": "HCP Terraform service suffers unauthorized access breach",
+        "significance": "Compromise of hosted infrastructure-as-code platform threatens supply chain integrity and configuration control. Owners should verify supplier notification receipt, assess infrastructure state exposure, and review third-party risk assurance."
       },
       {
         "control_id": "monitoring",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          9
+          12
         ],
         "focus": "ARTEX AI framework",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes.",
-        "headline": "ARTEX AI framework, accelerates post-exploitation credential hunting",
-        "significance": "AI-driven post-exploitation credential hunting reduces detection windows for compromised ASP.NET servers. Detection and monitoring owners should review telemetry for automated secret enumeration and validate alert coverage for anomalous compilation activity."
-      },
-      {
-        "control_id": "governance",
-        "priority": "medium",
-        "source_ids": [
-          11
-        ],
-        "focus": "agentic offensive frameworks (AOFs)",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention.",
-        "headline": "Agentic offensive frameworks (AOFs), enable AI-powered attack automation",
-        "significance": "Emergence of agentic offensive frameworks shifts threat actor capability assumptions. Risk and control owners should assess whether current assurance practices account for AI-accelerated attack lifecycles and update threat models accordingly."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…",
+        "headline": "ARTEX AI framework hunts credentials post-exploitation",
+        "significance": "Automated post-exploitation credential harvesting accelerates lateral movement and persistence. Owners should confirm secrets rotation, machine key regeneration, and detection of automated enumeration activity on previously compromised hosts."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in Microsoft ASP.NET, the Vite development tool, and FortiManager network appliances requires immediate emergency response coordination across vulnerability, platform, and incident teams. Federal agencies face binding remediation timelines for the KEV-listed Vite flaw, while Fortinet has published IOCs for confirmed authentication bypass attacks. Microsoft tracking of in-the-wild IIS exploitation adds urgency for internet-facing web server patching and pre-patch compromise verification.",
+          "text": "Active exploitation of ASP.NET on .NET Framework and IIS, alongside confirmed FortiManager authentication bypass and PAN-OS flaws, coincides with CISA adding a Vite vulnerability to the KEV Catalog under Binding Operational Directive 26-04. This convergence demands emergency patching verification and pre-patch compromise checks for internet-facing web and management infrastructure.",
           "source_ids": [
             1,
             4,
-            5
+            5,
+            7
           ]
         },
         {
-          "text": "A breach of HashiCorp's managed Terraform platform and the emergence of AI-driven offensive frameworks elevate third-party risk monitoring and governance oversight. The HCP Terraform outage affects infrastructure-as-code pipelines, requiring supplier assurance verification. Meanwhile, the ARTEX AI framework demonstrates automated post-exploitation credential hunting, reducing detection windows and challenging existing monitoring assumptions for compromised ASP.NET environments.",
+          "text": "The HashiCorp HCP Terraform service breach exposes infrastructure-as-code supply chain dependencies, while ARTEX AI framework automation accelerates post-exploitation credential harvesting on compromised ASP.NET servers. Owners should verify supplier breach notifications, assess infrastructure state exposure, and confirm secrets rotation and detection of automated enumeration.",
           "source_ids": [
-            8,
-            9,
-            11
+            11,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-12T15:20:27.294927Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f069c997e4f8b92fcd182b0c655453ab7d748f7d/site/feed.xml",
+  "generated_at": "2026-12-12T18:26:34.492664Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/694d6f7a19802c09709daff4b35e8e2c5818754a/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-12",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/",
@@ -232,6 +232,74 @@
       "effective_date_evidence": null
     },
     {
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-5c6824066ad9",
+      "cves": [],
+      "snippet": "EVE Online data breach exposes players' real-world identities Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities… Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
+          "text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
+          "text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Global NemesIIS Pandemic Infects 532 Servers in 56 Countries",
+      "url": "https://socradar.io/blog/global-nemesiis-pandemic/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-3161731cc3cb",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Global NemesIIS Pandemic Infects 532 Servers in 56 Countries A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took… A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS server",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
+          "text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
+          "text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-ae974a2158d6",
+      "cves": [],
+      "snippet": "AI-powered cyberattacks can be disrupted by Tetris, Breakout AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks… AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
+          "text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
+          "text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
       "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-15777dabaecf",
@@ -315,72 +383,6 @@
           "extraction_version": 1,
           "raw_text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…",
           "text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
-      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-1522aea5f2ad",
-      "cves": [],
-      "snippet": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat… Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yest",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…",
-          "text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…",
-          "text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-a8f80b84465a",
-      "cves": [],
-      "snippet": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog. Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nati",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog.",
-          "text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog.",
-          "text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "International Police Take Down Chaos Ransomware, Arrest 4",
-      "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-86f65183bf9f",
-      "cves": [],
-      "snippet": "International Police Take Down Chaos Ransomware, Arrest 4 It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members. It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members.",
-          "text": "It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members.",
-          "text": "It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members."
         }
       ],
       "effective_date_evidence": null
