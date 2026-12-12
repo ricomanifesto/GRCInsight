@@ -13,20 +13,20 @@
         "focus": "ASP.NET on .NET Framework",
         "evidence_origin": "summary",
         "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender.",
-        "headline": "ASP.NET on .NET Framework, exposes, active exploitation",
-        "significance": "Active exploitation of ASP.NET on .NET Framework and IIS weakens vulnerability management assurance by confirming in-the-wild attacks. The vulnerability and asset owners should confirm emergency patching status and pre-patch compromise checks for affected internet-facing services."
+        "headline": "ASP.NET on .NET Framework undergoes active exploitation",
+        "significance": "Active exploitation of internet-facing web frameworks requires emergency remediation and pre-patch compromise verification. The accountable owner should confirm emergency patching status and pre-patch credential rotation."
       },
       {
-        "control_id": "active_exploitation_response",
+        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           4
         ],
         "focus": "Vite Improper Encoding or Escaping of Output Vulnerability",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.",
-        "headline": "Vite Improper Encoding or Escaping of Output Vulnerability, triggers, federal remediation requirements",
-        "significance": "CISA KEV addition for Vite vulnerability triggers Binding Operational Directive 26-04 remediation requirements for federal agencies. The vulnerability and asset owners should confirm affected asset inventory and emergency patching status for Vite deployments in federal enterprise environments."
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies.",
+        "headline": "Vite Improper Encoding or Escaping of Output Vulnerability added to KEV Catalog",
+        "significance": "KEV inclusion and BOD 26-04 mandate rapid remediation for federal agencies, elevating vulnerability management urgency. The accountable owner should confirm affected asset inventory and remediation timelines."
       },
       {
         "control_id": "active_exploitation_response",
@@ -37,51 +37,51 @@
         "focus": "FortiManager",
         "evidence_origin": "summary",
         "evidence_excerpt": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks.",
-        "headline": "FortiManager, confirms, active exploitation of authentication bypass",
-        "significance": "Fortinet confirmation of active exploitation of FortiManager authentication bypass weakens network management security assurance. The vulnerability and platform owners should verify emergency patching or compensating mitigations for FortiManager and review published IOCs for signs of compromise."
+        "headline": "FortiManager suffers active exploitation via authentication bypass",
+        "significance": "Active exploitation of management plane authentication bypass requires emergency mitigation and IOC validation. The accountable owner should confirm emergency patching status and IOC detection coverage."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          8
-        ],
-        "focus": "third-party payment service provider, APEXX",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers…",
-        "headline": "Third-party payment service provider, APEXX, exposes, passenger personal information",
-        "significance": "Ryanair data breach via third-party payment provider APEXX exposes gaps in supplier assurance for personal data handling. The supplier risk owner should review APEXX access scope, control responsibilities, and evidence of remediation assurance for affected passenger data."
-      },
-      {
-        "control_id": "monitoring",
         "priority": "medium",
         "source_ids": [
           6
         ],
-        "focus": "AI-powered penetration testing frameworks",
+        "focus": "HCP Terraform service",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention.",
-        "headline": "AI-powered penetration testing frameworks, enable, accelerated cyberattacks via agentic offensive frameworks",
-        "significance": "Abuse of AI-powered penetration testing frameworks like ARTEX extends threat actor capabilities beyond traditional monitoring coverage. The detection and monitoring owner should review telemetry for signs of AI-driven attack patterns and update detection rules for agentic offensive framework activity."
+        "evidence_excerpt": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it.",
+        "headline": "HCP Terraform service experiences breach and outage",
+        "significance": "Third-party hosted infrastructure breach disrupts service and exposes customer data, requiring supplier assurance verification. The accountable owner should confirm supplier communication and impact assessment."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "monitoring",
+        "priority": "high",
+        "source_ids": [
+          7
+        ],
+        "focus": "ARTEX AI framework",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes.",
+        "headline": "ARTEX AI framework enables post-exploitation credential hunting",
+        "significance": "AI-driven post-exploitation hunting for credentials indicates monitoring must detect rapid automated enumeration. The accountable owner should confirm detection coverage for anomalous credential access patterns."
+      },
+      {
+        "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
-          10
+          11
         ],
-        "focus": "Internet Information Services (IIS) deployments",
+        "focus": "APEXX",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:",
-        "headline": "Internet Information Services (IIS) deployments, receive, Microsoft security updates for two vulnerabilities",
-        "significance": "Microsoft security updates for IIS vulnerabilities provide a remediation path but require validation of deployment coverage. The vulnerability and asset owners should verify patch installation across affected IIS deployments and confirm post-change validation."
+        "evidence_excerpt": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers…",
+        "headline": "APEXX exposes passenger data via payment provider breach",
+        "significance": "Third-party payment processor breach exposes personal data, requiring data protection assurance and breach notification validation. The accountable owner should confirm data processor agreements and breach impact assessment."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of Microsoft IIS and ASP.NET vulnerabilities, a new CISA Known Exploited Vulnerabilities entry for Vite, and confirmed attacks against FortiManager and PAN-OS create concurrent emergency remediation demands for internet-facing services and network management platforms.",
+          "text": "Active exploitation of internet-facing web frameworks such as ASP.NET and IIS, alongside management plane vulnerabilities in FortiManager and PAN-OS, demands immediate emergency patching and pre-patch compromise verification. CISA's addition of a Vite vulnerability to the Known Exploited Vulnerabilities Catalog and Binding Operational Directive 26-04 reinforce mandatory remediation timelines for federal enterprises.",
           "source_ids": [
             1,
             4,
@@ -89,18 +89,18 @@
           ]
         },
         {
-          "text": "A third-party data breach at Ryanair via payment provider APEXX highlights supplier assurance gaps for personal data, while AI-powered offensive frameworks like ARTEX extend threat actor capabilities beyond traditional detection; Microsoft IIS security updates provide a remediation path but require validation of deployment coverage.",
+          "text": "AI-enabled post-exploitation frameworks like ARTEX accelerate credential hunting on compromised servers, while third-party breaches at HashiCorp's HCP Terraform service and Ryanair's payment provider APEXX highlight supply chain assurance gaps requiring supplier communication validation and data protection review.",
           "source_ids": [
-            8,
             6,
-            10
+            7,
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-12T06:30:35.868540Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/be54947e4680b6f7133165890ffc4c6ba7697499/site/feed.xml",
+  "generated_at": "2026-12-12T12:26:52.572642Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/357051673a75128ce6152b89bf0d02c4357561df/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-12",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/",
@@ -232,6 +232,72 @@
       "effective_date_evidence": null
     },
     {
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-4e897eff3b0c",
+      "cves": [],
+      "snippet": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for… A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terra",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for…",
+          "text": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for…",
+          "text": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-483f937385b5",
+      "cves": [],
+      "snippet": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the… Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…",
+          "text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…",
+          "text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-1522aea5f2ad",
+      "cves": [],
+      "snippet": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat… Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yest",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…",
+          "text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…",
+          "text": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-a8f80b84465a",
@@ -315,72 +381,6 @@
           "extraction_version": 1,
           "raw_text": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices…",
           "text": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Understanding the IIS vulnerabilities: How they differ and what to fix",
-      "url": "https://fieldeffect.com/blog/iis-vulnerabilities-differences-mitigations",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-a9151d7c942f",
-      "cves": [],
-      "snippet": "Understanding the IIS vulnerabilities: How they differ and what to fix On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments: On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:",
-          "text": "On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:",
-          "text": "On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "NemesIIS Exploits Using Cmd-X Headers For Command Execution - Moving back to Infocon \"Green\", (Fri, Dec 11th)",
-      "url": "https://isc.sans.edu/diary/rss/33616",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-0338ff82f9ec",
-      "cves": [],
-      "snippet": "NemesIIS Exploits Using Cmd-X Headers For Command Execution - Moving back to Infocon \"Green\", (Fri, Dec 11th) We decided to move the Infocon back to \"Green\". As always, we use the Infocon to alert to changes and to draw attention to issues requiring immediate action. At this point, \"NemesIIS\", \"IIS2Bleed,\" and related issues have reached \"steady state\". We will keep monitoring and may move back to \"Yellow\" if there are significant new developments. We decided to move the Infocon back to \"Green\". As always, we use the Infocon to alert to changes and to draw attention to issues requiring immediate action. At this point, \"NemesIIS\", \"IIS2Bleed,\" and related issues have reached \"steady state\". W",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "We decided to move the Infocon back to \"Green\". As always, we use the Infocon to alert to changes and to draw attention to issues requiring immediate action. At this point, \"NemesIIS\", \"IIS2Bleed,\" and related issues have reached \"steady state\". We will keep monitoring and may move back to \"Yellow\" if there are significant new developments.",
-          "text": "We decided to move the Infocon back to \"Green\". As always, we use the Infocon to alert to changes and to draw attention to issues requiring immediate action. At this point, \"NemesIIS\", \"IIS2Bleed,\" and related issues have reached \"steady state\". We will keep monitoring and may move back to \"Yellow\" if there are significant new developments."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "We decided to move the Infocon back to \"Green\". As always, we use the Infocon to alert to changes and to draw attention to issues requiring immediate action. At this point, \"NemesIIS\", \"IIS2Bleed,\" and related issues have reached \"steady state\". We will keep monitoring and may move back to \"Yellow\" if there are significant new developments.",
-          "text": "We decided to move the Infocon back to \"Green\". As always, we use the Infocon to alert to changes and to draw attention to issues requiring immediate action. At this point, \"NemesIIS\", \"IIS2Bleed,\" and related issues have reached \"steady state\". We will keep monitoring and may move back to \"Yellow\" if there are significant new developments."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-39a082dd1c14",
-      "cves": [],
-      "snippet": "NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat. The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat.",
-          "text": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat.",
-          "text": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat."
         }
       ],
       "effective_date_evidence": null
