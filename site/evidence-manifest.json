@@ -13,32 +13,20 @@
         "focus": "ASP.NET on .NET Framework",
         "evidence_origin": "summary",
         "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender.",
-        "headline": "ASP.NET on .NET Framework exploits actively tracked",
-        "significance": "Active exploitation of ASP.NET on .NET Framework requires immediate verification of emergency patching and compensating mitigations for internet-facing services. The accountable owner should confirm exposed-asset scope, emergency patch status, and pre-patch compromise review."
+        "headline": "ASP.NET on .NET Framework, exposes, active exploitation",
+        "significance": "Active exploitation of ASP.NET on .NET Framework and IIS weakens vulnerability management assurance by confirming in-the-wild attacks. The vulnerability and asset owners should confirm emergency patching status and pre-patch compromise checks for affected internet-facing services."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          2
-        ],
-        "focus": "Microsoft IIS flaws",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance.",
-        "headline": "Microsoft IIS flaws face active exploitation",
-        "significance": "Active exploitation of Microsoft IIS flaws demands verification of emergency mitigations and patching for affected deployments. The accountable owner should confirm exposed-asset scope, emergency patch deployment, and pre-patch compromise review."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
           4
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "Vite Improper Encoding or Escaping of Output Vulnerability",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog includes active exploitation",
-        "significance": "Inclusion in the KEV Catalog signals active exploitation requiring prioritized remediation under BOD 26-04. The accountable owner should verify asset exposure, remediation timeline, and compliance with federal vulnerability management requirements."
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.",
+        "headline": "Vite Improper Encoding or Escaping of Output Vulnerability, triggers, federal remediation requirements",
+        "significance": "CISA KEV addition for Vite vulnerability triggers Binding Operational Directive 26-04 remediation requirements for federal agencies. The vulnerability and asset owners should confirm affected asset inventory and emergency patching status for Vite deployments in federal enterprise environments."
       },
       {
         "control_id": "active_exploitation_response",
@@ -46,61 +34,73 @@
         "source_ids": [
           5
         ],
-        "focus": "FortiManager authentication bypass",
+        "focus": "FortiManager",
         "evidence_origin": "summary",
         "evidence_excerpt": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks.",
-        "headline": "FortiManager authentication bypass undergoes active exploitation",
-        "significance": "Confirmed exploitation of FortiManager authentication bypass requires immediate emergency patching and IOC scanning. The accountable owner should confirm exposed-asset scope, emergency mitigation status, and credential rotation review."
+        "headline": "FortiManager, confirms, active exploitation of authentication bypass",
+        "significance": "Fortinet confirmation of active exploitation of FortiManager authentication bypass weakens network management security assurance. The vulnerability and platform owners should verify emergency patching or compensating mitigations for FortiManager and review published IOCs for signs of compromise."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          7
+          8
         ],
-        "focus": "third-party payment service provider",
+        "focus": "third-party payment service provider, APEXX",
         "evidence_origin": "summary",
         "evidence_excerpt": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers…",
-        "headline": "Third-party payment service provider exposes passenger data",
-        "significance": "A data breach at a third-party payment processor exposes passenger personal information, requiring supplier assurance review. The accountable owner should verify supplier access scope, control responsibilities, and remediation assurance evidence."
+        "headline": "Third-party payment service provider, APEXX, exposes, passenger personal information",
+        "significance": "Ryanair data breach via third-party payment provider APEXX exposes gaps in supplier assurance for personal data handling. The supplier risk owner should review APEXX access scope, control responsibilities, and evidence of remediation assurance for affected passenger data."
       },
       {
-        "control_id": "change_management",
+        "control_id": "monitoring",
         "priority": "medium",
         "source_ids": [
-          12
+          6
         ],
-        "focus": "GitHub workflow loophole",
+        "focus": "AI-powered penetration testing frameworks",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts.",
-        "headline": "GitHub workflow loophole closes yet threats persist",
-        "significance": "GitHub's closure of an exploited workflow loophole reduces but does not eliminate supply chain risk in public repositories. The accountable owner should review development workflow controls and remaining exposure."
+        "evidence_excerpt": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention.",
+        "headline": "AI-powered penetration testing frameworks, enable, accelerated cyberattacks via agentic offensive frameworks",
+        "significance": "Abuse of AI-powered penetration testing frameworks like ARTEX extends threat actor capabilities beyond traditional monitoring coverage. The detection and monitoring owner should review telemetry for signs of AI-driven attack patterns and update detection rules for agentic offensive framework activity."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "Internet Information Services (IIS) deployments",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "On December 8, 2026, Microsoft released security updates addressing two vulnerabilities affecting Internet Information Services (IIS) deployments:",
+        "headline": "Internet Information Services (IIS) deployments, receive, Microsoft security updates for two vulnerabilities",
+        "significance": "Microsoft security updates for IIS vulnerabilities provide a remediation path but require validation of deployment coverage. The vulnerability and asset owners should verify patch installation across affected IIS deployments and confirm post-change validation."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of Microsoft IIS and ASP.NET vulnerabilities, along with confirmed attacks on FortiManager and PAN-OS management layers, has expanded emergency remediation demands across internet-facing services. CISA's addition of a Vite vulnerability to the Known Exploited Vulnerabilities Catalog under Binding Operational Directive 26-04 further elevates federal remediation priorities. Control owners must verify emergency patching, compensating mitigations, and pre-patch compromise reviews for all affected assets.",
+          "text": "Active exploitation of Microsoft IIS and ASP.NET vulnerabilities, a new CISA Known Exploited Vulnerabilities entry for Vite, and confirmed attacks against FortiManager and PAN-OS create concurrent emergency remediation demands for internet-facing services and network management platforms.",
           "source_ids": [
             1,
-            2,
             4,
             5
           ]
         },
         {
-          "text": "A third-party payment provider breach at Ryanair exposed passenger personal information, highlighting ongoing supplier assurance gaps. Meanwhile, GitHub's partial closure of an exploited workflow loophole leaves residual supply chain risk in public repositories. Control owners should assess third-party access scopes and development pipeline controls for remaining exposures.",
+          "text": "A third-party data breach at Ryanair via payment provider APEXX highlights supplier assurance gaps for personal data, while AI-powered offensive frameworks like ARTEX extend threat actor capabilities beyond traditional detection; Microsoft IIS security updates provide a remediation path but require validation of deployment coverage.",
           "source_ids": [
-            7,
-            12
+            8,
+            6,
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-12T00:37:57.942166Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/b712ae0b430a3081073707ab7dc26ab428d3d9a3/site/feed.xml",
+  "generated_at": "2026-12-12T06:30:35.868540Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/be54947e4680b6f7133165890ffc4c6ba7697499/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-12",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/",
@@ -227,6 +227,28 @@
           "extraction_version": 1,
           "raw_text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
           "text": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-a8f80b84465a",
+      "cves": [],
+      "snippet": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog. Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nati",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog.",
+          "text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog.",
+          "text": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate cyberattacks. ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a growing category called agentic offensive frameworks (AOFs). These frameworks use AI agents to plan, adapt, and act with limited human intervention. The post Beyond patching: Protecting your business against AI-enabled attacks like ARTEX appeared first on Microsoft Security Blog."
         }
       ],
       "effective_date_evidence": null
@@ -359,28 +381,6 @@
           "extraction_version": 1,
           "raw_text": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat.",
           "text": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "GitHub Tightens Security For Development Workflows, But Threats Persist",
-      "url": "https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-0ba5e5d8c094",
-      "cves": [],
-      "snippet": "GitHub Tightens Security For Development Workflows, But Threats Persist Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts. Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts.",
-          "text": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts.",
-          "text": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts."
         }
       ],
       "effective_date_evidence": null
