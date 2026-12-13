@@ -12,95 +12,95 @@
         ],
         "focus": "ASP.NET on .NET Framework",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender.",
-        "headline": "ASP.NET on .NET Framework exploited actively",
-        "significance": "Active exploitation of internet-facing ASP.NET and IIS servers weakens vulnerability management assurance. The accountable owner should confirm emergency patching status and pre-patch compromise checks."
+        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+        "headline": "ASP.NET on .NET Framework faces active exploitation",
+        "significance": "Active exploitation of internet-facing web frameworks weakens patching assurance and requires emergency remediation verification. The accountable owner should confirm emergency patch deployment and pre-patch compromise checks across affected servers."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          4
+          2
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "Microsoft IIS flaws",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities Catalog expands",
-        "significance": "The KEV Catalog addition signals active exploitation requiring prioritized remediation under BOD 26-04. The accountable owner should confirm affected asset inventory and remediation timeline."
+        "evidence_excerpt": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+        "headline": "Microsoft IIS flaws require patching guidance",
+        "significance": "Multiple critical unauthenticated vulnerabilities in IIS demand asset identification and remediation verification. The accountable owner should identify affected IIS instances and confirm patching or compensating controls."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          8
+          4
+        ],
+        "focus": "Vite Improper Encoding or Escaping of Output Vulnerability",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically",
+        "headline": "Vite Improper Encoding or Escaping of Output Vulnerability added to KEV catalog",
+        "significance": "KEV catalog inclusion signals active exploitation risk for federal systems and triggers BOD 26-04 remediation requirements. The accountable owner should confirm federal asset exposure and prioritize rapid remediation."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "high",
+        "source_ids": [
+          9
         ],
         "focus": "internet-facing IIS servers",
         "evidence_origin": "summary",
         "evidence_excerpt": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
-        "headline": "Internet-facing IIS servers compromised globally",
-        "significance": "Large-scale compromise of internet-facing IIS servers indicates monitoring gaps for in-memory loaders and lateral movement. The accountable owner should confirm detection coverage for such activity."
+        "headline": "Internet-facing IIS servers compromised in global campaign",
+        "significance": "Large-scale compromise of internet-facing IIS servers indicates detection gaps and lateral movement risk. The accountable owner should review monitoring coverage for in-memory loader activity and internal network traversal."
       },
       {
-        "control_id": "data_protection",
-        "priority": "medium",
+        "control_id": "incident_response",
+        "priority": "high",
         "source_ids": [
-          11
+          10
         ],
-        "focus": "financial services applications",
+        "focus": "IIS servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
-        "headline": "Financial services applications targeted by AI reverse-engineering",
-        "significance": "AI-driven reverse engineering of deployed mobile apps weakens application security assurance for financial services. The accountable owner should confirm runtime protection controls and credential exposure assessments."
+        "evidence_excerpt": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+        "headline": "IIS servers targeted by NemesIIS exploitation",
+        "significance": "Observed exploitation of IIS servers requires containment readiness and hunting capability. The accountable owner should review incident response procedures for web server compromise and confirm hunting coverage."
       },
       {
-        "control_id": "data_protection",
+        "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
           12
         ],
-        "focus": "Ledger devices",
+        "focus": "financial services applications",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices.",
-        "headline": "Ledger devices expose private keys",
-        "significance": "Cryptographic signing flaw in hardware wallets undermines key management assurance for cryptocurrency assets. The accountable owner should confirm firmware update status and key rotation procedures."
-      },
-      {
-        "control_id": "incident_response",
-        "priority": "medium",
-        "source_ids": [
-          6
-        ],
-        "focus": "targeted spear-phishing campaigns",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland…",
-        "headline": "Targeted spear-phishing campaigns deliver Sliver implant",
-        "significance": "Credential harvesting via flood-themed phishing indicates social engineering resilience gaps for targeted organizations. The accountable owner should confirm phishing detection rates and credential revocation procedures."
+        "evidence_excerpt": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
+        "headline": "Financial services applications targeted by AI-powered reverse engineering",
+        "significance": "AI-enabled reverse engineering of deployed mobile apps increases supply chain risk to financial services. The accountable owner should review supplier assurance for mobile application protections and runtime security."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of Microsoft IIS and ASP.NET vulnerabilities, including the NemesIIS campaign compromising over 500 internet-facing servers across 56 countries, coincides with CISA adding a new vulnerability to its Known Exploited Vulnerabilities Catalog. These developments elevate the urgency for vulnerability management and active exploitation response controls across internet-facing assets.",
+          "text": "Active exploitation of critical Microsoft IIS and ASP.NET vulnerabilities is ongoing across multiple threat campaigns, with Microsoft, Unit 42, SOCRadar, and Huntress reporting in-the-wild attacks on internet-facing servers, while CISA has added a Vite vulnerability to its Known Exploited Vulnerabilities catalog triggering federal remediation requirements. This cluster weakens patching assurance for web infrastructure and demands emergency remediation verification.",
           "source_ids": [
             1,
-            4,
-            8
+            2,
+            9,
+            10,
+            4
           ]
         },
         {
-          "text": "AI-driven reverse engineering of financial services mobile applications, a cryptographic signing flaw in Ledger hardware wallets, and flood-themed spear-phishing campaigns delivering the Sliver implant demonstrate expanding threats to identity, data protection, and third-party risk controls. Owners should verify runtime application protections, firmware update compliance, and phishing detection efficacy.",
+          "text": "Additional developments include AI-powered reverse engineering targeting financial services mobile applications, a data breach at a gaming platform exposing player identities, AI-orchestrated intrusion activity demonstrating adaptive automation, and a China-nexus phishing campaign using disaster lures. These findings extend risk to mobile application supply chains, identity data protection, detection of automated threats, and social engineering resilience.",
           "source_ids": [
-            11,
-            12,
-            6
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-13T15:27:12.572603Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/67d1e2f56e02dda83eebc1a829e20852e954ae9d/site/feed.xml",
+  "generated_at": "2026-12-13T18:24:54.315749Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/43c6b4fc53f96b44f1c159fb53e6a3d9155ebdf1/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-13",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/",
@@ -202,6 +202,28 @@
           "extraction_version": 1,
           "raw_text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
           "text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-e09c4e9a2870",
+      "cves": [],
+      "snippet": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2 Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites… Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
+          "text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
+          "text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…"
         }
       ],
       "effective_date_evidence": null
@@ -360,28 +382,6 @@
           "extraction_version": 1,
           "raw_text": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
           "text": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
-      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-33205b2c90cc",
-      "cves": [],
-      "snippet": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their… A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin usin",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their…",
-          "text": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their…",
-          "text": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their…"
         }
       ],
       "effective_date_evidence": null
