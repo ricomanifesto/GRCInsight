@@ -1,0 +1,390 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "ASP.NET on .NET Framework",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+        "headline": "ASP.NET on .NET Framework faces active exploitation",
+        "significance": "Active exploitation of internet-facing web frameworks weakens patching assurance and requires emergency remediation verification. The accountable owner should confirm emergency patch deployment and pre-patch compromise checks across affected servers."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Microsoft IIS flaws",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+        "headline": "Microsoft IIS flaws require patching guidance",
+        "significance": "Multiple critical unauthenticated vulnerabilities in IIS demand asset identification and remediation verification. The accountable owner should identify affected IIS instances and confirm patching or compensating controls."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "Vite Improper Encoding or Escaping of Output Vulnerability",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically",
+        "headline": "Vite Improper Encoding or Escaping of Output Vulnerability added to KEV catalog",
+        "significance": "KEV catalog inclusion signals active exploitation risk for federal systems and triggers BOD 26-04 remediation requirements. The accountable owner should confirm federal asset exposure and prioritize rapid remediation."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "high",
+        "source_ids": [
+          9
+        ],
+        "focus": "internet-facing IIS servers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
+        "headline": "Internet-facing IIS servers compromised in global campaign",
+        "significance": "Large-scale compromise of internet-facing IIS servers indicates detection gaps and lateral movement risk. The accountable owner should review monitoring coverage for in-memory loader activity and internal network traversal."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "high",
+        "source_ids": [
+          10
+        ],
+        "focus": "IIS servers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+        "headline": "IIS servers targeted by NemesIIS exploitation",
+        "significance": "Observed exploitation of IIS servers requires containment readiness and hunting capability. The accountable owner should review incident response procedures for web server compromise and confirm hunting coverage."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "financial services applications",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
+        "headline": "Financial services applications targeted by AI-powered reverse engineering",
+        "significance": "AI-enabled reverse engineering of deployed mobile apps increases supply chain risk to financial services. The accountable owner should review supplier assurance for mobile application protections and runtime security."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of critical Microsoft IIS and ASP.NET vulnerabilities is ongoing across multiple threat campaigns, with Microsoft, Unit 42, SOCRadar, and Huntress reporting in-the-wild attacks on internet-facing servers, while CISA has added a Vite vulnerability to its Known Exploited Vulnerabilities catalog triggering federal remediation requirements. This cluster weakens patching assurance for web infrastructure and demands emergency remediation verification.",
+          "source_ids": [
+            1,
+            2,
+            9,
+            10,
+            4
+          ]
+        },
+        {
+          "text": "Additional developments include AI-powered reverse engineering targeting financial services mobile applications, a data breach at a gaming platform exposing player identities, AI-orchestrated intrusion activity demonstrating adaptive automation, and a China-nexus phishing campaign using disaster lures. These findings extend risk to mobile application supply chains, identity data protection, detection of automated threats, and social engineering resilience.",
+          "source_ids": [
+            12
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-13T18:24:54.315749Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/43c6b4fc53f96b44f1c159fb53e6a3d9155ebdf1/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-13",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-2db0cc67e949",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "snippet": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog. Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vu",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+          "text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+          "text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12)",
+      "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-2e140b33a217",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ],
+      "snippet": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42. Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first o",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+      "url": "https://isc.sans.edu/diary/rss/33604",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-31f4553f1469",
+      "cves": [
+        "CVE-2024-12847"
+      ],
+      "snippet": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th) Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date. Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
+          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
+          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-747319368ff0",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "snippet": "CISA Adds One Known Exploited Vulnerability to Catalog CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid rem",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-e09c4e9a2870",
+      "cves": [],
+      "snippet": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2 Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites… Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
+          "text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
+          "text": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ArtexPot: Defensive Deception, (Sun, Dec 13th)",
+      "url": "https://isc.sans.edu/diary/rss/33618",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-748a32a65f82",
+      "cves": [],
+      "snippet": "ArtexPot: Defensive Deception, (Sun, Dec 13th) ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems. ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems.",
+          "text": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems.",
+          "text": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+      "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-69e168621df9",
+      "cves": [],
+      "snippet": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200 A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland… A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland…",
+          "text": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland…",
+          "text": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-5c6824066ad9",
+      "cves": [],
+      "snippet": "EVE Online data breach exposes players' real-world identities Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities… Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
+          "text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
+          "text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries",
+      "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-363bc954fdaf",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took… A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loa",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
+          "text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
+          "text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-43711e9b8a94",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch. Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-ae974a2158d6",
+      "cves": [],
+      "snippet": "AI-powered cyberattacks can be disrupted by Tetris, Breakout AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks… AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
+          "text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
+          "text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+      "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-15777dabaecf",
+      "cves": [],
+      "snippet": "Mobile Apps Are on the Front Line of Financial Cybercrime AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps… AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
+          "text": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
+          "text": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
