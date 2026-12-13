@@ -7728,6 +7728,17 @@
       "release_key": "1776b21fd002c8b8241520a423e444abd64c6c4342c6bb7ba645c2117b445d66",
       "release_ref": "1c450efda31b934cc7067655842a810b8bbd2435",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-13T00:42:26.029Z",
+      "kind": "release",
+      "payload_digest": "a6174fde403c61328879ba8333712d0ac46f073fea962e3f639aeccffab5e9e6",
+      "proof": "on",
+      "release_key": "be82d468c1055ab3cf843731fcd1739928e4caf2b0f5ebe7ebf3e820da545d17",
+      "release_ref": "d24d46374a20d92edf39547e2228301a43ae4f3f",
+      "source_revision": "45317bcb0e90e7229e540294d6925ebdd7429759",
+      "stage": "released",
+      "tree_digest": "9193b4d2fa06e5220ec9d1381b4e7f48620bea5555716b4d97b32e7fa6cc3542"
     }
   ],
   "schema_version": 2,
