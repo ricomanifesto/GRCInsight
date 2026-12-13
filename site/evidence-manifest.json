@@ -13,8 +13,20 @@
         "focus": "ASP.NET on .NET Framework",
         "evidence_origin": "summary",
         "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
-        "headline": "ASP.NET on .NET Framework faces active exploitation",
-        "significance": "Active exploitation of internet-facing web frameworks weakens vulnerability management and monitoring controls. The accountable owner should confirm emergency patching status and pre-patch compromise checks for affected ASP.NET and IIS deployments."
+        "headline": "ASP.NET on .NET Framework exploits actively tracked by Microsoft",
+        "significance": "Active exploitation of ASP.NET on .NET Framework requires emergency remediation and verification of pre-patch compromise. The accountable owner should confirm emergency patching status and credential rotation for affected internet-facing services."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Microsoft IIS flaws",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+        "headline": "Microsoft IIS flaws actively exploited per Unit 42 analysis",
+        "significance": "Active exploitation of Microsoft IIS flaws demands immediate patching and compromise assessment. The accountable owner should verify emergency patch deployment and check for post-exploitation activity on affected servers."
       },
       {
         "control_id": "active_exploitation_response",
@@ -22,11 +34,11 @@
         "source_ids": [
           4
         ],
-        "focus": "Binding Operational Directive 26-04",
+        "focus": "Vite Improper Encoding or Escaping of Output Vulnerability",
         "evidence_origin": "summary",
         "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically",
-        "headline": "Binding Operational Directive 26-04 establishes vulnerability management requirements",
-        "significance": "The directive mandates federal agencies to prioritize KEV remediation, changing vulnerability management accountability. Owners should confirm alignment with BOD 26-04 timelines and KEV tracking coverage for affected assets."
+        "headline": "Vite Improper Encoding or Escaping of Output Vulnerability added to CISA KEV Catalog",
+        "significance": "CISA KEV listing mandates prioritized remediation for federal agencies and signals active exploitation risk. The accountable owner should confirm asset exposure to Vite and apply emergency patches per BOD 26-04 timelines."
       },
       {
         "control_id": "active_exploitation_response",
@@ -37,8 +49,8 @@
         "focus": "FortiManager",
         "evidence_origin": "summary",
         "evidence_excerpt": "Attackers are going after two flaws in Fortinet and Palo Alto Networks management and authentication layers: CVE-2026-147577 in FortiManager and CVE-2026-0342 in PAN-OS. Fortinet has confirmed exploitation of CVE-2026-147577, a critical authentication bypass that lets an unauthenticated attacker run code or commands, and has published indicators of compromise (IOCs) from the attacks. Palo Alto Networks…",
-        "headline": "FortiManager suffers confirmed exploitation",
-        "significance": "Vendor-confirmed exploitation of management plane authentication bypass exposes administrative control surfaces. Owners should verify emergency patching, IOC scanning, and credential rotation for affected FortiManager instances."
+        "headline": "FortiManager authentication bypass confirmed exploited by Fortinet",
+        "significance": "Confirmed exploitation of FortiManager authentication bypass requires immediate isolation or patching of management interfaces. The accountable owner should verify FortiManager patch status and review published IOCs for signs of compromise."
       },
       {
         "control_id": "active_exploitation_response",
@@ -46,71 +58,59 @@
         "source_ids": [
           7
         ],
-        "focus": "internet-facing IIS servers",
+        "focus": "Global NemesIIS (CVE-2026-142748) Campaign",
         "evidence_origin": "summary",
         "evidence_excerpt": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
-        "headline": "Internet-facing IIS servers compromised in global campaign",
-        "significance": "Large-scale compromise of internet-facing IIS servers demonstrates lateral movement risk to internal networks. Owners should confirm network segmentation monitoring and post-exploitation detection coverage for affected web servers."
+        "headline": "Global NemesIIS (CVE-2026-142748) Campaign hits 532 IIS servers across 56 countries",
+        "significance": "Global scale of NemesIIS campaign indicates widespread post-exploitation access to internal networks. The accountable owner should scan for in-memory loaders on internet-facing IIS servers and verify lateral movement detection coverage."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "high",
+        "priority": "medium",
         "source_ids": [
           11
         ],
         "focus": "HCP Terraform service",
         "evidence_origin": "summary",
         "evidence_excerpt": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for…",
-        "headline": "HCP Terraform service suffers unauthorized access breach",
-        "significance": "Compromise of hosted infrastructure-as-code platform threatens supply chain integrity and configuration control. Owners should verify supplier notification receipt, assess infrastructure state exposure, and review third-party risk assurance."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "high",
-        "source_ids": [
-          12
-        ],
-        "focus": "ARTEX AI framework",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the…",
-        "headline": "ARTEX AI framework hunts credentials post-exploitation",
-        "significance": "Automated post-exploitation credential harvesting accelerates lateral movement and persistence. Owners should confirm secrets rotation, machine key regeneration, and detection of automated enumeration activity on previously compromised hosts."
+        "headline": "HCP Terraform breach impacts customers per HashiCorp",
+        "significance": "Third-party breach of infrastructure-as-code platform risks supply chain integrity and service availability. The accountable owner should confirm HashiCorp communication receipt and assess impact on automated deployment pipelines."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of ASP.NET on .NET Framework and IIS, alongside confirmed FortiManager authentication bypass and PAN-OS flaws, coincides with CISA adding a Vite vulnerability to the KEV Catalog under Binding Operational Directive 26-04. This convergence demands emergency patching verification and pre-patch compromise checks for internet-facing web and management infrastructure.",
+          "text": "Multiple critical vulnerabilities in Microsoft IIS, ASP.NET, FortiManager, and Vite are under active exploitation with CISA KEV listing and global campaigns hitting hundreds of servers across dozens of countries, demanding immediate active exploitation response across internet-facing and management infrastructure.",
           "source_ids": [
             1,
+            2,
             4,
             5,
             7
           ]
         },
         {
-          "text": "The HashiCorp HCP Terraform service breach exposes infrastructure-as-code supply chain dependencies, while ARTEX AI framework automation accelerates post-exploitation credential harvesting on compromised ASP.NET servers. Owners should verify supplier breach notifications, assess infrastructure state exposure, and confirm secrets rotation and detection of automated enumeration.",
+          "text": "A third-party breach of HashiCorp HCP Terraform and AI-driven post-exploitation credential hunting by NemesIIS operators extend risk to supply chain integrity and identity exposure, requiring supplier assurance verification and enhanced monitoring for credential misuse.",
           "source_ids": [
-            11,
-            12
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-12T18:26:34.492664Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/694d6f7a19802c09709daff4b35e8e2c5818754a/site/feed.xml",
+  "generated_at": "2026-12-13T00:40:58.915410Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/01dfeec8ba7a8f21aab35fdd7d835460e02dc559/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-12",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/",
+  "digest_issue_date": "2026-12-13",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-2db0cc67e949",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-2db0cc67e949",
       "cves": [
         "CVE-2026-142748",
         "CVE-2026-105519"
@@ -133,27 +133,27 @@
       "effective_date_evidence": null
     },
     {
-      "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11)",
+      "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12)",
       "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-2e140b33a217",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-2e140b33a217",
       "cves": [
         "CVE-2026-142748",
         "CVE-2026-145705",
         "CVE-2026-105519"
       ],
-      "snippet": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first on Unit 42. Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first o",
+      "snippet": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42. Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first o",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first on Unit 42.",
-          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first on Unit 42."
+          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first on Unit 42.",
-          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first on Unit 42."
+          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42."
         }
       ],
       "effective_date_evidence": null
@@ -161,7 +161,7 @@
     {
       "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
       "url": "https://isc.sans.edu/diary/rss/33604",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-31f4553f1469",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-31f4553f1469",
       "cves": [
         "CVE-2024-12847"
       ],
@@ -185,7 +185,7 @@
     {
       "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-747319368ff0",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-747319368ff0",
       "cves": [
         "CVE-2026-140097"
       ],
@@ -209,7 +209,7 @@
     {
       "title": "FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack",
       "url": "https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-f5483d2441f5",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-f5483d2441f5",
       "cves": [
         "CVE-2026-147577",
         "CVE-2026-0342"
@@ -234,7 +234,7 @@
     {
       "title": "EVE Online data breach exposes players' real-world identities",
       "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-5c6824066ad9",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-5c6824066ad9",
       "cves": [],
       "snippet": "EVE Online data breach exposes players' real-world identities Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities… Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
       "article_evidence": [
@@ -254,13 +254,13 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Global NemesIIS Pandemic Infects 532 Servers in 56 Countries",
-      "url": "https://socradar.io/blog/global-nemesiis-pandemic/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-3161731cc3cb",
+      "title": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries",
+      "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-363bc954fdaf",
       "cves": [
         "CVE-2026-142748"
       ],
-      "snippet": "Global NemesIIS Pandemic Infects 532 Servers in 56 Countries A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took… A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS server",
+      "snippet": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took… A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loa",
       "article_evidence": [
         {
           "origin": "summary",
@@ -280,7 +280,7 @@
     {
       "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
       "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-ae974a2158d6",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-ae974a2158d6",
       "cves": [],
       "snippet": "AI-powered cyberattacks can be disrupted by Tetris, Breakout AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks… AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
       "article_evidence": [
@@ -302,7 +302,7 @@
     {
       "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
       "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-15777dabaecf",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-15777dabaecf",
       "cves": [],
       "snippet": "Mobile Apps Are on the Front Line of Financial Cybercrime AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps… AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps…",
       "article_evidence": [
@@ -324,7 +324,7 @@
     {
       "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
       "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-33205b2c90cc",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-33205b2c90cc",
       "cves": [],
       "snippet": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their… A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin usin",
       "article_evidence": [
@@ -346,7 +346,7 @@
     {
       "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
       "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-4e897eff3b0c",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-4e897eff3b0c",
       "cves": [],
       "snippet": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for… A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terra",
       "article_evidence": [
@@ -368,7 +368,7 @@
     {
       "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
       "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-12/#reporting-483f937385b5",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-13/#reporting-483f937385b5",
       "cves": [],
       "snippet": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the… Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On ",
       "article_evidence": [
