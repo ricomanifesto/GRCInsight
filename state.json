@@ -1748,6 +1748,16 @@
       "at": "2026-12-14T09:24:59.816Z",
       "run_id": "49253831311",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:47b6abc72ae234a1410f99222bb2839c1fac0a68",
+      "at": "2026-12-14T09:30:32.477Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "c30f75dd443f43966dd4436c53049b1a8abb99ca9a986ac40521b666007a9a82",
+      "outcome": "published",
+      "release_key": "f3ca2e9976ae504d662ad0ee5d14814226fd20e96d97f436c8ddfbe4157632b5",
+      "run_id": "49253831311",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
