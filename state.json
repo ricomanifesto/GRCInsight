@@ -1773,6 +1773,12 @@
       "run_id": "49285710709",
       "source_revision": "46045e9fc2fc392f9a50d2c382dfac3c9b372987",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:46045e9fc2fc392f9a50d2c382dfac3c9b372987",
+      "at": "2026-12-14T12:25:46.909Z",
+      "run_id": "49285710709",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
