@@ -13,94 +13,71 @@
         "focus": "ASP.NET on .NET Framework",
         "evidence_origin": "summary",
         "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender.",
-        "headline": "ASP.NET on .NET Framework faces active exploitation",
-        "significance": "Active exploitation of internet-facing IIS and ASP.NET services weakens perimeter assurance and demands emergency remediation verification. Vulnerability and platform owners should confirm exposed asset scope, emergency patch or mitigation status, and pre-patch compromise checks."
+        "headline": "ASP.NET on .NET Framework exposes organizations to active exploitation",
+        "significance": "Active exploitation of ASP.NET on .NET Framework undermines vulnerability management controls by confirming in-the-wild attacks before patch deployment. Vulnerability and asset owners should confirm whether deployed instances meet exposure conditions and verify emergency patching status with accountable owners."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Microsoft IIS flaws",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance.",
+        "headline": "Microsoft IIS flaws extend attack surface through multiple critical vulnerabilities",
+        "significance": "Multiple critical vulnerabilities in Microsoft IIS expand the attack surface for internet-facing services and complicate remediation prioritization. Vulnerability and asset owners should identify affected IIS deployments and verify compensating controls with accountable owners."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          4
+          3
         ],
-        "focus": "Vite frontend build tool",
+        "focus": "Vite",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts.",
-        "headline": "Vite frontend build tool exploited for Havoc deployment",
-        "significance": "Active exploitation of a development tool supply chain component exposes build environments to command-and-control compromise. Development and platform owners should verify Vite version deployment, builder isolation, and artifact integrity checks."
+        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI.",
+        "headline": "Vite enables credential theft through exploited improper escaping vulnerability",
+        "significance": "Exploitation of a critical Vite vulnerability targeting AI coding tools demonstrates supply chain risk to development environments. Vulnerability and asset owners should confirm whether Vite is used in build pipelines and verify patch deployment with accountable owners."
       },
       {
-        "control_id": "third_party_risk",
-        "priority": "medium",
+        "control_id": "active_exploitation_response",
+        "priority": "high",
         "source_ids": [
-          6
+          5
         ],
-        "focus": "1.1.1.1 public DNS resolver",
+        "focus": "MiCollab and MiVoice Business Solution Virtual Instance",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites…",
-        "headline": "1.1.1.1 public DNS resolver withdrawn from Belgium",
-        "significance": "A court-ordered service withdrawal disrupts DNS resolution dependencies for organizations relying on the public resolver. Supplier risk owners should review DNS resolver dependencies, fallback configurations, and contractual assurances for service continuity."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "medium",
-        "source_ids": [
-          7
-        ],
-        "focus": "AI-orchestrated intrusion activity",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems.",
-        "headline": "AI-orchestrated intrusion activity challenges detection",
-        "significance": "AI-coordinated attack sequences reduce the time window for detection and require adaptive monitoring coverage. Detection and monitoring owners should evaluate telemetry granularity, behavioral analytics, and alert routing for automated intrusion patterns."
-      },
-      {
-        "control_id": "incident_response",
-        "priority": "medium",
-        "source_ids": [
-          8
-        ],
-        "focus": "spear-phishing campaigns",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been attributed to a cyber espionage group that Volexity tracks as StormBamboo (formerly StormCloud), which overlaps with clusters known as Bronze Highland…",
-        "headline": "Spear-phishing campaigns target Tibetan organizations",
-        "significance": "Spear-phishing delivering Sliver implant tests email security and endpoint detection controls. Incident response leads should review phishing simulation coverage, Sliver detection signatures, and containment procedures for implant discovery."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "medium",
-        "source_ids": [
-          9
-        ],
-        "focus": "EVE Online players",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
-        "headline": "EVE Online players exposed in data breach",
-        "significance": "A data breach linking pseudonymous accounts to real identities exposes personal data and undermines privacy commitments. Data and privacy owners should assess pseudonymization controls, breach notification readiness, and affected data subject communication plans."
+        "evidence_excerpt": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited.",
+        "headline": "MiCollab and MiVoice Business Solution Virtual Instance reduces exposure through updated hardening script",
+        "significance": "Actively exploited flaws in MiCollab and MiVB SVI require immediate compensating controls while patches are developed. Vulnerability and platform owners should verify hardening script deployment and assess pre-patch compromise for internet-facing instances."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of internet-facing IIS and ASP.NET services alongside a critical Vite build tool flaw demands immediate emergency remediation verification across exposed assets. Microsoft confirms active exploitation of ASP.NET on .NET Framework and IIS vulnerabilities while threat actors leverage the Vite vulnerability to deploy the Havoc command-and-control framework. Vulnerability and platform owners should confirm exposed asset scope, emergency patch or mitigation status, and pre-patch compromise checks for both service layers.",
+          "text": "Active exploitation of critical vulnerabilities in widely deployed platforms including Microsoft ASP.NET on .NET Framework, IIS, Vite build tool, and Mitel MiCollab demands immediate emergency response coordination. Microsoft confirms in-the-wild attacks against ASP.NET and IIS, while threat actors weaponize a Vite flaw to steal credentials from AI coding environments, and Mitel provides hardening scripts for actively exploited MiCollab flaws ahead of patches. These concurrent events require vulnerability and platform owners to verify emergency patching status, compensating mitigations, and pre-patch compromise assessments for internet-facing services.",
           "source_ids": [
             1,
-            4
+            2,
+            3,
+            5
           ]
         },
         {
-          "text": "A court-ordered DNS resolver withdrawal in Belgium, the emergence of AI-orchestrated intrusion sequences, a China-nexus spear-phishing campaign delivering Sliver implants, and a gaming platform breach linking pseudonymous accounts to real identities expand monitoring, supplier, and data protection considerations. Supplier risk owners should review DNS fallback configurations while detection teams evaluate behavioral analytics for automated attacks. Incident response and privacy owners must assess containment readiness and breach notification obligations respectively.",
+          "text": "Underground marketplace claims of large-scale data exposures including Adobe support tickets, IHG employee directories, and Israeli defense data, alongside a China-nexus spear-phishing campaign delivering Sliver implants via flood-themed lures, indicate elevated credential theft and espionage risks. Data protection owners should assess potential third-party data compromise and verify supplier notification processes, while detection teams should enhance phishing simulation coverage and alert routing for socially engineered intrusion indicators.",
           "source_ids": [
-            6,
-            7,
-            8,
-            9
+            1,
+            2,
+            3
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-14T03:26:44.672815Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6e5995391611c63691037748ac84c14b1db3ac5f/site/feed.xml",
+  "generated_at": "2026-12-14T09:29:38.511050Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/98158a1d3a1bcf44bad69545244f73f98d96fecb/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-14",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/",
@@ -159,49 +136,113 @@
       "effective_date_evidence": null
     },
     {
-      "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
-      "url": "https://isc.sans.edu/diary/rss/33604",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-31f4553f1469",
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-7bb9572f2d6a",
       "cves": [
-        "CVE-2024-12847"
+        "CVE-2026-140097"
       ],
-      "snippet": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th) Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date. Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was ",
+      "snippet": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability that… Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
-          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+          "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability that…",
+          "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability that…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
-          "text": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date."
+          "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability that…",
+          "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability that…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-05135b739b79",
-      "cves": [
-        "CVE-2026-140097"
-      ],
-      "snippet": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve… Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-an",
+      "title": "Microsoft releases emergency fix for Windows Bluetooth issues",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-884bf4bb48cd",
+      "cves": [],
+      "snippet": "Microsoft releases emergency fix for Windows Bluetooth issues Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update… Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…",
-          "text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…"
+          "raw_text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…",
+          "text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…",
-          "text": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve…"
+          "raw_text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…",
+          "text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+      "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-61c2d5348399",
+      "cves": [],
+      "snippet": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should… Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (M",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…",
+          "text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…",
+          "text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Adobe, IHG, Israeli Air Defense, Vexy RaaS, Houston ISD, Taiwan SCADA, and Drone Spoofing Tool",
+      "url": "https://socradar.io/blog/adobe-ihg-israeli-air-defense-vexy-raas/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-794c78a228c4",
+      "cves": [],
+      "snippet": "Adobe, IHG, Israeli Air Defense, Vexy RaaS, Houston ISD, Taiwan SCADA, and Drone Spoofing Tool The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system… The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…",
+          "text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…",
+          "text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Multiple Stages Phishing with Lure Stored in an HTML , (Mon, Dec 14th)",
+      "url": "https://isc.sans.edu/diary/rss/33622",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-85142a94921e",
+      "cves": [],
+      "snippet": "Multiple Stages Phishing with Lure Stored in an HTML , (Mon, Dec 14th) Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit. Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit.",
+          "text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit.",
+          "text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit."
         }
       ],
       "effective_date_evidence": null
@@ -312,76 +353,6 @@
           "extraction_version": 1,
           "raw_text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…",
           "text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries",
-      "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-363bc954fdaf",
-      "cves": [
-        "CVE-2026-142748"
-      ],
-      "snippet": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took… A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loa",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
-          "text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…",
-          "text": "A second operator exploiting NemesIIS (CVE-2026-142748) has left its working files exposed, and they show a larger and deeper operation than the first one SOCRadar documented. From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
-      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-43711e9b8a94",
-      "cves": [
-        "CVE-2026-142748"
-      ],
-      "snippet": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch. Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-ae974a2158d6",
-      "cves": [],
-      "snippet": "AI-powered cyberattacks can be disrupted by Tetris, Breakout AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks… AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
-          "text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…",
-          "text": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks…"
         }
       ],
       "effective_date_evidence": null
