@@ -1,20 +1,20 @@
 # GRC Intelligence Report - 2026-12-14
-**Generated:** 2026-12-14T12:32:12.654736Z
+**Generated:** 2026-12-14T18:25:22.389797Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/11c754182bfa7d63ee3a333c9d3f598ae14f1b6d/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/0ccfcd6c0631ba7e2c2f93eb5db2fb418031b3e1/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-14](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 45
+**GRC-Relevant Articles:** 44
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
 **Requested Route:** openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-Active exploitation of ASP.NET and IIS vulnerabilities persists with Microsoft tracking in-the-wild attacks, while threat actors exploit a patched Vite flaw to steal credentials from AI coding tools, and malware is distributed through official Mailbird installers. These developments require emergency patching verification for internet-facing web servers, credential rotation for developer environments, and software supply chain integrity checks for approved applications. [Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/); [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html); [Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows](https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html)
+Active exploitation of Microsoft ASP.NET and IIS vulnerabilities, with confirmed compromise of Etherscan servers and supply chain targeting of the Vite build tool, indicates elevated risk to internet-facing web applications and development pipelines. Control owners should prioritize emergency patching, pre-patch compromise verification, and supplier assurance for affected components. [Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/); [Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html); [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html)
 
-Deloitte discloses a payroll data breach exposing employee personal information, Mitel releases hardening scripts for actively exploited communication platform flaws, and Microsoft investigates December security update installation failures. Control owners should assess payroll data protection controls, apply compensating mitigations for communication systems, and validate patch deployment success across affected assets. [Deloitte discloses data breach affecting employee payroll info](https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/); [Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches](https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html); [Microsoft says December security updates may fail on some PCs](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/)
+Concurrent campaigns include Microsoft 365 email authentication bypass enabling brand impersonation, Akira ransomware infrastructure disruption by law enforcement, and ShadowWraith .NET backdoor attributed to a Russian state actor. These events reinforce the need for robust identity monitoring, incident response readiness, and detection coverage for advanced threats. [Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication](https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html); [Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown](https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html); [ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor](https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -30,7 +30,7 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of internet-facing web servers weakens vulnerability management assurance and demands emergency patching verification. Vulnerability and platform owners should confirm exposed asset scope, emergency patch status, and pre-patch compromise checks.
+**Why it matters:** Active exploitation of internet-facing web servers requires emergency patching and pre-patch compromise checks. Vulnerability and platform owners should confirm exposed asset scope and emergency mitigation status.
 
 **Source evidence:** “Microsoft is tracking active exploitation of CVE-2026-142748 &#40;ASP.NET on .NET Framework&#41; and CVE-2026-105519 &#40;IIS&#41;. Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.” [Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/)
 
@@ -40,27 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Vite exploits target AI coding tool credentials
-
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
-
-**Why it matters:** Supply chain compromise of development tooling exposes credential theft risk for AI-assisted development. Identity and access owners should review token storage, credential rotation, and developer environment isolation.
-
-**Source evidence:** “Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence &#40;AI&#41; coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 &#40;CVSS score: 9.1&#41;, a critical improper escaping vulnerability…” [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### Mailbird Next distributes malware via official installers
+### Ethereum blockchain explorer and search engine Etherscan discloses server compromise
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Software supply chain compromise undermines third-party risk assurance for approved applications. Supplier risk owners should verify software integrity controls, vendor notification processes, and endpoint detection coverage.
+**Why it matters:** Supplier compromise of a blockchain service demonstrates third-party risk. Supplier risk owners should review supplier dependencies and assurance evidence for affected services.
 
-**Source evidence:** “Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so…” [Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows](https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html)
+**Source evidence:** “Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services &#40;IIS&#41;, known as NemesIIS and IIS2Bleed, respectively. "In light of the recently disclosed NemesIIS vulnerability &#40;CVE-2026-142748&#41; and IIS2Bleed &#40;CVE-2026-145705&#41;…” [Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html)
 
 **Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
@@ -68,59 +54,73 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Payroll records expose personal data in breach
+### Security flaw impacting Vite enables credential theft
 
-**Review priority:** High · Data protection · Owner: Data and privacy owners
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Payroll data breach indicates insufficient protection of sensitive employee information. Data and privacy owners should assess payroll system access controls, encryption, and breach notification timelines.
+**Why it matters:** Supply chain compromise of a build tool threatens development pipelines. Vulnerability and asset owners should verify asset inventory and remediation status for Vite deployments.
 
-**Source evidence:** “Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…” [Deloitte discloses data breach affecting employee payroll info](https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/)
+**Source evidence:** “Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence &#40;AI&#41; coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 &#40;CVSS score: 9.1&#41;, a critical improper escaping vulnerability…” [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html)
 
-**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
-**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### MiCollab hardening script addresses active exploitation
+### Microsoft 365 bypasses email authentication checks
 
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+**Review priority:** Medium · Access management · Owner: Identity and access owner
 
-**Why it matters:** Active exploitation of communication platforms requires immediate compensating controls before patches arrive. Vulnerability and platform owners should apply hardening scripts, restrict network exposure, and monitor for compromise indicators.
+**Why it matters:** Email authentication bypass undermines identity assurance. Identity and access owners should review authentication coverage and monitoring for brand impersonation campaigns.
 
-**Source evidence:** “Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance &#40;MiVB SVI&#41; that it said are being actively exploited. "Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…” [Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches](https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html)
+**Source evidence:** “Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…” [Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication](https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html)
 
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
-### December 2026 security update fails installation on some systems
+### Infrastructure operated by Akira disrupted by law enforcement
 
-**Review priority:** Medium · Change management · Owner: Change and service owners
+**Review priority:** Medium · Incident response · Owner: Incident response lead
 
-**Why it matters:** Patch deployment failures create remediation gaps that weaken vulnerability management coverage. Change and service owners should validate update rollout success, track failed installations, and enforce manual remediation.
+**Why it matters:** Ransomware infrastructure takedown confirms persistent threat. Incident response leads should validate response readiness and backup recovery controls.
 
-**Source evidence:** “Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…” [Microsoft says December security updates may fail on some PCs](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/)
+**Source evidence:** “An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for…” [Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown](https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html)
 
-**Evidence to request:** Change approval, rollout coverage, post-change validation and rollback ownership.
+**Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
 
-**Decision trigger:** If validation or recovery evidence is missing, resolve that gap before relying on the change.
+**Decision trigger:** If an exercise exposes an ownership or evidence gap, assign a response-plan correction and retest it.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.32 (change management); NIST CSF 2.0 PR.PS (platform security)
+**Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
+
+### ShadowWraith backdoor attributed to Russian state actor
+
+**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
+
+**Why it matters:** State-sponsored backdoor targeting .NET environments requires enhanced monitoring. Detection and monitoring owners should confirm detection coverage for ShadowWraith indicators.
+
+**Source evidence:** “Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is…” [ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor](https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/)
+
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
+
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
 
 ## Source Highlights
 
 - [Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-2db0cc67e949)
-- [NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited \(Updated Dec 12\)](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-2e140b33a217)
-- [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-7bb9572f2d6a)
-- [Microsoft says December security updates may fail on some PCs](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-9715289c9572)
-- [Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows](https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-d9c9bfbd9f1d)
-- [Deloitte discloses data breach affecting employee payroll info](https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-1c675b23fd6d)
 - [Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-891a414a1001)
-- [India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027](https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-7adcdbc751aa)
-- [Microsoft releases emergency fix for Windows Bluetooth issues](https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-884bf4bb48cd)
-- [Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches](https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-61c2d5348399)
-- [Adobe, IHG, Israeli Air Defense, Vexy RaaS, Houston ISD, Taiwan SCADA, and Drone Spoofing Tool](https://socradar.io/blog/adobe-ihg-israeli-air-defense-vexy-raas/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-794c78a228c4)
-- [Multiple Stages Phishing with Lure Stored in an HTML , \(Mon, Dec 14th\)](https://isc.sans.edu/diary/rss/33622) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-85142a94921e)
+- [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-7bb9572f2d6a)
+- [Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements](https://blog.cloudflare.com/terms-and-privacy-policy-update/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-44f76aa0187c)
+- [Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication](https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-89f4fff0c56d)
+- [NIC Inventory Model: Vulnerability Data that Keeps Pace with Changing Networks](https://www.rapid7.com/blog/post/pt-nic-inventory-model-vulnerability-data-keeps-pace-with-changing-networks) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-aff40d44b7df)
+- [Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown](https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-8c8f2f3fb2bf)
+- [Akira ransomware disrupted in global takedown of 300 servers, domains](https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-f78f25fc8e8c)
+- [⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More](https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-23ee196d7203)
+- [Shai-Hulud Returns, This Time Targeting AI Agents](https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-793f71b53c72)
+- [Backup is now a security control: Building the 2027 MSP stack](https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-391332787282)
+- [ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor](https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-986f892c4f6b)
