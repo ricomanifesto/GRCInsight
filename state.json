@@ -1810,6 +1810,16 @@
       "at": "2026-12-14T18:20:15.159Z",
       "run_id": "49358780291",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:70b475fe50ad0fc6988e647a9db40212e7a63047",
+      "at": "2026-12-14T18:26:16.232Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "4fcd5b34b83a7b1c144cb9bb1fa2969d4925ba75a5396a554fcc5339468ad0f1",
+      "outcome": "published",
+      "release_key": "85af9aca34c8413a89ba4f919681369eb21ad629d717ceb9f09a7017a7f69d83",
+      "run_id": "49358780291",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
