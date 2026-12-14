@@ -1,0 +1,387 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "ASP.NET on .NET Framework",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+        "headline": "ASP.NET on .NET Framework exposes active exploitation",
+        "significance": "Active exploitation of internet-facing web servers weakens vulnerability management assurance and demands emergency patching verification. Vulnerability and platform owners should confirm exposed asset scope, emergency patch status, and pre-patch compromise checks."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "Vite",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
+        "headline": "Vite exploits target AI coding tool credentials",
+        "significance": "Supply chain compromise of development tooling exposes credential theft risk for AI-assisted development. Identity and access owners should review token storage, credential rotation, and developer environment isolation."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Mailbird Next",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so…",
+        "headline": "Mailbird Next distributes malware via official installers",
+        "significance": "Software supply chain compromise undermines third-party risk assurance for approved applications. Supplier risk owners should verify software integrity controls, vendor notification processes, and endpoint detection coverage."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "payroll records",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…",
+        "headline": "Payroll records expose personal data in breach",
+        "significance": "Payroll data breach indicates insufficient protection of sensitive employee information. Data and privacy owners should assess payroll system access controls, encryption, and breach notification timelines."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          10
+        ],
+        "focus": "MiCollab",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…",
+        "headline": "MiCollab hardening script addresses active exploitation",
+        "significance": "Active exploitation of communication platforms requires immediate compensating controls before patches arrive. Vulnerability and platform owners should apply hardening scripts, restrict network exposure, and monitor for compromise indicators."
+      },
+      {
+        "control_id": "change_management",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "December 2026 security update",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…",
+        "headline": "December 2026 security update fails installation on some systems",
+        "significance": "Patch deployment failures create remediation gaps that weaken vulnerability management coverage. Change and service owners should validate update rollout success, track failed installations, and enforce manual remediation."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of ASP.NET and IIS vulnerabilities persists with Microsoft tracking in-the-wild attacks, while threat actors exploit a patched Vite flaw to steal credentials from AI coding tools, and malware is distributed through official Mailbird installers. These developments require emergency patching verification for internet-facing web servers, credential rotation for developer environments, and software supply chain integrity checks for approved applications.",
+          "source_ids": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "text": "Deloitte discloses a payroll data breach exposing employee personal information, Mitel releases hardening scripts for actively exploited communication platform flaws, and Microsoft investigates December security update installation failures. Control owners should assess payroll data protection controls, apply compensating mitigations for communication systems, and validate patch deployment success across affected assets.",
+          "source_ids": [
+            6,
+            10,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-14T12:32:12.654736Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/11c754182bfa7d63ee3a333c9d3f598ae14f1b6d/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-14",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-2db0cc67e949",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "snippet": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog. Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vu",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+          "text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
+          "text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12)",
+      "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-2e140b33a217",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ],
+      "snippet": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42. Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first o",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42.",
+          "text": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 12) appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-7bb9572f2d6a",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "snippet": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability… Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
+          "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
+          "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft says December security updates may fail on some PCs",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-9715289c9572",
+      "cves": [],
+      "snippet": "Microsoft says December security updates may fail on some PCs Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October… Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…",
+          "text": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…",
+          "text": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows",
+      "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-d9c9bfbd9f1d",
+      "cves": [],
+      "snippet": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so… Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so…",
+          "text": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so…",
+          "text": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Deloitte discloses data breach affecting employee payroll info",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-1c675b23fd6d",
+      "cves": [],
+      "snippet": "Deloitte discloses data breach affecting employee payroll info Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September… Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…",
+          "text": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…",
+          "text": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-891a414a1001",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "snippet": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)… Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
+          "text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
+          "text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027",
+      "url": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-7adcdbc751aa",
+      "cves": [],
+      "snippet": "India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027 The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner… The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner…",
+          "text": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner…",
+          "text": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft releases emergency fix for Windows Bluetooth issues",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-884bf4bb48cd",
+      "cves": [],
+      "snippet": "Microsoft releases emergency fix for Windows Bluetooth issues Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update… Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…",
+          "text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…",
+          "text": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+      "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-61c2d5348399",
+      "cves": [],
+      "snippet": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should… Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (M",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…",
+          "text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…",
+          "text": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited. \"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Adobe, IHG, Israeli Air Defense, Vexy RaaS, Houston ISD, Taiwan SCADA, and Drone Spoofing Tool",
+      "url": "https://socradar.io/blog/adobe-ihg-israeli-air-defense-vexy-raas/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-794c78a228c4",
+      "cves": [],
+      "snippet": "Adobe, IHG, Israeli Air Defense, Vexy RaaS, Houston ISD, Taiwan SCADA, and Drone Spoofing Tool The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system… The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…",
+          "text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…",
+          "text": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets, an alleged 185,000-record IHG employee directory, 60 GB of purported Israeli air defense missile data, a new Vexy RaaS program, administrative access to Houston ISD, live access to a Taiwan energy SCADA system…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Multiple Stages Phishing with Lure Stored in an HTML , (Mon, Dec 14th)",
+      "url": "https://isc.sans.edu/diary/rss/33622",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-85142a94921e",
+      "cves": [],
+      "snippet": "Multiple Stages Phishing with Lure Stored in an HTML , (Mon, Dec 14th) Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit. Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit.",
+          "text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit.",
+          "text": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
