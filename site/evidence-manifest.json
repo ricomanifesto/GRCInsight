@@ -10,11 +10,11 @@
         "source_ids": [
           1
         ],
-        "focus": "ASP.NET on .NET Framework",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
-        "headline": "ASP.NET on .NET Framework exposes active exploitation",
-        "significance": "Active exploitation of internet-facing web servers requires emergency patching and pre-patch compromise checks. Vulnerability and platform owners should confirm exposed asset scope and emergency mitigation status."
+        "focus": "Microsoft ASP.NET and Internet Information Services (IIS)",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
+        "headline": "Microsoft ASP.NET and Internet Information Services (IIS) exploit Etherscan servers",
+        "significance": "Active exploitation of recently disclosed vulnerabilities in widely used Microsoft web server components demonstrates that vulnerability management and emergency patching controls must operate within tight timelines. Vulnerability and platform owners should verify emergency patching or compensating mitigations for internet-facing ASP.NET and IIS deployments and check for pre-patch compromise."
       },
       {
         "control_id": "third_party_risk",
@@ -22,116 +22,90 @@
         "source_ids": [
           2
         ],
-        "focus": "Ethereum blockchain explorer and search engine Etherscan",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
-        "headline": "Ethereum blockchain explorer and search engine Etherscan discloses server compromise",
-        "significance": "Supplier compromise of a blockchain service demonstrates third-party risk. Supplier risk owners should review supplier dependencies and assurance evidence for affected services."
+        "focus": "security flaw impacting Vite",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
+        "headline": "Security flaw impacting Vite exploits AI coding tools",
+        "significance": "Supply chain compromise of a widely used build tool targeting AI development credentials indicates that third-party dependency controls must cover build-time tooling and token access. Supplier risk owner should review relevant supplier dependencies, assurance evidence and escalation contacts for Vite and associated AI coding tool integrations."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "change_management",
         "priority": "high",
         "source_ids": [
           3
         ],
-        "focus": "security flaw impacting Vite",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
-        "headline": "Security flaw impacting Vite enables credential theft",
-        "significance": "Supply chain compromise of a build tool threatens development pipelines. Vulnerability and asset owners should verify asset inventory and remediation status for Vite deployments."
+        "focus": "Mailbird email client",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
+        "headline": "Mailbird email client installer delivers malware via supply-chain attack",
+        "significance": "Compromise of legitimate software distribution channels undermines change management and third-party assurance controls for endpoint software. Change and service owners should review change approvals, rollout coverage, post-change validation and rollback ownership for Mailbird and similar client applications."
       },
       {
         "control_id": "access_management",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          5
+          8
         ],
         "focus": "Microsoft 365",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "evidence_excerpt": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…",
-        "headline": "Microsoft 365 bypasses email authentication checks",
-        "significance": "Email authentication bypass undermines identity assurance. Identity and access owners should review authentication coverage and monitoring for brand impersonation campaigns."
+        "headline": "Microsoft 365 bypasses email authentication checks for brand spoofing",
+        "significance": "Bypass of email authentication in a widely used cloud productivity suite weakens access management and monitoring controls for inbound communications. Identity and access owner should review access scope, authentication coverage, session revocation and a permission-test result for Microsoft 365 email flows."
       },
       {
         "control_id": "incident_response",
         "priority": "medium",
         "source_ids": [
-          7
+          10
         ],
-        "focus": "infrastructure operated by Akira",
-        "evidence_origin": "content",
-        "evidence_excerpt": "An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for…",
-        "headline": "Infrastructure operated by Akira disrupted by law enforcement",
-        "significance": "Ransomware infrastructure takedown confirms persistent threat. Incident response leads should validate response readiness and backup recovery controls."
+        "focus": "Akira ransomware group",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a…",
+        "headline": "Akira ransomware group infrastructure seized in law enforcement takedown",
+        "significance": "Disruption of a major ransomware operation validates incident response coordination but requires affected organizations to verify containment and evidence preservation for potential recovery. Incident response lead should review response ownership, containment procedures and incident evidence retention for any prior Akira-related incidents."
       },
       {
-        "control_id": "monitoring",
-        "priority": "medium",
+        "control_id": "vulnerability_management",
+        "priority": "high",
         "source_ids": [
-          12
+          5
         ],
-        "focus": "ShadowWraith backdoor",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is…",
-        "headline": "ShadowWraith backdoor attributed to Russian state actor",
-        "significance": "State-sponsored backdoor targeting .NET environments requires enhanced monitoring. Detection and monitoring owners should confirm detection coverage for ShadowWraith indicators."
+        "focus": "Python library fastcore",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
+        "headline": "Python library fastcore vulnerability remains unpatched after disclosure",
+        "significance": "Extended exposure of a critical vulnerability in a widely used open-source library challenges vulnerability management timelines and compensating controls. Vulnerability and asset owners should identify affected assets and verify remediation or compensating controls with their owners for fastcore dependencies."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of Microsoft ASP.NET and IIS vulnerabilities, with confirmed compromise of Etherscan servers and supply chain targeting of the Vite build tool, indicates elevated risk to internet-facing web applications and development pipelines. Control owners should prioritize emergency patching, pre-patch compromise verification, and supplier assurance for affected components.",
+          "text": "Active exploitation of recently disclosed vulnerabilities in Microsoft ASP.NET and IIS compromised Etherscan servers, while a critical Vite build tool flaw was weaponized to steal AI coding tool credentials, and the Mailbird email client installer was hijacked in a supply-chain attack. Simultaneously, a Microsoft 365 email authentication bypass enabled large-scale brand spoofing. These events collectively demand emergency patching, compensating mitigations, and rigorous third-party assurance verification for internet-facing services and software supply chains.",
           "source_ids": [
             1,
             2,
-            3
+            3,
+            8
           ]
         },
         {
-          "text": "Concurrent campaigns include Microsoft 365 email authentication bypass enabling brand impersonation, Akira ransomware infrastructure disruption by law enforcement, and ShadowWraith .NET backdoor attributed to a Russian state actor. These events reinforce the need for robust identity monitoring, incident response readiness, and detection coverage for advanced threats.",
+          "text": "An international law enforcement operation seized over 300 servers and domains linked to the Akira ransomware group, arresting an operator and recovering millions in extorted funds. This takedown offers actionable intelligence for incident response teams but requires affected organizations to confirm containment, evidence preservation, and recovery readiness for any prior Akira intrusions.",
           "source_ids": [
-            5,
-            7,
-            12
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-14T18:25:22.389797Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/0ccfcd6c0631ba7e2c2f93eb5db2fb418031b3e1/site/feed.xml",
+  "generated_at": "2026-12-14T21:34:39.802445Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/07884f4c35ea50ac68445524eac08e80a90bb86b/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-14",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
-    {
-      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-2db0cc67e949",
-      "cves": [
-        "CVE-2026-142748",
-        "CVE-2026-105519"
-      ],
-      "snippet": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog. Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vu",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
-          "text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog.",
-          "text": "Microsoft is tracking active exploitation of CVE-2026-142748 (ASP.NET on .NET Framework) and CVE-2026-105519 (IIS). Learn how the attacks work and how to patch, investigate, and detect them with Microsoft Defender. The post Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
     {
       "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
       "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
@@ -177,6 +151,94 @@
           "extraction_version": 1,
           "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
           "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-898c6464c1b0",
+      "cves": [],
+      "snippet": "Official Windows Mailbird installer compromised to push malware An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems… An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
+          "text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
+          "text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "StormBamboo Uses Nepali Disaster to Phish Tibetans",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-2cb032b712ad",
+      "cves": [],
+      "snippet": "StormBamboo Uses Nepali Disaster to Phish Tibetans The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets. The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+          "text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+          "text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-bf850b946892",
+      "cves": [],
+      "snippet": "Critical Python fastcore flaw unpatched 5 months after disclosure A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available… A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
+          "text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
+          "text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days",
+      "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-427cc94303f8",
+      "cves": [],
+      "snippet": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure… At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…",
+          "text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…",
+          "text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…"
         }
       ],
       "effective_date_evidence": null
@@ -239,19 +301,19 @@
       "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-8c8f2f3fb2bf",
       "cves": [],
-      "snippet": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for… An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in ",
+      "snippet": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a… An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millio",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for…",
-          "text": "An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for…"
+          "raw_text": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a…",
+          "text": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for…",
-          "text": "An international law enforcement operation has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of an individual in Romania in connection with operating a bulletproof hosting provider for…"
+          "raw_text": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a…",
+          "text": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a…"
         }
       ],
       "effective_date_evidence": null
@@ -296,72 +358,6 @@
           "extraction_version": 1,
           "raw_text": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to…",
           "text": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-793f71b53c72",
-      "cves": [],
-      "snippet": "Shai-Hulud Returns, This Time Targeting AI Agents A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far. A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
-          "text": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
-          "text": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Backup is now a security control: Building the 2027 MSP stack",
-      "url": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-391332787282",
-      "cves": [],
-      "snippet": "Backup is now a security control: Building the 2027 MSP stack Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027… Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027…",
-          "text": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027…",
-          "text": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor",
-      "url": "https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-14/#reporting-986f892c4f6b",
-      "cves": [],
-      "snippet": "ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is… Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analys",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is…",
-          "text": "Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is…",
-          "text": "Microsoft has published a reverse-engineering breakdown of the ShadowWraith backdoor and two companion tools used by Secret Blizzard, a Russian state actor whose activity overlaps with the group widely known as Turla. The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph. The common thread is…"
         }
       ],
       "effective_date_evidence": null
