@@ -1903,6 +1903,16 @@
       "at": "2026-12-15T03:22:04.897Z",
       "run_id": "49454317246",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:1d49106c6a1324c29a1890a3b55758b11afc9cff",
+      "at": "2026-12-15T03:30:34.524Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "034f0819882f118fe52577c20aa99cd57496e1a9a197f4196eff5752297d3718",
+      "outcome": "published",
+      "release_key": "3ce5da30d287dc271b2e7f5734f6cd073d319153986ae3b9da1726c76906cf79",
+      "run_id": "49454317246",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
