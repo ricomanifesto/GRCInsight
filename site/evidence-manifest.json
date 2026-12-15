@@ -11,96 +11,96 @@
           1
         ],
         "focus": "Microsoft ASP.NET and Internet Information Services (IIS)",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
-        "headline": "Microsoft ASP.NET and Internet Information Services (IIS) exposes servers through exploited vulnerabilities",
-        "significance": "Active exploitation of IIS flaws compromises server integrity and demands immediate verification of patch deployment and pre-patch compromise assessment. The accountable owner should confirm emergency patching status and whether pre-patch credential rotation occurred."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.",
+        "headline": "Microsoft ASP.NET and Internet Information Services (IIS) exposes servers via exploited flaws",
+        "significance": "Active exploitation of critical web server flaws compromises blockchain infrastructure and demands emergency patching. Vulnerability and platform owners should verify emergency patch deployment and pre-patch compromise checks for internet-facing IIS servers."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           2
         ],
         "focus": "Vite",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
-        "headline": "Vite enables credential theft via exploited flaw",
-        "significance": "Supply chain compromise of a widely used build tool threatens AI development credentials and requires supplier assurance verification. The accountable owner should confirm dependency inventory and whether compensating controls mitigate unpatched instances."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.",
+        "headline": "Vite enables credential theft via exploited flaw targeting AI coding tools",
+        "significance": "A critical vulnerability in a widely used build tool allows credential theft from AI development environments. Vulnerability and asset owners should identify affected Vite deployments and verify remediation or compensating controls."
       },
       {
-        "control_id": "incident_response",
+        "control_id": "data_protection",
         "priority": "high",
         "source_ids": [
-          3
+          4
         ],
-        "focus": "Booba Project",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42.",
-        "headline": "Booba Project targets healthcare organizations",
-        "significance": "Healthcare-focused extortion undermines patient data protection and incident recovery capabilities, requiring validated response procedures. The accountable owner should confirm incident response playbooks address extortion scenarios and that patient data encryption is verified."
+        "focus": "medical groups",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data.",
+        "headline": "Medical groups face rising extortion threat as reactive recovery fails",
+        "significance": "Healthcare extortion threats challenge data protection assumptions and recovery readiness. Data and privacy owners should assess patient data exposure risks and validate recovery controls against extortion scenarios."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          5
+          6
         ],
         "focus": "Popup Maker WordPress plugin",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "evidence_excerpt": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
         "headline": "Popup Maker WordPress plugin distributes malicious JavaScript via poisoned feed",
-        "significance": "Compromise of a legitimate plugin update channel bypasses traditional vendor verification and requires enhanced supplier change validation. The accountable owner should confirm plugin update verification processes and whether malicious code execution was detected."
+        "significance": "A trusted WordPress plugin's notification feed becomes a supply chain vector for malicious code delivery. Supplier risk owners should review plugin update mechanisms and verify integrity validation controls for third-party components."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "change_management",
         "priority": "medium",
         "source_ids": [
-          8
+          7
         ],
-        "focus": "Python library fastcore",
-        "evidence_origin": "content",
-        "evidence_excerpt": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
-        "headline": "Python library fastcore remains unpatched despite disclosed exploit",
-        "significance": "Prolonged absence of a patch for a critical library exposes dependent applications to exploitation and demands compensating control deployment. The accountable owner should confirm asset inventory identifies fastcore usage and that mitigations are implemented."
+        "focus": "Mailbird email client",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
+        "headline": "Mailbird email client delivers malware through compromised installer packages",
+        "significance": "Legitimate software installers modified in supply chain attacks bypass change validation controls. Change and service owners should verify software provenance checks and post-change validation for all third-party application deployments."
       },
       {
-        "control_id": "access_management",
+        "control_id": "monitoring",
         "priority": "high",
         "source_ids": [
-          12
+          10
         ],
-        "focus": "Microsoft 365",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…",
-        "headline": "Microsoft 365 enables brand spoofing through authentication bypass",
-        "significance": "Email authentication bypass at scale undermines identity trust and requires enhanced monitoring and access controls for email channels. The accountable owner should confirm email authentication configurations and whether spoofed messages were detected and blocked."
+        "focus": "trusted diagnostic software updater",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender.",
+        "headline": "Trusted diagnostic software updater delivers credential stealer via agentic framework",
+        "significance": "AI-agent operated supply chain attacks use trusted updaters to evade detection and steal credentials. Detection and monitoring owners should review telemetry for anomalous updater behavior and validate detection coverage for agentic attack patterns."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in Microsoft IIS, the Vite build tool, and Microsoft 365 email authentication is compromising servers, AI development credentials, and brand trust at scale, requiring immediate emergency patching, pre-patch compromise checks, and email authentication validation.",
+          "text": "Active exploitation of critical vulnerabilities in Microsoft ASP.NET and IIS has compromised blockchain infrastructure, while a patched flaw in Vite is being weaponized to steal credentials from AI coding tools. These developments indicate that internet-facing web servers and developer toolchains are under immediate threat, requiring emergency patching verification and pre-patch compromise assessments. Control owners should prioritize confirmation that emergency mitigations are deployed and that asset inventories reflect current exposure conditions.",
           "source_ids": [
             1,
-            2,
-            12
+            2
           ]
         },
         {
-          "text": "Supply chain compromises through a poisoned WordPress plugin feed and a critical Python library remaining unpatched for months extend risk to dependent applications, while healthcare-targeted extortion demonstrates the failure of reactive recovery, demanding enhanced third-party change validation, dependency monitoring, and sector-specific incident response readiness.",
+          "text": "Supply chain attacks have compromised trusted software distribution channels including a WordPress plugin notification feed, an email client installer, and a diagnostic software updater delivering credential stealers through AI-agent operated frameworks. Simultaneously, a new extortion group targets medical groups with tactics that defeat reactive recovery. These events expand third-party risk surfaces and challenge detection assumptions for legitimate update mechanisms. Supplier risk and monitoring owners should validate software provenance controls and extend telemetry to cover anomalous updater behaviors.",
           "source_ids": [
-            3,
-            5,
-            8
+            4,
+            6,
+            7,
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-15T00:39:05.329016Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8d3a28fdc188281da10c329607124e88972d992a/site/feed.xml",
+  "generated_at": "2026-12-15T03:30:04.033646Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/3bf20fde51731692b5a4f2e32e5f01a400cacbb1/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-15",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/",
@@ -152,6 +152,28 @@
           "extraction_version": 1,
           "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
           "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, (Tue, Dec 15th)",
+      "url": "https://isc.sans.edu/diary/rss/33624",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-936640430b1c",
+      "cves": [],
+      "snippet": "ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, (Tue, Dec 15th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
         }
       ],
       "effective_date_evidence": null
@@ -350,28 +372,6 @@
           "extraction_version": 1,
           "raw_text": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
           "text": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
-      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-89f4fff0c56d",
-      "cves": [],
-      "snippet": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully… Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks an",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…",
-          "text": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…",
-          "text": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully…"
         }
       ],
       "effective_date_evidence": null
