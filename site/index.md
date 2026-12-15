@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-15
-**Generated:** 2026-12-15T09:31:09.043024Z
+**Generated:** 2026-12-15T15:20:46.036432Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/1324a551ff59460a57ac0d516b7eed2bc4063d69/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/885e80b2934062d2d1d238fb4bb41b17cbc939d6/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-15](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 45
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation campaigns targeting Microsoft IIS and ASP.NET systems through self-spreading malware, alongside confirmed compromise of Ethereum blockchain infrastructure via the same vulnerabilities, and active exploitation of a patched Vite flaw targeting AI development tools, collectively weaken perimeter and software supply chain assurance. Control owners must verify emergency patching, exposed asset scope, and pre-patch compromise checks for internet-facing services while confirming remediation of Vite deployments in development pipelines. [Hackers automate NemesIIS exploitation with self-spreading malware](https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/); [Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html); [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html)
+Active exploitation of critical vulnerabilities in widely deployed infrastructure, including Citrix NetScaler and Microsoft ASP.NET, alongside a self-spreading worm, demands immediate emergency patching and verification of pre-patch compromise across internet-facing assets. [Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack](https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html)
 
-Third-party breaches at a major retailer, a WordPress plugin notification feed, and a legitimate email client installer demonstrate supply chain risk extending to customer data, website integrity, and endpoint access. Supplier risk owners should review service provider access scopes, change validation processes for plugin updates, and software dependency assurances with accountable owners. [Barnes & Noble discloses data breach exposing customer info](https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/); [Hackers poison Popup Maker plugin feed to backdoor WordPress websites](https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/); [Official Windows Mailbird installer compromised to push malware](https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/)
+Cloud and supply chain trust relationships are being abused through federated credentials and malicious marketplace extensions, while citizen development expands credential sprawl; identity and third-party risk controls must adapt to investigate, restrict, and revoke federated trust and to monitor development tooling supply chains. [Cloud security: Credentials can be rotated, but trust can't](https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/); [Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/); [Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands](https://thehackernews.com/2026/12/citizen-developer-security-why-every.html)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Microsoft IIS and ASP.NET systems face active exploitation via self-spreading malware
+### Citrix NetScaler Service Virtual Machine exploited by agentic threat actor
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of internet-facing IIS and ASP.NET systems weakens perimeter assurance and demands emergency verification. Vulnerability and platform owners should confirm exposed asset scope, emergency patch status, and pre-patch compromise checks.
+**Why it matters:** Active exploitation bypasses authentication controls on internet-facing appliances. Vulnerability and platform owners must verify emergency patching or compensating mitigations, service-restart verification, and pre-patch compromise checks.
 
-**Source evidence:** “New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…” [Hackers automate NemesIIS exploitation with self-spreading malware](https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/)
+**Source evidence:** “An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine &#40;SVM&#41;, according to Defused Cyber. The vulnerability in question is CVE-2026-141110 &#40;CVSS score: 9.4&#41;, which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance.” [Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack](https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Ethereum blockchain explorer reveals supplier compromise through IIS vulnerability exploitation
+### Federated trust relationships require investigation restriction and revocation
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** A blockchain infrastructure supplier compromise extends third-party risk to dependent services and data integrity. Supplier risk owners should review Etherscan dependency scope, control responsibilities, and remediation assurance evidence.
+**Why it matters:** Credential rotation alone does not address abused federated trust. Supplier risk owners must review supplier access scope, control responsibilities, and evidence of remediation assurance for external CI/CD platforms.
 
-**Source evidence:** “Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services &#40;IIS&#41;, known as NemesIIS and IIS2Bleed, respectively.” [Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html)
+**Source evidence:** “The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…” [Cloud security: Credentials can be rotated, but trust can't](https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/)
 
 **Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
@@ -54,73 +54,73 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Security flaw impacting Vite enables credential theft from AI coding tools
-
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** Exploitation of a patched Vite flaw targeting AI development tools weakens software supply chain assurance. Vulnerability and asset owners should identify affected Vite deployments, verify remediation, and confirm exception ownership.
-
-**Source evidence:** “Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence &#40;AI&#41; coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.” [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### Barnes &#38; Noble confirms customer data exposure via service provider breach
+### Open VSX Solidity extensions use Ethereum smart contracts for command and control
 
 **Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** A retailer's data exposure through a service provider breach extends third-party risk to customer data protection. Supplier risk owners should review the provider's access scope, control responsibilities, and remediation assurance evidence.
+**Why it matters:** Malicious extensions in an open marketplace leverage blockchain for command and control. Supplier risk owners must review relevant supplier dependencies, assurance evidence, and escalation contacts for development tooling supply chains.
 
-**Source evidence:** “US retail bookstore chain giant Barnes &#38; Noble has warned customers that their data was exposed after hackers breached one of its service providers…” [Barnes & Noble discloses data breach exposing customer info](https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/)
-
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
-
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
-
-### Popup Maker WordPress plugin suffers notification feed abuse distributing malicious JavaScript
-
-**Review priority:** Medium · Change management · Owner: Change and service owners
-
-**Why it matters:** A compromised plugin notification feed undermines change management integrity for WordPress deployments. Change and service owners should review change approval processes, validation evidence, and rollback ownership for plugin updates.
-
-**Source evidence:** “Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…” [Hackers poison Popup Maker plugin feed to backdoor WordPress websites](https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/)
-
-**Evidence to request:** Change approval, rollout coverage, post-change validation and rollback ownership.
-
-**Decision trigger:** If validation or recovery evidence is missing, resolve that gap before relying on the change.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.32 (change management); NIST CSF 2.0 PR.PS (platform security)
-
-### Mailbird email client suffers supply chain compromise via modified installer
-
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
-
-**Why it matters:** A compromised legitimate software installer extends third-party risk to endpoint integrity and access control. Supplier risk owners should review Mailbird dependency scope, control responsibilities, and remediation assurance evidence.
-
-**Source evidence:** “An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…” [Official Windows Mailbird installer compromised to push malware](https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/)
+**Source evidence:** “Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory.” [Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/)
 
 **Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
 **Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### Credential layer expands as AI assistants enable citizen developers
+
+**Review priority:** Medium · Access management · Owner: Identity and access owner
+
+**Why it matters:** Citizen development driven by AI assistants increases credential sprawl across code, logs, and transcripts. Identity and access owners should review access scope, authentication coverage, session revocation, and permission-test results.
+
+**Source evidence:** “The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from…” [Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands](https://thehackernews.com/2026/12/citizen-developer-security-why-every.html)
+
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+
+### Signed-binary sideload achieves SYSTEM access in under two hours
+
+**Review priority:** High · Incident response · Owner: Incident response lead
+
+**Why it matters:** Rapid privilege escalation via a signed binary bypasses endpoint controls. Incident response leads must review containment responsibilities, retained logs, and the most recent response exercise for similar intrusion patterns.
+
+**Source evidence:** “A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it.” [A TerminalFix Lure to Hands-on-Keyboard Intrusion](https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion)
+
+**Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
+
+**Decision trigger:** If an exercise exposes an ownership or evidence gap, assign a response-plan correction and retest it.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
+
+### iCloud Private Relay reintroduces IP address leak bug
+
+**Review priority:** Medium · Data protection · Owner: Data and privacy owners
+
+**Why it matters:** Regression in a privacy control exposes real IP addresses. Data and privacy owners should review data inventory, access restrictions, audit logs, and documented exposure assessments for affected users.
+
+**Source evidence:** “Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or…” [Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses](https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html)
+
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
+
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
 
 ## Source Highlights
 
-- [Hackers automate NemesIIS exploitation with self-spreading malware](https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-83d46b96bd27)
-- [Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-891a414a1001)
-- [Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-7bb9572f2d6a)
-- [Microsoft pushes emergency hotpatch for Windows startup issues](https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-f2f5b571ce12)
-- [Barnes & Noble discloses data breach exposing customer info](https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c21cd2555f32)
-- [ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, \(Tue, Dec 15th\)](https://isc.sans.edu/diary/rss/33624) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-936640430b1c)
-- [Booba Project: A New Extortion Group Targeting Healthcare](https://unit42.paloaltonetworks.com/booba-project-extortion/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-329284ea7df0)
-- [US Government Agencies Hit by AI-Driven NemesIIS Attacks](https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-bee3b8a25342)
-- [Hackers poison Popup Maker plugin feed to backdoor WordPress websites](https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-b9b5ae5da7ae)
-- [Official Windows Mailbird installer compromised to push malware](https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-898c6464c1b0)
-- [StormBamboo Uses Nepali Disaster to Phish Tibetans](https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-2cb032b712ad)
-- [Critical Python fastcore flaw unpatched 5 months after disclosure](https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-bf850b946892)
+- [Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack](https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-0523098e8283)
+- [Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers](https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-69cb2faea04d)
+- [Cloud security: Credentials can be rotated, but trust can't](https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-6a8be1d8e01e)
+- [Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c5edd0aacf71)
+- [Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses](https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-d4fc128c885d)
+- [A TerminalFix Lure to Hands-on-Keyboard Intrusion](https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-b669c8655ef7)
+- [Apple Patches December 2026, \(Tue, Dec 15th\)](https://isc.sans.edu/diary/rss/33626) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-536d5ce90f24)
+- [2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027](https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-b1149635f405)
+- [Operation Dystopia: Akira Takedown Hits 300+ Servers and Domains](https://socradar.io/blog/operation-dystopia-akira-ransomware-takedown/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-7b8950d33586)
+- [Woolworths reports $180 million sales loss after cyberattacks](https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c157087e4efd)
+- [Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands](https://thehackernews.com/2026/12/citizen-developer-security-why-every.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-dd800cac0cab)
+- [Microsoft warns of freezes, performance issues on PCs without TPM](https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-277fcc96c349)

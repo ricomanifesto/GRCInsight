@@ -10,97 +10,95 @@
         "source_ids": [
           1
         ],
-        "focus": "Microsoft IIS and ASP.NET systems",
+        "focus": "Citrix NetScaler Service Virtual Machine",
         "evidence_origin": "summary",
-        "evidence_excerpt": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
-        "headline": "Microsoft IIS and ASP.NET systems face active exploitation via self-spreading malware",
-        "significance": "Active exploitation of internet-facing IIS and ASP.NET systems weakens perimeter assurance and demands emergency verification. Vulnerability and platform owners should confirm exposed asset scope, emergency patch status, and pre-patch compromise checks."
+        "evidence_excerpt": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance.",
+        "headline": "Citrix NetScaler Service Virtual Machine exploited by agentic threat actor",
+        "significance": "Active exploitation bypasses authentication controls on internet-facing appliances. Vulnerability and platform owners must verify emergency patching or compensating mitigations, service-restart verification, and pre-patch compromise checks."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          2
-        ],
-        "focus": "Ethereum blockchain explorer",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.",
-        "headline": "Ethereum blockchain explorer reveals supplier compromise through IIS vulnerability exploitation",
-        "significance": "A blockchain infrastructure supplier compromise extends third-party risk to dependent services and data integrity. Supplier risk owners should review Etherscan dependency scope, control responsibilities, and remediation assurance evidence."
-      },
-      {
-        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           3
         ],
-        "focus": "security flaw impacting Vite",
+        "focus": "federated trust relationships",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.",
-        "headline": "Security flaw impacting Vite enables credential theft from AI coding tools",
-        "significance": "Exploitation of a patched Vite flaw targeting AI development tools weakens software supply chain assurance. Vulnerability and asset owners should identify affected Vite deployments, verify remediation, and confirm exception ownership."
+        "evidence_excerpt": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…",
+        "headline": "Federated trust relationships require investigation restriction and revocation",
+        "significance": "Credential rotation alone does not address abused federated trust. Supplier risk owners must review supplier access scope, control responsibilities, and evidence of remediation assurance for external CI/CD platforms."
       },
       {
         "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "Open VSX Solidity extensions",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory.",
+        "headline": "Open VSX Solidity extensions use Ethereum smart contracts for command and control",
+        "significance": "Malicious extensions in an open marketplace leverage blockchain for command and control. Supplier risk owners must review relevant supplier dependencies, assurance evidence, and escalation contacts for development tooling supply chains."
+      },
+      {
+        "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
           5
         ],
-        "focus": "Barnes & Noble",
+        "focus": "iCloud Private Relay",
         "evidence_origin": "summary",
-        "evidence_excerpt": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
-        "headline": "Barnes & Noble confirms customer data exposure via service provider breach",
-        "significance": "A retailer's data exposure through a service provider breach extends third-party risk to customer data protection. Supplier risk owners should review the provider's access scope, control responsibilities, and remediation assurance evidence."
+        "evidence_excerpt": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or…",
+        "headline": "iCloud Private Relay reintroduces IP address leak bug",
+        "significance": "Regression in a privacy control exposes real IP addresses. Data and privacy owners should review data inventory, access restrictions, audit logs, and documented exposure assessments for affected users."
       },
       {
-        "control_id": "change_management",
-        "priority": "medium",
+        "control_id": "incident_response",
+        "priority": "high",
         "source_ids": [
-          9
+          6
         ],
-        "focus": "Popup Maker WordPress plugin",
+        "focus": "signed-binary sideload",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
-        "headline": "Popup Maker WordPress plugin suffers notification feed abuse distributing malicious JavaScript",
-        "significance": "A compromised plugin notification feed undermines change management integrity for WordPress deployments. Change and service owners should review change approval processes, validation evidence, and rollback ownership for plugin updates."
+        "evidence_excerpt": "A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it.",
+        "headline": "Signed-binary sideload achieves SYSTEM access in under two hours",
+        "significance": "Rapid privilege escalation via a signed binary bypasses endpoint controls. Incident response leads must review containment responsibilities, retained logs, and the most recent response exercise for similar intrusion patterns."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
-          10
+          11
         ],
-        "focus": "Mailbird email client",
+        "focus": "credential layer expands",
         "evidence_origin": "summary",
-        "evidence_excerpt": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
-        "headline": "Mailbird email client suffers supply chain compromise via modified installer",
-        "significance": "A compromised legitimate software installer extends third-party risk to endpoint integrity and access control. Supplier risk owners should review Mailbird dependency scope, control responsibilities, and remediation assurance evidence."
+        "evidence_excerpt": "The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from…",
+        "headline": "Credential layer expands as AI assistants enable citizen developers",
+        "significance": "Citizen development driven by AI assistants increases credential sprawl across code, logs, and transcripts. Identity and access owners should review access scope, authentication coverage, session revocation, and permission-test results."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation campaigns targeting Microsoft IIS and ASP.NET systems through self-spreading malware, alongside confirmed compromise of Ethereum blockchain infrastructure via the same vulnerabilities, and active exploitation of a patched Vite flaw targeting AI development tools, collectively weaken perimeter and software supply chain assurance. Control owners must verify emergency patching, exposed asset scope, and pre-patch compromise checks for internet-facing services while confirming remediation of Vite deployments in development pipelines.",
+          "text": "Active exploitation of critical vulnerabilities in widely deployed infrastructure, including Citrix NetScaler and Microsoft ASP.NET, alongside a self-spreading worm, demands immediate emergency patching and verification of pre-patch compromise across internet-facing assets.",
           "source_ids": [
-            1,
-            2,
-            3
+            1
           ]
         },
         {
-          "text": "Third-party breaches at a major retailer, a WordPress plugin notification feed, and a legitimate email client installer demonstrate supply chain risk extending to customer data, website integrity, and endpoint access. Supplier risk owners should review service provider access scopes, change validation processes for plugin updates, and software dependency assurances with accountable owners.",
+          "text": "Cloud and supply chain trust relationships are being abused through federated credentials and malicious marketplace extensions, while citizen development expands credential sprawl; identity and third-party risk controls must adapt to investigate, restrict, and revoke federated trust and to monitor development tooling supply chains.",
           "source_ids": [
-            5,
-            9,
-            10
+            3,
+            4,
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-15T09:31:09.043024Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/1324a551ff59460a57ac0d516b7eed2bc4063d69/site/feed.xml",
+  "generated_at": "2026-12-15T15:20:46.036432Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/885e80b2934062d2d1d238fb4bb41b17cbc939d6/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-15",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/",
@@ -108,272 +106,269 @@
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
-      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-83d46b96bd27",
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-0523098e8283",
+      "cves": [
+        "CVE-2026-141110"
+      ],
+      "snippet": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw… An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw…",
+          "text": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw…",
+          "text": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-69cb2faea04d",
       "cves": [
         "CVE-2026-142748"
       ],
-      "snippet": "Hackers automate NemesIIS exploitation with self-spreading malware New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748… New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
+      "snippet": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover… Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
-          "text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…"
+          "raw_text": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover…",
+          "text": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
-          "text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…"
+          "raw_text": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover…",
+          "text": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
-      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-891a414a1001",
-      "cves": [
-        "CVE-2026-142748",
-        "CVE-2026-145705"
-      ],
-      "snippet": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)… Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
-          "text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…",
-          "text": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
-      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-7bb9572f2d6a",
-      "cves": [
-        "CVE-2026-140097"
-      ],
-      "snippet": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability… Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
-          "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
-          "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Microsoft pushes emergency hotpatch for Windows startup issues",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-f2f5b571ce12",
+      "title": "Cloud security: Credentials can be rotated, but trust can't",
+      "url": "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-6a8be1d8e01e",
       "cves": [],
-      "snippet": "Microsoft pushes emergency hotpatch for Windows startup issues Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed… Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…",
+      "snippet": "Cloud security: Credentials can be rotated, but trust can't The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships… The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…",
-          "text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…"
+          "raw_text": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…",
+          "text": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…",
-          "text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…"
+          "raw_text": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…",
+          "text": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Barnes & Noble discloses data breach exposing customer info",
-      "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c21cd2555f32",
+      "title": "Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2",
+      "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c5edd0aacf71",
       "cves": [],
-      "snippet": "Barnes & Noble discloses data breach exposing customer info US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers… US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
+      "snippet": "Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42. Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
-          "text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…"
+          "raw_text": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42.",
+          "text": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
-          "text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…"
+          "raw_text": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42.",
+          "text": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory. The post Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 appeared first on Unit 42."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, (Tue, Dec 15th)",
-      "url": "https://isc.sans.edu/diary/rss/33624",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-936640430b1c",
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-d4fc128c885d",
       "cves": [],
-      "snippet": "ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, (Tue, Dec 15th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "snippet": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or… Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Hea",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+          "raw_text": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or…",
+          "text": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
-          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+          "raw_text": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or…",
+          "text": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Booba Project: A New Extortion Group Targeting Healthcare",
-      "url": "https://unit42.paloaltonetworks.com/booba-project-extortion/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-329284ea7df0",
+      "title": "A TerminalFix Lure to Hands-on-Keyboard Intrusion",
+      "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-b669c8655ef7",
       "cves": [],
-      "snippet": "Booba Project: A New Extortion Group Targeting Healthcare Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42. Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42.",
+      "snippet": "A TerminalFix Lure to Hands-on-Keyboard Intrusion A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it. A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42.",
-          "text": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42."
+          "raw_text": "A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it.",
+          "text": "A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42.",
-          "text": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data. The post Booba Project: A New Extortion Group Targeting Healthcare appeared first on Unit 42."
+          "raw_text": "A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it.",
+          "text": "A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-bee3b8a25342",
+      "title": "Apple Patches December 2026, (Tue, Dec 15th)",
+      "url": "https://isc.sans.edu/diary/rss/33626",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-536d5ce90f24",
       "cves": [],
-      "snippet": "US Government Agencies Hit by AI-Driven NemesIIS Attacks The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days. The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
+      "snippet": "Apple Patches December 2026, (Tue, Dec 15th) Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited. Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
-          "text": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days."
+          "raw_text": "Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited.",
+          "text": "Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
-          "text": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days."
+          "raw_text": "Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited.",
+          "text": "Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-b9b5ae5da7ae",
+      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-b1149635f405",
       "cves": [],
-      "snippet": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript… Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
+      "snippet": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027 By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat… By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
-          "text": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…"
+          "raw_text": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat…",
+          "text": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
-          "text": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…"
+          "raw_text": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat…",
+          "text": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Official Windows Mailbird installer compromised to push malware",
-      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-898c6464c1b0",
+      "title": "Operation Dystopia: Akira Takedown Hits 300+ Servers and Domains",
+      "url": "https://socradar.io/blog/operation-dystopia-akira-ransomware-takedown/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-7b8950d33586",
       "cves": [],
-      "snippet": "Official Windows Mailbird installer compromised to push malware An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems… An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
+      "snippet": "Operation Dystopia: Akira Takedown Hits 300+ Servers and Domains Law enforcement from a dozen countries has hit Akira, one of the most active ransomware operations of the past three years. In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspect in Romania accused… Law enforcement from a dozen countries has hit Akira, one of the most active ransomware operations of the past three years. In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspe",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
-          "text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…"
+          "raw_text": "Law enforcement from a dozen countries has hit Akira, one of the most active ransomware operations of the past three years. In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspect in Romania accused…",
+          "text": "Law enforcement from a dozen countries has hit Akira, one of the most active ransomware operations of the past three years. In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspect in Romania accused…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
-          "text": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…"
+          "raw_text": "Law enforcement from a dozen countries has hit Akira, one of the most active ransomware operations of the past three years. In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspect in Romania accused…",
+          "text": "Law enforcement from a dozen countries has hit Akira, one of the most active ransomware operations of the past three years. In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspect in Romania accused…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "StormBamboo Uses Nepali Disaster to Phish Tibetans",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-2cb032b712ad",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c157087e4efd",
       "cves": [],
-      "snippet": "StormBamboo Uses Nepali Disaster to Phish Tibetans The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets. The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
+      "snippet": "Woolworths reports $180 million sales loss after cyberattacks Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week… Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
-          "text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets."
+          "raw_text": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week…",
+          "text": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets.",
-          "text": "The China-linked group exploited the deadly Nepal-Tibet floods in spear-phishing emails, deploying a malware chain that delivers the Sliver C2 implant to Tibetan targets."
+          "raw_text": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week…",
+          "text": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-bf850b946892",
+      "title": "Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands",
+      "url": "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-dd800cac0cab",
       "cves": [],
-      "snippet": "Critical Python fastcore flaw unpatched 5 months after disclosure A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available… A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
+      "snippet": "Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from… TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
-          "text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…"
+          "raw_text": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from…",
+          "text": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
-          "text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…"
+          "raw_text": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from…",
+          "text": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft warns of freezes, performance issues on PCs without TPM",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-277fcc96c349",
+      "cves": [],
+      "snippet": "Microsoft warns of freezes, performance issues on PCs without TPM Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates… Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates…",
+          "text": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates…",
+          "text": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates…"
         }
       ],
       "effective_date_evidence": null
