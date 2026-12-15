@@ -10,103 +10,127 @@
         "source_ids": [
           1
         ],
-        "focus": "Microsoft ASP.NET and Internet Information Services (IIS)",
+        "focus": "Microsoft IIS and ASP.NET systems",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
+        "headline": "Microsoft IIS and ASP.NET systems face active exploitation via self-spreading malware",
+        "significance": "Active exploitation of internet-facing IIS and ASP.NET systems weakens perimeter assurance and demands emergency verification. Vulnerability and platform owners should confirm exposed asset scope, emergency patch status, and pre-patch compromise checks."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Ethereum blockchain explorer",
         "evidence_origin": "summary",
         "evidence_excerpt": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.",
-        "headline": "Microsoft ASP.NET and Internet Information Services (IIS) exposes servers via exploited flaws",
-        "significance": "Active exploitation of critical web server flaws compromises blockchain infrastructure and demands emergency patching. Vulnerability and platform owners should verify emergency patch deployment and pre-patch compromise checks for internet-facing IIS servers."
+        "headline": "Ethereum blockchain explorer reveals supplier compromise through IIS vulnerability exploitation",
+        "significance": "A blockchain infrastructure supplier compromise extends third-party risk to dependent services and data integrity. Supplier risk owners should review Etherscan dependency scope, control responsibilities, and remediation assurance evidence."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
-          2
+          3
         ],
-        "focus": "Vite",
+        "focus": "security flaw impacting Vite",
         "evidence_origin": "summary",
         "evidence_excerpt": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.",
-        "headline": "Vite enables credential theft via exploited flaw targeting AI coding tools",
-        "significance": "A critical vulnerability in a widely used build tool allows credential theft from AI development environments. Vulnerability and asset owners should identify affected Vite deployments and verify remediation or compensating controls."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "medical groups",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data.",
-        "headline": "Medical groups face rising extortion threat as reactive recovery fails",
-        "significance": "Healthcare extortion threats challenge data protection assumptions and recovery readiness. Data and privacy owners should assess patient data exposure risks and validate recovery controls against extortion scenarios."
+        "headline": "Security flaw impacting Vite enables credential theft from AI coding tools",
+        "significance": "Exploitation of a patched Vite flaw targeting AI development tools weakens software supply chain assurance. Vulnerability and asset owners should identify affected Vite deployments, verify remediation, and confirm exception ownership."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          6
+          5
         ],
-        "focus": "Popup Maker WordPress plugin",
+        "focus": "Barnes & Noble",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
-        "headline": "Popup Maker WordPress plugin distributes malicious JavaScript via poisoned feed",
-        "significance": "A trusted WordPress plugin's notification feed becomes a supply chain vector for malicious code delivery. Supplier risk owners should review plugin update mechanisms and verify integrity validation controls for third-party components."
+        "evidence_excerpt": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
+        "headline": "Barnes & Noble confirms customer data exposure via service provider breach",
+        "significance": "A retailer's data exposure through a service provider breach extends third-party risk to customer data protection. Supplier risk owners should review the provider's access scope, control responsibilities, and remediation assurance evidence."
       },
       {
         "control_id": "change_management",
         "priority": "medium",
         "source_ids": [
-          7
+          9
+        ],
+        "focus": "Popup Maker WordPress plugin",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript…",
+        "headline": "Popup Maker WordPress plugin suffers notification feed abuse distributing malicious JavaScript",
+        "significance": "A compromised plugin notification feed undermines change management integrity for WordPress deployments. Change and service owners should review change approval processes, validation evidence, and rollback ownership for plugin updates."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          10
         ],
         "focus": "Mailbird email client",
         "evidence_origin": "summary",
         "evidence_excerpt": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems…",
-        "headline": "Mailbird email client delivers malware through compromised installer packages",
-        "significance": "Legitimate software installers modified in supply chain attacks bypass change validation controls. Change and service owners should verify software provenance checks and post-change validation for all third-party application deployments."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "high",
-        "source_ids": [
-          10
-        ],
-        "focus": "trusted diagnostic software updater",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender.",
-        "headline": "Trusted diagnostic software updater delivers credential stealer via agentic framework",
-        "significance": "AI-agent operated supply chain attacks use trusted updaters to evade detection and steal credentials. Detection and monitoring owners should review telemetry for anomalous updater behavior and validate detection coverage for agentic attack patterns."
+        "headline": "Mailbird email client suffers supply chain compromise via modified installer",
+        "significance": "A compromised legitimate software installer extends third-party risk to endpoint integrity and access control. Supplier risk owners should review Mailbird dependency scope, control responsibilities, and remediation assurance evidence."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical vulnerabilities in Microsoft ASP.NET and IIS has compromised blockchain infrastructure, while a patched flaw in Vite is being weaponized to steal credentials from AI coding tools. These developments indicate that internet-facing web servers and developer toolchains are under immediate threat, requiring emergency patching verification and pre-patch compromise assessments. Control owners should prioritize confirmation that emergency mitigations are deployed and that asset inventories reflect current exposure conditions.",
+          "text": "Active exploitation campaigns targeting Microsoft IIS and ASP.NET systems through self-spreading malware, alongside confirmed compromise of Ethereum blockchain infrastructure via the same vulnerabilities, and active exploitation of a patched Vite flaw targeting AI development tools, collectively weaken perimeter and software supply chain assurance. Control owners must verify emergency patching, exposed asset scope, and pre-patch compromise checks for internet-facing services while confirming remediation of Vite deployments in development pipelines.",
           "source_ids": [
             1,
-            2
+            2,
+            3
           ]
         },
         {
-          "text": "Supply chain attacks have compromised trusted software distribution channels including a WordPress plugin notification feed, an email client installer, and a diagnostic software updater delivering credential stealers through AI-agent operated frameworks. Simultaneously, a new extortion group targets medical groups with tactics that defeat reactive recovery. These events expand third-party risk surfaces and challenge detection assumptions for legitimate update mechanisms. Supplier risk and monitoring owners should validate software provenance controls and extend telemetry to cover anomalous updater behaviors.",
+          "text": "Third-party breaches at a major retailer, a WordPress plugin notification feed, and a legitimate email client installer demonstrate supply chain risk extending to customer data, website integrity, and endpoint access. Supplier risk owners should review service provider access scopes, change validation processes for plugin updates, and software dependency assurances with accountable owners.",
           "source_ids": [
-            4,
-            6,
-            7,
+            5,
+            9,
             10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-15T03:30:04.033646Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/3bf20fde51731692b5a4f2e32e5f01a400cacbb1/site/feed.xml",
+  "generated_at": "2026-12-15T09:31:09.043024Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/1324a551ff59460a57ac0d516b7eed2bc4063d69/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-15",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-83d46b96bd27",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Hackers automate NemesIIS exploitation with self-spreading malware New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748… New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
+          "text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…",
+          "text": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
       "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
@@ -152,6 +176,50 @@
           "extraction_version": 1,
           "raw_text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…",
           "text": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft pushes emergency hotpatch for Windows startup issues",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-f2f5b571ce12",
+      "cves": [],
+      "snippet": "Microsoft pushes emergency hotpatch for Windows startup issues Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed… Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…",
+          "text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…",
+          "text": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Barnes & Noble discloses data breach exposing customer info",
+      "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-c21cd2555f32",
+      "cves": [],
+      "snippet": "Barnes & Noble discloses data breach exposing customer info US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers… US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
+          "text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…",
+          "text": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers…"
         }
       ],
       "effective_date_evidence": null
@@ -306,72 +374,6 @@
           "extraction_version": 1,
           "raw_text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…",
           "text": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-dbe3e58ab684",
-      "cves": [],
-      "snippet": "Agentic offensive framework used in software supply chain attack affecting hundreds Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog. Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and r",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog.",
-          "text": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog.",
-          "text": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days",
-      "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-427cc94303f8",
-      "cves": [],
-      "snippet": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure… At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…",
-          "text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…",
-          "text": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-15/#reporting-44f76aa0187c",
-      "cves": [],
-      "snippet": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact. AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-          "text": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-          "text": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact."
         }
       ],
       "effective_date_evidence": null
