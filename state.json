@@ -1990,6 +1990,12 @@
       "run_id": "49574246716",
       "source_revision": "f1f56e3fcfa000b70ff22a19f6b55f3de072c168",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:f1f56e3fcfa000b70ff22a19f6b55f3de072c168",
+      "at": "2026-12-15T15:19:44.944Z",
+      "run_id": "49574246716",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
