@@ -1928,6 +1928,12 @@
       "run_id": "49506509827",
       "source_revision": "084f4703abacdb25a4158a50c261255123abaed0",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:084f4703abacdb25a4158a50c261255123abaed0",
+      "at": "2026-12-15T09:20:27.542Z",
+      "run_id": "49506509827",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
