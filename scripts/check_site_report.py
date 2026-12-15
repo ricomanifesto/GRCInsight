@@ -68,6 +68,17 @@ APP_JS = SITE_DIR / "static" / "app.js"
 RENDERER_JS = SITE_DIR / "static" / "renderer.js"
 STYLE_CSS = SITE_DIR / "static" / "style.css"
 SOCIAL_PREVIEW_PNG = SITE_DIR / "static" / "social-preview.png"
+ASSETS_IMAGES_DIR = REPO_ROOT / "assets" / "images"
+SITE_ICON_SVG = SITE_DIR / "static" / "icon.svg"
+ASSET_ICON_SVG = ASSETS_IMAGES_DIR / "icon.svg"
+SITE_FAVICON_ICO = SITE_DIR / "static" / "favicon.ico"
+ASSET_FAVICON_ICO = ASSETS_IMAGES_DIR / "favicon.ico"
+SITE_APPLE_TOUCH_ICON_PNG = SITE_DIR / "static" / "apple-touch-icon.png"
+ASSET_APPLE_TOUCH_ICON_PNG = ASSETS_IMAGES_DIR / "apple-touch-icon.png"
+ASSET_SOCIAL_PREVIEW_PNG = ASSETS_IMAGES_DIR / "social-preview.png"
+ASSET_LOCKUP_LIGHT_PNG = ASSETS_IMAGES_DIR / "logo-lockup-light.png"
+ASSET_LOCKUP_DARK_PNG = ASSETS_IMAGES_DIR / "logo-lockup-dark.png"
+ICO_THREE_FRAME_HEADER = b"\x00\x00\x01\x00\x03\x00"
 SOCIAL_PREVIEW_WIDTH = 1280
 SOCIAL_PREVIEW_HEIGHT = 640
 SOCIAL_PREVIEW_MIN_BYTES = 20_000
@@ -492,7 +503,9 @@ def prose_without_destinations(markdown: str) -> str:
     return prose
 
 
-def stored_report_plan(manifest: dict | None) -> tuple[ReportPlan | None, ValueError | None]:
+def stored_report_plan(
+    manifest: dict | None,
+) -> tuple[ReportPlan | None, ValueError | None]:
     """Validate a manifest's retained plan once, keeping the refusal for later."""
     manifest = manifest or {}
     try:
@@ -506,7 +519,9 @@ def stored_report_plan(manifest: dict | None) -> tuple[ReportPlan | None, ValueE
     return plan, None
 
 
-def find_reader_surface_defect(markdown: str, *, manifest: dict | None = None) -> str | None:
+def find_reader_surface_defect(
+    markdown: str, *, manifest: dict | None = None
+) -> str | None:
     prose = prose_without_destinations(markdown)
     if re.search(rf"[{SUPERSCRIPT_DIGITS}]", prose):
         return "unresolved superscript citation marker"
@@ -546,7 +561,8 @@ def find_reader_surface_defect(markdown: str, *, manifest: dict | None = None) -
                 verified_quote_lines.add(index)
     camel_case_prose = prose_without_destinations(
         "\n".join(
-            line for index, line in enumerate(markdown.splitlines())
+            line
+            for index, line in enumerate(markdown.splitlines())
             if index not in verified_quote_lines
         )
     )
@@ -574,7 +590,10 @@ def find_reader_surface_defect(markdown: str, *, manifest: dict | None = None) -
             ):
                 supported_cves = set().union(
                     *(
-                        {str(cve).upper() for cve in sources[source_id - 1].get("cves", [])}
+                        {
+                            str(cve).upper()
+                            for cve in sources[source_id - 1].get("cves", [])
+                        }
                         for source_id in context.get(line_number - body_offset, [])
                     )
                 )
@@ -890,7 +909,9 @@ def validate_evidence_manifest(
         fail("report links evidence absent from source manifest: " f"{label} ({url})")
 
     plan, plan_error = stored_report_plan(manifest)
-    finding_context = finding_evidence_context(body, plan, raw_sources, include_digest=True)
+    finding_context = finding_evidence_context(
+        body, plan, raw_sources, include_digest=True
+    )
     for line_number, line in enumerate(body.splitlines()):
         normalized_line = line.replace("‑", "-").replace("–", "-").replace("—", "-")
         cited_cves = {
@@ -908,8 +929,10 @@ def validate_evidence_manifest(
         }
         supported_cves = set().union(
             *(source_cves.get(url, set()) for url in linked_urls),
-            *({str(cve).upper() for cve in raw_sources[source_id - 1].get("cves", [])}
-              for source_id in finding_context.get(line_number, [])),
+            *(
+                {str(cve).upper() for cve in raw_sources[source_id - 1].get("cves", [])}
+                for source_id in finding_context.get(line_number, [])
+            ),
         )
         unsupported = sorted(cited_cves - supported_cves)
         if unsupported:
@@ -964,7 +987,9 @@ def validate_evidence_manifest(
         fail("structured reports require the current report contract and retained plan")
     if contract_version in {3, 4, 5, REPORT_CONTRACT_VERSION}:
         try:
-            validate_regulatory_evidence(body, raw_sources, contract_version=contract_version)
+            validate_regulatory_evidence(
+                body, raw_sources, contract_version=contract_version
+            )
             if plan is None:
                 raise plan_error or ValueError("report plan is unavailable")
             validate_rendered_report(body, plan, raw_sources, include_digest=True)
@@ -978,9 +1003,18 @@ def validate_required_report_sections(markdown: str, artifact: str) -> None:
     section_counts = {
         label: sum(1 for line in lines if report_section_label(line) == label)
         for label in (
-            REPORT_SECTION_TITLES if "## Evidence and Decisions" in markdown
-            else LEGACY_REPORT_SECTION_TITLES if "## Sourced Regulatory Changes" in markdown
-            else REPORT_SECTION_LABELS - {"Sourced Regulatory Changes", "Inferred Control and Governance Implications", "Evidence and Decisions"}
+            REPORT_SECTION_TITLES
+            if "## Evidence and Decisions" in markdown
+            else (
+                LEGACY_REPORT_SECTION_TITLES
+                if "## Sourced Regulatory Changes" in markdown
+                else REPORT_SECTION_LABELS
+                - {
+                    "Sourced Regulatory Changes",
+                    "Inferred Control and Governance Implications",
+                    "Evidence and Decisions",
+                }
+            )
         )
     }
     missing = [label for label, count in section_counts.items() if count == 0]
@@ -1112,7 +1146,9 @@ def validate_current_findings(
 
     generated_at = payload["generated_at"]
     if not isinstance(generated_at, str) or not generated_at.endswith("Z"):
-        fail("current-findings.json generated_at must be a UTC ISO-8601 string ending in Z")
+        fail(
+            "current-findings.json generated_at must be a UTC ISO-8601 string ending in Z"
+        )
     try:
         parsed_generated = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
     except ValueError as error:
@@ -1152,7 +1188,9 @@ def validate_current_findings(
         isinstance(item, str) and REPORTING_FRAGMENT_PATTERN.fullmatch(item)
         for item in reporting_fragments
     ):
-        fail("current-findings.json reporting_fragments must contain canonical fragments")
+        fail(
+            "current-findings.json reporting_fragments must contain canonical fragments"
+        )
     if reporting_fragments != sorted(set(reporting_fragments)):
         fail("current-findings.json reporting_fragments must be sorted and unique")
 
@@ -1162,7 +1200,9 @@ def validate_current_findings(
         or cited_article_count < 0
         or cited_article_count != len(reporting_fragments)
     ):
-        fail("current-findings.json cited_article_count must equal len(reporting_fragments)")
+        fail(
+            "current-findings.json cited_article_count must equal len(reporting_fragments)"
+        )
 
     try:
         expected_generated = datetime.fromisoformat(
@@ -1180,16 +1220,24 @@ def validate_current_findings(
     try:
         expected = current_findings_payload(markdown, manifest)
     except SystemExit as error:
-        fail(f"current-findings.json could not be derived from report evidence: {error}")
+        fail(
+            f"current-findings.json could not be derived from report evidence: {error}"
+        )
 
     if finding_count != expected["finding_count"]:
-        fail("current-findings.json finding_count does not match current report findings")
+        fail(
+            "current-findings.json finding_count does not match current report findings"
+        )
     if controls != expected["controls"]:
         fail("current-findings.json controls do not match current report findings")
     if reporting_fragments != expected["reporting_fragments"]:
-        fail("current-findings.json reporting_fragments do not match cited report sources")
+        fail(
+            "current-findings.json reporting_fragments do not match cited report sources"
+        )
     if cited_article_count != expected["cited_article_count"]:
-        fail("current-findings.json cited_article_count does not match cited report sources")
+        fail(
+            "current-findings.json cited_article_count does not match cited report sources"
+        )
 
     return payload
 
@@ -1218,7 +1266,10 @@ def validate_publication_surface(
         fail("publication history page does not link its machine-readable journal")
     if "Earlier outcomes were not reconstructed" not in publication_history_html:
         fail("publication history page does not disclose its honest start")
-    if "The next regular attempt runs daily at 13:00 UTC." not in publication_history_html:
+    if (
+        "The next regular attempt runs daily at 13:00 UTC."
+        not in publication_history_html
+    ):
         fail("publication history page does not name the enforced cadence")
 
     previous_position = publication_history_html.find(
@@ -1242,9 +1293,10 @@ def validate_publication_surface(
         if not archived_manifest_path.is_file():
             fail("publication history event does not resolve to an archived report")
         archived_manifest = archived_manifest_path.read_bytes()
-        if hashlib.sha256(archived_manifest).hexdigest() != event[
-            "evidence_manifest_sha256"
-        ]:
+        if (
+            hashlib.sha256(archived_manifest).hexdigest()
+            != event["evidence_manifest_sha256"]
+        ):
             fail("publication history event does not match its archived manifest")
         try:
             archived_manifest_data = json.loads(archived_manifest)
@@ -1311,7 +1363,11 @@ def validate_llms_txt(llms_text: str, archive_dir: Path) -> None:
         ):
             if len(expected_slugs) >= LLMS_ARCHIVE_LIMIT:
                 break
-            first_line = report_md.read_text(encoding="utf-8").splitlines()[0] if report_md.is_file() else ""
+            first_line = (
+                report_md.read_text(encoding="utf-8").splitlines()[0]
+                if report_md.is_file()
+                else ""
+            )
             if contains_virtual_event(first_line):
                 continue
             expected_slugs.append(report_md.parent.name)
@@ -1359,14 +1415,22 @@ def _decode_png_rgb_rows(
         (expected_crc,) = struct.unpack(">I", data[data_end:crc_end])
         actual_crc = zlib.crc32(chunk_type + chunk_data) & 0xFFFFFFFF
         if actual_crc != expected_crc:
-            fail(f"social-preview.png chunk {chunk_type.decode('ascii', 'replace')} has an invalid CRC")
+            fail(
+                f"social-preview.png chunk {chunk_type.decode('ascii', 'replace')} has an invalid CRC"
+            )
 
         if not saw_ihdr:
             if chunk_type != b"IHDR" or chunk_len != 13:
                 fail("social-preview.png must begin with a valid 13-byte IHDR chunk")
-            width, height, bit_depth, color_type, compression, filter_method, interlace = (
-                struct.unpack(">IIBBBBB", chunk_data)
-            )
+            (
+                width,
+                height,
+                bit_depth,
+                color_type,
+                compression,
+                filter_method,
+                interlace,
+            ) = struct.unpack(">IIBBBBB", chunk_data)
             if bit_depth != 8:
                 fail(f"social-preview.png must use 8-bit channels (got {bit_depth})")
             if color_type not in {2, 6}:
@@ -1374,7 +1438,9 @@ def _decode_png_rgb_rows(
                     f"social-preview.png must be 8-bit RGB or RGBA (got color type {color_type})"
                 )
             if compression != 0 or filter_method != 0:
-                fail("social-preview.png uses unsupported PNG compression or filter method")
+                fail(
+                    "social-preview.png uses unsupported PNG compression or filter method"
+                )
             if interlace != 0:
                 fail("social-preview.png must be non-interlaced")
             saw_ihdr = True
@@ -1416,7 +1482,9 @@ def _decode_png_rgb_rows(
     for row_index in range(height):
         filter_type = raw[row_index * row_bytes]
         if filter_type > 4:
-            fail(f"social-preview.png row {row_index} uses invalid PNG filter {filter_type}")
+            fail(
+                f"social-preview.png row {row_index} uses invalid PNG filter {filter_type}"
+            )
 
     decode_rows = height if max_row is None else min(height, max_row + 1)
     rows: list[bytearray] = []
@@ -1519,7 +1587,9 @@ def validate_social_preview(
     avg_r = plate_r / sample_count
     avg_g = plate_g / sample_count
     avg_b = plate_b / sample_count
-    if not (avg_g > avg_r + 8 and avg_g > avg_b + 8) or green_pixels < int(sample_count * 0.85):
+    if not (avg_g > avg_r + 8 and avg_g > avg_b + 8) or green_pixels < int(
+        sample_count * 0.85
+    ):
         fail(
             "social-preview.png chart plate is not forest/moss green "
             f"(mean RGB {(round(avg_r, 1), round(avg_g, 1), round(avg_b, 1))})"
@@ -1531,6 +1601,187 @@ def validate_social_preview(
         fail(
             "social-preview.png chart plate lacks local engraving texture variance "
             f"(variance={variance:.2f})"
+        )
+
+
+def _read_png_ihdr(path: Path) -> tuple[int, int, int, int]:
+    """Read (width, height, bit_depth, color_type) from a PNG IHDR chunk."""
+    if not path.is_file():
+        fail(f"missing PNG asset: {path.name}")
+    data = path.read_bytes()
+    if len(data) < 33 or data[:8] != PNG_SIGNATURE:
+        fail(f"{path.name} has an invalid PNG signature")
+    chunk_len, chunk_type = struct.unpack(">I4s", data[8:16])
+    if chunk_type != b"IHDR" or chunk_len != 13:
+        fail(f"{path.name} must begin with a valid 13-byte IHDR chunk")
+    chunk_data = data[16:29]
+    (expected_crc,) = struct.unpack(">I", data[29:33])
+    actual_crc = zlib.crc32(chunk_type + chunk_data) & 0xFFFFFFFF
+    if actual_crc != expected_crc:
+        fail(f"{path.name} IHDR chunk has an invalid CRC")
+    width, height, bit_depth, color_type, _compression, _filter, _interlace = (
+        struct.unpack(">IIBBBBB", chunk_data)
+    )
+    return width, height, bit_depth, color_type
+
+
+def validate_brand_assets(
+    *,
+    site_icon_svg: Path | None = None,
+    asset_icon_svg: Path | None = None,
+    site_favicon_ico: Path | None = None,
+    asset_favicon_ico: Path | None = None,
+    site_apple_touch_icon: Path | None = None,
+    asset_apple_touch_icon: Path | None = None,
+    lockup_light: Path | None = None,
+    lockup_dark: Path | None = None,
+    site_social_preview: Path | None = None,
+    asset_social_preview: Path | None = None,
+    assets_images_dir: Path | None = None,
+) -> None:
+    resolved_site_icon_svg = (
+        site_icon_svg if site_icon_svg is not None else SITE_ICON_SVG
+    )
+    resolved_site_favicon_ico = (
+        site_favicon_ico if site_favicon_ico is not None else SITE_FAVICON_ICO
+    )
+    resolved_site_apple_touch_icon = (
+        site_apple_touch_icon
+        if site_apple_touch_icon is not None
+        else SITE_APPLE_TOUCH_ICON_PNG
+    )
+    resolved_site_social_preview = (
+        site_social_preview if site_social_preview is not None else SOCIAL_PREVIEW_PNG
+    )
+
+    for path in (
+        resolved_site_icon_svg,
+        resolved_site_favicon_ico,
+        resolved_site_apple_touch_icon,
+    ):
+        if not path.is_file():
+            fail(f"missing brand asset: {path.name}")
+
+    site_svg_bytes = resolved_site_icon_svg.read_bytes()
+    try:
+        svg_text = site_svg_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        fail("icon.svg is not valid UTF-8")
+    for required_token in (
+        'data-mark="editorial-control-keystone"',
+        "#11151b",
+        "#f1eee7",
+        "#e2b455",
+    ):
+        if required_token not in svg_text:
+            fail(f"icon.svg is missing required brand mark token: {required_token}")
+    for forbidden_token in (
+        "#ef4444",
+        "#991b1b",
+        "<linearGradient",
+        "<mask",
+        "<text",
+    ):
+        if forbidden_token in svg_text:
+            fail(f"icon.svg contains forbidden token: {forbidden_token}")
+
+    site_ico_bytes = resolved_site_favicon_ico.read_bytes()
+    if not site_ico_bytes.startswith(ICO_THREE_FRAME_HEADER):
+        fail("favicon.ico must be a 3-image ICO header")
+
+    site_apple_bytes = resolved_site_apple_touch_icon.read_bytes()
+    apple_ihdr = _read_png_ihdr(resolved_site_apple_touch_icon)
+    if apple_ihdr != (180, 180, 8, 2):
+        fail(
+            "apple-touch-icon.png must have 180x180 8-bit RGB IHDR "
+            f"(got {apple_ihdr})"
+        )
+
+    explicit_asset_overrides = any(
+        override is not None
+        for override in (
+            asset_icon_svg,
+            asset_favicon_ico,
+            asset_apple_touch_icon,
+            lockup_light,
+            lockup_dark,
+            asset_social_preview,
+        )
+    )
+    resolved_assets_dir = (
+        assets_images_dir if assets_images_dir is not None else ASSETS_IMAGES_DIR
+    )
+    if not explicit_asset_overrides and not resolved_assets_dir.is_dir():
+        return
+
+    resolved_asset_icon_svg = (
+        asset_icon_svg
+        if asset_icon_svg is not None
+        else resolved_assets_dir / "icon.svg"
+    )
+    resolved_asset_favicon_ico = (
+        asset_favicon_ico
+        if asset_favicon_ico is not None
+        else resolved_assets_dir / "favicon.ico"
+    )
+    resolved_asset_apple_touch_icon = (
+        asset_apple_touch_icon
+        if asset_apple_touch_icon is not None
+        else resolved_assets_dir / "apple-touch-icon.png"
+    )
+    resolved_lockup_light = (
+        lockup_light
+        if lockup_light is not None
+        else resolved_assets_dir / "logo-lockup-light.png"
+    )
+    resolved_lockup_dark = (
+        lockup_dark
+        if lockup_dark is not None
+        else resolved_assets_dir / "logo-lockup-dark.png"
+    )
+    resolved_asset_social_preview = (
+        asset_social_preview
+        if asset_social_preview is not None
+        else resolved_assets_dir / "social-preview.png"
+    )
+
+    for path in (
+        resolved_asset_icon_svg,
+        resolved_asset_favicon_ico,
+        resolved_asset_apple_touch_icon,
+        resolved_lockup_light,
+        resolved_lockup_dark,
+        resolved_site_social_preview,
+        resolved_asset_social_preview,
+    ):
+        if not path.is_file():
+            fail(f"missing brand asset: {path.name}")
+
+    if site_svg_bytes != resolved_asset_icon_svg.read_bytes():
+        fail("site/static/icon.svg does not match assets/images/icon.svg")
+    if site_ico_bytes != resolved_asset_favicon_ico.read_bytes():
+        fail("site/static/favicon.ico does not match assets/images/favicon.ico")
+    if site_apple_bytes != resolved_asset_apple_touch_icon.read_bytes():
+        fail(
+            "site/static/apple-touch-icon.png does not match "
+            "assets/images/apple-touch-icon.png"
+        )
+
+    for label, lockup_path in (
+        ("logo-lockup-light.png", resolved_lockup_light),
+        ("logo-lockup-dark.png", resolved_lockup_dark),
+    ):
+        lockup_ihdr = _read_png_ihdr(lockup_path)
+        if lockup_ihdr != (880, 176, 8, 6):
+            fail(f"{label} must have 880x176 8-bit RGBA IHDR (got {lockup_ihdr})")
+
+    if (
+        resolved_site_social_preview.read_bytes()
+        != resolved_asset_social_preview.read_bytes()
+    ):
+        fail(
+            "assets/images/social-preview.png does not match "
+            "site/static/social-preview.png"
         )
 
 
@@ -1560,6 +1811,7 @@ def main() -> None:
 
     validate_site_identity(html, sitemap_xml)
     validate_social_preview(SOCIAL_PREVIEW_PNG)
+    validate_brand_assets()
 
     # The page loads the shared style, canonical renderer, and small controller.
     for asset in (
@@ -1741,7 +1993,7 @@ def main() -> None:
         'class="shortcuts"',
         'id="copyStatus"',
         'id="backToTop"',
-        'static/tags.js',
+        "static/tags.js",
     ):
         if retired_markup in html:
             fail(f"index.html still exposes retired dashboard markup: {retired_markup}")
@@ -1765,7 +2017,9 @@ def main() -> None:
         "body.light",
     ):
         if generic_finish in style_css:
-            fail(f"style.css still contains retired dashboard styling: {generic_finish}")
+            fail(
+                f"style.css still contains retired dashboard styling: {generic_finish}"
+            )
     if "--paper: #f7f3ea" not in style_css or "body.dark" not in style_css:
         fail("style.css does not provide a light editorial default with dark opt-in")
     if 'font-family: Georgia, "Times New Roman", serif' not in style_css:
