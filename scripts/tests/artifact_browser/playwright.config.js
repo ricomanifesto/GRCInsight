@@ -1,4 +1,4 @@
-// Reader acceptance for a built static artifact. GRCInsight has no Node manifest:
+// Reader acceptance for a built static artifact. Playwright is installed separately:
 // run with an existing @playwright/test 1.62.1 install resolvable by Node, e.g.
 //   NODE_PATH=<install>/node_modules node <install>/node_modules/@playwright/test/cli.js \
 //     test -c scripts/tests/artifact_browser/playwright.config.js

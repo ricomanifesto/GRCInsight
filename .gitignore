@@ -110,6 +110,8 @@ GEMINI.md
 gemini.md
 .claude/
 .codex/
+.agents/
+.jj/
 .copilot/
 .cursor/
 .cursorrules
@@ -124,3 +126,9 @@ assistant_instructions.md
 
 # Local build binaries
 /server
+
+# Local quality checks
+node_modules/
+coverage/
+.mypy_cache/
+.ruff_cache/

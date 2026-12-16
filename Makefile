@@ -1,22 +1,28 @@
-.PHONY: test-agent lint-agent format-agent type-agent check-agent check-site static-artifact test-static-artifact check e2e
+.PHONY: setup check-node audit test-agent lint-agent format-agent type-agent check-agent check-site static-artifact test-static-artifact check e2e
 
-UV_CACHE_DIR ?= $(CURDIR)/.cache/uv
 PYTHON ?= python3
-PYTEST_DISABLE_PLUGIN_AUTOLOAD ?= 1
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD ?= 1
 
 test-agent:
-	cd agent && UV_CACHE_DIR=$(UV_CACHE_DIR) PYTEST_DISABLE_PLUGIN_AUTOLOAD=$(PYTEST_DISABLE_PLUGIN_AUTOLOAD) uv run pytest -q
+	cd agent && uv run --locked coverage run -m pytest -q
+	cd agent && uv run --locked coverage report
 
 lint-agent:
-	cd agent && UV_CACHE_DIR=$(UV_CACHE_DIR) uv run ruff check .
+	cd agent && uv run --locked ruff check .
+	cd agent && uv run --locked vulture
 
 format-agent:
-	cd agent && UV_CACHE_DIR=$(UV_CACHE_DIR) uv run black --check .
+	cd agent && uv run --locked black --check .
 
 type-agent:
-	cd agent && UV_CACHE_DIR=$(UV_CACHE_DIR) uv run ty check .
+	cd agent && uv run --locked ty check .
+	cd agent && uv run --locked mypy
 
 check-agent: test-agent lint-agent format-agent type-agent
+
+setup:
+	uv sync --locked --project agent
+	npm ci --ignore-scripts --no-audit --no-fund
 
 check-site:
 	$(PYTHON) scripts/build_site.py --check
@@ -31,9 +37,22 @@ static-artifact:
 		--output "$(ARTIFACT_STORE)" --receipts "$(ARTIFACT_RECEIPTS)"
 
 test-static-artifact:
-	$(PYTHON) -m pytest scripts/tests -q -p no:cacheprovider
+	uv run --locked --project agent python -m pytest -q scripts/tests -p no:cacheprovider
 
-check: check-agent check-site
+# The artifact suite also exercises the bundled publication engine. Measure
+# coverage separately on the hand-written scheduling code, excluding bundles.
+check-node:
+	node_modules/.bin/tsc -p publication/tsconfig.json
+	node_modules/.bin/eslint publication/src scripts/*.mjs scripts/tests/*.mjs site/static/*.js
+	node_modules/.bin/prettier --check scripts/*.mjs scripts/tests/*.mjs package.json eslint.config.mjs knip.json
+	node_modules/.bin/knip --include files,exports,types
+	node_modules/.bin/jscpd --threshold 1 --min-lines 10 --min-tokens 100 agent/core agent/services agent/runtime_adapter publication/src scripts/*.py scripts/*.mjs site/static/*.js
+	npm run test:schedule
+
+audit:
+	npm audit --audit-level=high
+
+check: check-agent check-site test-static-artifact check-node
 
 e2e:
 	@bash scripts/integration/run_e2e.sh

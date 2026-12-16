@@ -4,7 +4,7 @@ This guide summarizes local environment setup, direct report generation, FastAPI
 
 ## Prerequisites
 - Python 3.11 and [`uv`](https://docs.astral.sh/uv/)
-- Node.js 24+ (for generated-site renderer validation and `publication/` tests)
+- Node.js 24 with npm, Git and Make
 - `jq` and `curl` (for the local FastAPI smoke check)
 
 ## Environment Variables
@@ -44,7 +44,8 @@ uv run uvicorn main:app --reload --host 127.0.0.1 --port 8081
 A `Makefile` provides the standard verification commands:
 
 ```bash
-# Full repository validation (Python tests, ruff, black, ty, and site checks)
+# Install locked dependencies and run Python, Node, site and static artifact checks
+make setup
 make check
 
 # Focused checks

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Python agent service for GRCInsight report generation"
 requires-python = ">=3.11,<3.12"
 dependencies = [
-    "fastapi==0.104.1",
+    "fastapi==0.168.1",
     "feedparser==6.0.10",
     "httpx==0.25.2",
     "loguru==0.7.2",
@@ -15,7 +15,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "black>=25.1.0",
+    "black>=26.10.1",
+    "coverage>=7",
+    "mypy>=1.16",
+    "vulture>=2",
     "pytest==8.3.3",
     "ruff==0.6.9",
     "ty>=0.0.1a1",
@@ -41,3 +44,47 @@ python-version = "3.11"
 
 [tool.ty.src]
 include = ["*.py", "api", "config", "core", "models", "runtime_adapter", "services", "tests"]
+
+[tool.coverage.run]
+source = ["api", "config", "core", "models", "runtime_adapter", "services", "main"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+precision = 2
+
+[tool.ruff.lint]
+extend-select = ["N", "C90", "TID"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"tests".msg = "Production modules cannot import test fixtures."
+
+[tool.ruff.lint.mccabe]
+max-complexity = 33
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["TID251"]
+# Keep existing public runtime exception names and fixture aliases stable.
+"runtime_adapter/{client,results,store,synthetic}.py" = ["N818"]
+"tests/test_executive_narrative.py" = ["N811"]
+"tests/test_review_map.py" = ["N811"]
+"tests/test_http_security.py" = ["N801"]
+
+[tool.mypy]
+# Strict checks for the evidence and identity layer supplement repository-wide ty.
+strict = true
+files = [
+    "core/article_evidence.py",
+    "core/content_policy.py",
+    "core/evaluation_design.py",
+    "core/exploitation_signals.py",
+    "core/regulatory_dates.py",
+    "core/reporting_connections.py",
+    "core/reporting_identity.py",
+]
+
+[tool.vulture]
+paths = ["api", "config", "core", "models", "runtime_adapter", "services", "main.py"]
+min_confidence = 100
+# Required by the context-manager protocol.
+ignore_names = ["exc_info", "exc_type", "exc_val", "exc_tb"]

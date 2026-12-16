@@ -23,13 +23,7 @@ const proofKit = require('../publication/kit/proof');
 const { LAYOUT, SHA256 } = require('../publication/kit/release');
 
 const DEFAULT_TIMEOUT_MS = 15_000;
-const KEY_STAGES = new Set([
-  'admitted',
-  'invoked',
-  'completed',
-  'readmitted',
-  'abandoned',
-]);
+const KEY_STAGES = new Set(['admitted', 'invoked', 'completed', 'readmitted', 'abandoned']);
 
 async function fetchWithTimeout(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   if (typeof proofKit.defaultFetchUrl === 'function') {
@@ -65,9 +59,7 @@ export function latestByKey(records) {
 export function parseDescriptorPayload(rawBytes) {
   let parsed;
   try {
-    const text = Buffer.isBuffer(rawBytes)
-      ? rawBytes.toString('utf8')
-      : String(rawBytes ?? '');
+    const text = Buffer.isBuffer(rawBytes) ? rawBytes.toString('utf8') : String(rawBytes ?? '');
     parsed = JSON.parse(text);
   } catch {
     return null;
@@ -237,8 +229,7 @@ export async function evaluateSchedulePreflight({
   }
 
   const targetUrl =
-    descriptorUrl ||
-    proofKit.urlFor(config.origins.SentryDigest.production, LAYOUT.descriptor);
+    descriptorUrl || proofKit.urlFor(config.origins.SentryDigest.production, LAYOUT.descriptor);
 
   let descriptor = null;
   try {
@@ -325,7 +316,9 @@ if (isDirectExecution) {
       process.exitCode = code;
     },
     (error) => {
-      process.stderr.write(`schedule preflight failed: ${error instanceof Error ? error.message : String(error)}\n`);
+      process.stderr.write(
+        `schedule preflight failed: ${error instanceof Error ? error.message : String(error)}\n`,
+      );
       process.exitCode = 1;
     },
   );

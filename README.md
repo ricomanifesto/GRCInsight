@@ -27,6 +27,8 @@ The reading view renders a review map below the executive summary whenever a con
 
 ## How It Works
 
+Trace a finding through the [report architecture](docs/architecture.md) or see the [design decisions](docs/decisions.md) behind citations and archive comparisons. To report a vulnerability, follow the [security policy](SECURITY.md).
+
 1. After generation admission, `.github/workflows/generate-report.yml` runs `scripts/generate_report.py` directly inside the GitHub Actions runner to fetch RSS articles, filter for GRC relevance, look up bounded prior-archive context (`--archive-dir site/archive`), and ask the configured OpenRouter model to compose a structured `report_plan` v6 report.
 2. Article analysis follows the [TEXT row contract](docs/analysis-text-contract.md) (with an optional Jev relevance selection pilot in production) while keeping local entity and risk signals active.
 3. Report generation uses direct-quote grounding against retained article receipts, publisher-metadata effective dates for supported FederalRegister.gov rules, and deterministic whole-report rendering from `agent/core/report_plan.py`.
@@ -37,7 +39,16 @@ For full details on the Jev relevance selection policy, `report_plan` v6 groundi
 
 ## Run It Locally
 
-You need Python 3.11 and [`uv`](https://docs.astral.sh/uv/) (plus Node.js 24 for static-site renderer and publication kit checks). See [docs/DEVELOPER.md](docs/DEVELOPER.md) for environment setup and FastAPI development details. Copy `.env.example` to `.env`, and generate a random `API_KEY` when running the local FastAPI service.
+Use Python 3.11, [uv](https://docs.astral.sh/uv/), Node.js 24 with npm, Git and Make. From the repository root, install the locked dependencies and run the [checks](#checks) without model credentials.
+
+```bash
+make setup
+make check
+```
+
+### Generate a report or run the API
+
+Report generation fetches live sources and can incur inference charges. See the [Python workflow](agent/README.md) and [developer guide](docs/DEVELOPER.md) for configuration. For the local FastAPI service below, copy `.env.example` to `agent/.env` and set `API_KEY` to a random value.
 
 For model-backed analysis, set:
 
@@ -72,22 +83,19 @@ RSS feeds and optional publisher-page enrichment accept HTTP or HTTPS on their d
 
 ## Checks
 
-Run the full repository validation suite:
+`make check` runs the Python and Node tests, lint, formatting, type checks and static artifact checks. It enforces coverage thresholds for the Python report service and the Node schedule preflight. Site checks verify generated files against their inputs, trace citations to the analyzed sources and check archive and publication state.
 
-```bash
-make check
-```
+To narrow a failure, run the relevant target.
 
-This checks Python tests, linting (`ruff`), formatting (`black`), static types (`ty`), and the committed static site. Site checks prove that generated HTML, `llms.txt`, and `current-findings.json` match their Markdown and JSON inputs, citations belong to the analyzed source set, archive and publication state agree, and the shared renderer handles links and report sections safely.
+| Command | Scope |
+| --- | --- |
+| `make test-agent` | Python report workflow and API |
+| `make check-site` | Committed site, evidence, renderer and publication kit parity |
+| `make test-static-artifact` | Script tests including artifact assembly and serving |
+| `make check-node` | Static analysis and schedule preflight coverage |
+| `npm test` | Publication and schedule preflight tests |
 
-Focused commands:
-
-```bash
-make test-agent
-make check-site
-make test-static-artifact
-node --test --test-concurrency=1 publication/test/*.test.js
-```
+CI runs `make audit` separately. It needs network access for npm dependency advisories.
 
 Offline relevance replay, sample-size design (`scripts/evaluation_design.py`), and static-artifact build acceptance (`scripts/build_static_artifact.py`) are documented in [docs/verification-and-contracts.md](docs/verification-and-contracts.md).
 

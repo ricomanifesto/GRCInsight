@@ -38,7 +38,7 @@ on:
         required: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: publish-production
@@ -46,13 +46,47 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Give Git the step token only for this checkout, without storing it.
+      GIT_CONFIG_COUNT: '2'
+      GIT_CONFIG_KEY_0: credential.https://github.com.useHttpPath
+      GIT_CONFIG_VALUE_0: 'true'
+      GIT_CONFIG_KEY_1: credential.https://github.com.helper
+      GIT_CONFIG_VALUE_1: >-
+        !f() {
+        [ "$1" = get ] && [ -n "$GH_TOKEN" ] || return 0;
+        while IFS= read -r field; do
+        case "$field" in
+        "path=$GITHUB_REPOSITORY"|"path=$GITHUB_REPOSITORY.git")
+        printf 'username=x-access-token\npassword=%s\n' "$GH_TOKEN" ;;
+        esac;
+        done;
+        }; f
     steps:
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ inputs.source_sha || github.sha }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
           fetch-depth: 0
+
+      - name: Select trusted source
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
+        run: |
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] ||
+             [ "$(git cat-file -t "$SOURCE_SHA")" != commit ] ||
+             ! git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main; then
+            echo "Publication requires a commit on main" >&2
+            exit 1
+          fi
+          git checkout --detach "$SOURCE_SHA"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -70,6 +104,7 @@ jobs:
 
       - name: Run publisher
         env:
+          GH_TOKEN: ${{ github.token }}
           INVOCATION: ${{ inputs.invocation }}
           SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
           RELEASE_KEY: ${{ inputs.release_key }}

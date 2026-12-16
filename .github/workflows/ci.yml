@@ -14,8 +14,11 @@ jobs:
   reporting-identity:
     name: Reporting Identity Contract
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Fetch canonical reporting identity verifier
         run: >-
           python3 contracts/reporting-identity-verifier-v1.py fetch
@@ -45,6 +48,7 @@ jobs:
   portfolio-primitives:
     name: Portfolio Primitives Contract
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -88,53 +92,24 @@ jobs:
           python3 contracts/portfolio-primitives-verifier-v1.py verify-publication-kit
           --repo-root .
 
-  python:
-    name: Python Agent Checks
+  checks:
+    name: Repository Checks
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: agent
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
-      - name: Install uv
-        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
-      - name: Sync dependencies
-        run: uv sync --locked
-      - name: Run tests
-        run: uv run pytest -q
-      - name: Run build and deployment contracts
-        working-directory: .
-        run: uv run --project agent python -m pytest -q scripts/tests -p no:cacheprovider
-      - name: Run ruff
-        run: uv run ruff check .
-      - name: Run black
-        run: uv run black --check .
-      - name: Run ty
-        run: uv run ty check .
-
-  site:
-    name: Site Report Check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.11'
-      - name: Validate site report artifact
-        run: make check-site
-
-  publication:
-    name: Publication Kit Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
-      - name: Run publication tests
-        run: node --test --test-concurrency=1 publication/test/*.test.js
-      - name: Run schedule preflight tests
-        run: node --test scripts/tests/test_schedule_preflight.mjs
+      - name: Install locked dependencies
+        run: make setup
+      - name: Run repository checks
+        run: make check
+      - name: Audit locked dependencies
+        run: make audit

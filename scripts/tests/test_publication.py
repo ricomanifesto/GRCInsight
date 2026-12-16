@@ -166,14 +166,14 @@ def test_retained_and_published_commits_reach_the_publisher():
     workflow = _workflow("generate-report.yml")
     assert re.search(
         r"  generate-report:\n    needs: preflight\n"
-        r"    if: needs\.preflight\.outputs\.should_run == 'true'\n",
+        r"    if: github\.ref == 'refs/heads/main' && needs\.preflight\.outputs\.should_run == 'true'\n",
         workflow,
     )
     assert re.search(r"outputs:\n\s+head_sha: \$\{\{ steps\.head\.outputs\.head_sha \}\}", workflow)
     # The pushed remote head, not the run-start commit or an unpushed local one.
     assert 'git fetch --quiet origin "$GITHUB_REF_NAME"\n        echo "head_sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"' in workflow
     assert re.search(
-        r"  publish:\n    needs: \[preflight, generate-report\]\n    if: always\(\)\n"
+        r"  publish:\n    needs: \[preflight, generate-report\]\n    if: always\(\) && github\.ref == 'refs/heads/main'\n"
         r"    permissions:\n      contents: write\n"
         r"    uses: \./\.github/workflows/publish-production\.yml\n    with:\n"
         r"      invocation: publish\n"
@@ -191,7 +191,8 @@ def test_publisher_workflow_is_explicit_and_serialized():
     assert re.search(r"^on:\n  workflow_call:", workflow, re.M)
     assert "  workflow_dispatch:" in workflow
     assert not re.search(r"^  (push|schedule|repository_dispatch):", workflow, re.M)
-    assert re.search(r"^permissions:\n  contents: write\n", workflow, re.M)
+    assert re.search(r"^permissions:\n  contents: read\n", workflow, re.M)
+    assert "  publish:\n    if: github.ref == 'refs/heads/main'\n    permissions:\n      contents: write\n" in workflow
     assert "group: publish-production\n  cancel-in-progress: false" in workflow
     assert re.search(r"- name: Run repository gate\n\s+if: inputs\.invocation == 'publish'\n\s+run: make check-site", workflow)
     assert "secrets." not in workflow and "actions: write" not in workflow

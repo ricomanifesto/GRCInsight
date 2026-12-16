@@ -107,7 +107,7 @@ make static-artifact REVISION="$(git rev-parse HEAD)" ARTIFACT_STORE=<store> ART
 make test-static-artifact
 ```
 
-The store and receipts directory must be outside the repository. Route acceptance for a built store is `scripts/tests/static_artifact_acceptance.py`. Reader acceptance in `scripts/tests/artifact_browser/` uses an existing Playwright 1.62.1 install, since this repository has no Node manifest.
+The store and receipts directory must be outside the repository. Route acceptance for a built store is `scripts/tests/static_artifact_acceptance.py`. Reader acceptance in `scripts/tests/artifact_browser/` uses an existing Playwright 1.62.1 install.
 
 ### Provider Price Controls, Model Profiles, and Generation Admission
 

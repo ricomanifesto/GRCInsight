@@ -1,0 +1,4 @@
+{
+  "entry": ["publication/src/{index,adapter}.ts", "site/static/*.js"],
+  "project": ["publication/src/**/*.ts", "scripts/**/*.mjs", "site/static/*.js"]
+}

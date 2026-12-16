@@ -16,6 +16,9 @@ on:
         required: false
         default: 'false'
 
+permissions:
+  contents: read
+
 concurrency:
   group: grcinsight-report-${{ github.ref }}
   cancel-in-progress: false
@@ -31,6 +34,7 @@ env:
 jobs:
   preflight:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
     outputs:
@@ -40,6 +44,8 @@ jobs:
     steps:
     - name: Checkout repository for preflight
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
 
     - name: Set up Node.js for preflight
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -58,8 +64,25 @@ jobs:
 
   generate-report:
     needs: preflight
-    if: needs.preflight.outputs.should_run == 'true'
+    if: github.ref == 'refs/heads/main' && needs.preflight.outputs.should_run == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Give Git the step token only for this checkout, without storing it.
+      GIT_CONFIG_COUNT: '2'
+      GIT_CONFIG_KEY_0: credential.https://github.com.useHttpPath
+      GIT_CONFIG_VALUE_0: 'true'
+      GIT_CONFIG_KEY_1: credential.https://github.com.helper
+      GIT_CONFIG_VALUE_1: >-
+        !f() {
+        [ "$1" = get ] && [ -n "$GH_TOKEN" ] || return 0;
+        while IFS= read -r field; do
+        case "$field" in
+        "path=$GITHUB_REPOSITORY"|"path=$GITHUB_REPOSITORY.git")
+        printf 'username=x-access-token\npassword=%s\n' "$GH_TOKEN" ;;
+        esac;
+        done;
+        }; f
     permissions:
       contents: write
     outputs:
@@ -69,6 +92,7 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
+        persist-credentials: false
         fetch-depth: 0
 
     - name: Fetch canonical reporting identity verifier
@@ -200,6 +224,7 @@ jobs:
     - name: Admit generation
       id: admission
       env:
+        GH_TOKEN: ${{ github.token }}
         READMIT: ${{ github.event.inputs.readmit || 'false' }}
       run: |
         git config --local user.email "action@github.com"
@@ -247,6 +272,7 @@ jobs:
       id: start
       if: steps.admission.outputs.decision == 'admitted'
       env:
+        GH_TOKEN: ${{ github.token }}
         ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
       run: |
         REPORT_ID="report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -429,6 +455,7 @@ jobs:
       id: retain
       if: always() && steps.get-report.outputs.refused == 'true'
       env:
+        GH_TOKEN: ${{ github.token }}
         ATTEMPTED_AT: ${{ steps.get-report.outputs.attempted_at }}
         REFUSAL_CATEGORY: ${{ steps.get-report.outputs.refusal_category }}
       run: |
@@ -534,6 +561,7 @@ jobs:
       id: publish
       if: steps.get-report.outputs.publishable == 'true'
       env:
+        GH_TOKEN: ${{ github.token }}
         FEED_URL: ${{ steps.feed-url.outputs.FEED_URL }}
         PUBLISHED_AT: ${{ steps.get-report.outputs.published_at }}
         ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
@@ -615,6 +643,7 @@ jobs:
     - name: Record generation outcome
       if: always() && steps.start.outcome == 'success'
       env:
+        GH_TOKEN: ${{ github.token }}
         ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
         BINDING: ${{ steps.admission.outputs.binding }}
         TERMINAL: ${{ steps.get-report.outputs.terminal }}
@@ -648,7 +677,7 @@ jobs:
   # current release when this run pushed nothing.
   publish:
     needs: [preflight, generate-report]
-    if: always()
+    if: always() && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     uses: ./.github/workflows/publish-production.yml
