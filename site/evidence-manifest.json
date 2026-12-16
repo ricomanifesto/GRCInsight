@@ -8,105 +8,93 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          1
-        ],
-        "focus": "VPN web server",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released",
-        "headline": "VPN web server enables unauthenticated remote code execution",
-        "significance": "Active exploitation of internet-facing firewall VPN allows root compromise without authentication. Control owners should confirm emergency patching of affected ASA and FTD devices and verify pre-patch compromise checks are complete."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
           2
         ],
-        "focus": "VMware vCenter",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
-        "headline": "VMware vCenter added to CISA Known Exploited Vulnerabilities catalog",
-        "significance": "CISA KEV listing signals verified active exploitation requiring urgent remediation. Control owners should verify patching status of vCenter Server instances and confirm exposure reduction for improper authentication flaw."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "Oracle Database",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…",
-        "headline": "Oracle Database permits unauthenticated operating system command execution",
-        "significance": "Authentication bypass in core database component allows full server takeover without credentials. Control owners should confirm patch deployment across Oracle Database estates and audit database access logs for anomalous activity."
+        "focus": "Cisco Secure Firewall ASA and FTD Software",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released",
+        "headline": "Cisco Secure Firewall ASA and FTD Software exposes unauthenticated remote code execution",
+        "significance": "Active exploitation of a maximum-severity firewall vulnerability undermines network perimeter assurance and requires immediate verification of patching or compensating controls. Owner should confirm emergency patching status and pre-patch compromise assessment for all internet-facing VPN endpoints."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          5
+          7
         ],
-        "focus": "SAP NetWeaver AS ABAP",
-        "evidence_origin": "summary",
+        "focus": "SAP NetWeaver AS ABAP and ABAP Platform",
+        "evidence_origin": "content",
         "evidence_excerpt": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month.",
-        "headline": "SAP NetWeaver AS ABAP suffers active exploitation of missing authentication",
-        "significance": "Actively exploited missing authentication in ERP platform threatens business-critical processes and data. Control owners should verify emergency patching of NetWeaver instances and check for unauthorized privileged access."
+        "headline": "SAP NetWeaver AS ABAP and ABAP Platform exploited via missing authentication flaw",
+        "significance": "Active exploitation of a patched SAP platform vulnerability indicates potential gaps in patch deployment or privileged access monitoring for ERP systems. Owner should confirm patch deployment completeness and review privileged account activity for signs of compromise."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          8
+          10
         ],
-        "focus": "Julia CI systems",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…",
-        "headline": "Julia CI systems compromise exposes cloud credentials and package tokens",
-        "significance": "Supply chain credential theft from build infrastructure risks downstream software integrity and cloud resource abuse. Control owners should review third-party build dependencies, enforce secret rotation, and verify artifact provenance."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "medium",
-        "source_ids": [
-          3
-        ],
-        "focus": "Image::ExifTool library",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl.",
-        "headline": "Image::ExifTool library enables arbitrary Perl code execution in GitLab",
-        "significance": "Critical third-party library flaw in widely used DevOps platform requires urgent patching to prevent code execution via image uploads. Control owners should update GitLab instances to patched versions and verify ExifTool library version compliance."
+        "focus": "novel destructive malware",
+        "evidence_origin": "content",
+        "evidence_excerpt": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
+        "headline": "Novel destructive malware deployed by Iran-aligned group with limited sophistication",
+        "significance": "Deployment of a UEFI-level wiper targeting a specific ecosystem raises supply chain and firmware integrity concerns even with limited sophistication. Owner should assess firmware validation controls and monitor for similar destructive malware indicators."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical infrastructure components — including Cisco firewall VPN, VMware vCenter, Oracle Database, and SAP NetWeaver — combined with CISA KEV listings demands immediate emergency response from control owners. Each vulnerability allows unauthenticated or authentication-bypass compromise of internet-facing or business-critical systems, requiring verified patching, pre-patch compromise assessments, and containment readiness.",
+          "text": "Active exploitation of critical vulnerabilities in Cisco firewalls, VMware vCenter, SAP NetWeaver, FortiWeb, and a destructive UEFI wiper demands immediate emergency response verification across network perimeter, virtualization, ERP, web application firewall, and firmware layers. Control owners must confirm emergency patching, compensating mitigations, and pre-patch compromise assessments for all affected internet-facing and critical infrastructure assets.",
           "source_ids": [
-            1,
             2,
-            4,
-            5
+            7,
+            10
           ]
         },
         {
-          "text": "Supply chain compromises in software build infrastructure and third-party libraries extend the risk surface beyond direct assets. Credential theft from Julia CI systems and a critical ExifTool flaw in GitLab demonstrate how upstream dependencies and development tooling can propagate risk, requiring enhanced third-party assurance, secret rotation, and dependency patching programs.",
+          "text": "Disclosure of a Linux kernel privilege escalation with container escape extends remediation scope to host isolation layers, requiring vulnerability management teams to prioritize kernel patching and review container runtime configurations for kTLS exposure.",
           "source_ids": [
-            8,
-            3
+            2,
+            7,
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-16T18:24:20.074650Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6cf97d600bb63b7d83dcbc94253636956c9e43dc/site/feed.xml",
+  "generated_at": "2026-12-16T21:23:15.245105Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/55f42d5fdc83fe038e97c0522fe981736f1ec67a/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-16",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-18a8f2f67d7b",
+      "cves": [
+        "CVE-2026-131524"
+      ],
+      "snippet": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on. The company said it learned of the attacks in… A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on. The company said it learned of the attacks in…",
+          "text": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on. The company said it learned of the attacks in…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on. The company said it learned of the attacks in…",
+          "text": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on. The company said it learned of the attacks in…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD",
       "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd",
@@ -155,6 +143,30 @@
           "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-9899deee36c6",
+      "cves": [
+        "CVE-2026-145930"
+      ],
+      "snippet": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to… A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to th",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to…",
+          "text": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to…",
+          "text": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to…"
         }
       ],
       "effective_date_evidence": null
@@ -232,157 +244,111 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
-      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-43711e9b8a94",
-      "cves": [
-        "CVE-2026-142748"
-      ],
-      "snippet": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch. Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+      "title": "Resy dining reservation service taken offline after security incident",
+      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-af70d9bd71e2",
+      "cves": [],
+      "snippet": "Resy dining reservation service taken offline after security incident Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday… Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+          "raw_text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
+          "text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
-          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+          "raw_text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
+          "text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
-      "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-a55e01e3a2a4",
+      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-f01c21f5df2e",
       "cves": [],
-      "snippet": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the… Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalle",
+      "snippet": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications… Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…",
-          "text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…"
+          "raw_text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
+          "text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…",
-          "text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…"
+          "raw_text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
+          "text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
-      "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-af2ba41796a2",
+      "title": "RandReaper UEFI Wiper Targets Israeli Security Ecosystem",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/randreaper-uefi-wiper-targets-israeli-security-ecosystem",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-ec014fe9f582",
       "cves": [],
-      "snippet": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts… Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclose",
+      "snippet": "RandReaper UEFI Wiper Targets Israeli Security Ecosystem An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication. An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…",
-          "text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…"
+          "raw_text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
+          "text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…",
-          "text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…"
+          "raw_text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
+          "text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
-      "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-cac03681124e",
+      "title": "NSPM-19 Requirements and Deadlines: 10 Questions Every Federal CISO Should Be Asking",
+      "url": "https://socradar.io/blog/nspm-19-federal-ciso-guide/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-55db28f7b91c",
       "cves": [],
-      "snippet": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation… A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…",
+      "snippet": "NSPM-19 Requirements and Deadlines: 10 Questions Every Federal CISO Should Be Asking The January 10, 2027 deadline is approaching, and federal cybersecurity teams have little time to prepare. On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), introducing new cybersecurity requirements for federal civilian agencies in response to the growing capabilities of AI-powered cyber threats. One of the most immediate requirements is… The January 10, 2027 deadline is approaching, and federal cybersecurity teams have little time to prepare. On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), introducing ne",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…",
-          "text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…"
+          "raw_text": "The January 10, 2027 deadline is approaching, and federal cybersecurity teams have little time to prepare. On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), introducing new cybersecurity requirements for federal civilian agencies in response to the growing capabilities of AI-powered cyber threats. One of the most immediate requirements is…",
+          "text": "The January 10, 2027 deadline is approaching, and federal cybersecurity teams have little time to prepare. On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), introducing new cybersecurity requirements for federal civilian agencies in response to the growing capabilities of AI-powered cyber threats. One of the most immediate requirements is…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…",
-          "text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…"
+          "raw_text": "The January 10, 2027 deadline is approaching, and federal cybersecurity teams have little time to prepare. On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), introducing new cybersecurity requirements for federal civilian agencies in response to the growing capabilities of AI-powered cyber threats. One of the most immediate requirements is…",
+          "text": "The January 10, 2027 deadline is approaching, and federal cybersecurity teams have little time to prepare. On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), introducing new cybersecurity requirements for federal civilian agencies in response to the growing capabilities of AI-powered cyber threats. One of the most immediate requirements is…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model",
-      "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-06e7a94b1632",
+      "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-066f79af961a",
       "cves": [],
-      "snippet": "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
+      "snippet": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices… Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
-          "text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense"
+          "raw_text": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices…",
+          "text": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
-          "text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "'Operation Fake Badge' Targets Israelis for Remote System Takeover",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/operation-fake-badge-targets-israelis-remote-system-takeover",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-f1a739c16276",
-      "cves": [],
-      "snippet": "'Operation Fake Badge' Targets Israelis for Remote System Takeover The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations. The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.",
-          "text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.",
-          "text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Thank You, Johannes: Twenty-Five Years of ISC Diaries, (Wed, Dec 16th)",
-      "url": "https://isc.sans.edu/diary/rss/33632",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-993b0a0dad45",
-      "cves": [],
-      "snippet": "Thank You, Johannes: Twenty-Five Years of ISC Diaries, (Wed, Dec 16th) I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email. I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email.",
-          "text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email.",
-          "text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email."
+          "raw_text": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices…",
+          "text": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices…"
         }
       ],
       "effective_date_evidence": null
