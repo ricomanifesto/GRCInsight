@@ -5,6 +5,16 @@
       "at": "2026-12-16T12:21:38.961Z",
       "run_id": "49795324517",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:7019eb148bd26ee9e6ec0a4ca99b883d60f29dd0",
+      "at": "2026-12-16T12:31:56.816Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "0bf3149c8419ea20daf6cdfd495980f6ba5104f5f0e3f23dce5884b40daa3858",
+      "outcome": "retained",
+      "release_key": "b5ab2d746532e6a80fc17b6bcc15a5f54457b50b7a42e8e5abe1bb6fb8bdbc5f",
+      "run_id": "49795324517",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
