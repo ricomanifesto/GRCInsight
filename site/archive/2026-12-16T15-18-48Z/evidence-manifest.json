@@ -1,0 +1,374 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "VMware vCenter and ONLYOFFICE Workspace",
+        "evidence_origin": "content",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
+        "headline": "VMware vCenter and ONLYOFFICE Workspace added to CISA KEV catalog",
+        "significance": "Active exploitation of critical vulnerabilities in widely used virtualization and collaboration platforms weakens assurance that emergency patching and compensating controls are effective. The accountable owner should confirm emergency patching status and pre-patch exposure checks for affected internet-facing services."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "SAP NetWeaver AS ABAP and ABAP Platform",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…",
+        "headline": "SAP NetWeaver AS ABAP and ABAP Platform actively exploited by threat actors",
+        "significance": "Active exploitation of a maximum-severity authentication bypass in core ERP infrastructure weakens assurance that privileged access controls and patch deployment are effective. The accountable owner should verify emergency patching completion and review privileged account activity for signs of compromise."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "IIS servers",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+        "headline": "IIS servers targeted by NemesIIS exploitation",
+        "significance": "Active exploitation of a critical vulnerability in IIS servers weakens assurance that web server hardening and detection coverage are effective. The accountable owner should confirm patch deployment and review web server logs for indicators of compromise."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "Citrix NetScaler Service Virtual Machine (SVM)",
+        "evidence_origin": "content",
+        "evidence_excerpt": "At a glance: On December 15, 2026, researchers reported exploitation of CVE-2026-141110, a critical authentication bypass vulnerability affecting Citrix NetScaler Service Virtual Machine (SVM). The reported activity involved a public proof-of-concept (PoC) exploit, followed by six hours of reconnaissance, configuration theft, outbound connectivity testing, bind-shell activity, and system tampering. CVE-2026-141110 has a Common Vulnerability Scoring System (CVSS) score of 9.4. NetScaler SVM versions earlier than 14.1-73.64 and 13.1-64.43 are affected. Citrix released security updates on December 10, 2026. Exploitation requires access to the SVM management interface.",
+        "headline": "Citrix NetScaler Service Virtual Machine (SVM) exploited via authentication bypass",
+        "significance": "Active exploitation of an authentication bypass in Citrix NetScaler SVM weakens assurance that management interface protections and emergency patching are effective. The accountable owner should verify patch deployment on affected versions and review management interface access logs for unauthorized activity."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          2
+        ],
+        "focus": "GitLab Community Edition (CE) and Enterprise Edition (EE)",
+        "evidence_origin": "content",
+        "evidence_excerpt": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…",
+        "headline": "GitLab Community Edition (CE) and Enterprise Edition (EE) patched for critical ExifTool flaw",
+        "significance": "A critical remote code execution vulnerability in GitLab's ExifTool library weakens assurance that software supply chain dependencies are monitored and patched promptly. The accountable owner should confirm update deployment across all GitLab instances and verify that no unauthorized code execution occurred."
+      },
+      {
+        "control_id": "governance",
+        "priority": "medium",
+        "source_ids": [
+          8
+        ],
+        "focus": "artificial intelligence (AI)",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle.",
+        "headline": "Artificial intelligence (AI) introduces data privacy risks",
+        "significance": "Rapid AI adoption introducing unaddressed data privacy risks weakens assurance that governance frameworks address emerging technology risks. The accountable owner should confirm that privacy impact assessments cover AI systems and that the updated NIST framework is reviewed for control alignment."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of critical vulnerabilities across VMware vCenter, SAP NetWeaver, IIS servers, and Citrix NetScaler has been confirmed by CISA KEV listing and researcher reports, signaling an immediate need for emergency patching and pre-patch exposure verification across internet-facing enterprise platforms. Control owners must prioritize emergency remediation and validate that compensating mitigations are in place for affected assets.",
+          "source_ids": [
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "Concurrently, critical patches for GitLab ExifTool flaws and an updated NIST privacy framework addressing AI-driven data risks extend vulnerability management and governance priorities. Owners should confirm GitLab instance updates and assess privacy controls against the revised framework to address emerging AI-related data protection gaps.",
+          "source_ids": [
+            2,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-16T15:18:48.951349Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/3a7bc3c9b3150c42be1d72214736202fa30db857/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-16",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-60487b18e119",
+      "cves": [
+        "CVE-2026-123903"
+      ],
+      "snippet": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
+      "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-060ccb7239da",
+      "cves": [
+        "CVE-2026-151084"
+      ],
+      "snippet": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability… GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vul",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…",
+          "text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…",
+          "text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Oracle24Shell (CVE-2026-127507): What You Need to Know",
+      "url": "https://socradar.io/blog/oracle24shell-cve-2026-127507/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-b11c30832211",
+      "cves": [
+        "CVE-2026-127507"
+      ],
+      "snippet": "Oracle24Shell (CVE-2026-127507): What You Need to Know Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced… Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (X",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…",
+          "text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…",
+          "text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-f6332e48a957",
+      "cves": [
+        "CVE-2026-120017"
+      ],
+      "snippet": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP… Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), whic",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…",
+          "text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…",
+          "text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-43711e9b8a94",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch. Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Suspected AI-driven exploitation of critical Citrix NetScaler vulnerability",
+      "url": "https://fieldeffect.com/blog/ai-driven-exploit-of-citrix-netscaler-vulnerability",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-45baf99cc495",
+      "cves": [
+        "CVE-2026-141110"
+      ],
+      "snippet": "Suspected AI-driven exploitation of critical Citrix NetScaler vulnerability At a glance: On December 15, 2026, researchers reported exploitation of CVE-2026-141110, a critical authentication bypass vulnerability affecting Citrix NetScaler Service Virtual Machine (SVM). The reported activity involved a public proof-of-concept (PoC) exploit, followed by six hours of reconnaissance, configuration theft, outbound connectivity testing, bind-shell activity, and system tampering. CVE-2026-141110 has a Common Vulnerability Scoring System (CVSS) score of 9.4. NetScaler SVM versions earlier than 14.1-73.64 and 13.1-64.43 are affected. Citrix released security updates on December 10, 2026. Exploitation",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 15, 2026, researchers reported exploitation of CVE-2026-141110, a critical authentication bypass vulnerability affecting Citrix NetScaler Service Virtual Machine (SVM). The reported activity involved a public proof-of-concept (PoC) exploit, followed by six hours of reconnaissance, configuration theft, outbound connectivity testing, bind-shell activity, and system tampering. CVE-2026-141110 has a Common Vulnerability Scoring System (CVSS) score of 9.4. NetScaler SVM versions earlier than 14.1-73.64 and 13.1-64.43 are affected. Citrix released security updates on December 10, 2026. Exploitation requires access to the SVM management interface.",
+          "text": "At a glance: On December 15, 2026, researchers reported exploitation of CVE-2026-141110, a critical authentication bypass vulnerability affecting Citrix NetScaler Service Virtual Machine (SVM). The reported activity involved a public proof-of-concept (PoC) exploit, followed by six hours of reconnaissance, configuration theft, outbound connectivity testing, bind-shell activity, and system tampering. CVE-2026-141110 has a Common Vulnerability Scoring System (CVSS) score of 9.4. NetScaler SVM versions earlier than 14.1-73.64 and 13.1-64.43 are affected. Citrix released security updates on December 10, 2026. Exploitation requires access to the SVM management interface."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 15, 2026, researchers reported exploitation of CVE-2026-141110, a critical authentication bypass vulnerability affecting Citrix NetScaler Service Virtual Machine (SVM). The reported activity involved a public proof-of-concept (PoC) exploit, followed by six hours of reconnaissance, configuration theft, outbound connectivity testing, bind-shell activity, and system tampering. CVE-2026-141110 has a Common Vulnerability Scoring System (CVSS) score of 9.4. NetScaler SVM versions earlier than 14.1-73.64 and 13.1-64.43 are affected. Citrix released security updates on December 10, 2026. Exploitation requires access to the SVM management interface.",
+          "text": "At a glance: On December 15, 2026, researchers reported exploitation of CVE-2026-141110, a critical authentication bypass vulnerability affecting Citrix NetScaler Service Virtual Machine (SVM). The reported activity involved a public proof-of-concept (PoC) exploit, followed by six hours of reconnaissance, configuration theft, outbound connectivity testing, bind-shell activity, and system tampering. CVE-2026-141110 has a Common Vulnerability Scoring System (CVSS) score of 9.4. NetScaler SVM versions earlier than 14.1-73.64 and 13.1-64.43 are affected. Citrix released security updates on December 10, 2026. Exploitation requires access to the SVM management interface."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure",
+      "url": "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-49e7d9c0e64f",
+      "cves": [],
+      "snippet": "The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation… As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation…",
+          "text": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation…",
+          "text": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Privacy Is Hard. NIST Updates Framework to Make It Easier",
+      "url": "https://www.darkreading.com/data-privacy/privacy-hard-nist-update-framework-help",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-e71fd1897c84",
+      "cves": [],
+      "snippet": "Privacy Is Hard. NIST Updates Framework to Make It Easier Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle. Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle.",
+          "text": "Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle.",
+          "text": "Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "A year in milliseconds: 2026 Radar Year in Review",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-5b5a97fd8aed",
+      "cves": [],
+      "snippet": "A year in milliseconds: 2026 Radar Year in Review Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026. Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+          "text": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+          "text": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-5f9ed9728d5f",
+      "cves": [],
+      "snippet": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies. Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+          "text": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+          "text": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "LABScon26 Replay | Cybermaxxing Models: Why Flexing Offensive Muscles Teaches Us How To Defend In The Age Of AI",
+      "url": "https://www.sentinelone.com/labs/labscon26-replay-cybermaxxing-models-why-flexing-offensive-muscles-teaches-us-how-to-defend-in-the-age-of-ai/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-887299d2fea7",
+      "cves": [],
+      "snippet": "LABScon26 Replay | Cybermaxxing Models: Why Flexing Offensive Muscles Teaches Us How To Defend In The Age Of AI AI benchmarks measure what models could do at their best. Martin Wendiggensen asks what attacks look like when threat actors pick cheap open-weights AI. AI benchmarks measure what models could do at their best. Martin Wendiggensen asks what attacks look like when threat actors pick cheap open-weights AI.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AI benchmarks measure what models could do at their best. Martin Wendiggensen asks what attacks look like when threat actors pick cheap open-weights AI.",
+          "text": "AI benchmarks measure what models could do at their best. Martin Wendiggensen asks what attacks look like when threat actors pick cheap open-weights AI."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AI benchmarks measure what models could do at their best. Martin Wendiggensen asks what attacks look like when threat actors pick cheap open-weights AI.",
+          "text": "AI benchmarks measure what models could do at their best. Martin Wendiggensen asks what attacks look like when threat actors pick cheap open-weights AI."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak",
+      "url": "https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-61d1903c5dbf",
+      "cves": [],
+      "snippet": "Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak If you already test networks with Metasploit, you can now test the AI services running on them from the same console. A new Metasploit plugin connects the framework to NVIDIA garak, the open-source LLM vulnerability scanner. You discover an AI endpoint, run garak probes against it, and keep the results in the Metasploit database next to the rest of your findings. Since 2003, Metasploit has been a go-to framework for penetration testers, with a large open-source community behind it. Recently, the framework added modules for AI serving and orchestration software, including a vLLM scanner and exploits for Langflow and the LiteLLM pr",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    }
+  ]
+}
