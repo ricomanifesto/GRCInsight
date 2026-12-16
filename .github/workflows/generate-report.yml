@@ -123,41 +123,41 @@ jobs:
 
     - name: Fetch canonical portfolio primitives verifier
       run: |
-        if ! python3 contracts/portfolio-primitives-verifier-v1.py fetch \
+        if ! python3 contracts/portfolio-primitives-verifier-v2.py fetch \
           --artifact verifier \
-          --canonical-output "$RUNNER_TEMP/portfolio-primitives-verifier-v1.py"; then
+          --canonical-output "$RUNNER_TEMP/portfolio-primitives-verifier-v2.py"; then
           python3 scripts/fetch_portfolio_primitives.py \
             --artifact verifier \
-            --canonical-output "$RUNNER_TEMP/portfolio-primitives-verifier-v1.py"
+            --canonical-output "$RUNNER_TEMP/portfolio-primitives-verifier-v2.py"
         fi
 
     - name: Check portfolio primitives verifier drift
       run: >-
-        python3 contracts/portfolio-primitives-verifier-v1.py compare
+        python3 contracts/portfolio-primitives-verifier-v2.py compare
         --artifact verifier
-        --local-artifact contracts/portfolio-primitives-verifier-v1.py
-        --canonical-artifact "$RUNNER_TEMP/portfolio-primitives-verifier-v1.py"
+        --local-artifact contracts/portfolio-primitives-verifier-v2.py
+        --canonical-artifact "$RUNNER_TEMP/portfolio-primitives-verifier-v2.py"
 
     - name: Fetch canonical portfolio primitives contract
       run: |
-        if ! python3 contracts/portfolio-primitives-verifier-v1.py fetch \
+        if ! python3 contracts/portfolio-primitives-verifier-v2.py fetch \
           --artifact contract \
-          --canonical-output "$RUNNER_TEMP/portfolio-primitives-v1.json"; then
+          --canonical-output "$RUNNER_TEMP/portfolio-primitives-v2.json"; then
           python3 scripts/fetch_portfolio_primitives.py \
             --artifact contract \
-            --canonical-output "$RUNNER_TEMP/portfolio-primitives-v1.json"
+            --canonical-output "$RUNNER_TEMP/portfolio-primitives-v2.json"
         fi
 
     - name: Check portfolio primitives contract drift
       run: >-
-        python3 contracts/portfolio-primitives-verifier-v1.py compare
+        python3 contracts/portfolio-primitives-verifier-v2.py compare
         --artifact contract
-        --local-artifact contracts/portfolio-primitives-v1.json
-        --canonical-artifact "$RUNNER_TEMP/portfolio-primitives-v1.json"
+        --local-artifact contracts/portfolio-primitives-v2.json
+        --canonical-artifact "$RUNNER_TEMP/portfolio-primitives-v2.json"
 
     - name: Verify shared publication kit parity
       run: >-
-        python3 contracts/portfolio-primitives-verifier-v1.py verify-publication-kit
+        python3 contracts/portfolio-primitives-verifier-v2.py verify-publication-kit
         --repo-root .
 
     - name: Set up Python
@@ -234,6 +234,15 @@ jobs:
         esac
         node publication/cli.js admit --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH" \
           --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --readmit "$READMIT"
+
+    - name: Verify admission decision
+      env:
+        ADMISSION_DECISION: ${{ steps.admission.outputs.decision }}
+      run: |
+        if [ "$ADMISSION_DECISION" = "reattach" ]; then
+          echo "::error::Stateless Actions workflow cannot reattach to prior handle; re-run with readmit=true after verifying prior run status" >&2
+          exit 1
+        fi
 
     - name: Set feed URL
       id: feed-url
@@ -330,6 +339,7 @@ jobs:
         case "$STATUS" in
           completed|failed) echo "terminal=true" >> "$GITHUB_OUTPUT" ;;
         esac
+        OUTCOME=$(jq -r '.outcome // .metadata.outcome // empty' report-data.json)
         CONTENT=$(jq -r '.content // empty' report-data.json)
         ANALYSIS_MODE=$(jq -r '.metadata.analysis_mode // empty' report-data.json)
         REQUESTED_MODEL=$(jq -r '.metadata.requested_model // empty' report-data.json)
@@ -338,7 +348,7 @@ jobs:
         SOURCE_ISSUE_DATE=$(jq -r '.metadata.source_issue_date // empty' report-data.json)
         SOURCE_ISSUE_URL=$(jq -r '.metadata.source_issue_url // empty' report-data.json)
 
-        if [ "$STATUS" = "failed" ]; then
+        if [ "$STATUS" = "failed" ] || [ "$OUTCOME" = "pre_model_failed" ]; then
           echo "Report status is 'failed'. Aborting early." >&2
           if jq -e '.error? // .message? // empty' report-data.json >/dev/null; then
             echo "Report failure reason returned; details omitted from logs." >&2
@@ -351,6 +361,28 @@ jobs:
           exit 1
         fi
 
+        if [ -n "$OUTCOME" ]; then
+          case "$OUTCOME:$ANALYSIS_MODE" in
+            model_ready:model|fallback_refused:fallback|evidence_unchanged:unchanged|no_eligible_evidence:fallback|no_eligible_evidence:unchanged) ;;
+            *)
+              echo "Refusing report with unrecognized or inconsistent outcome: $OUTCOME ($ANALYSIS_MODE)" >&2
+              exit 1
+              ;;
+          esac
+        fi
+
+        if [ "$OUTCOME" = "no_eligible_evidence" ]; then
+          CHECKED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          {
+            echo "## Report skipped"
+            echo
+            echo "- Outcome: No eligible GRC-relevant articles or primary regulatory sources; generative synthesis skipped"
+            echo "- Checked: \`$CHECKED_AT\`"
+            echo "- Source issue: \`${SOURCE_ISSUE_DATE:-unknown}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "No eligible GRC evidence in feed; keeping the current published report."
+          exit 0
+        fi
         if [ "$ANALYSIS_MODE" = "fallback" ]; then
           FALLBACK_CATEGORY=$(python3 scripts/publication_state.py classify --report-data report-data.json)
           FALLBACK_LABEL=${FALLBACK_CATEGORY//_/ }

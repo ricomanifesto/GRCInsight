@@ -30,6 +30,7 @@ if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
 from config.settings import settings  # noqa: E402
+from core.run_outcome import GenerationOutcomeKind  # noqa: E402
 from core.runtime import (  # noqa: E402
     reset_model_deadline,
     reset_report_id,
@@ -262,7 +263,9 @@ def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
     raw_requested = str(metadata.get("requested_model") or "").strip()
     resolved_model = str(metadata.get("resolved_model") or "").strip()
     analysis_mode = str(metadata.get("analysis_mode") or "").strip()
+    outcome = str(metadata.get("outcome") or "").strip()
     fallback_reason = str(metadata.get("fallback_reason") or "").strip()
+    refusal_category = str(metadata.get("refusal_category") or "").strip()
 
     provider: str | None = None
     requested_model_id = raw_requested
@@ -274,7 +277,7 @@ def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
     requested_providers = [provider] if provider else []
 
     attempts: list[ModelRouteAttemptObservation] = []
-    if analysis_mode == "unchanged":
+    if analysis_mode == "unchanged" or outcome == GenerationOutcomeKind.NO_ELIGIBLE_EVIDENCE.value:
         pass
     elif resolved_model and analysis_mode != "fallback":
         selected_model = (
@@ -299,7 +302,7 @@ def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
             )
         )
     elif requested_model_id or analysis_mode == "fallback":
-        error_code = "model_unavailable" if fallback_reason else "fallback"
+        error_code = refusal_category or ("model_unavailable" if fallback_reason else "fallback")
         attempts.append(
             ModelRouteAttemptObservation(
                 requested_model=requested_model_id or "unknown",
@@ -320,6 +323,23 @@ def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
     ).to_dict()
 
 
+def _resolve_outcome_kind(status: str, result: WorkflowResponse) -> str | None:
+    if status == "failed":
+        return GenerationOutcomeKind.PRE_MODEL_FAILED.value
+    if result.outcome is not None:
+        return result.outcome.value
+    if result.metadata is not None:
+        if result.metadata.outcome is not None:
+            return result.metadata.outcome.value
+        if result.metadata.analysis_mode == "model":
+            return GenerationOutcomeKind.MODEL_READY.value
+        if result.metadata.analysis_mode == "unchanged":
+            return GenerationOutcomeKind.EVIDENCE_UNCHANGED.value
+        if result.metadata.analysis_mode == "fallback":
+            return GenerationOutcomeKind.FALLBACK_REFUSED.value
+    return None
+
+
 def serialize_report_data(
     report_id: str,
     result: WorkflowResponse,
@@ -328,18 +348,23 @@ def serialize_report_data(
 ) -> dict[str, Any]:
     """Serialize WorkflowResponse to the report-data.json contract."""
     status = result.status if result.status in {"completed", "failed"} else "failed"
+    outcome = _resolve_outcome_kind(status, result)
     payload: dict[str, Any] = {
         "schema_version": REPORT_DATA_SCHEMA_VERSION,
         "source_revision": resolve_source_revision(env),
         "id": report_id,
         "status": status,
     }
+    if outcome is not None:
+        payload["outcome"] = outcome
     if result.report is not None:
         payload["title"] = result.report.title
         payload["content"] = result.report.content
         payload["generated_at"] = _format_utc(result.report.generated_at)
     if result.metadata is not None:
         metadata = result.metadata.model_dump(mode="json")
+        if outcome is not None and not metadata.get("outcome"):
+            metadata["outcome"] = outcome
         metadata["route_provenance"] = _build_route_provenance(metadata)
         payload["metadata"] = metadata
     else:
@@ -546,6 +571,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
     except Exception:
         result = WorkflowResponse(
             status="failed",
+            outcome=GenerationOutcomeKind.PRE_MODEL_FAILED,
             error=APIError(code="WORKFLOW_EXECUTION_ERROR", message="Workflow execution failed"),
         )
 

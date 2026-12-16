@@ -449,3 +449,184 @@ def test_commit_and_push_writes_and_preserves_admission_trailers(
         and parts[2] == expected_feed
     ]
     assert len(matches) == 1
+
+
+@pytest.mark.parametrize(
+    ("decision", "expected_code"),
+    [
+        ("reattach", 1),
+        ("admitted", 0),
+        ("skipped-duplicate", 0),
+        ("uncertain", 0),
+        ("", 0),
+    ],
+)
+def test_verify_admission_decision_fails_closed_on_reattach(tmp_path, decision, expected_code):
+    block, shell = step("Verify admission decision")
+    assert "ADMISSION_DECISION: ${{ steps.admission.outputs.decision }}" in block
+    assert "${{" not in shell
+    result = subprocess.run(
+        ["bash", "-e", "-o", "pipefail", "-c", shell],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        env={
+            **os.environ,
+            "ADMISSION_DECISION": decision,
+        },
+    )
+    assert result.returncode == expected_code
+    if decision == "reattach":
+        assert (
+            "::error::Stateless Actions workflow cannot reattach to prior handle; "
+            "re-run with readmit=true after verifying prior run status"
+        ) in result.stderr
+
+
+def test_evaluate_generated_report_skips_no_eligible_evidence_without_retained_refusal(tmp_path):
+    _, shell = step("Evaluate generated report")
+    data = {
+        "id": "report-100-1",
+        "status": "completed",
+        "outcome": "no_eligible_evidence",
+        "content": "# GRC Intelligence Report - 2026-12-16 - Unavailable\n",
+        "metadata": {
+            "outcome": "no_eligible_evidence",
+            "analysis_mode": "fallback",
+            "refusal_category": None,
+            "fallback_reason": (
+                "Report quality validation failed: no GRC-relevant articles or "
+                "primary regulatory sources in feed"
+            ),
+            "requested_model": "openrouter/test/model",
+            "resolved_model": "",
+            "source_home_url": "https://digest.example/",
+            "source_issue_date": "2026-12-16",
+            "source_issue_url": "https://digest.example/archive/2026-12-16/",
+        },
+    }
+    (tmp_path / "report-data.json").write_text(json.dumps(data))
+
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    executable = fake_bin / "python3"
+    executable.write_text('#!/bin/sh\necho "must not invoke composer or classifier" >&2\nexit 99\n')
+    executable.chmod(0o755)
+
+    output = tmp_path / "output"
+    output.touch()
+    summary = tmp_path / "summary"
+    summary.touch()
+    result = subprocess.run(
+        ["bash", "-e", "-o", "pipefail", "-c", shell],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        env={
+            **os.environ,
+            "PATH": f"{fake_bin}:{os.environ['PATH']}",
+            "GITHUB_OUTPUT": str(output),
+            "GITHUB_STEP_SUMMARY": str(summary),
+            "LLM_MODEL": "openrouter/test/model",
+            "FEED_URL": "https://digest.example/feed.xml",
+            "REPORT_ID": "report-100-1",
+        },
+    )
+    assert result.returncode == 0, result.stderr
+    outputs = output.read_text().splitlines()
+    assert "terminal=true" in outputs
+    assert "refused=true" not in outputs
+    assert "publishable=true" not in outputs
+    assert not (tmp_path / "site").exists()
+
+
+def test_evaluate_generated_report_routes_typed_fallback_refusal_and_rejects_bad_outcome(tmp_path):
+    _, shell = step("Evaluate generated report")
+
+    # Typed fallback_refused uses metadata.refusal_category via scripts/publication_state.py.
+    refused_data = {
+        "id": "report-100-1",
+        "status": "completed",
+        "outcome": "fallback_refused",
+        "content": "# GRC Intelligence Report - Unavailable\n",
+        "metadata": {
+            "outcome": "fallback_refused",
+            "analysis_mode": "fallback",
+            "refusal_category": "provider_rate_limit",
+            "fallback_reason": "Model report generation unavailable",
+            "requested_model": "openrouter/test/model",
+            "resolved_model": "",
+            "source_home_url": "https://digest.example/",
+            "source_issue_date": "2026-12-16",
+            "source_issue_url": "https://digest.example/archive/2026-12-16/",
+        },
+    }
+    scripts_dir = tmp_path / "scripts"
+    scripts_dir.mkdir()
+    (scripts_dir / "publication_state.py").write_text(
+        (ROOT / "scripts" / "publication_state.py").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    (tmp_path / "report-data.json").write_text(json.dumps(refused_data))
+    output = tmp_path / "output"
+    output.touch()
+    summary = tmp_path / "summary"
+    summary.touch()
+    result = subprocess.run(
+        ["bash", "-e", "-o", "pipefail", "-c", shell],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        env={
+            **os.environ,
+            "GITHUB_OUTPUT": str(output),
+            "GITHUB_STEP_SUMMARY": str(summary),
+            "LLM_MODEL": "openrouter/test/model",
+            "FEED_URL": "https://digest.example/feed.xml",
+            "REPORT_ID": "report-100-1",
+        },
+    )
+    assert result.returncode == 0, result.stderr
+    outputs = output.read_text().splitlines()
+    assert "terminal=true" in outputs
+    assert "refused=true" in outputs
+    assert "refusal_category=provider_rate_limit" in outputs
+
+    # Unrecognized or contradictory .outcome fails closed.
+    for bad_outcome, mode in (
+        ("unexpected_state", "model"),
+        ("model_ready", "fallback"),
+        ("fallback_refused", "model"),
+        ("evidence_unchanged", "model"),
+        ("pre_model_failed", "model"),
+    ):
+        bad_data = {
+            **refused_data,
+            "outcome": bad_outcome,
+            "metadata": {
+                **refused_data["metadata"],
+                "outcome": bad_outcome,
+                "analysis_mode": mode,
+                "resolved_model": "test/model" if mode == "model" else "",
+            },
+        }
+        (tmp_path / "report-data.json").write_text(json.dumps(bad_data))
+        bad_output = tmp_path / f"bad-output-{bad_outcome}-{mode}"
+        bad_output.touch()
+        bad_res = subprocess.run(
+            ["bash", "-e", "-o", "pipefail", "-c", shell],
+            cwd=tmp_path,
+            text=True,
+            capture_output=True,
+            env={
+                **os.environ,
+                "GITHUB_OUTPUT": str(bad_output),
+                "GITHUB_STEP_SUMMARY": str(summary),
+                "LLM_MODEL": "openrouter/test/model",
+                "FEED_URL": "https://digest.example/feed.xml",
+                "REPORT_ID": "report-100-1",
+            },
+        )
+        assert bad_res.returncode != 0, (bad_outcome, mode)
+        assert "publishable=true" not in bad_output.read_text()
+

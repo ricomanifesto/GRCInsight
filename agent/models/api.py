@@ -5,6 +5,7 @@ from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from config.settings import settings
+from core.run_outcome import GenerationOutcomeKind, RefusalCategory
 from core.versioning import REPORT_CONTRACT_VERSION, resolve_source_revision
 
 MAX_ARTICLES = 50
@@ -127,6 +128,8 @@ class ReportMetadata(BaseModel):
     article_count: int
     grc_article_count: int
     analysis_mode: Optional[Literal["model", "fallback", "unchanged"]] = None
+    outcome: Optional[GenerationOutcomeKind] = None
+    refusal_category: Optional[RefusalCategory] = None
     fallback_reason: Optional[str] = None
     source_name: str = ""
     source_url: str = ""
@@ -159,6 +162,7 @@ class WorkflowResponse(BaseModel):
     """Response model for workflow execution."""
 
     status: str
+    outcome: Optional[GenerationOutcomeKind] = None
     report_id: Optional[str] = None
     report: Optional[Report] = None
     error: Optional[APIError] = None

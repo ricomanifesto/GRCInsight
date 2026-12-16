@@ -123,6 +123,22 @@ def classify_fallback_reason(reason: object) -> str:
     return "unclassified_provider_failure"
 
 
+def resolve_refusal_category(report_data: object) -> str:
+    """Resolve a safe public refusal category from a report-data payload.
+
+    Prefers the explicit typed ``metadata.refusal_category`` emitted at the
+    source, falling back to ``classify_fallback_reason`` only for legacy
+    payloads without a valid typed category.
+    """
+    metadata = report_data.get("metadata", {}) if isinstance(report_data, dict) else {}
+    if not isinstance(metadata, dict):
+        return classify_fallback_reason("")
+    typed_category = metadata.get("refusal_category")
+    if isinstance(typed_category, str) and typed_category in CATEGORY_LABELS:
+        return typed_category
+    return classify_fallback_reason(metadata.get("fallback_reason", ""))
+
+
 def category_label(category: object) -> str:
     if not isinstance(category, str) or category not in CATEGORY_LABELS:
         raise PublicationStateError("refusal_category is not recognized")
@@ -389,15 +405,7 @@ def main() -> int:
             return 0
         if args.command == "classify":
             report_data = read_json(args.report_data, "report data")
-            metadata = (
-                report_data.get("metadata", {}) if isinstance(report_data, dict) else {}
-            )
-            reason = (
-                metadata.get("fallback_reason", "")
-                if isinstance(metadata, dict)
-                else ""
-            )
-            print(classify_fallback_reason(reason))
+            print(resolve_refusal_category(report_data))
             return 0
 
         manifest_bytes = args.manifest.read_bytes()

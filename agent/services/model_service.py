@@ -31,6 +31,7 @@ from core.report_plan import (
     parse_report_plan,
     render_report_plan,
 )
+from core.run_outcome import RefusalCategory, classify_model_exception
 from models.api import ArticleInput, validate_article_batch
 from services.openrouter_client import (
     OpenRouterClient,
@@ -64,6 +65,30 @@ def _with_report_id(payload: dict[str, Any]) -> dict[str, Any]:
     return {**payload, "report_id": report_id} if report_id else payload
 
 
+def _classify_exception(exc: Exception) -> RefusalCategory:
+    """Classify an analysis or report-generation exception into a RefusalCategory."""
+    if isinstance(exc, ReportQualityError):
+        return RefusalCategory.REPORT_QUALITY
+    if isinstance(exc, httpx.TimeoutException):
+        return RefusalCategory.PROVIDER_DEADLINE
+    return classify_model_exception(exc)
+
+
+class ArticleAnalysisResult(dict[str, Any]):
+    """Dictionary-compatible analysis output carrying typed diagnostics and refusal metadata."""
+
+    def __init__(
+        self,
+        data: Dict[str, Any],
+        *,
+        relevance_diagnostics: dict[str, Any] | None = None,
+        refusal_category: RefusalCategory | None = None,
+    ) -> None:
+        super().__init__(data)
+        self.relevance_diagnostics = relevance_diagnostics
+        self.refusal_category = refusal_category
+
+
 @dataclass(frozen=True)
 class GRCReportGeneration:
     """Final report text and the model attested by its successful completion."""
@@ -72,6 +97,7 @@ class GRCReportGeneration:
     resolved_model: str
     report_plan: ReportPlan | None = None
     failure_reason: str | None = None
+    refusal_category: RefusalCategory | None = None
 
 
 def _collect_prompt_cves(source_evidence: List[Dict[str, Any]]) -> List[str]:
@@ -269,14 +295,31 @@ class GRCModelService:
             mode=mode,
         )
 
-    async def analyze_articles_for_grc(self, articles: List[ArticleInput]) -> Dict[str, Any]:
+    def _wrap_analysis_result(
+        self,
+        data: Dict[str, Any],
+        *,
+        refusal_category: RefusalCategory | None = None,
+    ) -> ArticleAnalysisResult:
+        resolved_category = (
+            refusal_category
+            if refusal_category is not None
+            else getattr(data, "refusal_category", None)
+        )
+        return ArticleAnalysisResult(
+            data,
+            relevance_diagnostics=self.relevance_summary(),
+            refusal_category=resolved_category,
+        )
+
+    async def analyze_articles_for_grc(self, articles: List[ArticleInput]) -> ArticleAnalysisResult:
         """Use the optional relevance pilot without changing report generation."""
         validate_article_batch(articles)
         self.last_relevance_diagnostics = None
         self.last_relevance_result = None
         self.last_selection_records = None
         if self.relevance_client is None or not articles:
-            return await self._analyze_articles_with_model(articles)
+            return self._wrap_analysis_result(await self._analyze_articles_with_model(articles))
         if self.relevance_mode == "shadow":
             # Both calls see the same caller deadline; the pilot has its own short cap.
             legacy, (result, failure) = await asyncio.gather(
@@ -293,13 +336,13 @@ class GRCModelService:
                 legacy if plan.route == LEGACY_FULL else None,
                 "not_run" if plan.route != LEGACY_FULL else None,
             )
-            return legacy
+            return self._wrap_analysis_result(legacy)
         result, failure = await self._try_relevance(articles)
         plan = self._plan(articles, result, failure)
         if plan.model_selected is None:
             legacy = await self._analyze_articles_with_model(articles)
             self._record_legacy_selection(articles, plan, legacy)
-            return legacy
+            return self._wrap_analysis_result(legacy)
         fallback: dict[str, Any] = {}
         if plan.fallback_indices:
             # Uncertain positions are already selected. This call only enriches
@@ -311,13 +354,18 @@ class GRCModelService:
                 self._record_selection(articles, plan, fallback)
                 # Existing callers own degraded analysis. Do not disguise a failed
                 # subset as successful analysis or spend the deadline on a retry.
-                return {
-                    **fallback,
-                    "summary": {**fallback.get("summary", {}), "total_articles": len(articles)},
-                }
+                return self._wrap_analysis_result(
+                    {
+                        **fallback,
+                        "summary": {**fallback.get("summary", {}), "total_articles": len(articles)},
+                    },
+                    refusal_category=getattr(fallback, "refusal_category", None),
+                )
         self._record_selection(articles, plan, fallback if plan.fallback_indices else None)
-        return self._analysis_from_selection(
-            articles, list(plan.model_selected), fallback.get("analysis", {})
+        return self._wrap_analysis_result(
+            self._analysis_from_selection(
+                articles, list(plan.model_selected), fallback.get("analysis", {})
+            )
         )
 
     def relevance_summary(self) -> dict[str, Any] | None:
@@ -587,20 +635,23 @@ class GRCModelService:
 
         except Exception as e:
             logger.error("Model analysis failed: {}", type(e).__name__)
-            return {
-                "error": "Model analysis unavailable",
-                "grc_articles": [],
-                "summary": {
-                    "total_articles": len(articles),
-                    "grc_relevant_count": 0,
+            return ArticleAnalysisResult(
+                {
+                    "error": "Model analysis unavailable",
+                    "grc_articles": [],
+                    "summary": {
+                        "total_articles": len(articles),
+                        "grc_relevant_count": 0,
+                    },
+                    "analysis": {
+                        "regulations_mentioned": [],
+                        "frameworks_referenced": [],
+                        "industries_affected": [],
+                        "risk_categories": [],
+                    },
                 },
-                "analysis": {
-                    "regulations_mentioned": [],
-                    "frameworks_referenced": [],
-                    "industries_affected": [],
-                    "risk_categories": [],
-                },
-            }
+                refusal_category=_classify_exception(e),
+            )
 
     async def generate_grc_report(
         self,
@@ -677,6 +728,7 @@ class GRCModelService:
                     if isinstance(e, ReportQualityError)
                     else "Model report generation unavailable"
                 ),
+                refusal_category=_classify_exception(e),
             )
 
     def _get_system_prompt(self) -> str:

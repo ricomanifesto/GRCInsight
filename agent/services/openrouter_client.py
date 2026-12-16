@@ -12,6 +12,11 @@ import time
 from typing import Any
 
 import httpx
+from core.run_outcome import (
+    RefusalCategory,
+    classify_http_status_category,
+    classify_provider_error_category,
+)
 from services.model_route import RouteActivation, selected_route, validate_completion
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
@@ -56,9 +61,16 @@ def parse_openrouter_model(model_name: str) -> OpenRouterModel:
 class OpenRouterError(RuntimeError):
     """Raised when OpenRouter cannot return usable model output."""
 
-    def __init__(self, message: str, *, retryable: bool = False) -> None:
+    def __init__(
+        self,
+        message: str,
+        *,
+        retryable: bool = False,
+        refusal_category: RefusalCategory = RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+    ) -> None:
         super().__init__(message)
         self.retryable = retryable
+        self.refusal_category = refusal_category
 
 
 class OpenRouterClient:
@@ -180,11 +192,20 @@ class OpenRouterClient:
                     error = OpenRouterError(
                         "OpenRouter request deadline exceeded",
                         retryable=True,
+                        refusal_category=RefusalCategory.PROVIDER_DEADLINE,
                     )
                     if attempt + 1 >= attempts:
                         raise error from exc
                 except httpx.RequestError as exc:
-                    error = OpenRouterError("OpenRouter request failed", retryable=True)
+                    error = OpenRouterError(
+                        "OpenRouter request failed",
+                        retryable=True,
+                        refusal_category=(
+                            RefusalCategory.PROVIDER_DEADLINE
+                            if isinstance(exc, httpx.TimeoutException)
+                            else RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE
+                        ),
+                    )
                     if attempt + 1 >= attempts:
                         raise error from exc
                 except OpenRouterError as error:
@@ -208,7 +229,10 @@ class OpenRouterClient:
 
         remaining = self._deadline - now
         if remaining <= 0:
-            raise OpenRouterError("OpenRouter total request budget exceeded")
+            raise OpenRouterError(
+                "OpenRouter total request budget exceeded",
+                refusal_category=RefusalCategory.PROVIDER_DEADLINE,
+            )
         return min(self.timeout, remaining)
 
     def _raise_for_status(self, response: httpx.Response) -> None:
@@ -217,6 +241,7 @@ class OpenRouterClient:
         raise OpenRouterError(
             f"OpenRouter chat completion failed: HTTP {response.status_code}",
             retryable=response.status_code in {408, 429, 502, 503, 504},
+            refusal_category=classify_http_status_category(response.status_code),
         )
 
     def _decode_payload(self, response: httpx.Response) -> dict[str, Any]:
@@ -238,12 +263,14 @@ class OpenRouterClient:
             raise OpenRouterError(
                 "OpenRouter response did not include resolved model identity",
                 retryable=True,
+                refusal_category=RefusalCategory.PROVIDER_PROVENANCE,
             )
         resolved_model = resolved_model.strip()
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/+-]{1,255}", resolved_model):
             raise OpenRouterError(
                 "OpenRouter response included invalid resolved model identity",
                 retryable=True,
+                refusal_category=RefusalCategory.PROVIDER_PROVENANCE,
             )
 
         choices = payload.get("choices")
@@ -300,4 +327,5 @@ class OpenRouterClient:
             f"OpenRouter generation failed: {code}",
             retryable=(type(raw_code) is int and raw_code in retryable_codes)
             or error_type in retryable_types,
+            refusal_category=classify_provider_error_category(raw_code, error_type),
         )

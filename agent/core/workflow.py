@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 import re
 import stat
-from typing import Any, Dict, List, Literal
+from typing import Any, Dict, List
 from urllib.parse import urljoin, urlparse
 from loguru import logger
 
@@ -26,7 +26,7 @@ from models.api import (
 )
 from config.settings import settings
 from services.rss_service import RSSService
-from services.model_service import GRCModelService
+from services.model_service import ArticleAnalysisResult, GRCModelService
 from services.regulatory_sources import enrich_regulatory_sources
 from core.article_evidence import capture_article_evidence
 from core.content_policy import contains_virtual_event
@@ -41,6 +41,14 @@ from core.reporting_identity import (
     sentrydigest_issue_date,
     sentrydigest_issue_url,
     sentrydigest_item_url,
+)
+from core.run_outcome import (
+    GenerationOutcomeKind,
+    GenerationRunOutcome,
+    ROUTING_ALIASES,
+    RefusalCategory,
+    classify_fallback_reason_category,
+    classify_model_exception,
 )
 
 # Initialize services
@@ -315,8 +323,10 @@ def _build_local_analysis(enriched_articles: List[ArticleInput]):
     return local_signals, analysis
 
 
-def _relevance_diagnostics(model_service: Any) -> Dict[str, Any] | None:
+def _relevance_diagnostics(model_service: Any, model_analysis: Any = None) -> Dict[str, Any] | None:
     """The report's relevance evidence; never allowed to affect report generation."""
+    if isinstance(model_analysis, ArticleAnalysisResult):
+        return model_analysis.relevance_diagnostics
     summarize = getattr(model_service, "relevance_summary", None)
     if not callable(summarize):
         return None
@@ -505,8 +515,10 @@ async def run_grc_analysis_endpoint(
         feed_data = await rss_service.fetch_feed(feed_url)
 
         if "error" in feed_data:
+            failed_outcome = GenerationRunOutcome.pre_model_failed()
             return WorkflowResponse(
-                status="failed",
+                status=failed_outcome.status,
+                outcome=failed_outcome.kind,
                 error=APIError(
                     code="RSS_FETCH_FAILED",
                     message="Failed to fetch RSS feed",
@@ -520,8 +532,10 @@ async def run_grc_analysis_endpoint(
             source_issue_date = _sentrydigest_issue_date(feed_data)
             source_issue_url = _sentrydigest_issue_url(feed_home_url, source_issue_date)
         except ValueError:
+            failed_outcome = GenerationRunOutcome.pre_model_failed()
             return WorkflowResponse(
-                status="failed",
+                status=failed_outcome.status,
+                outcome=failed_outcome.kind,
                 error=APIError(
                     code="FEED_IDENTITY_INVALID",
                     message="Feed does not expose a usable retained issue identity",
@@ -584,8 +598,10 @@ async def run_grc_analysis_endpoint(
 
         logger.info(f"Processed {len(articles)} articles from feed")
         if not articles:
+            failed_outcome = GenerationRunOutcome.pre_model_failed()
             return WorkflowResponse(
-                status="failed",
+                status=failed_outcome.status,
+                outcome=failed_outcome.kind,
                 error=APIError(
                     code="NO_LINKED_ARTICLES",
                     message="Feed contains no articles with usable evidence links",
@@ -602,7 +618,9 @@ async def run_grc_analysis_endpoint(
         # Step 4: Initialize model service
         logger.info("Step 4: Initializing model service")
         fallback_reason = ""
+        refusal_category: RefusalCategory | None = None
         analysis_results = local_analysis
+        model_analysis: Any = None
         used_model_analysis = False
         model_service = None
 
@@ -614,6 +632,7 @@ async def run_grc_analysis_endpoint(
             )
         except ValueError as e:
             fallback_reason = "Model service unavailable"
+            refusal_category = classify_model_exception(e)
             logger.warning(f"Model service unavailable, falling back to local analysis: {e}")
 
         # Step 5: Analyze articles for GRC content with the configured model
@@ -622,12 +641,18 @@ async def run_grc_analysis_endpoint(
             model_analysis = await model_service.analyze_articles_for_grc(enriched_articles)
             if "error" in model_analysis:
                 fallback_reason = "Model analysis unavailable"
+                typed_category = getattr(model_analysis, "refusal_category", None)
+                refusal_category = (
+                    typed_category
+                    if isinstance(typed_category, RefusalCategory)
+                    else classify_fallback_reason_category(model_analysis.get("error"))
+                )
                 logger.warning(f"GRC analysis failed, using local fallback: {fallback_reason}")
             else:
                 analysis_results = model_analysis
                 used_model_analysis = True
 
-        relevance_diagnostics = _relevance_diagnostics(model_service)
+        relevance_diagnostics = _relevance_diagnostics(model_service, model_analysis)
 
         grc_article_count = analysis_results.get("summary", {}).get("grc_relevant_count", 0)
         effective_signals_url = (
@@ -686,15 +711,17 @@ async def run_grc_analysis_endpoint(
         report_content = ""
         resolved_model = ""
         report_plan = None
-        used_fallback_report = False
         unchanged_report = False
+        no_eligible_evidence = False
         has_regulatory_source = any(
             is_regulatory_publisher(str(item.get("url") or "")) for item in source_evidence
         )
 
         if used_model_analysis and model_service is not None:
             if grc_article_count == 0 and not has_regulatory_source:
+                no_eligible_evidence = True
                 fallback_reason = NO_GRC_CANDIDATES_REASON
+                refusal_category = None
                 logger.info(
                     "Skipping generative report synthesis: no GRC-relevant articles or "
                     "primary regulatory sources"
@@ -737,13 +764,15 @@ async def run_grc_analysis_endpoint(
                 report_plan = report_generation.report_plan
                 if report_generation.failure_reason:
                     fallback_reason = report_generation.failure_reason
+                    refusal_category = (
+                        report_generation.refusal_category
+                        or classify_fallback_reason_category(fallback_reason)
+                    )
                     report_content = ""
                     resolved_model = ""
-                elif not resolved_model or resolved_model in {
-                    "openrouter/free",
-                    "openrouter/auto",
-                }:
+                elif not resolved_model or resolved_model in ROUTING_ALIASES:
                     fallback_reason = "OpenRouter did not attest a usable upstream model identity"
+                    refusal_category = RefusalCategory.PROVIDER_PROVENANCE
                     report_content = ""
                     resolved_model = ""
                 if not report_content or report_content.startswith(
@@ -751,6 +780,11 @@ async def run_grc_analysis_endpoint(
                 ):
                     fallback_reason = (
                         fallback_reason or report_content or "empty report content from model"
+                    )
+                    refusal_category = (
+                        refusal_category
+                        or report_generation.refusal_category
+                        or classify_fallback_reason_category(fallback_reason)
                     )
                     report_content = ""
                     resolved_model = ""
@@ -760,15 +794,26 @@ async def run_grc_analysis_endpoint(
 
         generated_at = _utc_now()
         title = f"GRC Intelligence Report - {generated_at.strftime('%Y-%m-%d')}"
-        analysis_mode: Literal["model", "fallback", "unchanged"] = "model"
         if unchanged_report:
+            run_outcome = GenerationRunOutcome.evidence_unchanged()
             report_content = _unchanged_report_content(title, generated_at)
-            analysis_mode = "unchanged"
-        elif not report_content:
+        elif no_eligible_evidence:
+            run_outcome = GenerationRunOutcome.no_eligible_evidence(
+                fallback_reason=NO_GRC_CANDIDATES_REASON
+            )
             report_content = _unavailable_report_content(title, generated_at)
-            used_fallback_report = True
-            analysis_mode = "fallback"
+        elif not report_content:
+            resolved_refusal = refusal_category or classify_fallback_reason_category(
+                fallback_reason
+            )
+            run_outcome = GenerationRunOutcome.fallback_refused(
+                refusal_category=resolved_refusal,
+                fallback_reason=fallback_reason or "Model output unavailable",
+            )
+            report_content = _unavailable_report_content(title, generated_at)
             logger.warning("Model output was unavailable; recording a refused run")
+        else:
+            run_outcome = GenerationRunOutcome.model_ready(resolved_model=resolved_model)
 
         report = Report(
             title=title,
@@ -780,8 +825,10 @@ async def run_grc_analysis_endpoint(
         metadata = ReportMetadata(
             article_count=len(articles),
             grc_article_count=grc_article_count,
-            analysis_mode=analysis_mode,
-            fallback_reason=fallback_reason if used_fallback_report else None,
+            analysis_mode=run_outcome.analysis_mode,
+            outcome=run_outcome.kind,
+            refusal_category=run_outcome.refusal_category,
+            fallback_reason=run_outcome.fallback_reason,
             source_name=feed_data.get("title") or "Unknown Feed",
             source_url=feed_url,
             source_home_url=feed_home_url,
@@ -789,10 +836,10 @@ async def run_grc_analysis_endpoint(
             source_issue_url=source_issue_url,
             analysis_period=generated_at.strftime("%B %Y"),
             requested_model=config.model,
-            resolved_model=resolved_model,
+            resolved_model=run_outcome.resolved_model,
             report_plan=(
                 None
-                if used_fallback_report or unchanged_report or report_plan is None
+                if run_outcome.kind is not GenerationOutcomeKind.MODEL_READY or report_plan is None
                 else report_plan.as_json()
             ),
             source_articles=[
@@ -816,13 +863,19 @@ async def run_grc_analysis_endpoint(
 
         logger.info("GRC workflow completed successfully")
         return WorkflowResponse(
-            status="completed", report=report, metadata=metadata, articles=articles_out
+            status=run_outcome.status,
+            outcome=run_outcome.kind,
+            report=report,
+            metadata=metadata,
+            articles=articles_out,
         )
 
     except Exception as e:
         logger.error(f"Workflow execution failed: {str(e)}")
+        failed_outcome = GenerationRunOutcome.pre_model_failed()
         return WorkflowResponse(
-            status="failed",
+            status=failed_outcome.status,
+            outcome=failed_outcome.kind,
             error=APIError(
                 code="WORKFLOW_EXECUTION_ERROR",
                 message="Workflow execution failed",
