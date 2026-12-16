@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query
 from loguru import logger
 
 from api.security import require_deep_health_access
+from core.versioning import REPORT_CONTRACT_VERSION, resolve_source_revision
 from models.api import HealthStatus
 from services.model_service import GRCModelService
 
@@ -67,9 +68,13 @@ async def health_check(
     # Workflow readiness: trivial OK for now (no background queues here)
     services["workflow"] = {"status": "healthy"}
 
+    revision = resolve_source_revision()
     return HealthStatus(
         status=overall,
         timestamp=_utc_now(),
+        version=revision,
+        source_revision=revision,
+        report_contract_version=REPORT_CONTRACT_VERSION,
         services=services,
     )
 

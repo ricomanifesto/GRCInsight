@@ -36,6 +36,10 @@ from core.runtime import (  # noqa: E402
     set_model_deadline,
     set_report_id,
 )
+from core.versioning import (  # noqa: E402
+    REPORT_DATA_SCHEMA_VERSION,
+    resolve_source_revision,
+)
 from core.workflow import run_grc_analysis_endpoint  # noqa: E402
 from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E402
 from services.model_route_provenance import (  # noqa: E402
@@ -316,10 +320,17 @@ def _build_route_provenance(metadata: Mapping[str, Any]) -> dict[str, Any]:
     ).to_dict()
 
 
-def serialize_report_data(report_id: str, result: WorkflowResponse) -> dict[str, Any]:
+def serialize_report_data(
+    report_id: str,
+    result: WorkflowResponse,
+    *,
+    env: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
     """Serialize WorkflowResponse to the report-data.json contract."""
     status = result.status if result.status in {"completed", "failed"} else "failed"
     payload: dict[str, Any] = {
+        "schema_version": REPORT_DATA_SCHEMA_VERSION,
+        "source_revision": resolve_source_revision(env),
         "id": report_id,
         "status": status,
     }
@@ -538,7 +549,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
             error=APIError(code="WORKFLOW_EXECUTION_ERROR", message="Workflow execution failed"),
         )
 
-    payload = serialize_report_data(report_id, result)
+    payload = serialize_report_data(report_id, result, env=effective_env)
     write_json_atomic(args.output, payload)
 
     if payload["status"] != "completed":

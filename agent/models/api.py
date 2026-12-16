@@ -5,6 +5,7 @@ from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from config.settings import settings
+from core.versioning import REPORT_CONTRACT_VERSION, resolve_source_revision
 
 MAX_ARTICLES = 50
 MAX_ARTICLE_TEXT = 100_000
@@ -170,7 +171,9 @@ class HealthStatus(BaseModel):
 
     status: str
     timestamp: datetime
-    version: str = "1.0.0"
+    version: str = Field(default_factory=resolve_source_revision)
+    source_revision: str = Field(default_factory=resolve_source_revision)
+    report_contract_version: int = REPORT_CONTRACT_VERSION
     services: Dict[str, Any] = Field(default_factory=dict)
 
 

@@ -7,8 +7,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from api.routes import workflow, analysis, health, rss
-from config.settings import settings
 from api.security import RequestSizeLimitMiddleware
+from config.settings import settings
+from core.versioning import REPORT_CONTRACT_VERSION, resolve_source_revision
 
 
 @asynccontextmanager
@@ -24,7 +25,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="GRCInsight Python Agent",
     description="AI-powered GRC analysis service using LangGraph workflows",
-    version="1.0.0",
+    version=resolve_source_revision(),
     lifespan=lifespan,
 )
 app.add_middleware(RequestSizeLimitMiddleware)
@@ -49,7 +50,14 @@ app.include_router(rss.router, prefix="/api/v1", tags=["rss"])
 @app.get("/")
 async def root():
     """Root endpoint."""
-    return {"message": "GRCInsight Python Agent Service", "version": "1.0.0", "status": "running"}
+    revision = resolve_source_revision()
+    return {
+        "message": "GRCInsight Python Agent Service",
+        "version": revision,
+        "source_revision": revision,
+        "report_contract_version": REPORT_CONTRACT_VERSION,
+        "status": "running",
+    }
 
 
 if __name__ == "__main__":
