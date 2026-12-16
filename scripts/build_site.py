@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 from datetime import datetime, timezone
 import hashlib
 from html import escape
@@ -14,6 +15,7 @@ import re
 import subprocess
 import sys
 from typing import NamedTuple
+from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -633,44 +635,280 @@ def archive_detail_html(
     return with_archive_detail_chrome(html, generated)
 
 
-def archive_index_html(
-    reports: list[tuple[str, str, str, str]], history_html: str = ""
-) -> str:
-    items = "\n".join(
-        f'<li><a href="{escape(report_key, quote=True)}/"><span>{escape(title)}</span><time datetime="{escape(generated_at, quote=True)}">{escape(label)}</time></a></li>'
-        for report_key, title, generated_at, label in reports
+class ArchiveReportEntry(NamedTuple):
+    report_key: str
+    title: str
+    generated_at: str
+    label: str
+    controls: tuple[str, ...] = ()
+    search_text: str = ""
+
+
+def _normalize_search_text(parts: Sequence[str]) -> str:
+    seen: set[str] = set()
+    terms: list[str] = []
+    for part in parts:
+        cleaned = " ".join(part.split()).strip().lower()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            terms.append(cleaned)
+    return " ".join(terms)
+
+
+def _is_http_url(url: str) -> bool:
+    try:
+        return urlsplit(url.strip()).scheme.lower() in {"http", "https"}
+    except ValueError:
+        return False
+
+
+def archive_report_entry(
+    report_key: str,
+    title: str,
+    generated_at: str,
+    label: str,
+    markdown: str = "",
+    manifest: object = None,
+    plan: object = None,
+) -> ArchiveReportEntry:
+    """Deterministically extract archive filter metadata from control findings and cited sources."""
+    control_ids: set[str] = set()
+    focus_terms: list[str] = []
+    cited_source_ids: set[int] = set()
+    sources = (
+        manifest["sources"]
+        if isinstance(manifest, dict) and isinstance(manifest.get("sources"), list)
+        else []
     )
-    if not items:
-        items = "<li>No archived reports are available yet.</li>"
-    historical_note = ""
-    if any(
-        parse_generated(generated_at) < DATED_DIGEST_HANDOFF_BOUNDARY
-        for _, _, generated_at, _ in reports
-    ):
-        historical_note = f"      {historical_context_note()}\n"
+
+    if plan is not None:
+        for row in plan.control_implications:
+            if row.control_id not in CONTROLS:
+                continue
+            control_ids.add(row.control_id)
+            if row.focus:
+                focus_terms.append(row.focus)
+            if row.headline:
+                focus_terms.append(row.headline)
+            for source_id in row.source_ids:
+                if type(source_id) is int and 1 <= source_id <= len(sources):
+                    cited_source_ids.add(source_id)
+    elif isinstance(manifest, dict) and isinstance(manifest.get("report_plan"), dict):
+        raw_controls = manifest["report_plan"].get("control_implications")
+        if isinstance(raw_controls, list):
+            for row in raw_controls:
+                if not isinstance(row, dict):
+                    continue
+                control_id = row.get("control_id")
+                if not isinstance(control_id, str) or control_id not in CONTROLS:
+                    continue
+                control_ids.add(control_id)
+                for field_name in ("focus", "headline"):
+                    value = row.get(field_name)
+                    if isinstance(value, str) and value.strip():
+                        focus_terms.append(value.strip())
+                for source_id in row.get("source_ids") or []:
+                    if type(source_id) is int and 1 <= source_id <= len(sources):
+                        cited_source_ids.add(source_id)
+    elif markdown and sources:
+        cited_source_ids = _extract_legacy_cited_source_ids(markdown, sources)
+
+    sorted_controls = tuple(sorted(control_ids))
+    source_terms: list[str] = []
+    for source_id in sorted(cited_source_ids):
+        source = sources[source_id - 1]
+        if not isinstance(source, dict):
+            continue
+        source_title = source.get("title")
+        if isinstance(source_title, str) and source_title.strip():
+            source_terms.append(source_title.strip())
+        source_url = source.get("url")
+        if isinstance(source_url, str) and _is_http_url(source_url):
+            source_terms.append(source_url.strip())
+
+    search_parts = [
+        report_key,
+        generated_at[:10],
+        title,
+        label,
+        *sorted_controls,
+        *(CONTROLS[cid][0] for cid in sorted_controls),
+        *focus_terms,
+        *source_terms,
+    ]
+    return ArchiveReportEntry(
+        report_key=report_key,
+        title=title,
+        generated_at=generated_at,
+        label=label,
+        controls=sorted_controls,
+        search_text=_normalize_search_text(search_parts),
+    )
+
+
+def _coerce_archive_entry(
+    entry: tuple[str, str, str, str] | ArchiveReportEntry,
+) -> ArchiveReportEntry:
+    if isinstance(entry, ArchiveReportEntry):
+        controls = tuple(sorted({cid for cid in entry.controls if cid in CONTROLS}))
+        search_text = entry.search_text or _normalize_search_text(
+            [
+                entry.report_key,
+                entry.generated_at[:10],
+                entry.title,
+                entry.label,
+                *controls,
+                *(CONTROLS[cid][0] for cid in controls),
+            ]
+        )
+        return ArchiveReportEntry(
+            entry.report_key,
+            entry.title,
+            entry.generated_at,
+            entry.label,
+            controls,
+            search_text,
+        )
+    report_key, title, generated_at, label = entry
+    return ArchiveReportEntry(
+        report_key=report_key,
+        title=title,
+        generated_at=generated_at,
+        label=label,
+        controls=(),
+        search_text=_normalize_search_text([report_key, generated_at[:10], title, label]),
+    )
+
+
+def _secondary_page_html(
+    *,
+    page_title: str,
+    description: str,
+    canonical_path: str,
+    heading: str,
+    subtitle: str,
+    nav_links_html: str,
+    main_class: str,
+    main_body: str,
+    footer_label: str,
+) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Report Archive | GRCInsight</title>
-    <meta name="description" content="Dated, model-backed GRCInsight intelligence reports.">
-    <link rel="canonical" href="{PUBLIC_SITE_URL}archive/">
+    <title>{page_title}</title>
+    <meta name="description" content="{description}">
+    <link rel="canonical" href="{PUBLIC_SITE_URL}{canonical_path}">
     <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
     <link rel="stylesheet" href="../static/style.css">
   </head>
   <body>
-    <header class="app-header"><div class="container"><h1 class="title">Report Archive</h1><p class="subtitle">Dated model-backed reports preserved at publication.</p><nav class="header-links" aria-label="Report resources"><a href="../">Latest report</a></nav></div></header>
-    <main class="container archive-shell">
-      <p>History begins August 13, 2026. A report is added only after the model-backed publication gate succeeds.</p>
-{historical_note}{history_html}      <ol class="archive-list">{items}</ol>
-    </main>
-    <footer class="app-footer"><div class="container"><span>GRCInsight report archive</span></div></footer>
+    <header class="app-header">
+      <div class="container">
+        <div class="brand-line">
+          <span class="brand-kicker">GRCInsight</span>
+          <span class="brand-note">Briefing for compliance, risk and audit leaders</span>
+        </div>
+        <h1 class="title">{heading}</h1>
+        <p class="subtitle">{subtitle}</p>
+        <nav class="header-links" aria-label="Report resources">{nav_links_html}</nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">Dark mode</button>
+      </div>
+    </header>
+    <main class="container {main_class}">
+{main_body}    </main>
+    <footer class="app-footer"><div class="container"><span>{footer_label}</span>{portfolio_footer_links_html()}</div></footer>
+    <script src="../static/app.js"></script>
   </body>
 </html>
 """
+
+
+def archive_index_html(
+    reports: Sequence[tuple[str, str, str, str] | ArchiveReportEntry],
+    history_html: str = "",
+) -> str:
+    entries = [_coerce_archive_entry(item) for item in reports]
+    present_controls = sorted(
+        {cid for entry in entries for cid in entry.controls},
+        key=lambda cid: (CONTROLS[cid][0].lower(), cid),
+    )
+    control_options = "\n".join(
+        [
+            '            <option value="">All control areas</option>',
+            *(
+                f'            <option value="{escape(cid, quote=True)}">{escape(CONTROLS[cid][0])}</option>'
+                for cid in present_controls
+            ),
+        ]
+    )
+    rendered_items: list[str] = []
+    for entry in entries:
+        chips = ""
+        if entry.controls:
+            chip_spans = "".join(
+                f'<span class="archive-control-chip">{escape(CONTROLS[cid][0])}</span>'
+                for cid in entry.controls
+            )
+            chips = f'<div class="archive-item-controls" aria-label="Control areas">{chip_spans}</div>'
+        rendered_items.append(
+            f'<li data-report-key="{escape(entry.report_key, quote=True)}" '
+            f'data-controls="{escape(",".join(entry.controls), quote=True)}" '
+            f'data-search="{escape(entry.search_text, quote=True)}">'
+            f'<a href="{escape(entry.report_key, quote=True)}/">'
+            f"<span>{escape(entry.title)}</span>"
+            f'<time datetime="{escape(entry.generated_at, quote=True)}">{escape(entry.label)}</time>'
+            f"</a>{chips}</li>"
+        )
+    items = "\n".join(rendered_items)
+    if not items:
+        items = "<li>No archived reports are available yet.</li>"
+    historical_note = ""
+    if any(
+        parse_generated(entry.generated_at) < DATED_DIGEST_HANDOFF_BOUNDARY
+        for entry in entries
+    ):
+        historical_note = f"      {historical_context_note()}\n"
+    total_reports = len(entries)
+    controls_html = f"""      <section class="archive-controls" aria-label="Filter archived reports">
+        <div class="archive-controls-grid">
+          <div class="archive-field">
+            <label for="archive-search">Search reports</label>
+            <input id="archive-search" type="search" name="q" placeholder="Filter by date, control, finding, or source" autocomplete="off">
+          </div>
+          <div class="archive-field">
+            <label for="archive-control">Control area</label>
+            <select id="archive-control" name="control">
+{control_options}
+            </select>
+          </div>
+          <div class="archive-field archive-field-action">
+            <button id="archive-filter-reset" type="button" class="archive-reset">Reset filters</button>
+          </div>
+        </div>
+        <p id="archive-filter-status" class="archive-filter-status" role="status" aria-live="polite">Showing {total_reports} of {total_reports} archived reports.</p>
+        <p id="archive-filter-empty" class="archive-filter-empty" hidden>No archived reports match your active filters. Select Reset filters to show every archived report.</p>
+      </section>
+"""
+    main_body = (
+        "      <p>History begins August 13, 2026. A report is added only after the model-backed publication gate succeeds.</p>\n"
+        f"{historical_note}{history_html}{controls_html}"
+        f'      <ol class="archive-list">{items}</ol>\n'
+    )
+    return _secondary_page_html(
+        page_title="Report Archive | GRCInsight",
+        description="Dated, model-backed GRCInsight intelligence reports.",
+        canonical_path="archive/",
+        heading="Report Archive",
+        subtitle="Dated model-backed reports preserved at publication.",
+        nav_links_html='<a href="../">Latest report</a><a href="../publication-history/">Publication history</a>',
+        main_class="archive-shell",
+        main_body=main_body,
+        footer_label="GRCInsight report archive",
+    )
 
 
 def publication_history_html(history: dict[str, object]) -> str:
@@ -700,41 +938,21 @@ def publication_history_html(history: dict[str, object]) -> str:
         )
     history_started_raw = str(history["history_started_at"])
     history_started = parse_generated(history_started_raw)
-    return f"""<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Publication History | GRCInsight</title>
-    <meta name="description" content="Recent GRCInsight report publication and retention outcomes.">
-    <link rel="canonical" href="{PUBLIC_SITE_URL}publication-history/">
-    <link rel="icon" href="../static/favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
-    <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
-    <link rel="stylesheet" href="../static/style.css">
-  </head>
-  <body>
-    <header class="app-header">
-      <div class="container">
-        <div class="brand-line">
-          <span class="brand-kicker">GRCInsight</span>
-          <span class="brand-note">Briefing for compliance, risk and audit leaders</span>
-        </div>
-        <h1 class="title">Publication History</h1>
-        <p class="subtitle">Recent report publication and retention outcomes.</p>
-        <nav class="header-links" aria-label="Report resources"><a href="../">Latest report</a><a href="../archive/">Report archive</a><a href="../publication-history.json">Machine-readable history</a></nav>
-        <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">Dark mode</button>
-      </div>
-    </header>
-    <main class="container publication-history-shell">
-      <p>This bounded journal begins <time datetime="{escape(history_started_raw, quote=True)}">{escape(display_timestamp(history_started))}</time> and retains the newest {history['max_entries']} terminal outcomes. Earlier outcomes were not reconstructed. {escape(schedule_clause(history))}</p>
-      <ol class="publication-history-list">{"".join(items)}</ol>
-    </main>
-    <footer class="app-footer"><div class="container"><span>GRCInsight publication history</span>{portfolio_footer_links_html()}</div></footer>
-    <script src="../static/app.js"></script>
-  </body>
-</html>
-"""
+    main_body = (
+        f'      <p>This bounded journal begins <time datetime="{escape(history_started_raw, quote=True)}">{escape(display_timestamp(history_started))}</time> and retains the newest {history["max_entries"]} terminal outcomes. Earlier outcomes were not reconstructed. {escape(schedule_clause(history))}</p>\n'
+        f'      <ol class="publication-history-list">{"".join(items)}</ol>\n'
+    )
+    return _secondary_page_html(
+        page_title="Publication History | GRCInsight",
+        description="Recent GRCInsight report publication and retention outcomes.",
+        canonical_path="publication-history/",
+        heading="Publication History",
+        subtitle="Recent report publication and retention outcomes.",
+        nav_links_html='<a href="../">Latest report</a><a href="../archive/">Report archive</a><a href="../publication-history.json">Machine-readable history</a>',
+        main_class="publication-history-shell",
+        main_body=main_body,
+        footer_label="GRCInsight publication history",
+    )
 
 
 def _history_report(key: str, generated: datetime, plan, sources: list, html: str):
@@ -1284,23 +1502,42 @@ def expected_outputs(
         PUBLICATION_HISTORY_INDEX: publication_history_html(publication_history),
     }
     reports: list[tuple[str, str, str, str]] = []
-    for (report_md, archived_markdown, _, _, fields, generated, _), entry in zip(
-        archived, archived_entries
-    ):
+    archive_entries: list[ArchiveReportEntry] = []
+    for archive_index, (
+        (report_md, archived_markdown, manifest_state, manifest_bytes, fields, generated, _),
+        entry,
+    ) in enumerate(zip(archived, archived_entries), start=1):
         # Markdown and manifests retain publication-era evidence; HTML is a
         # deterministic reader projection shared with the current report.
         outputs[report_md.parent / "index.html"] = archive_detail_html(
             archived_markdown, report_html=entry.report_html
         )
-        reports.append(
-            (
-                report_md.parent.name,
-                fields.get("title", "GRC Intelligence Report"),
-                generated.isoformat().replace("+00:00", "Z"),
-                display_timestamp(generated),
+        report_key = report_md.parent.name
+        title = fields.get("title", "GRC Intelligence Report")
+        generated_at = generated.isoformat().replace("+00:00", "Z")
+        label = display_timestamp(generated)
+        reports.append((report_key, title, generated_at, label))
+
+        slot_kind, slot_value = slot_resolution[archive_index]
+        if slot_kind == "miss":
+            assert isinstance(slot_value, int)
+            archived_manifest = misses[slot_value][1]
+            archived_plan = missed_plans[slot_value]
+        else:
+            archived_manifest = _parse_manifest_bytes(manifest_state, manifest_bytes)
+            archived_plan = None
+        archive_entries.append(
+            archive_report_entry(
+                report_key,
+                title,
+                generated_at,
+                label,
+                archived_markdown,
+                archived_manifest,
+                archived_plan,
             )
         )
-    outputs[ARCHIVE_DIR / "index.html"] = archive_index_html(reports, archive_history)
+    outputs[ARCHIVE_DIR / "index.html"] = archive_index_html(archive_entries, archive_history)
     llms_path = (
         SITE_DIR / "llms.txt"
         if LLMS_TXT == _DEFAULT_LLMS_TXT and SITE_DIR != _DEFAULT_SITE_DIR

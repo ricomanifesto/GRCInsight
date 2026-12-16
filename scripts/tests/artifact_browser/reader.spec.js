@@ -61,6 +61,9 @@ for (const [name, options] of Object.entries(viewports)) {
     await capture(page, testInfo, `current-${name}`);
 
     const archive = await newestArchive(page);
+    await expect(page.locator('#archive-search')).toBeVisible();
+    await expect(page.locator('#archive-control')).toBeVisible();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
     await page.goto(`/archive/${archive}`);
     await expect(page.locator('h1')).toBeVisible();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
@@ -72,6 +75,39 @@ for (const [name, options] of Object.entries(viewports)) {
     await context.close();
   });
 }
+
+test('archive index filters reports locally and supports dark theme toggle', async ({ page }) => {
+  const failures = collectPageFailures(page);
+  await page.goto('/archive/#sources-by-control');
+  const items = page.locator('.archive-list > li[data-report-key]');
+  const total = await items.count();
+  expect(total).toBeGreaterThan(0);
+  await expect(page.locator('#archive-filter-status')).toHaveText(`Showing ${total} of ${total} archived reports.`);
+  await expect(page.locator('#archive-filter-empty')).toBeHidden();
+
+  await page.locator('#archive-control').selectOption({ index: 1 });
+  const filtered = await page.locator('.archive-list > li[data-report-key]:not([hidden])').count();
+  expect(filtered).toBeGreaterThan(0);
+  expect(filtered).toBeLessThanOrEqual(total);
+  await expect.poll(() => new URL(page.url()).hash).toBe('#sources-by-control');
+
+  await page.locator('#archive-search').fill('no-report-should-match-this-token-99999');
+  await expect(page.locator('#archive-filter-status')).toHaveText(`Showing 0 of ${total} archived reports.`);
+  await expect(page.locator('#archive-filter-empty')).toBeVisible();
+
+  await page.locator('#archive-filter-reset').click();
+  await expect(page.locator('#archive-filter-status')).toHaveText(`Showing ${total} of ${total} archived reports.`);
+  await expect(page.locator('#archive-filter-empty')).toBeHidden();
+  await expect(page.locator('#archive-search')).toBeFocused();
+  await expect.poll(() => new URL(page.url()).hash).toBe('#sources-by-control');
+
+  const toggle = page.locator('#themeToggle');
+  await toggle.click();
+  await expect(page.locator('body')).toHaveClass(/\bdark\b/);
+  await toggle.click();
+  await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
+  expect(failures).toEqual([]);
+});
 
 test('the current report and retained notice are readable without JavaScript', async ({ browser, request }, testInfo) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
