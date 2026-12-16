@@ -1,0 +1,391 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "VPN web server",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released",
+        "headline": "VPN web server enables unauthenticated remote code execution",
+        "significance": "Active exploitation of internet-facing firewall VPN allows root compromise without authentication. Control owners should confirm emergency patching of affected ASA and FTD devices and verify pre-patch compromise checks are complete."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "VMware vCenter",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
+        "headline": "VMware vCenter added to CISA Known Exploited Vulnerabilities catalog",
+        "significance": "CISA KEV listing signals verified active exploitation requiring urgent remediation. Control owners should verify patching status of vCenter Server instances and confirm exposure reduction for improper authentication flaw."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "Oracle Database",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…",
+        "headline": "Oracle Database permits unauthenticated operating system command execution",
+        "significance": "Authentication bypass in core database component allows full server takeover without credentials. Control owners should confirm patch deployment across Oracle Database estates and audit database access logs for anomalous activity."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "SAP NetWeaver AS ABAP",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month.",
+        "headline": "SAP NetWeaver AS ABAP suffers active exploitation of missing authentication",
+        "significance": "Actively exploited missing authentication in ERP platform threatens business-critical processes and data. Control owners should verify emergency patching of NetWeaver instances and check for unauthorized privileged access."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          8
+        ],
+        "focus": "Julia CI systems",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…",
+        "headline": "Julia CI systems compromise exposes cloud credentials and package tokens",
+        "significance": "Supply chain credential theft from build infrastructure risks downstream software integrity and cloud resource abuse. Control owners should review third-party build dependencies, enforce secret rotation, and verify artifact provenance."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          3
+        ],
+        "focus": "Image::ExifTool library",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl.",
+        "headline": "Image::ExifTool library enables arbitrary Perl code execution in GitLab",
+        "significance": "Critical third-party library flaw in widely used DevOps platform requires urgent patching to prevent code execution via image uploads. Control owners should update GitLab instances to patched versions and verify ExifTool library version compliance."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of critical infrastructure components — including Cisco firewall VPN, VMware vCenter, Oracle Database, and SAP NetWeaver — combined with CISA KEV listings demands immediate emergency response from control owners. Each vulnerability allows unauthenticated or authentication-bypass compromise of internet-facing or business-critical systems, requiring verified patching, pre-patch compromise assessments, and containment readiness.",
+          "source_ids": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "text": "Supply chain compromises in software build infrastructure and third-party libraries extend the risk surface beyond direct assets. Credential theft from Julia CI systems and a critical ExifTool flaw in GitLab demonstrate how upstream dependencies and development tooling can propagate risk, requiring enhanced third-party assurance, secret rotation, and dependency patching programs.",
+          "source_ids": [
+            8,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-16T18:24:20.074650Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/6cf97d600bb63b7d83dcbc94253636956c9e43dc/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-16",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-979a9be083d5",
+      "cves": [
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529"
+      ],
+      "snippet": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the dev",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released patches for CVE-2026-131524 and states that no workarounds are available. Rapid7 strongly recommends that organizations upgrade affected devices on an emergency basis and investigate them for signs of prior compromise. Mitigation guidance Affected configurations ASA and FTD devices are vulnerable if they run an affected software release and have at least one of the following VPN features enabled. Administrators can use show running-config to check for either configuration. VPN feature What to look for in the running configuration SSL VPN An enable line under webvpn IKEv2 Remote Access VPN with client services crypto ikev2 enable client-services port Cisco confirmed that Secure Firewall Management Center (FMC) Software is unaffected. Affected and fixed versions Administrators can enter their platform and installed release in the Cisco Software Checker to determine whether CVE-2026-131524 affects their devices. Cisco’s September 2026 hardening releases fixed CVE-2026-131524. Those releases do not address four additional SSL VPN vulnerabilities Cisco disclosed on December 16, tracked as CVE-2026-131525, CVE-2026-131526, CVE-2026-131527, and CVE-2026-131529. To address all five vulnerabilities, Cisco recommends following the fixed software guidance in its December SSL VPN advisory. Software branch September fix for CVE-2026-131524 Upgrade guidance for all five vulnerabilities ASA 9.16 9.16.4.103 Migrate to a fixed release ASA 9.18 9.18.4.94 Migrate to a fixed release ASA 9.20 9.20.4.49 9.20.4.54 ASA 9.22 9.22.3.26 9.22.3.50 ASA 9.23 9.23.1.47 Migrate to a fixed release ASA 9.24 9.24.1.26 9.24.10.3 FTD 7.0 7.0.10 Migrate to a fixed release FTD 7.2 7.2.12 Migrate to a fixed release FTD 7.4 7.4.8 Apply hot fix 7.4.12-HZ-3 FTD 7.6 7.6.6 Apply hot fix 7.6.10-ES-1 FTD 7.7 7.7.13 Migrate to a fixed release FTD 10.0 10.0.2 Migrate to a fixed release Cisco also identifies vulnerable builds of ASA 9.19 and FTD 7.3 but does not list a fixed release for either branch in the September or December tables. Organizations running those versions should consult Cisco Software Checker for upgrade guidance. Rapid7 customers Exposure Command, Vulnerability Management, and Nexpose customers Exposure Command, Vulnerability Management, and Nexpose customers can assess exposure to CVE-2026-131524 using an authenticated vulnerability check available in a future content release. Updates December 16, 2026: Initial publication.",
+          "text": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released patches for CVE-2026-131524 and states that no workarounds are available. Rapid7 strongly recommends that organizations upgrade affected devices on an emergency basis and investigate them for signs of prior compromise. Mitigation guidance Affected configurations ASA and FTD devices are vulnerable if they run an affected software release and have at least one of the following VPN features enabled. Administrators can use show running-config to check for either configuration. VPN feature What to look for in the running configuration SSL VPN An enable line under webvpn IKEv2 Remote Access VPN with client services crypto ikev2 enable client-services port Cisco confirmed that Secure Firewall Management Center (FMC) Software is unaffected. Affected and fixed versions Administrators can enter their platform and installed release in the Cisco Software Checker to determine whether CVE-2026-131524 affects their devices. Cisco’s September 2026 hardening releases fixed CVE-2026-131524. Those releases do not address four additional SSL VPN vulnerabilities Cisco disclosed on December 16, tracked as CVE-2026-131525, CVE-2026-131526, CVE-2026-131527, and CVE-2026-131529. To address all five vulnerabilities, Cisco recommends following the fixed software guidance in its December SSL VPN advisory. Software branch September fix for CVE-2026-131524 Upgrade guidance for all five vulnerabilities ASA 9.16 9.16.4.103 Migrate to a fixed release ASA 9.18 9.18.4.94 Migrate to a fixed release ASA 9.20 9.20.4.49 9.20.4.54 ASA 9.22 9.22.3.26 9.22.3.50 ASA 9.23 9.23.1.47 Migrate to a fixed release ASA 9.24 9.24.1.26 9.24.10.3 FTD 7.0 7.0.10 Migrate to a fixed release FTD 7.2 7.2.12 Migrate to a fixed release FTD 7.4 7.4.8 Apply hot fix 7.4.12-HZ-3 FTD 7.6 7.6.6 Apply hot fix 7.6.10-ES-1 FTD 7.7 7.7.13 Migrate to a fixed release FTD 10.0 10.0.2 Migrate to a fixed release Cisco also identifies vulnerable builds of ASA 9.19 and FTD 7.3 but does not list a fixed release for either branch in the September or December tables. Organizations running those versions should consult Cisco Software Checker for upgrade guidance. Rapid7 customers Exposure Command, Vulnerability Management, and Nexpose customers Exposure Command, Vulnerability Management, and Nexpose customers can assess exposure to CVE-2026-131524 using an authenticated vulnerability check available in a future content release. Updates December 16, 2026: Initial publication.",
+          "text": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-60487b18e119",
+      "cves": [
+        "CVE-2026-123903"
+      ],
+      "snippet": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
+      "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-060ccb7239da",
+      "cves": [
+        "CVE-2026-151084"
+      ],
+      "snippet": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability… GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vul",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…",
+          "text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…",
+          "text": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl. \"This release addresses the security issue CVE-2026-151084, a vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Oracle24Shell (CVE-2026-127507): What You Need to Know",
+      "url": "https://socradar.io/blog/oracle24shell-cve-2026-127507/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-b11c30832211",
+      "cves": [
+        "CVE-2026-127507"
+      ],
+      "snippet": "Oracle24Shell (CVE-2026-127507): What You Need to Know Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced… Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (X",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…",
+          "text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…",
+          "text": "Oracle has patched Oracle24Shell, a critical flaw in Oracle Database that lets a remote attacker run operating system (OS) commands on the database server without a database username or password. Tracked as CVE-2026-127507, the bug sits in the authentication handling of Oracle XML DB (XDB), a component that ships with the database, and researchers traced…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-f6332e48a957",
+      "cves": [
+        "CVE-2026-120017"
+      ],
+      "snippet": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP… Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), whic",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…",
+          "text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…",
+          "text": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month. \"SAP NetWeaver AS ABAP and ABAP…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-43711e9b8a94",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "snippet": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch. Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch.",
+          "text": "Huntress is seeing exploitation of NemesIIS (CVE-2026-142748) on IIS servers. Here is what we observed, how to hunt for it, and what to patch."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
+      "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-a55e01e3a2a4",
+      "cves": [],
+      "snippet": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the… Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalle",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…",
+          "text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…",
+          "text": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-af2ba41796a2",
+      "cves": [],
+      "snippet": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts… Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclose",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…",
+          "text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…",
+          "text": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action. The project's own checks have turned up no tampered artifacts…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
+      "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-cac03681124e",
+      "cves": [],
+      "snippet": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation… A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…",
+          "text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…",
+          "text": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model",
+      "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-06e7a94b1632",
+      "cves": [],
+      "snippet": "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
+          "text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
+          "text": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "'Operation Fake Badge' Targets Israelis for Remote System Takeover",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/operation-fake-badge-targets-israelis-remote-system-takeover",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-f1a739c16276",
+      "cves": [],
+      "snippet": "'Operation Fake Badge' Targets Israelis for Remote System Takeover The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations. The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.",
+          "text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.",
+          "text": "The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Thank You, Johannes: Twenty-Five Years of ISC Diaries, (Wed, Dec 16th)",
+      "url": "https://isc.sans.edu/diary/rss/33632",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-16/#reporting-993b0a0dad45",
+      "cves": [],
+      "snippet": "Thank You, Johannes: Twenty-Five Years of ISC Diaries, (Wed, Dec 16th) I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email. I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email.",
+          "text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email.",
+          "text": "I'm back on handler duty today for a reason. Dr. Johannes Ullrich, Dean of Research at SANS.edu, retires on December 31. Ed Skoudis invited us former handlers back for a day this month to say thank you, and I said yes before I finished reading the email."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
