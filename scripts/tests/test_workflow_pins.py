@@ -25,6 +25,31 @@ def test_pull_request_ci_token_is_explicitly_read_only():
     assert "pull_request:" in source
 
 
+def test_ci_checks_main_after_report_generation_without_consuming_run_data():
+    workflows = ROOT / ".github/workflows"
+    generator = (workflows / "generate-report.yml").read_text()
+    assert generator.startswith("name: Generate GRC Report\n")
+    ci = (workflows / "ci.yml").read_text()
+    triggers, jobs = ci.split("\njobs:\n")
+    assert "  workflow_dispatch:\n" in triggers
+    for event in ("push", "pull_request"):
+        assert f"  {event}:\n    branches: [ main, master ]" in triggers
+    assert "  workflow_run:\n" in triggers
+    event = triggers.split("  workflow_run:\n", 1)[1].split("\n\n", 1)[0]
+    assert event.splitlines() == [
+        '    workflows: ["Generate GRC Report"]',
+        "    types: [completed]",
+        "    branches: [main]",
+    ]
+
+    # A generator can push commits after it starts. Use the event's default
+    # checkout and keep the downstream jobs independent of the upstream run.
+    assert triggers.split("\npermissions:\n", 1)[1].strip() == "contents: read"
+    assert not re.search(r"^\s*(permissions|ref|repository):", jobs, re.M)
+    for forbidden in ("secrets.", "github.event.", "github.head_ref", "download-artifact"):
+        assert forbidden not in jobs
+
+
 def test_repository_script_contracts_run_in_ci():
     source = (ROOT / ".github/workflows/ci.yml").read_text()
     makefile = (ROOT / "Makefile").read_text()

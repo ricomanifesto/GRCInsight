@@ -6,6 +6,11 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  # Report pushes use GITHUB_TOKEN. Check the default branch when the run ends.
+  workflow_run:
+    workflows: ["Generate GRC Report"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
