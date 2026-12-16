@@ -13,7 +13,6 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 from typing import NamedTuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +37,12 @@ from core.reporting_identity import (  # noqa: E402
 
 from public_site import emitted_origin, presentation_origins  # noqa: E402
 import source_history  # noqa: E402
+from site_cache import (  # noqa: E402
+    SITE_BUILD_CACHE_VERSION,
+    CachedReport,
+    load_build_cache,
+    save_build_cache,
+)
 from publication_state import (  # noqa: E402
     PublicationStateError,
     category_label,
@@ -61,11 +66,12 @@ ARCHIVE_DIR = SITE_DIR / "archive"
 RENDERER_JS = SITE_DIR / "static" / "renderer.js"
 BUILD_SITE_PY = Path(__file__).resolve()
 REPORT_PLAN_PY = REPO_ROOT / "agent" / "core" / "report_plan.py"
+REPORT_PLAN_TYPES_PY = REPORT_PLAN_PY.with_name("report_plan_types.py")
+SITE_CACHE_PY = BUILD_SITE_PY.with_name("site_cache.py")
 REPORTING_CONNECTIONS_PY = REPO_ROOT / "agent" / "core" / "reporting_connections.py"
 SOURCE_HISTORY_PY = REPO_ROOT / "scripts" / "source_history.py"
 SITE_BUILD_CACHE_PATH = REPO_ROOT / ".cache" / "site-build-v1.json"
 SITE_BUILD_CACHE_ENV = "GRCINSIGHT_SITE_CACHE_PATH"
-SITE_BUILD_CACHE_VERSION = "site-build-cache/v2"
 _CACHE_DISABLED_VALUES = frozenset({"", "0", "false", "no", "none", "off"})
 _USE_DEFAULT_CACHE = object()
 REPORT_START = "<!-- REPORT_CONTENT_START -->"
@@ -815,15 +821,6 @@ def note_unpresented_regulatory_rows(plan) -> None:
     )
 
 
-class _CachedReport(NamedTuple):
-    report_html: str
-    comparable: bool
-    findings: tuple[source_history.Finding, ...]
-    anchors: frozenset[int]
-    exclusion_reason: str | None
-    regulatory_rows: int
-
-
 def _resolve_cache_path(cache_path: Path | str | None | object) -> Path | None:
     if cache_path is _USE_DEFAULT_CACHE:
         env_value = os.environ.get(SITE_BUILD_CACHE_ENV)
@@ -852,6 +849,8 @@ def _cache_base_hasher():
         _hash_part(hasher, "schema", SITE_BUILD_CACHE_VERSION.encode("utf-8"))
         _hash_part(hasher, "build_site.py", BUILD_SITE_PY.read_bytes())
         _hash_part(hasher, "report_plan.py", REPORT_PLAN_PY.read_bytes())
+        _hash_part(hasher, "report_plan_types.py", REPORT_PLAN_TYPES_PY.read_bytes())
+        _hash_part(hasher, "site_cache.py", SITE_CACHE_PY.read_bytes())
         _hash_part(hasher, "reporting_connections.py", REPORTING_CONNECTIONS_PY.read_bytes())
         _hash_part(hasher, "source_history.py", SOURCE_HISTORY_PY.read_bytes())
         _hash_part(hasher, "renderer.js", RENDERER_JS.read_bytes())
@@ -902,198 +901,9 @@ def _report_cache_key(
     return hasher.hexdigest()
 
 
-def _serialize_cache_entry(entry: _CachedReport) -> dict[str, object]:
-    if entry.comparable:
-        return {
-            "report_html": entry.report_html,
-            "comparable": True,
-            "findings": [
-                {
-                    "number": finding.number,
-                    "control_id": finding.control_id,
-                    "label": finding.label,
-                    "summary": finding.summary,
-                    "sources": [
-                        {
-                            "url": source.url,
-                            "title": source.title,
-                            "cves": list(source.cves),
-                            "summary": source.summary,
-                            "referenced_urls": list(source.referenced_urls),
-                        }
-                        for source in finding.sources
-                    ],
-                }
-                for finding in entry.findings
-            ],
-            "anchors": sorted(entry.anchors),
-            "regulatory_rows": entry.regulatory_rows,
-        }
-    return {
-        "report_html": entry.report_html,
-        "comparable": False,
-        "exclusion_reason": entry.exclusion_reason,
-    }
-
-
-def _is_strict_int(value: object) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool)
-
-
-def _deserialize_cache_entry(raw: object) -> _CachedReport | None:
-    if not isinstance(raw, dict):
-        return None
-    report_html = raw.get("report_html")
-    comparable = raw.get("comparable")
-    if not isinstance(report_html, str) or not isinstance(comparable, bool):
-        return None
-    if comparable:
-        raw_findings = raw.get("findings")
-        raw_anchors = raw.get("anchors")
-        regulatory_rows = raw.get("regulatory_rows", 0)
-        if (
-            not isinstance(raw_findings, list)
-            or not isinstance(raw_anchors, list)
-            or not _is_strict_int(regulatory_rows)
-            or regulatory_rows < 0
-        ):
-            return None
-        findings: list[source_history.Finding] = []
-        for item in raw_findings:
-            if not isinstance(item, dict):
-                return None
-            number = item.get("number")
-            control_id = item.get("control_id")
-            label = item.get("label")
-            finding_summary = item.get("summary", "")
-            raw_sources = item.get("sources")
-            if (
-                not _is_strict_int(number)
-                or not isinstance(control_id, str)
-                or not isinstance(label, str)
-                or not isinstance(finding_summary, str)
-                or not isinstance(raw_sources, list)
-            ):
-                return None
-            sources: list[source_history.Source] = []
-            for source in raw_sources:
-                if not isinstance(source, dict):
-                    return None
-                s_url = source.get("url")
-                s_title = source.get("title")
-                s_cves = source.get("cves", [])
-                s_summary = source.get("summary", "")
-                s_refs = source.get("referenced_urls", [])
-                if (
-                    not isinstance(s_url, str)
-                    or not isinstance(s_title, str)
-                    or not isinstance(s_cves, list)
-                    or not all(isinstance(cve, str) for cve in s_cves)
-                    or not isinstance(s_summary, str)
-                    or not isinstance(s_refs, list)
-                    or not all(isinstance(ref, str) for ref in s_refs)
-                ):
-                    return None
-                sources.append(
-                    source_history.Source(
-                        url=s_url,
-                        title=s_title,
-                        cves=tuple(s_cves),
-                        summary=s_summary,
-                        referenced_urls=tuple(s_refs),
-                    )
-                )
-            findings.append(
-                source_history.Finding(
-                    number=number,
-                    control_id=control_id,
-                    label=label,
-                    sources=tuple(sources),
-                    summary=finding_summary,
-                )
-            )
-        if not all(_is_strict_int(anchor) for anchor in raw_anchors):
-            return None
-        return _CachedReport(
-            report_html=report_html,
-            comparable=True,
-            findings=tuple(findings),
-            anchors=frozenset(raw_anchors),
-            exclusion_reason=None,
-            regulatory_rows=regulatory_rows,
-        )
-    reason = raw.get("exclusion_reason")
-    if not isinstance(reason, str) or not reason:
-        return None
-    return _CachedReport(
-        report_html=report_html,
-        comparable=False,
-        findings=(),
-        anchors=frozenset(),
-        exclusion_reason=reason,
-        regulatory_rows=0,
-    )
-
-
-def _load_build_cache(cache_path: Path) -> tuple[dict[str, _CachedReport], bool]:
-    try:
-        payload = json.loads(cache_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
-        return {}, False
-    if (
-        not isinstance(payload, dict)
-        or payload.get("schema_version") != SITE_BUILD_CACHE_VERSION
-        or not isinstance(payload.get("entries"), dict)
-    ):
-        return {}, False
-    entries: dict[str, _CachedReport] = {}
-    clean = True
-    for key, value in payload["entries"].items():
-        if not isinstance(key, str):
-            clean = False
-            continue
-        parsed = _deserialize_cache_entry(value)
-        if parsed is None:
-            clean = False
-            continue
-        entries[key] = parsed
-    return entries, clean
-
-
-def _save_build_cache(cache_path: Path, entries: dict[str, _CachedReport]) -> None:
-    tmp_path: str | None = None
-    try:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "schema_version": SITE_BUILD_CACHE_VERSION,
-            "entries": {key: _serialize_cache_entry(entry) for key, entry in entries.items()},
-        }
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            dir=cache_path.parent,
-            prefix=f".{cache_path.name}.",
-            suffix=".tmp",
-            delete=False,
-        ) as handle:
-            tmp_path = handle.name
-            json.dump(payload, handle, separators=(",", ":"))
-            handle.flush()
-        os.replace(tmp_path, cache_path)
-        tmp_path = None
-    except OSError:
-        return
-    finally:
-        if tmp_path is not None:
-            try:
-                os.unlink(tmp_path)
-            except OSError:
-                pass
-
-
-def _build_cached_report(plan, manifest: object, report_html: str) -> _CachedReport:
+def _build_cached_report(plan, manifest: object, report_html: str) -> CachedReport:
     if plan is None:
-        return _CachedReport(
+        return CachedReport(
             report_html=report_html,
             comparable=False,
             findings=(),
@@ -1105,7 +915,7 @@ def _build_cached_report(plan, manifest: object, report_html: str) -> _CachedRep
     anchors = frozenset(
         finding.number for finding in findings if f'id="finding-{finding.number}"' in report_html
     )
-    return _CachedReport(
+    return CachedReport(
         report_html=report_html,
         comparable=True,
         findings=findings,
@@ -1117,9 +927,9 @@ def _build_cached_report(plan, manifest: object, report_html: str) -> _CachedRep
 
 def _history_corpus_from_entries(
     markdown: str,
-    current_entry: _CachedReport,
+    current_entry: CachedReport,
     archived: list,
-    archived_entries: list[_CachedReport],
+    archived_entries: list[CachedReport],
 ) -> HistoryCorpus:
     anchor = parse_generated(report_fields(markdown).get("generated", ""))
     reports, excluded = [], []
@@ -1329,7 +1139,7 @@ def expected_outputs(
     resolved_cache_path = _resolve_cache_path(cache_path)
     base_hasher = _cache_base_hasher() if resolved_cache_path is not None else None
     if resolved_cache_path is not None and base_hasher is not None:
-        cached_entries, cache_loaded_cleanly = _load_build_cache(resolved_cache_path)
+        cached_entries, cache_loaded_cleanly = load_build_cache(resolved_cache_path)
     else:
         cached_entries, cache_loaded_cleanly = {}, False
 
@@ -1376,7 +1186,7 @@ def expected_outputs(
 
     miss_index_by_key: dict[str, int] = {}
     misses: list[tuple[str, object, str | None]] = []
-    slot_resolution: list[tuple[str, _CachedReport | int]] = []
+    slot_resolution: list[tuple[str, CachedReport | int]] = []
     had_cache_miss = False
 
     for md_text, manifest_state, manifest_bytes, entry_key in all_specs:
@@ -1405,19 +1215,19 @@ def expected_outputs(
     )
 
     history_failed = False
-    missed_entries: list[_CachedReport] = []
+    missed_entries: list[CachedReport] = []
     for (_md_text, manifest, _entry_key), plan, html in zip(misses, missed_plans, missed_html):
         if history_failed:
-            missed_entries.append(_CachedReport(html, False, (), frozenset(), None, 0))
+            missed_entries.append(CachedReport(html, False, (), frozenset(), None, 0))
             continue
         try:
             missed_entries.append(_build_cached_report(plan, manifest, html))
         except Exception as error:  # noqa: BLE001 - optional projection, never a publication gate
             _omitted("source history", error)
             history_failed = True
-            missed_entries.append(_CachedReport(html, False, (), frozenset(), None, 0))
+            missed_entries.append(CachedReport(html, False, (), frozenset(), None, 0))
 
-    resolved: list[_CachedReport] = [
+    resolved: list[CachedReport] = [
         value if kind == "hit" else missed_entries[value]  # type: ignore[index]
         for kind, value in slot_resolution
     ]
@@ -1440,7 +1250,7 @@ def expected_outputs(
             corpus = None
 
     if resolved_cache_path is not None and base_hasher is not None and not history_failed:
-        active_entries: dict[str, _CachedReport] = {}
+        active_entries: dict[str, CachedReport] = {}
         for (_, _, _, entry_key), entry in zip(all_specs, resolved):
             if entry_key is not None:
                 active_entries[entry_key] = entry
@@ -1449,7 +1259,7 @@ def expected_outputs(
             or had_cache_miss
             or len(active_entries) != len(cached_entries)
         ):
-            _save_build_cache(resolved_cache_path, active_entries)
+            save_build_cache(resolved_cache_path, active_entries)
 
     if slot_resolution[0][0] == "hit":
         current_manifest = _parse_manifest_bytes(current_manifest_state, current_manifest_bytes)

@@ -711,6 +711,21 @@ def test_build_cache_warm_matches_cold_and_spawns_zero_node_processes(tmp_path, 
     assert node_calls == []
 
 
+@pytest.mark.parametrize("dependency", ["agent/core/report_plan_types.py", "scripts/site_cache.py"])
+def test_build_cache_invalidates_when_plan_or_cache_code_changes(dependency, monkeypatch):
+    namespace = builder_namespace()
+    base_hasher = namespace["_cache_base_hasher"]
+    original = base_hasher().digest()
+    read_bytes = Path.read_bytes
+
+    def changed_source(path):
+        content = read_bytes(path)
+        return content + b"\n# new implementation" if path == REPO_ROOT / dependency else content
+
+    monkeypatch.setattr(Path, "read_bytes", changed_source)
+    assert base_hasher().digest() != original
+
+
 def test_build_cache_invalidates_on_renderer_report_and_manifest_changes(tmp_path, monkeypatch):
     namespace, _site_dir, archive_dir, static_dir, inputs, _arch1, arch2 = _mini_site_fixture(
         tmp_path
