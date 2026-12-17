@@ -8,99 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          1
-        ],
-        "focus": "Fortinet FortiWeb GUI component",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…",
-        "headline": "Fortinet FortiWeb GUI component allows unauthenticated admin access",
-        "significance": "Active exploitation of a critical authentication bypass in an internet-facing web application firewall weakens perimeter assurance and may have allowed persistent admin backdoors. The accountable owner should confirm emergency patch deployment, service restart verification, and pre-patch compromise checks including credential rotation."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
           2
         ],
-        "focus": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software",
+        "focus": "Cisco Secure Firewall ASA and FTD devices",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-131524 to its Known Exploited Vulnerabilities (KEV) catalog following confirmation of active exploitation affecting Cisco firewalls. The vulnerability (CVSS 10.0) allows unauthenticated remote threat actors to execute arbitrary code with root privileges or cause a denial of service on vulnerable Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) devices. Cisco released fixes on September 16, 2026. Affected deployments include ASA and FTD appliances running vulnerable software with Secure Sockets Layer (SSL) VPN enabled or Internet",
-        "headline": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software suffers active exploitation",
-        "significance": "CISA KEV listing confirms active exploitation of a root-privilege RCE in widely deployed VPN gateways, extending the attack surface to internal networks. The accountable owner should verify that emergency patches or compensating mitigations are applied, that exposed services have been restarted, and that pre-patch access logs have been reviewed for signs of compromise."
+        "evidence_excerpt": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-131524 to its Known Exploited Vulnerabilities (KEV) catalog following confirmation of active exploitation affecting Cisco firewalls. The vulnerability (CVSS 10.0) allows unauthenticated remote threat actors to execute arbitrary code with root privileges or cause a denial of service on vulnerable Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) devices.",
+        "headline": "Cisco Secure Firewall ASA and FTD devices exposes unauthenticated remote code execution",
+        "significance": "Active exploitation of this firewall vulnerability weakens network perimeter assurance and requires immediate verification of patch deployment. Vulnerability and platform owners should confirm emergency patching status and check for pre-patch compromise on all internet-facing appliances."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          3
+          1
         ],
-        "focus": "VPN web server shared by Cisco Secure Firewall",
+        "focus": "Fortinet FortiWeb",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released",
-        "headline": "VPN web server shared by Cisco Secure Firewall enables remote code execution",
-        "significance": "Vendor confirmation that exploitation began in November 2026 indicates a prolonged exposure window for VPN endpoints. The accountable owner should confirm that all affected appliances have been patched or isolated, that emergency maintenance windows were executed, and that post-patch integrity checks and credential resets have been completed."
+        "evidence_excerpt": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…",
+        "headline": "Fortinet FortiWeb enables authentication bypass and persistent admin backdoors",
+        "significance": "Active exploitation with backdoors surviving patching weakens web application firewall assurance and demands verification of complete remediation. Vulnerability and platform owners should confirm patch deployment, service restarts, and credential rotation on all affected FortiWeb instances."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Redis GitHub repositories",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the…",
+        "headline": "Redis GitHub repositories exposes CI secrets via compromised engineer tokens",
+        "significance": "Supply chain compromise through compromised developer tokens weakens third-party code integrity assurance and requires review of CI/CD secret management. Supplier risk owners should confirm Redis dependency exposure and verify secret rotation across affected build pipelines."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          8
+        ],
+        "focus": "Drupal core JSON:API module",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached…",
+        "headline": "Drupal core JSON:API module exposes restricted site data under active exploitation",
+        "significance": "Active exploitation of this data exposure vulnerability weakens content management assurance and requires immediate patch verification. Vulnerability and platform owners should confirm fixed version deployment on all Drupal sites with JSON:API module enabled."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "high",
+        "source_ids": [
+          11
+        ],
+        "focus": "U.S. Department of Justice emergency communications system",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability…",
+        "headline": "U.S. Department of Justice emergency communications system compromised by AI-powered attack",
+        "significance": "Government system breach via AI-assisted exploitation weakens incident response readiness and demands review of detection capabilities for novel attack methods. Incident response leads should confirm containment procedures and evidence preservation for AI-augmented intrusion scenarios."
       },
       {
         "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
-          8
+          12
         ],
         "focus": "Static OAuth tokens",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42.",
-        "headline": "Static OAuth tokens expose AI agents to prompt injection",
-        "significance": "Long-lived OAuth tokens used by AI agents create a persistent credential theft vector that can be abused via prompt injection to hijack automated workflows. The accountable owner should review token lifecycle policies, enforce short-lived or intent-bound credentials, and verify that AI agent executions are authenticated per action."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
-          9
-        ],
-        "focus": "third-party component",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…",
-        "headline": "Third-party component enables customer data access",
-        "significance": "A supply chain component vulnerability led to direct exposure of customer personal data, highlighting gaps in supplier assurance and component inventory. The accountable owner should identify all third-party components in critical systems, request vulnerability disclosure and patch status from suppliers, and assess data protection controls for data shared with those components."
-      },
-      {
-        "control_id": "governance",
-        "priority": "medium",
-        "source_ids": [
-          10
-        ],
-        "focus": "AI-enabled attackers",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.",
-        "headline": "AI-enabled attackers target insurance sector data",
-        "significance": "The insurance sector faces heightened threat activity leveraging AI to exploit interconnected business relationships and large sensitive data holdings. The accountable owner should review sector-specific threat intelligence sharing, validate that data protection and interconnection controls address AI-augmented attack patterns, and confirm governance oversight of emerging risk assumptions."
+        "evidence_excerpt": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent.",
+        "headline": "Static OAuth tokens enables prompt injection hijacks against AI agents",
+        "significance": "Static token usage in AI workflows weakens authentication assurance for automated systems and requires verification of token rotation and execution intent controls. Identity and access owners should confirm OAuth token management practices for AI agent integrations."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of critical internet-facing appliances — FortiWeb web application firewalls and Cisco ASA/FTD VPN gateways — demands immediate emergency remediation and verification that pre-patch compromise has not persisted. Control owners must confirm emergency patch deployment, service restart completion, credential rotation, and log review for signs of unauthorized admin access or root-level code execution across all exposed instances.",
+          "text": "Active exploitation of critical vulnerabilities in Cisco Secure Firewall ASA and FTD devices and Fortinet FortiWeb web application firewalls, with CISA adding the Cisco flaw to its Known Exploited Vulnerabilities catalog, weakens network perimeter and web application assurance across enterprises. The FortiWeb flaw allows authentication bypass with backdoors persisting after patching, while the Cisco vulnerability enables unauthenticated remote code execution on VPN appliances. Control owners must verify emergency patching, service restarts, and pre-patch compromise checks on all affected internet-facing devices.",
           "source_ids": [
             1,
-            2,
-            3
+            2
           ]
         },
         {
-          "text": "Identity and supply chain risks are escalating through static OAuth tokens in AI agent workflows, third-party component vulnerabilities exposing customer data, and AI-enabled threat actors targeting the insurance sector's interconnected data assets. Access management, third-party assurance, and governance owners should review token handling practices, supplier vulnerability exposure, and sector-specific threat models to adjust controls accordingly.",
+          "text": "Supply chain compromise via Redis GitHub repository breach, active exploitation of Drupal JSON:API module exposing restricted data, and AI-powered attack on U.S. Department of Justice communications extend risk to CI/CD pipelines, content management platforms, and government systems. Static OAuth tokens in AI agent workflows introduce additional authentication weaknesses. Identity, supplier risk, and incident response owners should confirm secret rotation, patch deployment, and detection coverage for AI-augmented threats.",
           "source_ids": [
+            5,
             8,
-            9,
-            10
+            11,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-17T06:25:21.080766Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/58abbec7e3838dab07ff398f9b97bf730c0c6ce8/site/feed.xml",
+  "generated_at": "2026-12-17T09:23:07.738583Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/038f20df366af49d9a87c9f3b2f7d3365092caaf/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-17",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/",
@@ -213,6 +213,94 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Redis GitHub Breach: Hijacked Accounts Dump CI Secrets",
+      "url": "https://socradar.io/blog/redis-github-breach-ci-secrets/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-b6273f0d618b",
+      "cves": [],
+      "snippet": "Redis GitHub Breach: Hijacked Accounts Dump CI Secrets Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the… Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials th",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the…",
+          "text": "Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the…",
+          "text": "Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FortiWeb, Cisco ASA and SAP NetWeaver Flaws Exploited in the Wild",
+      "url": "https://socradar.io/blog/fortiweb-cisco-asa-sap-netweaver-flaws-exploited/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-904cbfca6536",
+      "cves": [],
+      "snippet": "FortiWeb, Cisco ASA and SAP NetWeaver Flaws Exploited in the Wild Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an attacker log on to the SAP… Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an atta",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an attacker log on to the SAP…",
+          "text": "Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an attacker log on to the SAP…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an attacker log on to the SAP…",
+          "text": "Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an attacker log on to the SAP…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-02cc7869213c",
+      "cves": [],
+      "snippet": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that… Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's data",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that…",
+          "text": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that…",
+          "text": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-708f0d816b50",
+      "cves": [],
+      "snippet": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached… Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to sit",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached…",
+          "text": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached…",
+          "text": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "UAE, Saudi Institutions Targeted by Hackers for Hire",
       "url": "https://www.darkreading.com/cyberattacks-data-breaches/uae-saudi-institutions-hackers-hire",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-2004ff012871",
@@ -296,94 +384,6 @@
           "extraction_version": 1,
           "raw_text": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42.",
           "text": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
-      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-a054b7191c86",
-      "cves": [],
-      "snippet": "Luxury watchmaker OMEGA discloses data breach impacting customers Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data… Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…",
-          "text": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…",
-          "text": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks",
-      "url": "https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-73338b6ee11c",
-      "cves": [],
-      "snippet": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections. Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.",
-          "text": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.",
-          "text": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hostelworld data breach exposes guest bookings, contact details",
-      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-1e64354fdf3d",
-      "cves": [],
-      "snippet": "Hostelworld data breach exposes guest bookings, contact details Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information… Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information…",
-          "text": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information…",
-          "text": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Resy dining reservation service taken offline after security incident",
-      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-af70d9bd71e2",
-      "cves": [],
-      "snippet": "Resy dining reservation service taken offline after security incident Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday… Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
-          "text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
-          "text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…"
         }
       ],
       "effective_date_evidence": null
