@@ -80,7 +80,7 @@ def test_release_workflows_use_the_owner_reporting_identity_verifier():
 
 
 def test_release_workflows_use_the_owner_portfolio_primitives_verifier():
-    verifier = "python3 contracts/portfolio-primitives-verifier-v2.py"
+    verifier = "python3 contracts/portfolio-primitives-verifier-v3.py"
 
     for workflow_path in WORKFLOWS:
         workflow = workflow_path.read_text()
@@ -102,8 +102,8 @@ def test_release_workflows_use_the_owner_portfolio_primitives_verifier():
         assert (
             workflow.count("python3 scripts/fetch_portfolio_primitives.py") == 2
         ), workflow_path.name
-        assert "$RUNNER_TEMP/portfolio-primitives-verifier-v2.py" in workflow
-        assert "$RUNNER_TEMP/portfolio-primitives-v2.json" in workflow
+        assert "$RUNNER_TEMP/portfolio-primitives-verifier-v3.py" in workflow
+        assert "$RUNNER_TEMP/portfolio-primitives-v3.json" in workflow
 
 
 def test_report_generation_workflow_hardens_admission_concurrency_and_trailers():

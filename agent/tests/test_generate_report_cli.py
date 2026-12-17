@@ -314,6 +314,8 @@ def test_cli_failed_workflow_sanitizes_error_and_exits_nonzero(tmp_path, monkeyp
     captured = capsys.readouterr()
     assert exit_code == 1
     data = json.loads(output_path.read_text(encoding="utf-8"))
+    assert captured.out == ""
+    assert captured.err.strip() == "Report generation failed; details recorded in output JSON."
     assert data["id"] == "report-888-1"
     assert data["status"] == "failed"
     assert data["error"] == "RSS_FETCH_FAILED: Failed to fetch RSS feed"

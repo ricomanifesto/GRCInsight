@@ -410,6 +410,12 @@ def test_loading_an_already_validated_plan_keeps_it_and_checks_its_contract():
         load_report_plan(plan, SOURCES, contract_version=5)
 
 
+def test_loading_a_stored_plan_rejects_a_future_contract():
+    current = load_report_plan(PLAN, SOURCES)
+    with pytest.raises(ValueError, match="unsupported report plan contract version"):
+        load_report_plan(current.as_json(), SOURCES, contract_version=current.contract_version + 1)
+
+
 def test_loading_a_stored_plan_validates_without_repair():
     from core.report_plan import parse_report_plan
 

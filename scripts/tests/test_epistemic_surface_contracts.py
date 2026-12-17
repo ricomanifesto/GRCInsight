@@ -20,14 +20,14 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 import build_static_artifact  # noqa: E402
 import public_site  # noqa: E402
 
-CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v2.json"
-VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v2.py"
+CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v3.json"
+VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v3.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 EXPECTED_CONTRACT_SHA256 = (
-    "a9aaad549a341aacda9ef0ad29f15f93c628d056d1b25891f92a73928607d2ab"
+    "d41487de26edf54712dddf1575e03cf65fb28c267b929c9c84c888ae35ed7947"
 )
 EXPECTED_VERIFIER_SHA256 = (
-    "f88961a67584244e0a4bc8e9f2cc2ab330de2570222ff9a2c5a07b049ff5d6ac"
+    "79dd8205da683d40a519032fa943cac68fa3689a5f3c6e79c2e2f9b3fe7ba805"
 )
 
 
@@ -259,7 +259,7 @@ def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(
     shutil.copytree(REPO_ROOT / "publication", temp_repo / "publication")
     (temp_repo / "contracts").mkdir(parents=True)
     shutil.copy2(
-        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v2.json"
+        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v3.json"
     )
     (temp_repo / "publication" / "README.md").write_text("tampered\n", encoding="utf-8")
 
@@ -313,6 +313,35 @@ def test_fetch_portfolio_primitives_fallback_modes(
     )
     assert code == 0
     assert primary_out.read_bytes() == contract_bytes
+
+    # A reachable primary must expose drift to the release gate, even with a valid pin.
+    changed_primary = tmp_path / "changed-primary.json"
+    changed_primary.write_bytes(contract_bytes + b"\n")
+    code = fetch_portfolio_primitives.fetch_with_fallback(
+        artifact="contract",
+        canonical_output=primary_out,
+        canonical_url=changed_primary.as_uri(),
+        secondary_url=CONTRACT_PATH.as_uri(),
+        rounds=1,
+        attempts=1,
+    )
+    assert code == 0
+    assert primary_out.read_bytes() == changed_primary.read_bytes()
+    compare = subprocess.run(
+        [
+            sys.executable,
+            str(VERIFIER_PATH),
+            "compare",
+            "--artifact",
+            "contract",
+            "--local-artifact",
+            str(CONTRACT_PATH),
+            "--canonical-artifact",
+            str(primary_out),
+        ],
+        check=False,
+    )
+    assert compare.returncode == fetch_portfolio_primitives.DRIFT_EXIT_CODE
 
     # 2. Unavailable primary + valid secondary file:// URL succeeds -> 0
     secondary_out = tmp_path / "secondary.json"

@@ -32,6 +32,16 @@ async function horizontalOverflow(page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
 
+async function expectReadableFindingHeadings(page) {
+  const headings = page.locator('.finding h3');
+  await expect(headings.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const clipped = await headings.evaluateAll((items) => items
+    .filter((item) => item.scrollHeight > item.clientHeight + 1 || item.scrollWidth > item.clientWidth + 1)
+    .map((item) => item.textContent));
+  expect(clipped, 'Finding headings should fit in full').toEqual([]);
+}
+
 async function newestArchive(page) {
   await page.goto('/archive/');
   const href = await page.locator('a[href$="Z/"]').first().getAttribute('href');
@@ -58,6 +68,7 @@ for (const [name, options] of Object.entries(viewports)) {
     await expect(page.locator('.report-provenance')).toBeVisible();
     await expect(page.locator('nav.review-map')).toBeVisible();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    await expectReadableFindingHeadings(page);
     await capture(page, testInfo, `current-${name}`);
 
     const archive = await newestArchive(page);
@@ -67,6 +78,7 @@ for (const [name, options] of Object.entries(viewports)) {
     await page.goto(`/archive/${archive}`);
     await expect(page.locator('h1')).toBeVisible();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    await expectReadableFindingHeadings(page);
     await capture(page, testInfo, `archive-${archive.replace('/', '')}-${name}`);
 
     await page.goto('/publication-history/');

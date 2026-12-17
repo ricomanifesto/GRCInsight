@@ -266,3 +266,22 @@ def test_oversize_feed_is_refused_instead_of_parsing_partial_xml(fetch_policy, m
 
     assert result["entries"] == []
     assert result["error"] == "RSS feed fetch failed"
+
+
+def test_interrupted_feed_discards_already_buffered_entries(fetch_policy):
+    _, _, _, _, responses = fetch_policy
+
+    class InterruptedFeed(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            # Deliver a parseable item in a full read before losing the connection.
+            yield (
+                b"<rss><channel><title>Example</title><item><title>First</title>"
+                b"<link>https://publisher.example/first</link></item>"
+            ).ljust(4096)
+            raise httpx.RemoteProtocolError("incomplete response body")
+
+    responses.append(httpx.Response(200, stream=InterruptedFeed()))
+    result = asyncio.run(rss_service.RSSService().fetch_feed("https://publisher.example/feed.xml"))
+
+    assert result["entries"] == []
+    assert result["error"] == "RSS feed fetch failed"
