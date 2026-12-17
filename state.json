@@ -191,6 +191,16 @@
       "at": "2026-12-17T06:22:45.017Z",
       "run_id": "49991375155",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:956024c2faac9393f908f57a273f78143146abdd",
+      "at": "2026-12-17T06:26:18.240Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "96b017f2e567db09d0726ca0c955d0db23f460d826060cf69562deb8467ce980",
+      "outcome": "published",
+      "release_key": "b8aa1292db868f01f4509ad09ef46c6f8dcfcecca2b52d9d2d7d3bfc6ecacd34",
+      "run_id": "49991375155",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
