@@ -1,20 +1,20 @@
 # GRC Intelligence Report - 2026-12-17
-**Generated:** 2026-12-17T12:26:19.287084Z
+**Generated:** 2026-12-17T21:22:46.959627Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f9d28c7881a9edb3b19b95045c7a9bb916b47d78/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/98868f236714372e81fd8c3cd40f605d7daf3410/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-17](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 42
+**GRC-Relevant Articles:** 45
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
 **Requested Route:** openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-Active exploitation of critical vulnerabilities across multiple network-edge products — Fortinet FortiWeb, Cisco ASA and FTD, Barracuda Email Security Gateway, and SAP NetWeaver AS ABAP — combined with CISA's addition of the Cisco ASA/FTD flaw to its Known Exploited Vulnerabilities catalog, signals a coordinated threat to perimeter defenses. Control owners must prioritize emergency patching verification, pre-patch compromise assessments, and log integrity checks for all affected appliances. [Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching](https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html); [Active exploitation of Cisco ASA and FTD VPN vulnerability](https://fieldeffect.com/blog/active-exploit-of-cisco-asa-and-ftd-vpn-vulnerability); [Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs](https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html); [FortiWeb, Cisco ASA and SAP NetWeaver Flaws Exploited in the Wild](https://socradar.io/blog/fortiweb-cisco-asa-sap-netweaver-flaws-exploited/)
+Active exploitation of FortiWeb appliances enabling persistent administrator access, alongside critical unauthenticated remote code execution flaws in PHP-Apache deployments and Node.js 26, and supply chain breaches at Booking.com and Redis, indicate elevated risk to internet-facing services and third-party dependencies. Government warnings about the AI-powered attack tool ARTEX and its role in managed service provider supply chain compromises further signal a shift toward automated, high-speed initial access. [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access); [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce); [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/); [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html); [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/); [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking)
 
-A supply chain compromise via stolen GitHub tokens allowed attackers to inject secret-dumping workflows into Redis repositories, exposing build credentials and environment secrets. This event underscores the risk of token-based access to CI/CD pipelines and the need for strict token rotation, workflow approval controls, and continuous secret scanning across first- and third-party codebases. [Redis GitHub Breach: Hijacked Accounts Dump CI Secrets](https://socradar.io/blog/redis-github-breach-ci-secrets/)
+Control owners should prioritize emergency patching and post-exposure verification for actively exploited FortiWeb and Node.js 26 assets, verify remediation of critical PHP RCE conditions, assess third-party identity verification and software supply chain assurances, and reassess monitoring coverage for AI-driven attack patterns. [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access); [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce); [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/); [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html); [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/); [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Fortinet FortiWeb, exploited in active attacks despite patching
+### FortiWeb appliances enables persistent administrator access
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of a critical authentication bypass in FortiWeb web application firewalls indicates that patching alone may not remove persistent backdoors. Control owners should verify that all FortiWeb instances are patched and that post-patch integrity checks for unauthorized administrator accounts have been performed.
+**Why it matters:** Active exploitation with CISA KEV listing means internet-facing FortiWeb appliances may already be compromised. Patching does not remove established attacker access. Vulnerability, platform and incident response owners should verify emergency patching or compensating mitigations, required service restarts and pre-patch compromise or credential-rotation review for affected assets.
 
-**Source evidence:** “A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 &#40;CVSS score: 9.8&#41;, refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…” [Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching](https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html)
+**Source evidence:** “On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; added CVE-2026-142383 to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential.” [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,69 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Cisco Secure Firewall Adaptive Security Appliance &#40;ASA&#41;, added to CISA Known Exploited Vulnerabilities catalog
-
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
-
-**Why it matters:** The CISA KEV listing confirms active exploitation of a critical remote code execution flaw in widely deployed edge firewalls, requiring immediate emergency patching verification. Control owners should confirm that all affected ASA and FTD devices have been patched or isolated and that pre-patch compromise checks are complete.
-
-**Source evidence:** “At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; added CVE-2026-131524 to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog following confirmation of active exploitation affecting Cisco firewalls. The vulnerability &#40;CVSS 10.0&#41; allows unauthenticated remote threat actors to execute arbitrary code with root privileges or cause a denial of service on vulnerable Cisco Secure Firewall Adaptive Security Appliance &#40;ASA&#41; and Secure Firewall Threat Defense &#40;FTD&#41; devices. Cisco released fixes on September 16, 2026. Affected deployments include ASA and FTD appliances running vulnerable software” [Active exploitation of Cisco ASA and FTD VPN vulnerability](https://fieldeffect.com/blog/active-exploit-of-cisco-asa-and-ftd-vpn-vulnerability)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### Barracuda Email Security Gateway &#40;ESG&#41; appliances, compromised with root access and log removal
-
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
-
-**Why it matters:** The exploitation of email security gateways to gain root access and erase logs directly undermines detective controls and evidence preservation. Control owners should confirm that all ESG appliances are patched, that log integrity is verified, and that any missing log entries are investigated for potential data exposure.
-
-**Source evidence:** “Attackers have exploited a critical flaw in Barracuda Email Security Gateway &#40;ESG&#41; appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an organization's email. The company has released a patch and said it has "identified exploitation activity affecting a limited number of ESG appliances." The flaw, tracked…” [Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs](https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### SAP NetWeaver AS ABAP, exploited without authentication at the network edge
-
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
-
-**Why it matters:** The inclusion of SAP NetWeaver AS ABAP in active exploitation campaigns targeting unauthenticated network-edge systems expands the attack surface to core ERP platforms. Control owners should confirm that SAP NetWeaver instances are patched, that emergency mitigations are in place for internet-exposed systems, and that pre-patch access logs are reviewed for unauthorized logons.
-
-**Source evidence:** “Attackers are exploiting critical flaws in three widely deployed enterprise products: Fortinet FortiWeb, Cisco Secure Firewall ASA and FTD, and SAP NetWeaver AS ABAP. None of them needs a password. Two sit at the network edge in front of web applications and corporate networks, and the third lets an attacker log on to the SAP…” [FortiWeb, Cisco ASA and SAP NetWeaver Flaws Exploited in the Wild](https://socradar.io/blog/fortiweb-cisco-asa-sap-netweaver-flaws-exploited/)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### Compromised GitHub tokens, used to inject secret-dumping workflows into Redis repositories
-
-**Review priority:** High · Third-party risk · Owner: Supplier risk owner
-
-**Why it matters:** The compromise of trusted engineer tokens to inject malicious CI workflows demonstrates a supply chain attack vector that bypasses code review. Third-party risk owners should verify that GitHub token rotation, workflow approval gates, and secret scanning are enforced for all critical repositories and supplier dependencies.
-
-**Source evidence:** “Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026. Public GitHub records tie the pushes to two Redis engineers’ accounts. The workflows ran in GitHub Actions and exposed credentials the build jobs could read, including secrets from an environment that holds the…” [Redis GitHub Breach: Hijacked Accounts Dump CI Secrets](https://socradar.io/blog/redis-github-breach-ci-secrets/)
-
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
-
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
-
-### Cisco Secure Firewall Adaptive Security Appliance &#40;ASA&#41; Software, confirmed with active exploitation since November
+### Apache servers running PHP through modphp exposes unauthenticated remote code execution
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Cisco's confirmation that exploitation began in November 2026, months before public disclosure, extends the potential exposure window for unpatched VPN servers. Vulnerability management owners should verify that patch deployment completed on all affected ASA and FTD software versions and that any compromise during the extended window has been assessed.
+**Why it matters:** Critical unauthenticated RCE in widely deployed PHP-Apache configurations requires immediate asset identification and remediation verification. Vulnerability and asset owners should confirm deployed products and configurations meet the reported exposure conditions, prioritizing affected-asset inventory, installed versions, remediation status and an exception owner for any unpatched systems.
 
-**Source evidence:** “Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution &#40;RCE&#41; vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance &#40;ASA&#41; Software and Cisco Secure Firewall Threat Defense &#40;FTD&#41; Software. Cisco’s Product Security Incident Response Team &#40;PSIRT&#41; learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow &#40;CWE-122&#41; with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service &#40;DoS&#41;. Cisco has released” [CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD](https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd)
+**Source evidence:** “On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language &#40;SQL&#41; injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod&#95;php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.” [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -110,17 +54,73 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
+### Third-party identity verification service provider exposes identification document data
+
+**Review priority:** High · Third-party risk · Owner: Supplier risk owner
+
+**Why it matters:** A supplier breach exposed sensitive personal identification data, demonstrating that third-party identity verification services can become conduits for personal data compromise. Supplier risk owners should review relevant supplier dependencies, assurance evidence and escalation contacts, specifically confirming supplier access scope, control responsibilities and evidence of remediation assurance for identity verification providers.
+
+**Source evidence:** “Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…” [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/)
+
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### Node.js 26 enables unauthenticated remote code execution via JSON.parse
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** A critical flaw in a core Node.js function allows unauthenticated RCE with a confirmed exploit. Vulnerability, platform and incident response owners should verify emergency patching or compensating mitigations, required service restarts and pre-patch compromise or credential-rotation review for all Node.js 26 deployments exposed to untrusted JSON input.
+
+**Source evidence:** “A critical flaw in the JSON.parse&#40;&#41; function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…” [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### Redis development and software release infrastructure suffers unauthorized access
+
+**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+
+**Why it matters:** Compromise of a widely used software vendor's build and release infrastructure creates supply chain risk for downstream consumers. Supplier risk owners should assess dependencies on Redis releases, review relevant supplier dependencies, assurance evidence and escalation contacts, and verify integrity of any Redis artifacts deployed since the incident.
+
+**Source evidence:** “Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…” [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/)
+
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### Open-source tool called ARTEX enables AI-powered attacks and supply chain compromise
+
+**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
+
+**Why it matters:** Government warnings and vendor attribution link an open-source AI attack tool to state-sponsored and criminal activity, including MSP supply chain compromise. Detection and monitoring owners should review relevant telemetry, detection coverage and alert ownership for AI-driven attack patterns, and confirm whether current monitoring distinguishes automated AI-powered initial access from expected administrative activity.
+
+**Source evidence:** “Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence &#40;AI&#41; being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers &#40;MSPs&#41;.” [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking)
+
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
+
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
+
 ## Source Highlights
 
-- [Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching](https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-3f6148b68b3b)
-- [Active exploitation of Cisco ASA and FTD VPN vulnerability](https://fieldeffect.com/blog/active-exploit-of-cisco-asa-and-ftd-vpn-vulnerability) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-d3b8a444f555)
-- [CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD](https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-979a9be083d5)
-- [New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions](https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-9899deee36c6)
-- [Probing for AI Tooling: MCP Scans and AI-Named SSH Logins \[Guest Diary\], \(Thu, Dec 17th\)](https://isc.sans.edu/diary/rss/33596) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-7e57918fe9d9)
-- [Microsoft: Windows IIS2Bleed flaw now exploited in attacks](https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-16149837b781)
-- [New GhostBroker Android malware uses 133 exploits to root devices](https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e49371dcb3da)
-- [To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17](https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-13ec58c57b99)
-- [Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs](https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-ed76fc4433e8)
-- [Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing](https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-a6e45c30f290)
-- [Redis GitHub Breach: Hijacked Accounts Dump CI Secrets](https://socradar.io/blog/redis-github-breach-ci-secrets/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-b6273f0d618b)
-- [FortiWeb, Cisco ASA and SAP NetWeaver Flaws Exploited in the Wild](https://socradar.io/blog/fortiweb-cisco-asa-sap-netweaver-flaws-exploited/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-904cbfca6536)
+- [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-93ec992c324b)
+- [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-50a546ac800d)
+- [Inductive Automation Ignition](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-684789a17336)
+- [Lantronix Inc. EDS5000](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e46525365e05)
+- [DPS Telecom NetGuardian832-G5](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-0ff84fed05ed)
+- [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-bcd2b6e5002f)
+- [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-af1fcb95c075)
+- [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e4ecb6da9d95)
+- [ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories](https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-1a4b4bb3f56f)
+- [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-605c85fb5ba0)
+- [Defending Against a New Generation of AI-Powered Attacks](https://www.wiz.io/blog/defending-against-ai-powered-attacks) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-5fabc9d897fc)
+- [Germany sends Android device alerts to Keenadu malware victims](https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-3ca778241461)
