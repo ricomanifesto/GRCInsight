@@ -1,0 +1,357 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "FortiWeb appliances",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential.",
+        "headline": "FortiWeb appliances enables persistent administrator access",
+        "significance": "Active exploitation with CISA KEV listing means internet-facing FortiWeb appliances may already be compromised. Patching does not remove established attacker access. Vulnerability, platform and incident response owners should verify emergency patching or compensating mitigations, required service restarts and pre-patch compromise or credential-rotation review for affected assets."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Apache servers running PHP through mod_php",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.",
+        "headline": "Apache servers running PHP through modphp exposes unauthenticated remote code execution",
+        "significance": "Critical unauthenticated RCE in widely deployed PHP-Apache configurations requires immediate asset identification and remediation verification. Vulnerability and asset owners should confirm deployed products and configurations meet the reported exposure conditions, prioritizing affected-asset inventory, installed versions, remediation status and an exception owner for any unpatched systems."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "third-party identity verification service provider",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
+        "headline": "Third-party identity verification service provider exposes identification document data",
+        "significance": "A supplier breach exposed sensitive personal identification data, demonstrating that third-party identity verification services can become conduits for personal data compromise. Supplier risk owners should review relevant supplier dependencies, assurance evidence and escalation contacts, specifically confirming supplier access scope, control responsibilities and evidence of remediation assurance for identity verification providers."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          7
+        ],
+        "focus": "Node.js 26",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…",
+        "headline": "Node.js 26 enables unauthenticated remote code execution via JSON.parse",
+        "significance": "A critical flaw in a core Node.js function allows unauthenticated RCE with a confirmed exploit. Vulnerability, platform and incident response owners should verify emergency patching or compensating mitigations, required service restarts and pre-patch compromise or credential-rotation review for all Node.js 26 deployments exposed to untrusted JSON input."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          8
+        ],
+        "focus": "Redis development and software release infrastructure",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
+        "headline": "Redis development and software release infrastructure suffers unauthorized access",
+        "significance": "Compromise of a widely used software vendor's build and release infrastructure creates supply chain risk for downstream consumers. Supplier risk owners should assess dependencies on Redis releases, review relevant supplier dependencies, assurance evidence and escalation contacts, and verify integrity of any Redis artifacts deployed since the incident."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "open-source tool called ARTEX",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence (AI) being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers (MSPs).",
+        "headline": "Open-source tool called ARTEX enables AI-powered attacks and supply chain compromise",
+        "significance": "Government warnings and vendor attribution link an open-source AI attack tool to state-sponsored and criminal activity, including MSP supply chain compromise. Detection and monitoring owners should review relevant telemetry, detection coverage and alert ownership for AI-driven attack patterns, and confirm whether current monitoring distinguishes automated AI-powered initial access from expected administrative activity."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation of FortiWeb appliances enabling persistent administrator access, alongside critical unauthenticated remote code execution flaws in PHP-Apache deployments and Node.js 26, and supply chain breaches at Booking.com and Redis, indicate elevated risk to internet-facing services and third-party dependencies. Government warnings about the AI-powered attack tool ARTEX and its role in managed service provider supply chain compromises further signal a shift toward automated, high-speed initial access.",
+          "source_ids": [
+            1,
+            2,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        {
+          "text": "Control owners should prioritize emergency patching and post-exposure verification for actively exploited FortiWeb and Node.js 26 assets, verify remediation of critical PHP RCE conditions, assess third-party identity verification and software supply chain assurances, and reassess monitoring coverage for AI-driven attack patterns.",
+          "source_ids": [
+            1,
+            2,
+            6,
+            7,
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-17T21:22:46.959627Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/98868f236714372e81fd8c3cd40f605d7daf3410/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-17",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/",
+  "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sources": [
+    {
+      "title": "Exploited FortiWeb vulnerability enables persistent administrator access",
+      "url": "https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-93ec992c324b",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "snippet": "Exploited FortiWeb vulnerability enables persistent administrator access At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential. FortiWeb versions 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12 are af",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential. FortiWeb versions 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12 are affected. Fortinet released fixes on December 9, 2026.",
+          "text": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential. FortiWeb versions 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12 are affected. Fortinet released fixes on December 9, 2026."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential. FortiWeb versions 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12 are affected. Fortinet released fixes on December 9, 2026.",
+          "text": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential. FortiWeb versions 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12 are affected. Fortinet released fixes on December 9, 2026."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "PHP patches five critical flaws, including Apache RCE",
+      "url": "https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-50a546ac800d",
+      "cves": [
+        "CVE-2026-151113",
+        "CVE-2026-150630"
+      ],
+      "snippet": "PHP patches five critical flaws, including Apache RCE At a glance: On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed.",
+          "text": "At a glance: On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed.",
+          "text": "At a glance: On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Inductive Automation Ignition",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-684789a17336",
+      "cves": [
+        "CVE-2026-146833"
+      ],
+      "snippet": "Inductive Automation Ignition View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0|<=8.3.10, 8.1 (CVE-2026-146833) CVSS Vendor Equipment v3 6.5 Inductive Automation Ignition Gateway 1 Vulnerability Incorrect Authorization Background Critical Infrastructure Sectors: Critical Manufacturing, Energy, Information Technology Countries/Areas Deployed: Worldwide Company Headquarters Location: United States Vulnerabilities CVE-2026-146833 Ignition does not correctly enforce the Legacy Database Access client pe",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Lantronix Inc. EDS5000",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e46525365e05",
+      "cves": [
+        "CVE-2026-147700"
+      ],
+      "snippet": "Lantronix Inc. EDS5000 View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS5000 Device Server Firmware <2.3.0.1R1 (CVE-2026-147700) CVSS Vendor Equipment v3 7.4 Lantronix Inc. EDS5000 Device Server Firmware 1 Vulnerability Improper Link Resolution Before File Access ('Link Following') Background Critical Infrastructure Sectors: Communications, Critical Manufacturing, Information Technology Countries/Areas Deployed: Worldwide Company Headquarters Location: United States V",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "DPS Telecom NetGuardian832-G5",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-0ff84fed05ed",
+      "cves": [
+        "CVE-2026-134590",
+        "CVE-2026-134906",
+        "CVE-2026-134911",
+        "CVE-2026-140328",
+        "CVE-2026-140438"
+      ],
+      "snippet": "DPS Telecom NetGuardian832-G5 View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B|<=v5.6I.0093 (CVE-2026-134590, CVE-2026-134906, CVE-2026-134911, CVE-2026-140328, CVE-2026-140438, CVE-2026-140439, CVE-2026-141678, CVE-2026-144494, CVE-2026-144495, CVE-2026-146742, CVE-2026-146745, CVE-2026-146852, CVE-2026-147462, CVE-2026-147468, CVE-2026-147469, CVE-2026-149190) CVSS Vendor Equipment v3 9.8 DPS Telecom NetGuardian832-G5 12 Vulnerabilities Stack-based Buffer Overflow, Plaintext Storage of a Password, Authentication Bypass",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-bcd2b6e5002f",
+      "cves": [],
+      "snippet": "Booking.com warns of third-party breach exposing ID verification data Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data… Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
+          "text": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
+          "text": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-af1fcb95c075",
+      "cves": [],
+      "snippet": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart… A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project'",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…",
+          "text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…",
+          "text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Redis suffers security breach exposing customer database backups",
+      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e4ecb6da9d95",
+      "cves": [],
+      "snippet": "Redis suffers security breach exposing customer database backups Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure… Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
+          "text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
+          "text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-1a4b4bb3f56f",
+      "cves": [],
+      "snippet": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things. What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off. How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things. What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off.",
+          "text": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things. What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things. What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off.",
+          "text": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things. What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ARTEX and AI-powered hacking: Hype vs. Reality",
+      "url": "https://fieldeffect.com/blog/artex-and-ai-powered-hacking",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-605c85fb5ba0",
+      "cves": [],
+      "snippet": "ARTEX and AI-powered hacking: Hype vs. Reality Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence (AI) being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers (MSPs). Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial i",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence (AI) being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers (MSPs).",
+          "text": "Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence (AI) being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers (MSPs)."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence (AI) being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers (MSPs).",
+          "text": "Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence (AI) being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers (MSPs)."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Defending Against a New Generation of AI-Powered Attacks",
+      "url": "https://www.wiz.io/blog/defending-against-ai-powered-attacks",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-5fabc9d897fc",
+      "cves": [],
+      "snippet": "Defending Against a New Generation of AI-Powered Attacks AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz. AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz.",
+          "text": "AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz.",
+          "text": "AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Germany sends Android device alerts to Keenadu malware victims",
+      "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-3ca778241461",
+      "cves": [],
+      "snippet": "Germany sends Android device alerts to Keenadu malware victims Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices… Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices…",
+          "text": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices…",
+          "text": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
