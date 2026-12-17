@@ -10,103 +10,127 @@
         "source_ids": [
           1
         ],
-        "focus": "Cisco Secure Firewall Adaptive Security Appliance (ASA)",
+        "focus": "Fortinet FortiWeb GUI component",
         "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-131524 to its Known Exploited Vulnerabilities (KEV) catalog following confirmation of active exploitation affecting Cisco firewalls. The vulnerability (CVSS 10.0) allows unauthenticated remote threat actors to execute arbitrary code with root privileges or cause a denial of service on vulnerable Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) devices. Cisco released fixes on September 16, 2026. Affected deployments include ASA and FTD appliances running vulnerable software",
-        "headline": "Cisco Secure Firewall Adaptive Security Appliance (ASA) faces active exploitation per CISA KEV listing",
-        "significance": "Active exploitation of Cisco ASA and FTD VPN appliances with root-level code execution demands immediate emergency patching and pre-patch compromise verification. The accountable owner should confirm that all internet-facing ASA and FTD devices with SSL VPN enabled have applied the September 2026 fixes and that pre-patch exposure checks are complete."
+        "evidence_excerpt": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…",
+        "headline": "Fortinet FortiWeb GUI component allows unauthenticated admin access",
+        "significance": "Active exploitation of a critical authentication bypass in an internet-facing web application firewall weakens perimeter assurance and may have allowed persistent admin backdoors. The accountable owner should confirm emergency patch deployment, service restart verification, and pre-patch compromise checks including credential rotation."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-131524 to its Known Exploited Vulnerabilities (KEV) catalog following confirmation of active exploitation affecting Cisco firewalls. The vulnerability (CVSS 10.0) allows unauthenticated remote threat actors to execute arbitrary code with root privileges or cause a denial of service on vulnerable Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) devices. Cisco released fixes on September 16, 2026. Affected deployments include ASA and FTD appliances running vulnerable software with Secure Sockets Layer (SSL) VPN enabled or Internet",
+        "headline": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software suffers active exploitation",
+        "significance": "CISA KEV listing confirms active exploitation of a root-privilege RCE in widely deployed VPN gateways, extending the attack surface to internal networks. The accountable owner should verify that emergency patches or compensating mitigations are applied, that exposed services have been restarted, and that pre-patch access logs have been reviewed for signs of compromise."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "VPN web server shared by Cisco Secure Firewall",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Overview On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software. Cisco’s Product Security Incident Response Team (PSIRT) learned of the exploitation in November 2026. CVE-2026-131524 is a heap-based buffer overflow (CWE-122) with a CVSS v3.1 base score of 10.0. By sending crafted HTTP requests to the VPN web server, an unauthenticated remote attacker could execute arbitrary code as root or crash the device, causing a denial of service (DoS). Cisco has released",
+        "headline": "VPN web server shared by Cisco Secure Firewall enables remote code execution",
+        "significance": "Vendor confirmation that exploitation began in November 2026 indicates a prolonged exposure window for VPN endpoints. The accountable owner should confirm that all affected appliances have been patched or isolated, that emergency maintenance windows were executed, and that post-patch integrity checks and credential resets have been completed."
       },
       {
         "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          11
-        ],
-        "focus": "Fortinet FortiWeb authentication bypass vulnerability",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
-        "headline": "Fortinet FortiWeb authentication bypass vulnerability enables rogue admin account creation",
-        "significance": "Authentication bypass on FortiWeb allowing unauthorized admin account creation directly weakens privileged access controls. The accountable owner should verify that FortiWeb instances are patched, that no rogue accounts persist, and that admin account creation is monitored and restricted."
-      },
-      {
-        "control_id": "incident_response",
         "priority": "medium",
         "source_ids": [
-          5
+          8
         ],
-        "focus": "NemesIIS vulnerability",
+        "focus": "Static OAuth tokens",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability…",
-        "headline": "NemesIIS vulnerability enables AI-powered cyberattack on DOJ emergency communications",
-        "significance": "Exploitation of a critical vulnerability in a government emergency communications system highlights gaps in incident detection and containment for high-value targets. The accountable owner should review whether similar AI-enabled attack vectors are covered by current response playbooks and that communication system compromises are detectable."
+        "evidence_excerpt": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42.",
+        "headline": "Static OAuth tokens expose AI agents to prompt injection",
+        "significance": "Long-lived OAuth tokens used by AI agents create a persistent credential theft vector that can be abused via prompt injection to hijack automated workflows. The accountable owner should review token lifecycle policies, enforce short-lived or intent-bound credentials, and verify that AI agent executions are authenticated per action."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          7
+          9
         ],
         "focus": "third-party component",
         "evidence_origin": "summary",
         "evidence_excerpt": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data…",
-        "headline": "Third-party component enables OMEGA customer data exposure",
-        "significance": "A third-party component flaw led to customer data exposure, underscoring supply chain risk in data protection. The accountable owner should confirm that third-party components handling personal data are inventoried, assessed for vulnerabilities, and covered by supplier assurance agreements."
+        "headline": "Third-party component enables customer data access",
+        "significance": "A supply chain component vulnerability led to direct exposure of customer personal data, highlighting gaps in supplier assurance and component inventory. The accountable owner should identify all third-party components in critical systems, request vulnerability disclosure and patch status from suppliers, and assess data protection controls for data shared with those components."
       },
       {
         "control_id": "governance",
         "priority": "medium",
         "source_ids": [
-          8
+          10
         ],
         "focus": "AI-enabled attackers",
         "evidence_origin": "summary",
         "evidence_excerpt": "Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.",
-        "headline": "AI-enabled attackers target insurance sector for sensitive data theft",
-        "significance": "Insurers face escalating AI-driven attacks exploiting interconnected business relationships, challenging existing governance and risk assumptions. The accountable owner should assess whether current control frameworks address AI-enabled threat modeling and interconnection risk across the insurance ecosystem."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "medium",
-        "source_ids": [
-          6
-        ],
-        "focus": "Static OAuth tokens",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent.",
-        "headline": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks",
-        "significance": "Static OAuth tokens create persistent identity risks for AI agents, enabling prompt injection attacks that bypass authentication. The accountable owner should review token lifecycle management for AI integrations and implement execution intent verification to mitigate token theft impact."
+        "headline": "AI-enabled attackers target insurance sector data",
+        "significance": "The insurance sector faces heightened threat activity leveraging AI to exploit interconnected business relationships and large sensitive data holdings. The accountable owner should review sector-specific threat intelligence sharing, validate that data protection and interconnection controls address AI-augmented attack patterns, and confirm governance oversight of emerging risk assumptions."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of Cisco ASA and FTD VPN appliances and Fortinet FortiWeb authentication bypass vulnerabilities has been confirmed, with CISA adding the Cisco flaw to its Known Exploited Vulnerabilities catalog. These critical network infrastructure weaknesses allow unauthenticated remote code execution and unauthorized administrative access, respectively, demanding immediate emergency patching and pre-patch compromise verification across affected deployments. Control owners must prioritize validation of applied fixes and check for persistent rogue accounts or pre-patch intrusions.",
+          "text": "Active exploitation of critical internet-facing appliances — FortiWeb web application firewalls and Cisco ASA/FTD VPN gateways — demands immediate emergency remediation and verification that pre-patch compromise has not persisted. Control owners must confirm emergency patch deployment, service restart completion, credential rotation, and log review for signs of unauthorized admin access or root-level code execution across all exposed instances.",
           "source_ids": [
             1,
-            11
+            2,
+            3
           ]
         },
         {
-          "text": "A concurrent wave of AI-powered cyberattacks exploiting critical vulnerabilities in government emergency systems, third-party component breaches exposing customer data, and static OAuth token weaknesses in AI agents indicates escalating identity and supply chain risks. The insurance sector faces targeted AI-enabled attacks seeking sensitive data across interconnected business relationships. Governance, incident response, and access management controls should be reviewed for coverage against these evolving threat vectors.",
+          "text": "Identity and supply chain risks are escalating through static OAuth tokens in AI agent workflows, third-party component vulnerabilities exposing customer data, and AI-enabled threat actors targeting the insurance sector's interconnected data assets. Access management, third-party assurance, and governance owners should review token handling practices, supplier vulnerability exposure, and sector-specific threat models to adjust controls accordingly.",
           "source_ids": [
-            5,
-            7,
             8,
-            6
+            9,
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-17T03:23:16.681907Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/18c7b7bc8d7f49b75579cb75246a7aa12f9f2fde/site/feed.xml",
+  "generated_at": "2026-12-17T06:25:21.080766Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/58abbec7e3838dab07ff398f9b97bf730c0c6ce8/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-17",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
+    {
+      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-3f6148b68b3b",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "snippet": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability… A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in t",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…",
+          "text": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…",
+          "text": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Active exploitation of Cisco ASA and FTD VPN vulnerability",
       "url": "https://fieldeffect.com/blog/active-exploit-of-cisco-asa-and-ftd-vpn-vulnerability",
@@ -168,8 +192,8 @@
         "CVE-2022-26771",
         "CVE-2022-32793",
         "CVE-2023-45648",
-        "CVE-2024-3157",
-        "CVE-2026-131524"
+        "CVE-2026-131524",
+        "CVE-2026-142383"
       ],
       "snippet": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2022-32793 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2023-45648 Apache Tomcat Improper Input Validation Vulnerability CVE-2024-3157 Google Chromium Out-of-Bounds Write Vulnerability CVE-2024-25608 Liferay Portal and DXP Open Redirect Vulnerability CVE-2024-37152 Argo Project Argo CD Improper Authentication Vulnerability CVE-2024-38474",
       "article_evidence": [
@@ -184,6 +208,28 @@
           "extraction_version": 1,
           "raw_text": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2022-32793 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2023-45648 Apache Tomcat Improper Input Validation Vulnerability CVE-2024-3157 Google Chromium Out-of-Bounds Write Vulnerability CVE-2024-25608 Liferay Portal and DXP Open Redirect Vulnerability CVE-2024-37152 Argo Project Argo CD Improper Authentication Vulnerability CVE-2024-38474 Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability CVE-2025-4123 Grafana Cross-Site Scripting and Open Redirect Vulnerability CVE-2025-4388 Liferay Portal and DXP Cross-Site Scripting Vulnerability CVE-2025-4576 Liferay Portal and DXP Cross-Site Scripting Vulnerability CVE-2025-29927 Vercel Next.js Improper Authorization Vulnerability CVE-2025-46337 ADOdb SQL Injection Vulnerability CVE-2025-54249 Adobe Experience Manager Server-Side Request Forgery Vulnerability CVE-2026-58072 Veeam Service Provider Console Path Traversal Vulnerability CVE-2026-58073 Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-41225 F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability CVE-2026-86934 Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability CVE-2026-120017 SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability CVE-2026-131524 Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability CVE-2026-142383 Fortinet FortiWeb Path Traversal Vulnerability CVE-2026-145705 Microsoft Windows Out-of-bounds Read Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
           "text": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2022-32793 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2023-45648 Apache Tomcat Improper Input Validation Vulnerability CVE-2024-3157 Google Chromium Out-of-Bounds Write Vulnerability CVE-2024-25608 Liferay Portal and DXP Open Redirect Vulnerability CVE-2024-37152 Argo Project Argo CD Improper Authentication Vulnerability CVE-2024-38474 Apache HTTP Server Improper Encoding or Escaping of"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "UAE, Saudi Institutions Targeted by Hackers for Hire",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/uae-saudi-institutions-hackers-hire",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-2004ff012871",
+      "cves": [],
+      "snippet": "UAE, Saudi Institutions Targeted by Hackers for Hire A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies. A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies.",
+          "text": "A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies.",
+          "text": "A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies."
         }
       ],
       "effective_date_evidence": null
@@ -338,50 +384,6 @@
           "extraction_version": 1,
           "raw_text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…",
           "text": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-f01c21f5df2e",
-      "cves": [],
-      "snippet": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications… Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
-          "text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…",
-          "text": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "RandReaper UEFI Wiper Targets Israeli Security Ecosystem",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/randreaper-uefi-wiper-targets-israeli-security-ecosystem",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-ec014fe9f582",
-      "cves": [],
-      "snippet": "RandReaper UEFI Wiper Targets Israeli Security Ecosystem An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication. An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
-          "text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.",
-          "text": "An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication."
         }
       ],
       "effective_date_evidence": null
