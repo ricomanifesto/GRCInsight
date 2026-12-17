@@ -8,6 +8,12 @@
   },
   "events": [
     {
+      "event_at": "2026-12-17T00:34:08.510045Z",
+      "outcome": "published",
+      "report_generated_at": "2026-12-17T00:34:08.315378Z",
+      "evidence_manifest_sha256": "5981fb1d1beb6755ce6d9269f9327c089e61b7d9313cd83ef30f26f6d6bf512c"
+    },
+    {
       "event_at": "2026-12-16T21:23:15.461558Z",
       "outcome": "published",
       "report_generated_at": "2026-12-16T21:23:15.245105Z",
@@ -183,12 +189,6 @@
       "outcome": "published",
       "report_generated_at": "2026-12-11T09:27:09.664756Z",
       "evidence_manifest_sha256": "c4bfc2b530eb4e60a07c70b48ebbd9d53ee0be13aa0d0bfffc089d74e4298f2e"
-    },
-    {
-      "event_at": "2026-12-11T06:36:06.967892Z",
-      "outcome": "published",
-      "report_generated_at": "2026-12-11T06:36:06.695617Z",
-      "evidence_manifest_sha256": "5d4281cc0abf187b5f14619369e9faacd05a11fe59a44411df770d742adc0c15"
     }
   ]
 }
