@@ -10,23 +10,23 @@
         "source_ids": [
           1
         ],
-        "focus": "FortiWeb appliances",
+        "focus": "Fortinet FortiWeb appliances",
         "evidence_origin": "summary",
         "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential.",
-        "headline": "FortiWeb appliances enable persistent administrator access",
-        "significance": "Active exploitation of FortiWeb appliances allows threat actors to create persistent administrator accounts and steal device configurations, requiring immediate investigation beyond patching. Vulnerability and platform owners should verify emergency patching status and check for pre-patch compromise."
+        "headline": "Fortinet FortiWeb appliances enable persistent administrator access",
+        "significance": "This finding matters because active exploitation creates persistent access that patching alone cannot remove, requiring immediate investigation and verification that no unauthorized accounts remain. The accountable owner should confirm emergency patching, service restarts, and pre-patch compromise checks for all affected FortiWeb appliances."
       },
       {
-        "control_id": "active_exploitation_response",
+        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           2
         ],
-        "focus": "Ping Identity PingAM",
+        "focus": "CISA Known Exploited Vulnerabilities Catalog additions",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Command Injection Vulnerability CVE-2026-154269 Drupal Core Missing Authorization Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Ping Identity PingAM added to CISA Known Exploited Vulnerabilities Catalog",
-        "significance": "CISA added Ping Identity PingAM to its Known Exploited Vulnerabilities Catalog based on active exploitation evidence, extending emergency remediation requirements to federal enterprises. Vulnerability and platform owners should confirm affected asset exposure and apply compensating mitigations."
+        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Command Injection Vulnerability CVE-2026-154269 Drupal Core Missing Authorization Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB)",
+        "headline": "CISA Known Exploited Vulnerabilities Catalog additions expand active exploitation list",
+        "significance": "The addition of three actively exploited vulnerabilities to the CISA KEV catalog signals immediate remediation priority for affected Ping Identity, Barracuda, and Drupal deployments. The accountable owner should verify asset exposure, apply patches, and confirm compliance with BOD 26-04 vulnerability management requirements."
       },
       {
         "control_id": "vulnerability_management",
@@ -34,73 +34,72 @@
         "source_ids": [
           3
         ],
-        "focus": "PHP",
+        "focus": "PHP critical flaws including Apache RCE",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.",
-        "headline": "PHP releases security updates for critical remote code execution flaws",
-        "significance": "PHP released updates addressing five critical flaws including unauthenticated remote code execution on Apache servers, requiring version upgrades and configuration review. Vulnerability and asset owners should identify affected deployments and verify remediation."
+        "evidence_excerpt": "On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed.",
+        "headline": "PHP critical flaws including Apache RCE require configuration-specific patching",
+        "significance": "The PHP critical vulnerabilities enable unauthenticated remote code execution on Apache servers using modphp, but only under non-default configurations. The accountable owner should inventory PHP deployments, identify affected configurations, and apply version updates 8.2.37, 8.3.38, 8.4.29, 8.5.14, or 8.6.1."
       },
       {
         "control_id": "data_protection",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          7
+          9
         ],
-        "focus": "healthcare giant",
+        "focus": "Abbott data breach affecting millions",
         "evidence_origin": "summary",
         "evidence_excerpt": "The healthcare giant is juggling cyber incidents across two separate divisions, which affect millions.",
-        "headline": "Healthcare giant juggles cyber incidents affecting millions",
-        "significance": "A healthcare giant faces cyber incidents across two divisions affecting millions, signaling potential data protection and incident response gaps. Data and privacy owners should assess exposure scope and verify breach notification compliance."
+        "headline": "Abbott data breach affecting millions exposes healthcare division incidents",
+        "significance": "The breach across two divisions indicates potential systemic data protection failures and possible regulatory scrutiny. The accountable owner should confirm the scope of exposed personal data, assess containment measures, and verify notification compliance."
       },
       {
         "control_id": "third_party_risk",
         "priority": "high",
         "source_ids": [
-          10
-        ],
-        "focus": "third-party identity verification service provider",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
-        "headline": "Third-party identity verification service provider breach exposes identification data",
-        "significance": "Booking.com warns of a third-party identity verification service breach exposing sensitive personal information, highlighting supply chain risk. Supplier risk owners should review vendor access scope and assurance evidence."
-      },
-      {
-        "control_id": "incident_response",
-        "priority": "high",
-        "source_ids": [
           12
         ],
-        "focus": "Redis",
+        "focus": "Booking.com third-party identity verification service breach",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
-        "headline": "Redis discloses security incident exposing customer database backups",
-        "significance": "Redis disclosed unauthorized access to development and release infrastructure, potentially compromising customer database backups. Incident response leads should evaluate containment procedures and evidence preservation."
+        "evidence_excerpt": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
+        "headline": "Booking.com third-party identity verification service breach exposes ID verification data",
+        "significance": "The third-party breach highlights supply chain risk where identity verification data is exposed beyond the primary controller. The accountable owner should review third-party assurance evidence, assess data sharing agreements, and verify incident notification timelines."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "Linux kernel SMB server use-after-free vulnerability",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Microsoft researchers used Project Hyenas to identify and validate a use-after-free vulnerability in the Linux kernel's SMB server. The post How Project Hyenas found a missing reference in ksmbd appeared first on Microsoft Security Blog.",
+        "headline": "Linux kernel SMB server use-after-free vulnerability identified by Project Hyenas",
+        "significance": "The discovery of a use-after-free in the Linux kernel SMB server indicates potential remote code execution risk for systems exposing SMB. The accountable owner should assess Linux kernel versions, apply upstream patches, and monitor for exploitation evidence."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of FortiWeb appliances and CISA's addition of three vulnerabilities to its Known Exploited Vulnerabilities Catalog demand immediate emergency response actions, as patching alone does not remove established persistent access. Vulnerability and platform owners must verify emergency patching status and conduct pre-patch compromise checks across affected internet-facing services.",
+          "text": "Active exploitation signals dominate this period with CISA adding four vulnerabilities to its Known Exploited Vulnerabilities catalog, including a FortiWeb flaw that enables persistent administrator access unaffected by patching alone, and PHP critical remote code execution flaws requiring configuration-specific remediation. These developments demand immediate emergency patching, service restarts, and pre-patch compromise verification for affected internet-facing services.",
           "source_ids": [
             1,
-            2
+            2,
+            3
           ]
         },
         {
-          "text": "Simultaneous third-party breaches at a Booking.com identity verification provider and Redis infrastructure, alongside critical PHP flaws and a healthcare giant's multi-division incidents, expand supply chain and data protection risk surfaces. Supplier risk and data owners should review vendor assurance evidence, affected asset inventories, and breach notification readiness.",
+          "text": "Third-party breaches at Abbott and Booking.com expose millions of personal records and identity verification data, underscoring supply chain risk and data protection gaps that require supplier assurance review and incident notification verification.",
           "source_ids": [
-            3,
-            7,
-            10,
+            9,
             12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-18T00:36:49.651514Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2027ea650d95f1501cc38ff023ba7463735af610/site/feed.xml",
+  "generated_at": "2026-12-18T03:24:35.575812Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/37a5ba9620e014206c4929be65fef9f89f0fc5fb/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-18",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/",
@@ -217,6 +216,50 @@
       "effective_date_evidence": null
     },
     {
+      "title": "ISC Stormcast For Friday, December 18th, 2026 https://isc.sans.edu/podcastdetail/10224, (Fri, Dec 18th)",
+      "url": "https://isc.sans.edu/diary/rss/33640",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-5cc749aa93f8",
+      "cves": [],
+      "snippet": "ISC Stormcast For Friday, December 18th, 2026 https://isc.sans.edu/podcastdetail/10224, (Fri, Dec 18th) (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License. (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+          "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th)",
+      "url": "https://isc.sans.edu/diary/rss/33636",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-91b78feda1ea",
+      "cves": [],
+      "snippet": "Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th) If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat channels (or worse yet, your manager&#;x26;#;39;s) are flooded with variations of the same message from senior leadership: \"Saw this in the news: are we vulnerable? What are we doing about it?\" If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat channels (or worse yet, your manager&#;x26;#;39;s) are flooded with variations of the same message from senior leadership: \"Saw this in the news: are we vulnerable? What are we doing about it?\"",
+          "text": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat channels (or worse yet, your manager&#;x26;#;39;s) are flooded with variations of the same message from senior leadership: \"Saw this in the news: are we vulnerable? What are we doing about it?\""
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat channels (or worse yet, your manager&#;x26;#;39;s) are flooded with variations of the same message from senior leadership: \"Saw this in the news: are we vulnerable? What are we doing about it?\"",
+          "text": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat channels (or worse yet, your manager&#;x26;#;39;s) are flooded with variations of the same message from senior leadership: \"Saw this in the news: are we vulnerable? What are we doing about it?\""
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
       "url": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-28a88bb78c87",
@@ -300,50 +343,6 @@
           "extraction_version": 1,
           "raw_text": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…",
           "text": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-af1fcb95c075",
-      "cves": [],
-      "snippet": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart… A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project'",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…",
-          "text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…",
-          "text": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Redis suffers security breach exposing customer database backups",
-      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-e4ecb6da9d95",
-      "cves": [],
-      "snippet": "Redis suffers security breach exposing customer database backups Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure… Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
-          "text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…",
-          "text": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…"
         }
       ],
       "effective_date_evidence": null
