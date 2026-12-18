@@ -13,8 +13,8 @@
         "focus": "Ping Identity PingAM",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
-        "headline": "Ping Identity PingAM added to CISA KEV catalog for active exploitation",
-        "significance": "CISA KEV listing signals active exploitation requiring emergency remediation and pre-patch compromise checks. Control owners should confirm emergency patching status and verify no persistent access remains on affected assets."
+        "headline": "Ping Identity PingAM added to CISA KEV catalog",
+        "significance": "Active exploitation of Ping Identity PingAM weakens identity assurance and requires immediate verification of emergency patching or compensating mitigations. The accountable owner should confirm exposed asset scope and pre-patch compromise review."
       },
       {
         "control_id": "active_exploitation_response",
@@ -24,83 +24,57 @@
         ],
         "focus": "Fortinet FortiWeb appliances",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications.",
-        "headline": "Fortinet FortiWeb appliances exploited for persistent administrator access",
-        "significance": "Active exploitation creating persistent admin accounts bypasses standard patching remediation. Control owners must verify emergency mitigation, service restart, and credential rotation for all affected appliances."
+        "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential.",
+        "headline": "Fortinet FortiWeb appliances added to CISA KEV catalog",
+        "significance": "Active exploitation enabling persistent administrator access on Fortinet FortiWeb appliances weakens access management and requires emergency remediation beyond patching. The accountable owner should verify emergency patching status and pre-patch credential rotation review."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          3
-        ],
-        "focus": "ServiceNow AI Platform",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code.",
-        "headline": "ServiceNow AI Platform sandbox escape enables unauthenticated code execution",
-        "significance": "Unauthenticated remote code execution on a widely used platform demands immediate patching and validation that no unauthorized code ran. Control owners should confirm patch deployment and review execution logs for anomalies."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          4
+          5
         ],
         "focus": "SonicWall SMA 1000 Series appliances",
         "evidence_origin": "summary",
         "evidence_excerpt": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.",
-        "headline": "SonicWall SMA 1000 Series appliances authentication bypass exploited in the wild",
-        "significance": "Authentication bypass on remote access appliances exposes internal networks. Control owners must verify emergency patching, management API access restrictions, and investigate any suspicious admin activity."
+        "headline": "SonicWall SMA 1000 Series appliances authentication bypass exploited",
+        "significance": "Suspected exploitation of authentication bypass on SonicWall SMA 1000 Series appliances weakens remote access controls and requires immediate patching verification. The accountable owner should confirm exposed appliance inventory and pre-patch access review."
       },
       {
-        "control_id": "data_protection",
-        "priority": "high",
+        "control_id": "vulnerability_management",
+        "priority": "medium",
         "source_ids": [
-          10
+          6
         ],
-        "focus": "Deloitte payroll data",
+        "focus": "VMware ESX",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack",
-        "headline": "Deloitte payroll data stolen in September hack affecting nearly 390,000 employees",
-        "significance": "Large-scale payroll data theft indicates potential gaps in data protection and access controls. Control owners should confirm data inventory, access restrictions, and audit logs for affected systems."
-      },
-      {
-        "control_id": "incident_response",
-        "priority": "high",
-        "source_ids": [
-          12
-        ],
-        "focus": "1Password customer data",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview",
-        "headline": "1Password customer data stolen via compromised developer machine in fake job interview",
-        "significance": "Supply chain compromise through social engineering highlights need for robust incident response and developer environment controls. Control owners should review containment procedures and verify evidence preservation for accountability."
+        "evidence_excerpt": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system.",
+        "headline": "VMware ESX updates address critical arbitrary code execution flaws",
+        "significance": "Critical VMware flaws enabling arbitrary code execution on hypervisor hosts weaken infrastructure integrity and require asset inventory and patch validation. The accountable owner should identify affected VMware components and verify remediation status."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA added three actively exploited flaws affecting Ping Identity PingAM, Barracuda Email Security Gateway, and Drupal Core to its Known Exploited Vulnerabilities catalog, while separate advisories confirm active exploitation of Fortinet FortiWeb appliances, ServiceNow AI Platform, and SonicWall SMA 1000 Series appliances. These developments demand immediate emergency patching, pre-patch compromise verification, and validation that privileged access cannot persist after remediation.",
+          "text": "CISA has added actively exploited vulnerabilities in Ping Identity PingAM, Barracuda Email Security Gateway, Drupal Core, Fortinet FortiWeb, ServiceNow AI Platform, and SonicWall SMA 1000 Series to its Known Exploited Vulnerabilities catalog, signaling immediate risk to identity, web application, AI platform, and remote access controls. Control owners must verify emergency patching, compensating mitigations, and pre-patch compromise reviews for each affected asset.",
           "source_ids": [
             1,
             2,
-            3,
-            4
+            5
           ]
         },
         {
-          "text": "Deloitte disclosed a breach exposing payroll data for nearly 390,000 employees, and 1Password confirmed customer data theft originating from a compromised developer machine via a fake job interview. Both incidents underscore the need for rigorous supplier and insider access monitoring, incident containment procedures, and evidence preservation for accountability.",
+          "text": "PHP and VMware have released security updates addressing critical remote code execution and arbitrary code execution flaws, requiring vulnerability management teams to identify affected deployments and validate remediation. Control owners should confirm asset inventories for PHP and VMware components and track patch deployment completion.",
           "source_ids": [
-            10,
-            12
+            6
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-18T12:25:09.151956Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/46391503c67739c73d44df21d367c418a868246c/site/feed.xml",
+  "generated_at": "2026-12-18T15:19:58.983277Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/3cd129f2f111ece4d773aa2a15392b796e9302f4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-18",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/",
@@ -156,25 +130,49 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-c2b894121577",
+      "title": "ServiceNow AI Platform Sandbox Escape Exploited for Code Execution",
+      "url": "https://socradar.io/blog/servicenow-ai-platform-sandbox-escape-cve-2026-138442/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-ce2f32877f64",
       "cves": [
         "CVE-2026-138442"
       ],
-      "snippet": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. \"… ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138",
+      "snippet": "ServiceNow AI Platform Sandbox Escape Exploited for Code Execution ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first. Tracked as CVE-2026-138442, the flaw was disclosed on December 17, 2026, alongside two other unauthenticated bugs, and ServiceNow says it detected limited exploitation… ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first. Tracked as CVE-2026-138442, the flaw was disclosed on December 17, 2",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. \"…",
-          "text": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. \"…"
+          "raw_text": "ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first. Tracked as CVE-2026-138442, the flaw was disclosed on December 17, 2026, alongside two other unauthenticated bugs, and ServiceNow says it detected limited exploitation…",
+          "text": "ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first. Tracked as CVE-2026-138442, the flaw was disclosed on December 17, 2026, alongside two other unauthenticated bugs, and ServiceNow says it detected limited exploitation…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. \"…",
-          "text": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. \"…"
+          "raw_text": "ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first. Tracked as CVE-2026-138442, the flaw was disclosed on December 17, 2026, alongside two other unauthenticated bugs, and ServiceNow says it detected limited exploitation…",
+          "text": "ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first. Tracked as CVE-2026-138442, the flaw was disclosed on December 17, 2026, alongside two other unauthenticated bugs, and ServiceNow says it detected limited exploitation…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CVE-2026-143945: Node.js 26 JSON.parse() Flaw Can Lead to RCE",
+      "url": "https://socradar.io/blog/cve-2026-143945-nodejs-json-parse-rce/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-d752d78b4b13",
+      "cves": [
+        "CVE-2026-143945"
+      ],
+      "snippet": "CVE-2026-143945: Node.js 26 JSON.parse() Flaw Can Lead to RCE Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs no authentication: an attacker only has… Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs n",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs no authentication: an attacker only has…",
+          "text": "Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs no authentication: an attacker only has…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs no authentication: an attacker only has…",
+          "text": "Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs no authentication: an attacker only has…"
         }
       ],
       "effective_date_evidence": null
@@ -253,122 +251,111 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Inductive Automation Ignition",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-684789a17336",
-      "cves": [
-        "CVE-2026-146833"
-      ],
-      "snippet": "Inductive Automation Ignition View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0|<=8.3.10, 8.1 (CVE-2026-146833) CVSS Vendor Equipment v3 6.5 Inductive Automation Ignition Gateway 1 Vulnerability Incorrect Authorization Background Critical Infrastructure Sectors: Critical Manufacturing, Energy, Information Technology Countries/Areas Deployed: Worldwide Company Headquarters Location: United States Vulnerabilities CVE-2026-146833 Ignition does not correctly enforce the Legacy Database Access client pe",
-      "article_evidence": [],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-f9a8b23a89fb",
+      "title": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-7ee42d518a19",
       "cves": [],
-      "snippet": "New Barracuda ESG vulnerability exploited in zero-day attacks Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks… Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks…",
+      "snippet": "Chatbots Are Your Frontline and Your Biggest Risk AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior… AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks…",
-          "text": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks…"
+          "raw_text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
+          "text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks…",
-          "text": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks…"
+          "raw_text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
+          "text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-45fe1c412d64",
+      "title": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk",
+      "url": "https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-dcee594f4384",
       "cves": [],
-      "snippet": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations. The fixes are in versions 9.2.17 and 10.2.2, released on… The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker sl",
+      "snippet": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk If your team can't report time to ownership, you need to build that metric. If your team can't report time to ownership, you need to build that metric.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations. The fixes are in versions 9.2.17 and 10.2.2, released on…",
-          "text": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations. The fixes are in versions 9.2.17 and 10.2.2, released on…"
+          "raw_text": "If your team can't report time to ownership, you need to build that metric.",
+          "text": "If your team can't report time to ownership, you need to build that metric."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations. The fixes are in versions 9.2.17 and 10.2.2, released on…",
-          "text": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations. The fixes are in versions 9.2.17 and 10.2.2, released on…"
+          "raw_text": "If your team can't report time to ownership, you need to build that metric.",
+          "text": "If your team can't report time to ownership, you need to build that metric."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-9081b49b64df",
+      "title": "Amid Increasing Attacks, Small Businesses Need More Government Support",
+      "url": "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-eb8a037e5cb7",
       "cves": [],
-      "snippet": "Deloitte data breach exposed info of nearly 390,000 employees Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack… Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack…",
+      "snippet": "Amid Increasing Attacks, Small Businesses Need More Government Support The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk. The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack…",
-          "text": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack…"
+          "raw_text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.",
+          "text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack…",
-          "text": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack…"
+          "raw_text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.",
+          "text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-397dab330672",
+      "title": "Rapid Response Rewind: 2026 Incident Recap | Huntress",
+      "url": "https://www.huntress.com/blog/2026-rapid-response-rewind",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-c7af86e51d33",
       "cves": [],
-      "snippet": "SonicWall warns of critical SMA1000 flaw targeted in attacks SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday… SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday…",
+      "snippet": "Rapid Response Rewind: 2026 Incident Recap | Huntress Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027. Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday…",
-          "text": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday…"
+          "raw_text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
+          "text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday…",
-          "text": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday…"
+          "raw_text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
+          "text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "1Password links November security breach to fake job interview",
-      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-e164c92de510",
+      "title": "Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit",
+      "url": "https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-dcffc89b6f20",
       "cves": [],
-      "snippet": "1Password links November security breach to fake job interview 1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview… 1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview…",
+      "snippet": "Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit No summary available No summary available",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview…",
-          "text": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview…"
+          "raw_text": "No summary available",
+          "text": "No summary available"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview…",
-          "text": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview…"
+          "raw_text": "No summary available",
+          "text": "No summary available"
         }
       ],
       "effective_date_evidence": null
