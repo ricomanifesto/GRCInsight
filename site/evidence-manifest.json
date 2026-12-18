@@ -14,7 +14,7 @@
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
         "headline": "Ping Identity PingAM added to CISA KEV catalog",
-        "significance": "Active exploitation of Ping Identity PingAM weakens identity assurance and requires immediate verification of emergency patching or compensating mitigations. The accountable owner should confirm exposed asset scope and pre-patch compromise review."
+        "significance": "Active exploitation of Ping Identity PingAM weakens identity assurance and requires verification that emergency patching or compensating mitigations have been applied. The identity and access owner should confirm exposed-asset scope, emergency patch status, and pre-patch compromise review."
       },
       {
         "control_id": "active_exploitation_response",
@@ -24,57 +24,70 @@
         ],
         "focus": "Fortinet FortiWeb appliances",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential.",
-        "headline": "Fortinet FortiWeb appliances added to CISA KEV catalog",
-        "significance": "Active exploitation enabling persistent administrator access on Fortinet FortiWeb appliances weakens access management and requires emergency remediation beyond patching. The accountable owner should verify emergency patching status and pre-patch credential rotation review."
+        "evidence_excerpt": "At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added CVE-2026-142383 to its Known Exploited Vulnerabilities (KEV) catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications.",
+        "headline": "Fortinet FortiWeb appliances exploited for persistent administrator access",
+        "significance": "Persistent administrator access on FortiWeb appliances bypasses privileged access controls and demands immediate investigation beyond patching. The vulnerability and platform owner should verify emergency patching, service restart, and pre-patch credential rotation."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          5
+          3
+        ],
+        "focus": "MiCollab",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.",
+        "headline": "MiCollab exploited across eight vulnerabilities",
+        "significance": "Exploitation of multiple MiCollab vulnerabilities undermines communication platform integrity and requires validation of hardening script deployment. The vulnerability and asset owner should confirm applied mitigations, asset inventory, and residual exposure."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          7
         ],
         "focus": "SonicWall SMA 1000 Series appliances",
         "evidence_origin": "summary",
         "evidence_excerpt": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.",
-        "headline": "SonicWall SMA 1000 Series appliances authentication bypass exploited",
-        "significance": "Suspected exploitation of authentication bypass on SonicWall SMA 1000 Series appliances weakens remote access controls and requires immediate patching verification. The accountable owner should confirm exposed appliance inventory and pre-patch access review."
+        "headline": "SonicWall SMA 1000 Series appliances targeted by suspected exploitation attempts",
+        "significance": "Authentication bypass on SMA 1000 appliances weakens remote access controls and requires immediate mitigation validation. The access management owner should confirm patch application, management API exposure reduction, and credential rotation."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          6
+          8
         ],
         "focus": "VMware ESX",
         "evidence_origin": "summary",
         "evidence_excerpt": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system.",
-        "headline": "VMware ESX updates address critical arbitrary code execution flaws",
-        "significance": "Critical VMware flaws enabling arbitrary code execution on hypervisor hosts weaken infrastructure integrity and require asset inventory and patch validation. The accountable owner should identify affected VMware components and verify remediation status."
+        "headline": "VMware ESX critical flaws enable VM escape and arbitrary code execution",
+        "significance": "Critical VMware vulnerabilities enable VM escape and host code execution, requiring accelerated patching across virtualized infrastructure. The vulnerability and asset owner should identify affected assets, verify remediation status, and document compensating controls."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA has added actively exploited vulnerabilities in Ping Identity PingAM, Barracuda Email Security Gateway, Drupal Core, Fortinet FortiWeb, ServiceNow AI Platform, and SonicWall SMA 1000 Series to its Known Exploited Vulnerabilities catalog, signaling immediate risk to identity, web application, AI platform, and remote access controls. Control owners must verify emergency patching, compensating mitigations, and pre-patch compromise reviews for each affected asset.",
+          "text": "Multiple vendors including Ping Identity, Barracuda, Drupal, Fortinet, Mitel, ServiceNow, and SonicWall have been added to the CISA Known Exploited Vulnerabilities catalog or reported active exploitation, requiring immediate emergency response and verification of pre-patch compromise.",
           "source_ids": [
             1,
             2,
-            5
+            3,
+            7
           ]
         },
         {
-          "text": "PHP and VMware have released security updates addressing critical remote code execution and arbitrary code execution flaws, requiring vulnerability management teams to identify affected deployments and validate remediation. Control owners should confirm asset inventories for PHP and VMware components and track patch deployment completion.",
+          "text": "Broadcom released updates for 13 critical VMware vulnerabilities enabling VM escape and arbitrary code execution, necessitating accelerated vulnerability management and asset verification.",
           "source_ids": [
-            6
+            8
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-18T15:19:58.983277Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/3cd129f2f111ece4d773aa2a15392b796e9302f4/site/feed.xml",
+  "generated_at": "2026-12-18T18:22:18.586658Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5edd381fea5aafdd78607ec08f83e6ece1fec642/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-18",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/",
@@ -130,6 +143,30 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-6842dc17ec39",
+      "cves": [
+        "CVE-2026-146888"
+      ],
+      "snippet": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and… Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers m",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
+          "text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
+          "text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "ServiceNow AI Platform Sandbox Escape Exploited for Code Execution",
       "url": "https://socradar.io/blog/servicenow-ai-platform-sandbox-escape-cve-2026-138442/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-ce2f32877f64",
@@ -175,6 +212,18 @@
           "text": "Node.js has fixed a critical memory corruption flaw in JSON.parse() that can crash Node.js 26 servers and, under specific conditions, let a remote attacker run code on them. Tracked as CVE-2026-143945, the bug sits in the JSON parser of V8, the JavaScript engine that Node.js bundles, and it needs no authentication: an attacker only has…"
         }
       ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-a60d341161c6",
+      "cves": [
+        "CVE-2026-98432",
+        "CVE-2019-8717"
+      ],
+      "snippet": "Concurrency in the Linux IP stack using RSS and IP fragmentation The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP. This post describes an alternate way to cause such concurrent processing through the interaction of Receive-Side Scaling and IP fragmentation. My goal here is not to explore how feasible it is to exploit this bug in practice, since that likely depends on environmental factors and the process model used by the targeted userspace TCP server. Instead, I want to show the mechan",
+      "article_evidence": [],
       "effective_date_evidence": null
     },
     {
@@ -230,8 +279,7 @@
       "url": "https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-50a546ac800d",
       "cves": [
-        "CVE-2026-151113",
-        "CVE-2026-150630"
+        "CVE-2026-151113"
       ],
       "snippet": "PHP patches five critical flaws, including Apache RCE At a glance: On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language (SQL) injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod_php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. The critical issues require non-default configurations or uncommon setups, making exposure dependent on how PHP is deployed.",
       "article_evidence": [
@@ -251,111 +299,67 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Chatbots Are Your Frontline and Your Biggest Risk",
-      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-7ee42d518a19",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-0841f86686a7",
       "cves": [],
-      "snippet": "Chatbots Are Your Frontline and Your Biggest Risk AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior… AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
+      "snippet": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia… ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
-          "text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…"
+          "raw_text": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia…",
+          "text": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
-          "text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…"
+          "raw_text": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia…",
+          "text": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk",
-      "url": "https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-dcee594f4384",
+      "title": "Accelerating the transition to stronger cryptography",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-73bebdd06a33",
       "cves": [],
-      "snippet": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk If your team can't report time to ownership, you need to build that metric. If your team can't report time to ownership, you need to build that metric.",
+      "snippet": "Accelerating the transition to stronger cryptography The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog. The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "If your team can't report time to ownership, you need to build that metric.",
-          "text": "If your team can't report time to ownership, you need to build that metric."
+          "raw_text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
+          "text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "If your team can't report time to ownership, you need to build that metric.",
-          "text": "If your team can't report time to ownership, you need to build that metric."
+          "raw_text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
+          "text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Amid Increasing Attacks, Small Businesses Need More Government Support",
-      "url": "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-eb8a037e5cb7",
+      "title": "MDASH helps teams strengthen cryptography in source code",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-94e033c1ef77",
       "cves": [],
-      "snippet": "Amid Increasing Attacks, Small Businesses Need More Government Support The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk. The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.",
+      "snippet": "MDASH helps teams strengthen cryptography in source code New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog. New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.",
-          "text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk."
+          "raw_text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
+          "text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.",
-          "text": "The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Rapid Response Rewind: 2026 Incident Recap | Huntress",
-      "url": "https://www.huntress.com/blog/2026-rapid-response-rewind",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-c7af86e51d33",
-      "cves": [],
-      "snippet": "Rapid Response Rewind: 2026 Incident Recap | Huntress Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027. Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
-          "text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
-          "text": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit",
-      "url": "https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-dcffc89b6f20",
-      "cves": [],
-      "snippet": "Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit No summary available No summary available",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "No summary available",
-          "text": "No summary available"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "No summary available",
-          "text": "No summary available"
+          "raw_text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
+          "text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog."
         }
       ],
       "effective_date_evidence": null
