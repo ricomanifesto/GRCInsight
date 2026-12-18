@@ -21,6 +21,7 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 
 ## Recent Archive Issues (Markdown)
 
+- [2026-12-18T15-19-58Z](https://grcinsight.ricomanifesto.com/archive/2026-12-18T15-19-58Z/report.md): GRC Intelligence Report - 2026-12-18 (2026-12-18T15:19:58.983277Z)
 - [2026-12-18T12-25-09Z](https://grcinsight.ricomanifesto.com/archive/2026-12-18T12-25-09Z/report.md): GRC Intelligence Report - 2026-12-18 (2026-12-18T12:25:09.151956Z)
 - [2026-12-18T09-24-50Z](https://grcinsight.ricomanifesto.com/archive/2026-12-18T09-24-50Z/report.md): GRC Intelligence Report - 2026-12-18 (2026-12-18T09:24:50.435980Z)
 - [2026-12-18T06-29-49Z](https://grcinsight.ricomanifesto.com/archive/2026-12-18T06-29-49Z/report.md): GRC Intelligence Report - 2026-12-18 (2026-12-18T06:29:49.420303Z)
@@ -30,7 +31,6 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 - [2026-12-17T12-26-19Z](https://grcinsight.ricomanifesto.com/archive/2026-12-17T12-26-19Z/report.md): GRC Intelligence Report - 2026-12-17 (2026-12-17T12:26:19.287084Z)
 - [2026-12-17T09-23-07Z](https://grcinsight.ricomanifesto.com/archive/2026-12-17T09-23-07Z/report.md): GRC Intelligence Report - 2026-12-17 (2026-12-17T09:23:07.738583Z)
 - [2026-12-17T06-25-21Z](https://grcinsight.ricomanifesto.com/archive/2026-12-17T06-25-21Z/report.md): GRC Intelligence Report - 2026-12-17 (2026-12-17T06:25:21.080766Z)
-- [2026-12-17T03-23-16Z](https://grcinsight.ricomanifesto.com/archive/2026-12-17T03-23-16Z/report.md): GRC Intelligence Report - 2026-12-17 (2026-12-17T03:23:16.681907Z)
 
 ## Related Portfolio Context
 
