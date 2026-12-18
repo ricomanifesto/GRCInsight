@@ -3,10 +3,12 @@
 import asyncio
 from copy import deepcopy
 import json
+from unittest.mock import AsyncMock
 
 import pytest
 
 from core.report_plan import parse_report_plan
+from core.run_outcome import RefusalCategory
 from services.model_service import GRCModelService
 from services.openrouter_client import OpenRouterGeneration
 from narrative_fixture import narrated
@@ -98,3 +100,31 @@ def test_exhausted_grounding_retry_keeps_selected_field_in_failure_reason():
     assert result.report_plan is None and result.resolved_model == ""
     assert "source_id=1 evidence_origin=summary: evidence_excerpt:" in result.failure_reason
     assert "UNTRUSTED_CANDIDATE_TEXT" not in result.failure_reason
+
+
+def test_grounding_retry_repairs_excerpt_but_fails_on_unsupported_control():
+    first = narrative_plan()
+    first["control_implications"][0][
+        "evidence_excerpt"
+    ] = "A fictional quotation with no support in the retained source text."
+    retry = narrative_plan()
+    retry["control_implications"][0]["control_id"] = "unknown_control"
+    service = GRCModelService.__new__(GRCModelService)
+    invoke = AsyncMock(
+        side_effect=[
+            OpenRouterGeneration(text=json.dumps(first), resolved_model="example/first"),
+            OpenRouterGeneration(text=json.dumps(retry), resolved_model="example/retry"),
+        ]
+    )
+    service._invoke = invoke
+
+    result = asyncio.run(service.generate_grc_report({"source_evidence": [SOURCE]}, {}))
+
+    assert invoke.await_count == 2
+    assert "evidence_excerpt:" in invoke.await_args_list[1].kwargs["user_prompt"]
+    assert result.resolved_model == ""
+    assert result.report_plan is None
+    assert "Unable to generate report" in result.content
+    assert result.refusal_category is RefusalCategory.REPORT_QUALITY
+    assert "unsupported selection" in result.failure_reason
+    assert "evidence_excerpt:" not in result.failure_reason
