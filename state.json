@@ -402,6 +402,12 @@
       "run_id": "50216567297",
       "source_revision": "08a4b2af2b14189973038e22354cc5f64a351b4f",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:08a4b2af2b14189973038e22354cc5f64a351b4f",
+      "at": "2026-12-18T03:22:28.419Z",
+      "run_id": "50216567297",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
