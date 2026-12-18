@@ -1,9 +1,9 @@
-# GRC Intelligence Report - 2026-12-17
-**Generated:** 2026-12-17T21:22:46.959627Z
+# GRC Intelligence Report - 2026-12-18
+**Generated:** 2026-12-18T00:36:49.651514Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/98868f236714372e81fd8c3cd40f605d7daf3410/site/feed.xml)
-**Source Issue:** [SentryDigest 2026-12-17](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2027ea650d95f1501cc38ff023ba7463735af610/site/feed.xml)
+**Source Issue:** [SentryDigest 2026-12-18](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 45
 **Authoring Model:** nvidia/nemotron-3-ultra-550b-a55b:free
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation of FortiWeb appliances enabling persistent administrator access, alongside critical unauthenticated remote code execution flaws in PHP-Apache deployments and Node.js 26, and supply chain breaches at Booking.com and Redis, indicate elevated risk to internet-facing services and third-party dependencies. Government warnings about the AI-powered attack tool ARTEX and its role in managed service provider supply chain compromises further signal a shift toward automated, high-speed initial access. [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access); [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce); [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/); [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html); [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/); [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking)
+Active exploitation of FortiWeb appliances and CISA's addition of three vulnerabilities to its Known Exploited Vulnerabilities Catalog demand immediate emergency response actions, as patching alone does not remove established persistent access. Vulnerability and platform owners must verify emergency patching status and conduct pre-patch compromise checks across affected internet-facing services. [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access); [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog)
 
-Control owners should prioritize emergency patching and post-exposure verification for actively exploited FortiWeb and Node.js 26 assets, verify remediation of critical PHP RCE conditions, assess third-party identity verification and software supply chain assurances, and reassess monitoring coverage for AI-driven attack patterns. [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access); [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce); [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/); [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html); [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/); [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking)
+Simultaneous third-party breaches at a Booking.com identity verification provider and Redis infrastructure, alongside critical PHP flaws and a healthcare giant's multi-division incidents, expand supply chain and data protection risk surfaces. Supplier risk and data owners should review vendor assurance evidence, affected asset inventories, and breach notification readiness. [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce); [Abbott Suffers 14M+ Data Breach & Class 1 Device Recall](https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall); [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/); [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,11 +26,11 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### FortiWeb appliances enables persistent administrator access
+### FortiWeb appliances enable persistent administrator access
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation with CISA KEV listing means internet-facing FortiWeb appliances may already be compromised. Patching does not remove established attacker access. Vulnerability, platform and incident response owners should verify emergency patching or compensating mitigations, required service restarts and pre-patch compromise or credential-rotation review for affected assets.
+**Why it matters:** Active exploitation of FortiWeb appliances allows threat actors to create persistent administrator accounts and steal device configurations, requiring immediate investigation beyond patching. Vulnerability and platform owners should verify emergency patching status and check for pre-patch compromise.
 
 **Source evidence:** “On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; added CVE-2026-142383 to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications. Patching alone does not remove established access, making immediate investigation and remediation essential.” [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access)
 
@@ -40,11 +40,25 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Apache servers running PHP through modphp exposes unauthenticated remote code execution
+### Ping Identity PingAM added to CISA Known Exploited Vulnerabilities Catalog
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** CISA added Ping Identity PingAM to its Known Exploited Vulnerabilities Catalog based on active exploitation evidence, extending emergency remediation requirements to federal enterprises. Vulnerability and platform owners should confirm affected asset exposure and apply compensating mitigations.
+
+**Source evidence:** “CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Command Injection Vulnerability CVE-2026-154269 Drupal Core Missing Authorization Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.” [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### PHP releases security updates for critical remote code execution flaws
 
 **Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Critical unauthenticated RCE in widely deployed PHP-Apache configurations requires immediate asset identification and remediation verification. Vulnerability and asset owners should confirm deployed products and configurations meet the reported exposure conditions, prioritizing affected-asset inventory, installed versions, remediation status and an exception owner for any unpatched systems.
+**Why it matters:** PHP released updates addressing five critical flaws including unauthenticated remote code execution on Apache servers, requiring version upgrades and configuration review. Vulnerability and asset owners should identify affected deployments and verify remediation.
 
 **Source evidence:** “On December 17, 2026, PHP released security updates addressing 15 vulnerabilities, including five critical flaws that could allow remote code execution, command injection, Structured Query Language &#40;SQL&#41; injection, or memory corruption under specific deployment conditions. Two vulnerabilities, CVE-2026-151113 and CVE-2026-150630, could allow unauthenticated remote code execution on Apache servers running PHP through mod&#95;php. The vulnerabilities are fixed in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.” [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce)
 
@@ -54,11 +68,25 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Third-party identity verification service provider exposes identification document data
+### Healthcare giant juggles cyber incidents affecting millions
+
+**Review priority:** Medium · Data protection · Owner: Data and privacy owners
+
+**Why it matters:** A healthcare giant faces cyber incidents across two divisions affecting millions, signaling potential data protection and incident response gaps. Data and privacy owners should assess exposure scope and verify breach notification compliance.
+
+**Source evidence:** “The healthcare giant is juggling cyber incidents across two separate divisions, which affect millions.” [Abbott Suffers 14M+ Data Breach & Class 1 Device Recall](https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall)
+
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
+
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
+
+### Third-party identity verification service provider breach exposes identification data
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** A supplier breach exposed sensitive personal identification data, demonstrating that third-party identity verification services can become conduits for personal data compromise. Supplier risk owners should review relevant supplier dependencies, assurance evidence and escalation contacts, specifically confirming supplier access scope, control responsibilities and evidence of remediation assurance for identity verification providers.
+**Why it matters:** Booking.com warns of a third-party identity verification service breach exposing sensitive personal information, highlighting supply chain risk. Supplier risk owners should review vendor access scope and assurance evidence.
 
 **Source evidence:** “Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data…” [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/)
 
@@ -68,59 +96,31 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Node.js 26 enables unauthenticated remote code execution via JSON.parse
+### Redis discloses security incident exposing customer database backups
 
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+**Review priority:** High · Incident response · Owner: Incident response lead
 
-**Why it matters:** A critical flaw in a core Node.js function allows unauthenticated RCE with a confirmed exploit. Vulnerability, platform and incident response owners should verify emergency patching or compensating mitigations, required service restarts and pre-patch compromise or credential-rotation review for all Node.js 26 deployments exposed to untrusted JSON input.
-
-**Source evidence:** “A critical flaw in the JSON.parse&#40;&#41; function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart…” [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### Redis development and software release infrastructure suffers unauthorized access
-
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
-
-**Why it matters:** Compromise of a widely used software vendor's build and release infrastructure creates supply chain risk for downstream consumers. Supplier risk owners should assess dependencies on Redis releases, review relevant supplier dependencies, assurance evidence and escalation contacts, and verify integrity of any Redis artifacts deployed since the incident.
+**Why it matters:** Redis disclosed unauthorized access to development and release infrastructure, potentially compromising customer database backups. Incident response leads should evaluate containment procedures and evidence preservation.
 
 **Source evidence:** “Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure…” [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/)
 
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+**Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
 
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+**Decision trigger:** If an exercise exposes an ownership or evidence gap, assign a response-plan correction and retest it.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
-
-### Open-source tool called ARTEX enables AI-powered attacks and supply chain compromise
-
-**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
-
-**Why it matters:** Government warnings and vendor attribution link an open-source AI attack tool to state-sponsored and criminal activity, including MSP supply chain compromise. Detection and monitoring owners should review relevant telemetry, detection coverage and alert ownership for AI-driven attack patterns, and confirm whether current monitoring distinguishes automated AI-powered initial access from expected administrative activity.
-
-**Source evidence:** “Since its release in July 2026, an open-source tool called ARTEX has become one of the most widely discussed examples of artificial intelligence &#40;AI&#41; being used to attack organizations. Government agencies in the United States, Canada, and the United Kingdom have issued warnings about it. Microsoft and Google have linked its use to state-sponsored and criminal threat actors, and it has reportedly played a role in a supply chain compromise affecting Microsoft 365 tenants managed by managed service providers &#40;MSPs&#41;.” [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking)
-
-**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
-
-**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
+**Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
 
 ## Source Highlights
 
-- [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-93ec992c324b)
-- [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-50a546ac800d)
-- [Inductive Automation Ignition](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-684789a17336)
-- [Lantronix Inc. EDS5000](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e46525365e05)
-- [DPS Telecom NetGuardian832-G5](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-0ff84fed05ed)
-- [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-bcd2b6e5002f)
-- [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-af1fcb95c075)
-- [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-e4ecb6da9d95)
-- [ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories](https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-1a4b4bb3f56f)
-- [ARTEX and AI-powered hacking: Hype vs. Reality](https://fieldeffect.com/blog/artex-and-ai-powered-hacking) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-605c85fb5ba0)
-- [Defending Against a New Generation of AI-Powered Attacks](https://www.wiz.io/blog/defending-against-ai-powered-attacks) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-5fabc9d897fc)
-- [Germany sends Android device alerts to Keenadu malware victims](https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-17/#reporting-3ca778241461)
+- [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-93ec992c324b)
+- [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-00298a31d02f)
+- [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-50a546ac800d)
+- [Inductive Automation Ignition](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-684789a17336)
+- [Lantronix Inc. EDS5000](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-e46525365e05)
+- [DPS Telecom NetGuardian832-G5](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-0ff84fed05ed)
+- [Abbott Suffers 14M+ Data Breach & Class 1 Device Recall](https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-28a88bb78c87)
+- [What We Missed: Chinese Code Found in Air Force's Platform One](https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-5e6735116fe0)
+- [How Project Hyenas found a missing reference in ksmbd](https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-278e30a66b3e)
+- [Booking.com warns of third-party breach exposing ID verification data](https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-bcd2b6e5002f)
+- [Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution](https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-af1fcb95c075)
+- [Redis suffers security breach exposing customer database backups](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-e4ecb6da9d95)
