@@ -10,96 +10,58 @@
         "source_ids": [
           1
         ],
-        "focus": "Mitel MiCollab",
-        "evidence_origin": "content",
-        "evidence_excerpt": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection",
-        "headline": "Mitel MiCollab weakens assurance as CISA catalogs active exploitation",
-        "significance": "Active exploitation of multiple Mitel MiCollab vulnerabilities requires emergency patching and pre-patch compromise verification. The vulnerability and asset owner should confirm emergency patching or compensating mitigations for exposed services and review pre-patch credential rotation."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          8
-        ],
-        "focus": "edge devices",
+        "focus": "Known Exploited Vulnerabilities Catalog",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
-        "headline": "Edge devices expose organizations to active exploitation per CISA catalog",
-        "significance": "CISA KEV listing for Cisco and Barracuda edge device flaws demands immediate patching or replacement. The vulnerability and platform owner should verify emergency patching status and check for pre-patch compromise on internet-facing appliances."
+        "evidence_excerpt": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection",
+        "headline": "Known Exploited Vulnerabilities Catalog adds 10 actively exploited flaws",
+        "significance": "Active exploitation across multiple vendor products requires immediate verification of emergency patching or compensating mitigations. Control owners should confirm exposed-asset scope, emergency patch status, service-restart verification, and pre-patch compromise checks for affected Mitel MiCollab, MiVoice, and Acronis Backup deployments."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
-        "source_ids": [
-          10
-        ],
-        "focus": "MiCollab and MiVoice Business Solution Virtual Instance",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
-        "headline": "MiCollab and MiVoice Business Solution Virtual Instance exposes organizations to active exploitation per Mitel confirmation",
-        "significance": "Confirmed exploitation of eight Mitel vulnerabilities requires immediate hardening script deployment and compromise assessment. The vulnerability and incident response owner should verify hardening script application and investigate potential pre-patch access."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "high",
-        "source_ids": [
-          2
-        ],
-        "focus": "personal and medical information",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…",
-        "headline": "Personal and medical information exposes 2.45 million individuals via confirmed breach",
-        "significance": "Exposure of personal and medical information for 2.45 million individuals requires data protection control review and breach notification assessment. The data and privacy owner should confirm data inventory, access restrictions, and audit logs for the affected dataset."
-      },
-      {
-        "control_id": "governance",
-        "priority": "medium",
         "source_ids": [
           11
         ],
-        "focus": "post-quantum cryptography",
-        "evidence_origin": "content",
-        "evidence_excerpt": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
-        "headline": "Post-quantum cryptography extends governance requirements for cryptographic transition",
-        "significance": "The industry-wide shift to post-quantum cryptography changes assumptions in cryptographic control frameworks. The risk and control owner should confirm control ownership and collect evidence for transition planning decisions."
+        "focus": "Cisco Barracuda edge device flaws",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
+        "headline": "Cisco Barracuda edge device flaws listed in KEV catalog under active attack",
+        "significance": "Max-severity edge device vulnerabilities in the KEV catalog demand emergency remediation for internet-facing appliances. Control owners should verify emergency patching or WAF mitigation status, service-restart validation, and pre-patch credential rotation for affected Cisco and Barracuda devices."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          6
+          2
         ],
-        "focus": "1Password browser extension",
-        "evidence_origin": "content",
-        "evidence_excerpt": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked…",
-        "headline": "1Password browser extension weakens assurance via default configuration side-channel leak",
-        "significance": "A side-channel vulnerability in the default configuration of 1Password browser extension could leak sensitive vault data. The vulnerability and asset owner should identify affected extensions, verify configuration hardening, and assess exposure of stored credentials."
+        "focus": "Linux kernel TCP flaw",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October.",
+        "headline": "Linux kernel TCP flaw reachable without Multipath TCP enabled",
+        "significance": "A critical kernel vulnerability affects standard TCP connections regardless of Multipath TCP settings, with a fix available since October. Vulnerability and asset owners should identify affected Linux kernel versions, verify patch deployment, and confirm compensating controls for systems where patching is delayed."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA has added ten actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog, including flaws in Mitel MiCollab and Acronis Backup, while vendors confirm exploitation of Mitel MiCollab and MiVoice instances and Cisco and Barracuda edge devices, requiring immediate emergency patching and pre-patch compromise verification across affected internet-facing services.",
+          "text": "CISA added 10 vulnerabilities to its Known Exploited Vulnerabilities catalog based on active exploitation, including multiple Mitel MiCollab and Acronis Backup flaws, while Cisco and Barracuda edge device vulnerabilities and a SonicWall SMA 1000 authentication bypass also show confirmed or suspected in-the-wild exploitation. These developments require control owners to verify emergency patching, compensating mitigations, service-restart validation, and pre-patch compromise checks across affected internet-facing and remote-access appliances.",
           "source_ids": [
             1,
-            8,
-            10
+            11
           ]
         },
         {
-          "text": "Quest Diagnostics confirmed a breach exposing personal and medical information of 2.45 million individuals, highlighting data protection and incident response gaps, while Microsoft characterizes the post-quantum cryptography transition as the most consequential security shift, demanding governance updates for cryptographic controls.",
+          "text": "A Quest Diagnostics breach exposed personal and medical data of 2.45 million individuals, and a 1Password browser extension side-channel in default configuration leaks vault data to any visited site when unlocked. Separately, a Linux kernel TCP flaw reachable over ordinary connections has had a fix available since October. Data and privacy owners should assess exposure scope and configuration hardening, while vulnerability owners should confirm kernel patch deployment across affected assets.",
           "source_ids": [
-            2,
-            11
+            2
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-19T00:36:30.297992Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/9eb048d533a583751bf32db59b6511803f0970a7/site/feed.xml",
+  "generated_at": "2026-12-19T09:20:12.834548Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/e35a56a11826d2628be4c51bd8df0f37814cbca4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-19",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/",
@@ -135,6 +97,72 @@
           "extraction_version": 1,
           "raw_text": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-155112 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-155117 Mitel MiCollab Improper Input Validation Privilege Escalation Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
           "text": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-237f9ceaedca",
+      "cves": [],
+      "snippet": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the… A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the…",
+          "text": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the…",
+          "text": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-492f9b46b46e",
+      "cves": [],
+      "snippet": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,\" the social media giant said. The company has described Interests as… Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help person",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,\" the social media giant said. The company has described Interests as…",
+          "text": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,\" the social media giant said. The company has described Interests as…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,\" the social media giant said. The company has described Interests as…",
+          "text": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,\" the social media giant said. The company has described Interests as…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-712f9ddd456c",
+      "cves": [],
+      "snippet": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation. The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux… The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploit",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation. The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation. The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation. The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation. The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux…"
         }
       ],
       "effective_date_evidence": null
@@ -311,74 +339,6 @@
           "extraction_version": 1,
           "raw_text": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia…",
           "text": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-6842dc17ec39",
-      "cves": [
-        "CVE-2026-146888"
-      ],
-      "snippet": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and… Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers m",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
-          "text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
-          "text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Accelerating the transition to stronger cryptography",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-73bebdd06a33",
-      "cves": [],
-      "snippet": "Accelerating the transition to stronger cryptography The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog. The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
-          "text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
-          "text": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "MDASH helps teams strengthen cryptography in source code",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-94e033c1ef77",
-      "cves": [],
-      "snippet": "MDASH helps teams strengthen cryptography in source code New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog. New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
-          "text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
-          "text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog."
         }
       ],
       "effective_date_evidence": null
