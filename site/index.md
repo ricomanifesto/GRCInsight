@@ -1,8 +1,8 @@
-# GRC Intelligence Report - 2026-12-18
-**Generated:** 2026-12-18T18:22:18.586658Z
+# GRC Intelligence Report - 2026-12-19
+**Generated:** 2026-12-19T00:29:03.607660Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5edd381fea5aafdd78607ec08f83e6ece1fec642/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/68036374d62b588a252c5563b9feb3be6a5347f3/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-18](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 45
@@ -12,11 +12,11 @@
 
 ## Executive Summary
 
-Multiple vendors including Ping Identity, Barracuda, Drupal, Fortinet, Mitel, ServiceNow, and SonicWall have been added to the CISA Known Exploited Vulnerabilities catalog or reported active exploitation, requiring immediate emergency response and verification of pre-patch compromise. [CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal](https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html); [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access); [Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs](https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html); [SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability](https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html)
+CISA added ten vulnerabilities to its Known Exploited Vulnerabilities catalog based on active exploitation, including Mitel MiCollab and Acronis Backup flaws; simultaneously, Cisco and Barracuda edge device vulnerabilities are under attack and listed in the catalog, and Mitel confirmed exploitation of eight MiCollab and MiVoice vulnerabilities. This convergence of active exploitation across multiple widely deployed products elevates the need for emergency remediation and compensating mitigations. [CISA Adds 10 Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog); [Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack](https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack); [Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs](https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html)
 
-Broadcom released updates for 13 critical VMware vulnerabilities enabling VM escape and arbitrary code execution, necessitating accelerated vulnerability management and asset verification. [Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts](https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html)
+A side-channel vulnerability in the 1Password browser extension could leak sensitive user data in its default configuration; Com-affiliated attackers are hijacking enterprise identities for cloud lateral movement and extortion; and AI chatbots are creating regulatory risks through policy violations and data disclosure. These identity and data protection gaps require strengthened access controls and governance oversight. [Side-channel attack could leak 1Password vault data to any site](https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/); [The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement](https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/); [Chatbots Are Your Frontline and Your Biggest Risk](https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/)
 
-Scope: 5 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
+Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
 ## Sourced Regulatory Changes
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Ping Identity PingAM added to CISA KEV catalog
+### Known Exploited Vulnerabilities Catalog adds ten actively exploited vulnerabilities
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of Ping Identity PingAM weakens identity assurance and requires verification that emergency patching or compensating mitigations have been applied. The identity and access owner should confirm exposed-asset scope, emergency patch status, and pre-patch compromise review.
+**Why it matters:** The addition of ten actively exploited vulnerabilities to the KEV catalog signals that emergency remediation is warranted for affected products. The accountable owner should confirm emergency patching or compensating mitigations are in place for each listed vulnerability.
 
-**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway &#40;ESG&#41;, and Drupal Core to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal](https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html)
+**Source evidence:** “CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection” [CISA Adds 10 Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Fortinet FortiWeb appliances exploited for persistent administrator access
+### Edge devices require urgent patching due to CISA KEV listing
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Persistent administrator access on FortiWeb appliances bypasses privileged access controls and demands immediate investigation beyond patching. The vulnerability and platform owner should verify emergency patching, service restart, and pre-patch credential rotation.
+**Why it matters:** Active exploitation of edge device vulnerabilities listed in the KEV catalog demands immediate patching or replacement to prevent compromise. The accountable owner should verify that all exposed edge devices have been patched or isolated with compensating controls.
 
-**Source evidence:** “At a glance: On December 16, 2026, the U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; added CVE-2026-142383 to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog following reports of active exploitation against Fortinet FortiWeb appliances. Threat actors are actively exploiting the vulnerability to create persistent administrator accounts, steal device configurations, and access internal applications.” [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access)
+**Source evidence:** “Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.” [Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack](https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -54,11 +54,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### MiCollab exploited across eight vulnerabilities
+### Mitel MiCollab and MiVoice Business Solution Virtual Instance exploits confirmed by vendor
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Exploitation of multiple MiCollab vulnerabilities undermines communication platform integrity and requires validation of hardening script deployment. The vulnerability and asset owner should confirm applied mitigations, asset inventory, and residual exposure.
+**Why it matters:** Vendor confirmation of active exploitation across eight vulnerabilities in Mitel collaboration products requires immediate application of hardening scripts or patches. The accountable owner should confirm that the hardening script has been applied and exposure mitigated.
 
 **Source evidence:** “Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance &#40;MiVB SVI&#41;, days after it released an updated hardening script to help customers mitigate their exposure.” [Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs](https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html)
 
@@ -68,45 +68,59 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### SonicWall SMA 1000 Series appliances targeted by suspected exploitation attempts
+### 1Password browser extension leaks sensitive data in default configuration
 
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+**Review priority:** Medium · Data protection · Owner: Data and privacy owners
 
-**Why it matters:** Authentication bypass on SMA 1000 appliances weakens remote access controls and requires immediate mitigation validation. The access management owner should confirm patch application, management API exposure reduction, and credential rotation.
+**Why it matters:** The default configuration of the 1Password browser extension may expose personal and payment data to any visited website, undermining data protection controls. The accountable owner should review browser extension configurations and implement restrictions to prevent unintended data leakage.
 
-**Source evidence:** “SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 &#40;CVSS score: 9.8&#41;, has been described as a case of authentication bypass in the management API.” [SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability](https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html)
+**Source evidence:** “A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked” [Side-channel attack could leak 1Password vault data to any site](https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/)
 
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
 
-### VMware ESX critical flaws enable VM escape and arbitrary code execution
+### Enterprise identities hijacked for cloud lateral movement and extortion
 
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
+**Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** Critical VMware vulnerabilities enable VM escape and host code execution, requiring accelerated patching across virtualized infrastructure. The vulnerability and asset owner should identify affected assets, verify remediation status, and document compensating controls.
+**Why it matters:** Hijacking of enterprise identities enables cloud lateral movement and extortion, indicating gaps in identity protection and monitoring. The accountable owner should verify that identity access controls and anomaly detection cover cloud environments.
 
-**Source evidence:** “Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system.” [Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts](https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html)
+**Source evidence:** “Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them.” [The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement](https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/)
 
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+
+### AI chatbots create regulatory risks and policy violations
+
+**Review priority:** Medium · Governance and accountability · Owner: Risk and control owners
+
+**Why it matters:** AI chatbots operating without automated security testing and updated guardrails can violate policies and disclose sensitive data, creating regulatory exposure. The accountable owner should implement continuous chatbot behavior testing and governance guardrails.
+
+**Source evidence:** “AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior” [Chatbots Are Your Frontline and Your Biggest Risk](https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/)
+
+**Evidence to request:** The affected assumption, accountable owner and a recorded decision to act or accept risk.
+
+**Decision trigger:** If an assumption no longer holds, record an accountable decision to change the control or accept the resulting uncertainty.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)
 
 ## Source Highlights
 
-- [CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal](https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-a7f4d78e53b2)
-- [Exploited FortiWeb vulnerability enables persistent administrator access](https://fieldeffect.com/blog/fortinet-vulnerability-enables-admin-access) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-93ec992c324b)
-- [Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs](https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-6842dc17ec39)
-- [ServiceNow AI Platform Sandbox Escape Exploited for Code Execution](https://socradar.io/blog/servicenow-ai-platform-sandbox-escape-cve-2026-138442/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-ce2f32877f64)
-- [CVE-2026-143945: Node.js 26 JSON.parse\(\) Flaw Can Lead to RCE](https://socradar.io/blog/cve-2026-143945-nodejs-json-parse-rce/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-d752d78b4b13)
-- [Concurrency in the Linux IP stack using RSS and IP fragmentation](https://projectzero.google/2026/12/linux-ip-concurrency.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-a60d341161c6)
-- [SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability](https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-725df4eb37f7)
-- [Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts](https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-892bd56fb553)
-- [PHP patches five critical flaws, including Apache RCE](https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-50a546ac800d)
+- [CISA Adds 10 Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-74d895ac5f35)
+- [Polish energy giants hit by cyberattacks disrupting gas station sales](https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-a0648b0097d0)
+- [Side-channel attack could leak 1Password vault data to any site](https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-534a0c47b295)
+- [SonicWall SMA 1000 flaw: Suspected exploitation](https://fieldeffect.com/blog/sonicwall-sma-1000-flaw-suspected-exploitation) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-00ca36226648)
+- [Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack](https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-d7cddb018c40)
 - [New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks](https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-0841f86686a7)
+- [Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs](https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-6842dc17ec39)
 - [Accelerating the transition to stronger cryptography](https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-73bebdd06a33)
 - [MDASH helps teams strengthen cryptography in source code](https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-94e033c1ef77)
+- [The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement](https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-9b0476340146)
+- [Chatbots Are Your Frontline and Your Biggest Risk](https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-7ee42d518a19)
+- [Time to Ownership Is Your Largest Hidden Delay in Reducing Risk](https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-dcee594f4384)
