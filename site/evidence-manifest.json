@@ -10,59 +10,47 @@
         "source_ids": [
           1
         ],
-        "focus": "Known Exploited Vulnerabilities Catalog",
+        "focus": "Mitel MiCollab",
         "evidence_origin": "content",
         "evidence_excerpt": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use of Hard-coded Credentials Vulnerability CVE-2026-146888 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-152070 Acronis Backup Improper Authorization Vulnerability CVE-2026-152079 Acronis Backup OS Command Injection Vulnerability CVE-2026-155111 Mitel MiCollab OS Command Injection",
-        "headline": "Known Exploited Vulnerabilities Catalog adds ten actively exploited vulnerabilities",
-        "significance": "The addition of ten actively exploited vulnerabilities to the KEV catalog signals that emergency remediation is warranted for affected products. The accountable owner should confirm emergency patching or compensating mitigations are in place for each listed vulnerability."
+        "headline": "Mitel MiCollab weakens assurance as CISA catalogs active exploitation",
+        "significance": "Active exploitation of multiple Mitel MiCollab vulnerabilities requires emergency patching and pre-patch compromise verification. The vulnerability and asset owner should confirm emergency patching or compensating mitigations for exposed services and review pre-patch credential rotation."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          5
+          8
         ],
         "focus": "edge devices",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "evidence_excerpt": "Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
-        "headline": "Edge devices require urgent patching due to CISA KEV listing",
-        "significance": "Active exploitation of edge device vulnerabilities listed in the KEV catalog demands immediate patching or replacement to prevent compromise. The accountable owner should verify that all exposed edge devices have been patched or isolated with compensating controls."
+        "headline": "Edge devices expose organizations to active exploitation per CISA catalog",
+        "significance": "CISA KEV listing for Cisco and Barracuda edge device flaws demands immediate patching or replacement. The vulnerability and platform owner should verify emergency patching status and check for pre-patch compromise on internet-facing appliances."
       },
       {
         "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          7
-        ],
-        "focus": "Mitel MiCollab and MiVoice Business Solution Virtual Instance",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.",
-        "headline": "Mitel MiCollab and MiVoice Business Solution Virtual Instance exploits confirmed by vendor",
-        "significance": "Vendor confirmation of active exploitation across eight vulnerabilities in Mitel collaboration products requires immediate application of hardening scripts or patches. The accountable owner should confirm that the hardening script has been applied and exposure mitigated."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "medium",
-        "source_ids": [
-          3
-        ],
-        "focus": "1Password browser extension",
-        "evidence_origin": "content",
-        "evidence_excerpt": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked",
-        "headline": "1Password browser extension leaks sensitive data in default configuration",
-        "significance": "The default configuration of the 1Password browser extension may expose personal and payment data to any visited website, undermining data protection controls. The accountable owner should review browser extension configurations and implement restrictions to prevent unintended data leakage."
-      },
-      {
-        "control_id": "access_management",
         "priority": "high",
         "source_ids": [
           10
         ],
-        "focus": "enterprise identities",
+        "focus": "MiCollab and MiVoice Business Solution Virtual Instance",
         "evidence_origin": "content",
-        "evidence_excerpt": "Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them.",
-        "headline": "Enterprise identities hijacked for cloud lateral movement and extortion",
-        "significance": "Hijacking of enterprise identities enables cloud lateral movement and extortion, indicating gaps in identity protection and monitoring. The accountable owner should verify that identity access controls and anomaly detection cover cloud environments."
+        "evidence_excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
+        "headline": "MiCollab and MiVoice Business Solution Virtual Instance exposes organizations to active exploitation per Mitel confirmation",
+        "significance": "Confirmed exploitation of eight Mitel vulnerabilities requires immediate hardening script deployment and compromise assessment. The vulnerability and incident response owner should verify hardening script application and investigate potential pre-patch access."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "personal and medical information",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…",
+        "headline": "Personal and medical information exposes 2.45 million individuals via confirmed breach",
+        "significance": "Exposure of personal and medical information for 2.45 million individuals requires data protection control review and breach notification assessment. The data and privacy owner should confirm data inventory, access restrictions, and audit logs for the affected dataset."
       },
       {
         "control_id": "governance",
@@ -70,47 +58,58 @@
         "source_ids": [
           11
         ],
-        "focus": "AI chatbots",
+        "focus": "post-quantum cryptography",
         "evidence_origin": "content",
-        "evidence_excerpt": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior",
-        "headline": "AI chatbots create regulatory risks and policy violations",
-        "significance": "AI chatbots operating without automated security testing and updated guardrails can violate policies and disclose sensitive data, creating regulatory exposure. The accountable owner should implement continuous chatbot behavior testing and governance guardrails."
+        "evidence_excerpt": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
+        "headline": "Post-quantum cryptography extends governance requirements for cryptographic transition",
+        "significance": "The industry-wide shift to post-quantum cryptography changes assumptions in cryptographic control frameworks. The risk and control owner should confirm control ownership and collect evidence for transition planning decisions."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          6
+        ],
+        "focus": "1Password browser extension",
+        "evidence_origin": "content",
+        "evidence_excerpt": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked…",
+        "headline": "1Password browser extension weakens assurance via default configuration side-channel leak",
+        "significance": "A side-channel vulnerability in the default configuration of 1Password browser extension could leak sensitive vault data. The vulnerability and asset owner should identify affected extensions, verify configuration hardening, and assess exposure of stored credentials."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "CISA added ten vulnerabilities to its Known Exploited Vulnerabilities catalog based on active exploitation, including Mitel MiCollab and Acronis Backup flaws; simultaneously, Cisco and Barracuda edge device vulnerabilities are under attack and listed in the catalog, and Mitel confirmed exploitation of eight MiCollab and MiVoice vulnerabilities. This convergence of active exploitation across multiple widely deployed products elevates the need for emergency remediation and compensating mitigations.",
+          "text": "CISA has added ten actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog, including flaws in Mitel MiCollab and Acronis Backup, while vendors confirm exploitation of Mitel MiCollab and MiVoice instances and Cisco and Barracuda edge devices, requiring immediate emergency patching and pre-patch compromise verification across affected internet-facing services.",
           "source_ids": [
             1,
-            5,
-            7
+            8,
+            10
           ]
         },
         {
-          "text": "A side-channel vulnerability in the 1Password browser extension could leak sensitive user data in its default configuration; Com-affiliated attackers are hijacking enterprise identities for cloud lateral movement and extortion; and AI chatbots are creating regulatory risks through policy violations and data disclosure. These identity and data protection gaps require strengthened access controls and governance oversight.",
+          "text": "Quest Diagnostics confirmed a breach exposing personal and medical information of 2.45 million individuals, highlighting data protection and incident response gaps, while Microsoft characterizes the post-quantum cryptography transition as the most consequential security shift, demanding governance updates for cryptographic controls.",
           "source_ids": [
-            3,
-            10,
+            2,
             11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-19T00:29:03.607660Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/68036374d62b588a252c5563b9feb3be6a5347f3/site/feed.xml",
+  "generated_at": "2026-12-19T00:36:30.297992Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/9eb048d533a583751bf32db59b6511803f0970a7/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-18",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/",
+  "digest_issue_date": "2026-12-19",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/",
   "requested_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
   "resolved_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "sources": [
     {
       "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-74d895ac5f35",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-74d895ac5f35",
       "cves": [
         "CVE-2026-146857",
         "CVE-2026-146859",
@@ -141,9 +140,75 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-d457d4f47937",
+      "cves": [],
+      "snippet": "Quest Diagnostics breach exposes health data of 2.45 million patients Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals… Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…",
+          "text": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…",
+          "text": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-442463ddeaca",
+      "cves": [],
+      "snippet": "Hackers Hit 2 Polish Energy Companies, Cause Disruption Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era. Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
+          "text": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era.",
+          "text": "Governments are warning that major attacks on critical infrastructure targets like Poland's will grow more and more common in the AI era."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-a9d9c2845c9f",
+      "cves": [],
+      "snippet": "FreshBooks takes accounting platform offline after security threat Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours… Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours…",
+          "text": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours…",
+          "text": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
       "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-a0648b0097d0",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-a0648b0097d0",
       "cves": [],
       "snippet": "Polish energy giants hit by cyberattacks disrupting gas station sales Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data… Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data…",
       "article_evidence": [
@@ -165,7 +230,7 @@
     {
       "title": "Side-channel attack could leak 1Password vault data to any site",
       "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-534a0c47b295",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-534a0c47b295",
       "cves": [],
       "snippet": "Side-channel attack could leak 1Password vault data to any site A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked… A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked…",
       "article_evidence": [
@@ -187,7 +252,7 @@
     {
       "title": "SonicWall SMA 1000 flaw: Suspected exploitation",
       "url": "https://fieldeffect.com/blog/sonicwall-sma-1000-flaw-suspected-exploitation",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-00ca36226648",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-00ca36226648",
       "cves": [],
       "snippet": "SonicWall SMA 1000 flaw: Suspected exploitation At a glance: On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable. SMA 1000 models 6210, 7210, and 8200v running firmware version 12.4.3-03670 and earlier 12.4.x builds are affected. Firmware version 12.4.3-04052 and later addresses the vulne",
       "article_evidence": [
@@ -209,7 +274,7 @@
     {
       "title": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
       "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-d7cddb018c40",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-d7cddb018c40",
       "cves": [],
       "snippet": "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog. Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA's Known Exploited Vulnerabilities catalog.",
       "article_evidence": [
@@ -231,7 +296,7 @@
     {
       "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
       "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-0841f86686a7",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-0841f86686a7",
       "cves": [],
       "snippet": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia… ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT",
       "article_evidence": [
@@ -253,7 +318,7 @@
     {
       "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-6842dc17ec39",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-6842dc17ec39",
       "cves": [
         "CVE-2026-146888"
       ],
@@ -277,7 +342,7 @@
     {
       "title": "Accelerating the transition to stronger cryptography",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-73bebdd06a33",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-73bebdd06a33",
       "cves": [],
       "snippet": "Accelerating the transition to stronger cryptography The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog. The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog.",
       "article_evidence": [
@@ -299,7 +364,7 @@
     {
       "title": "MDASH helps teams strengthen cryptography in source code",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-94e033c1ef77",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-19/#reporting-94e033c1ef77",
       "cves": [],
       "snippet": "MDASH helps teams strengthen cryptography in source code New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog. New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
       "article_evidence": [
@@ -314,72 +379,6 @@
           "extraction_version": 1,
           "raw_text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog.",
           "text": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement",
-      "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-9b0476340146",
-      "cves": [],
-      "snippet": "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them. The post The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement appeared first on Unit 42. Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them. The post The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement appeared first on Unit 42.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them. The post The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement appeared first on Unit 42.",
-          "text": "Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them. The post The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement appeared first on Unit 42."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them. The post The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement appeared first on Unit 42.",
-          "text": "Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them. The post The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement appeared first on Unit 42."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Chatbots Are Your Frontline and Your Biggest Risk",
-      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-7ee42d518a19",
-      "cves": [],
-      "snippet": "Chatbots Are Your Frontline and Your Biggest Risk AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior… AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
-          "text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…",
-          "text": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk",
-      "url": "https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-18/#reporting-dcee594f4384",
-      "cves": [],
-      "snippet": "Time to Ownership Is Your Largest Hidden Delay in Reducing Risk If your team can't report time to ownership, you need to build that metric. If your team can't report time to ownership, you need to build that metric.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "If your team can't report time to ownership, you need to build that metric.",
-          "text": "If your team can't report time to ownership, you need to build that metric."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "If your team can't report time to ownership, you need to build that metric.",
-          "text": "If your team can't report time to ownership, you need to build that metric."
         }
       ],
       "effective_date_evidence": null
