@@ -17,13 +17,21 @@ import { pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 
-const { CONCLUSIVE_OUTCOMES, createAdmission } = require('../publication/kit/admission');
+const { createAdmission } = require('../publication/kit/admission');
 const { readSiteConfig } = require('../publication/kit/config');
 const proofKit = require('../publication/kit/proof');
 const { LAYOUT, SHA256 } = require('../publication/kit/release');
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 const KEY_STAGES = new Set(['admitted', 'invoked', 'completed', 'readmitted', 'abandoned']);
+
+// Outcomes for which a digest needs no scheduled retry: a report was
+// published for it, its evidence was already current, or a report was
+// recovered for it. This is narrower than the admission lifecycle's
+// conclusive outcomes, which also settle an invocation on `retained` and
+// `not-published`; neither of those produced a report for the digest, so
+// the scheduled backup must retry instead of skipping.
+export const SKIPPABLE_OUTCOMES = new Set(['published', 'unchanged', 'recovered']);
 
 async function fetchWithTimeout(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   if (typeof proofKit.defaultFetchUrl === 'function') {
@@ -264,7 +272,7 @@ export async function evaluateSchedulePreflight({
     lastCompleted &&
     lastCompleted.digest_content_digest === descriptor.digest_content_digest &&
     typeof lastCompleted.outcome === 'string' &&
-    CONCLUSIVE_OUTCOMES.has(lastCompleted.outcome)
+    SKIPPABLE_OUTCOMES.has(lastCompleted.outcome)
   ) {
     return {
       should_run: false,
