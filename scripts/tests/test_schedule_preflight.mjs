@@ -185,6 +185,60 @@ test('schedule skips generation when live digest matches latest conclusive compl
   assert.equal(summary, formatStepSummary(result));
 });
 
+test('schedule runs generation when the matching digest only retained or was not published', async () => {
+  for (const outcome of ['retained', 'not-published']) {
+    const records = [
+      {
+        stage: 'completed',
+        admission_key: 'digest:1111',
+        outcome,
+        digest_content_digest: DIGEST_A,
+      },
+    ];
+
+    const result = await evaluateSchedulePreflight({
+      eventName: 'schedule',
+      fetchUrl: async () => ({
+        status: 200,
+        body: makeDescriptor({ digest_content_digest: DIGEST_A }),
+      }),
+      admissionFactory: fakeAdmissionFactory(records),
+      readConfig: fakeConfig,
+      now: FIXED_NOW,
+    });
+
+    assert.equal(result.should_run, true, outcome);
+    assert.equal(result.reason, 'digest_unprocessed', outcome);
+    assert.equal(result.digest_content_digest, DIGEST_A, outcome);
+  }
+});
+
+test('schedule skips generation when the matching digest was recovered', async () => {
+  const records = [
+    {
+      stage: 'completed',
+      admission_key: 'digest:1111',
+      outcome: 'recovered',
+      digest_content_digest: DIGEST_A,
+    },
+  ];
+
+  const result = await evaluateSchedulePreflight({
+    eventName: 'schedule',
+    fetchUrl: async () => ({
+      status: 200,
+      body: makeDescriptor({ digest_content_digest: DIGEST_A }),
+    }),
+    admissionFactory: fakeAdmissionFactory(records),
+    readConfig: fakeConfig,
+    now: FIXED_NOW,
+  });
+
+  assert.equal(result.should_run, false);
+  assert.equal(result.reason, 'digest_already_completed');
+  assert.equal(result.matched_outcome, 'recovered');
+});
+
 test('schedule runs generation when live digest is newer than last completed digest', async () => {
   const records = [
     {
