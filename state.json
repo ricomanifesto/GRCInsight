@@ -998,6 +998,14 @@
       "at": "2026-12-21T17:15:58.362Z",
       "run_id": "50855580080",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:50855580080",
+      "at": "2026-12-21T17:27:43.631Z",
+      "binding": "none",
+      "outcome": "published",
+      "run_id": "50855580080",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
