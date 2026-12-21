@@ -983,6 +983,15 @@
       "outcome": "retained",
       "run_id": "50842357531",
       "stage": "completed"
+    },
+    {
+      "admission_key": "run:50855580080",
+      "at": "2026-12-21T17:15:56.628Z",
+      "binding": "none",
+      "event": "workflow_dispatch",
+      "run_attempt": "1",
+      "run_id": "50855580080",
+      "stage": "admitted"
     }
   ],
   "schema_version": 2,
