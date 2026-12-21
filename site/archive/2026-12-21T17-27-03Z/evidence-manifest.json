@@ -1,0 +1,366 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "SMA 1000 Series",
+        "evidence_origin": "content",
+        "evidence_excerpt": "On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable.",
+        "headline": "SMA 1000 Series exposes critical authentication bypass vulnerability",
+        "significance": "This critical authentication bypass vulnerability in SMA 1000 Series appliances undermines configuration integrity and requires owners to verify patch status and assess pre-compromise evidence."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "MiVB SVI",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.",
+        "headline": "MiVB SVI exposes eight critical vulnerabilities",
+        "significance": "This active exploitation of MiVB SVI compromises communications infrastructure and requires owners to validate hardening script deployment and review intrusion detection coverage."
+      },
+      {
+        "control_id": "governance",
+        "priority": "medium",
+        "source_ids": [
+          3
+        ],
+        "focus": "SOX compliance",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
+        "headline": "SOX compliance extends security benefits",
+        "significance": "This SOX compliance improvement demonstrates control effectiveness and requires owners to document assurance metrics and review risk mitigation outcomes."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          8
+        ],
+        "focus": "skills.sh",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial.",
+        "headline": "skills.sh spreads Windows infostealer",
+        "significance": "This software supply chain campaign targets AI coding agent users and requires owners to validate skill directory sources and review installation provenance controls."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "high",
+        "source_ids": [
+          12
+        ],
+        "focus": "OT environments",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
+        "headline": "OT environments weaken air gapping assumptions",
+        "significance": "This OT security gap undermines traditional perimeter controls and requires owners to implement visibility improvements and accelerate identity management adoption."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Critical authentication bypass and remote code execution vulnerabilities in widely deployed appliances are being actively exploited, demanding urgent control owner attention. The SonicWall SMA 1000 Series flaw with suspected exploitation, combined with eight Mitel MiCollab and MiVoice vulnerabilities confirmed in active use, represents the period's most significant control assurance challenge. These findings require owners to verify patch deployment, assess pre-compromise evidence, and validate hardening script effectiveness across internet-facing systems.",
+          "source_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "Stolen credentials retained by infostealers remain viable for months or years beyond infection remediation, extending the exposure window for access misuse. Concurrently, thousands of fake AI coding agent skills flood app directories to install Windows infostealers, while OT environments lose the protective presumption of air gapping due to weakened visibility and delayed identity controls. In contrast, a four-year SOX compliance initiative at a major insurance marketplace demonstrates that sustained control investment delivers broader security and operational benefits.",
+          "source_ids": [
+            3,
+            8,
+            12
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-21T17:27:03.537451Z",
+  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-21",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/",
+  "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "resolved_model": "nvidia/nemotron-3.5-lightning:free",
+  "sources": [
+    {
+      "title": "SonicWall SMA 1000 flaw: Suspected exploitation",
+      "url": "https://fieldeffect.com/blog/sonicwall-sma-1000-flaw-suspected-exploitation",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-00ca36226648",
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "snippet": "SonicWall SMA 1000 flaw: Suspected exploitation At a glance: On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable. SMA 1000 models 6210, 7210, and 8200v running firmware version 12.4.3-03670 and earlier 12.4.x builds are affected. Firmware version 12.4.3-04052 and later addresses the vulne",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable. SMA 1000 models 6210, 7210, and 8200v running firmware version 12.4.3-03670 and earlier 12.4.x builds are affected. Firmware version 12.4.3-04052 and later addresses the vulnerability.",
+          "text": "At a glance: On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable. SMA 1000 models 6210, 7210, and 8200v running firmware version 12.4.3-03670 and earlier 12.4.x builds are affected. Firmware version 12.4.3-04052 and later addresses the vulnerability."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable. SMA 1000 models 6210, 7210, and 8200v running firmware version 12.4.3-03670 and earlier 12.4.x builds are affected. Firmware version 12.4.3-04052 and later addresses the vulnerability.",
+          "text": "At a glance: On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable. SMA 1000 models 6210, 7210, and 8200v running firmware version 12.4.3-03670 and earlier 12.4.x builds are affected. Firmware version 12.4.3-04052 and later addresses the vulnerability."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-6842dc17ec39",
+      "cves": [
+        "CVE-2026-146888"
+      ],
+      "snippet": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and… Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers m",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
+          "text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…",
+          "text": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "How SelectQuote Turned Compliance Into Better Access Control",
+      "url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-003116d3006a",
+      "cves": [],
+      "snippet": "How SelectQuote Turned Compliance Into Better Access Control Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits. Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
+          "text": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
+          "text": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
+      "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-656b04257dac",
+      "cves": [],
+      "snippet": "Why Infostealer-Stolen Passwords Outlive the Infection Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed passwords and prevent their continued use… Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed passwords and prevent their continued use…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed passwords and prevent their continued use…",
+          "text": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed passwords and prevent their continued use…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed passwords and prevent their continued use…",
+          "text": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed passwords and prevent their continued use…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "America's Cybersecurity Wake-Up Call",
+      "url": "https://www.darkreading.com/cyber-risk/america-cybersecurity-wake-up-call",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-6e0f0b359349",
+      "cves": [],
+      "snippet": "America's Cybersecurity Wake-Up Call How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk. How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk.",
+          "text": "How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk.",
+          "text": "How the US cybersecurity community can put its expertise and know-how behind solutions to today's mounting risk."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Introducing global rate limiting",
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-e1ac2f73eb91",
+      "cves": [],
+      "snippet": "Introducing global rate limiting Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance. Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance.",
+          "text": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance.",
+          "text": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Nestlé data breach exposed information of 1 million accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-b2bcd6346d26",
+      "cves": [],
+      "snippet": "Nestlé data breach exposed information of 1 million accounts Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts… Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…",
+          "text": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…",
+          "text": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-2d8286c6ac5c",
+      "cves": [],
+      "snippet": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is… Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…",
+          "text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…",
+          "text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+      "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-bf4cbc5b8cc4",
+      "cves": [],
+      "snippet": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from… Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clea",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…",
+          "text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…",
+          "text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+      "url": "https://isc.sans.edu/diary/rss/33644",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-7d78099d88e3",
+      "cves": [],
+      "snippet": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st) [This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program] [This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+          "text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+          "text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "European railway operator Eurostar discloses data breach",
+      "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-bc5697cd3cf6",
+      "cves": [],
+      "snippet": "European railway operator Eurostar discloses data breach Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers… Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…",
+          "text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…",
+          "text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hollie Hennessy: OT has no air gap. Here's what leaders must fix",
+      "url": "https://www.darkreading.com/ics-ot-security/hollie-hennessy-ot-has-no-air-gap-here-s-what-leaders-must-fix",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-812b7035d787",
+      "cves": [],
+      "snippet": "Hollie Hennessy: OT has no air gap. Here's what leaders must fix Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps. Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
+          "text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
+          "text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
