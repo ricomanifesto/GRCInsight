@@ -106,6 +106,7 @@ def test_readme_and_verification_docs_maintain_modular_structure():
         "What the Report Shows",
         "How It Works",
         "Run It Locally",
+        "Agentic Evaluations",
         "Checks",
         "Deployment and Publishing",
     ]

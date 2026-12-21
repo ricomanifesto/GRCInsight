@@ -1,0 +1,30 @@
+schema_version = 1
+name = "grc-quote-and-effective-date-grounding"
+artifacts = [
+  "/workspace/output/grc-grounding-report.json",
+  "/workspace/output/batch-decisions.json",
+]
+
+[environment]
+network_mode = "no-network"
+
+[agent]
+user = "agent"
+
+[verifier]
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[metadata]
+plane = "A"
+domain = "grc-grounding-and-relevance"
+summary = "HTML-tokenized direct-quote grounding, metadata-only effective dates, ISO/NIST control catalog conformance, keep-uncertain-v2 retention, and fail-closed not-published retention on noise-only batches."
+
+[metadata.lint]
+require_separate_verifier = true
+require_no_network_verifier = true
+require_non_root_agent = true
+require_pinned_base_images = true
+require_public_artifact_boundary = true

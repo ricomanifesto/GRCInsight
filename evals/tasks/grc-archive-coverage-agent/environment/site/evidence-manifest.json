@@ -1,0 +1,25 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "archive_id": "2026-12-19T13-00-00Z",
+  "generated_at": "2026-12-19T13:00:00Z",
+  "digest_issue_date": "2026-12-19",
+  "sources": [
+    {
+      "id": 1,
+      "title": "Edge Gateway Flaw Listed in KEV Catalog",
+      "url": "https://advisory.example/2026/12/edge-kev-alert",
+      "reporting_fragment": "reporting-aaaa11112222",
+      "control_id": "active_exploitation_response",
+      "reference_controls": "ISO/IEC 27001:2022 A.8.8, A.5.24, A.8.32; NIST CSF 2.0 ID.RA, PR.PS, DE.CM, RS.MI"
+    },
+    {
+      "id": 2,
+      "title": "Managed File Supplier Access Assurance Gap",
+      "url": "https://supplier.example/2026/12/vendor-assurance-gap",
+      "reporting_fragment": "reporting-bbbb33334444",
+      "control_id": "third_party_risk",
+      "reference_controls": "ISO/IEC 27001:2022 A.5.19, A.5.21, A.5.22; NIST CSF 2.0 GV.SC"
+    }
+  ]
+}

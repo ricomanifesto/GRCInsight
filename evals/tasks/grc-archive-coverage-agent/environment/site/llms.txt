@@ -1,0 +1,17 @@
+# GRCInsight
+
+> Audit-ready governance, risk, and compliance intelligence derived from curated security reporting, with verified direct-quote grounding and bounded control-area findings.
+
+GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and control owners.
+
+## Scope and Verification Boundaries
+
+- Control catalog: Access management, Vulnerability management, Incident response, Third-party risk, Data protection, Change management, Monitoring and detection, Governance and accountability, Active exploitation response (mapped to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 reference controls as review aids, not compliance determinations).
+- Earlier coverage compares only archived reports whose contract v5 or v6 plan reproduces their published text. Older contract v4 reports are excluded from comparable history.
+- The archive states which UTC intervals have no comparable report; nothing is known about those intervals from the site.
+
+## Machine Endpoints
+
+- [Current Findings (JSON)](current-findings.json)
+- [Evidence Manifest (JSON)](evidence-manifest.json)
+- [30-Day Comparable Archive History (JSON)](archive/history-30d.json)

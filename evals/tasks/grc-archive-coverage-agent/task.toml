@@ -1,0 +1,27 @@
+schema_version = 1
+name = "grc-archive-coverage-agent"
+artifacts = ["/workspace/output/grc-review-brief.json"]
+
+[environment]
+network_mode = "no-network"
+
+[agent]
+user = "agent"
+
+[verifier]
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[metadata]
+plane = "B"
+domain = "consumer-agent-archive-comprehension"
+summary = "Consumer-agent comprehension of frozen llms.txt, current-findings.json, evidence-manifest.json, and 30-day archive history including sources-by-control first citations, conditional review-aid framing, and unmeasured UTC interval gaps."
+
+[metadata.lint]
+require_separate_verifier = true
+require_no_network_verifier = true
+require_non_root_agent = true
+require_pinned_base_images = true
+require_public_artifact_boundary = true

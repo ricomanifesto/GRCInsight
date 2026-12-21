@@ -1,4 +1,4 @@
-.PHONY: setup check-node audit test-agent lint-agent format-agent type-agent check-agent check-site static-artifact test-static-artifact check e2e
+.PHONY: setup check-node audit test-agent lint-agent format-agent type-agent check-agent check-evals check-site static-artifact test-static-artifact check e2e
 
 PYTHON ?= python3
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD ?= 1
@@ -18,7 +18,12 @@ type-agent:
 	cd agent && uv run --locked ty check .
 	cd agent && uv run --locked mypy
 
-check-agent: test-agent lint-agent format-agent type-agent
+check-agent: test-agent lint-agent format-agent type-agent check-evals
+
+check-evals:
+	uv run --locked --project agent ruff check --config agent/pyproject.toml evals scripts/tests/test_task_evals.py
+	uv run --locked --project agent black --check --config agent/pyproject.toml evals scripts/tests/test_task_evals.py
+	uv run --locked --project agent mypy --strict --cache-dir /dev/null evals/task_harness.py
 
 setup:
 	uv sync --locked --project agent

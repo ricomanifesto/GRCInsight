@@ -1,0 +1,31 @@
+{
+  "contract_version": 6,
+  "evidence_note": "Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.",
+  "controls": {
+    "incident_response": {
+      "label": "Incident response",
+      "owner": "Incident response lead",
+      "reference_controls": "ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)"
+    },
+    "governance": {
+      "label": "Governance and accountability",
+      "owner": "Risk and control owners",
+      "reference_controls": "ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)"
+    },
+    "vulnerability_management": {
+      "label": "Vulnerability management",
+      "owner": "Vulnerability and asset owners",
+      "reference_controls": "ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)"
+    },
+    "third_party_risk": {
+      "label": "Third-party risk",
+      "owner": "Supplier risk owner",
+      "reference_controls": "ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)"
+    },
+    "active_exploitation_response": {
+      "label": "Active exploitation response",
+      "owner": "Vulnerability, platform and incident response owners",
+      "reference_controls": "ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)"
+    }
+  }
+}

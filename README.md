@@ -81,6 +81,23 @@ Protected FastAPI routes require the `X-API-Key` header matching `API_KEY`. Dire
 
 RSS feeds and optional publisher-page enrichment accept HTTP or HTTPS on their default ports with no URL credentials, public unicast DNS/redirect targets only, at most three redirects, and uncompressed responses (up to 2 MiB per feed and 64 KiB per enriched page, 50 articles max, 30-second total enrichment budget). Scheduled generation in `.github/workflows/generate-report.yml` passes the public SentryDigest feed (`https://sentrydigest.ricomanifesto.com/feed.xml`) via `--feed-url` to `scripts/generate_report.py`.
 
+## Agentic Evaluations
+
+Self-contained offline task packages under `evals/tasks/` verify GRCInsight's direct-quote grounding, metadata-only effective dates, batch retention discipline, and machine-surface archive comprehension using a zero-dependency standard-library harness (`evals/task_harness.py`) with separate `no-network` verifiers.
+
+- `evals/tasks/grc-quote-and-effective-date-grounding/`: Tests HTML-tokenized quote extraction, `"Unknown"` effective dates whenever primary publisher metadata `effective_on` is `null`, ISO/IEC 27001:2022 and NIST CSF 2.0 control catalog conformance, `keep-uncertain-v2` zero-drop handling on all-uncertain batches, promotional virtual-event exclusion, and fail-closed `not-published` retention on noise-only batches.
+- `evals/tasks/grc-archive-coverage-agent/`: Consumer-agent comprehension task over frozen `llms.txt`, `current-findings.json`, `evidence-manifest.json`, and 30-day archive history checking sources-by-control first citations across comparable v5/v6 reports, conditional review-aid framing for reference controls, and explicit reporting of unmeasured UTC interval gaps.
+
+```bash
+python3 -m evals.task_harness lint evals/tasks/grc-quote-and-effective-date-grounding
+python3 -m evals.task_harness oracle evals/tasks/grc-quote-and-effective-date-grounding --output /tmp/grc-grounding-trial
+python3 -m evals.task_harness regrade evals/tasks/grc-quote-and-effective-date-grounding --trial /tmp/grc-grounding-trial --output /tmp/grc-grounding-regrade
+python3 -m evals.task_harness lint evals/tasks/grc-archive-coverage-agent
+python3 -m evals.task_harness oracle evals/tasks/grc-archive-coverage-agent --output /tmp/grc-archive-trial
+```
+
+The harness also supports blind A/B preference capture (`pair`, `prefer`, `tune-rubric`) and single-lever assembly ablation checks (`ablation`). All files under `evals/` remain outside `site/` and are excluded from the published static artifact.
+
 ## Checks
 
 `make check` runs the Python and Node tests, lint, formatting, type checks and static artifact checks. It enforces coverage thresholds for the Python report service and the Node schedule preflight. Site checks verify generated files against their inputs, trace citations to the analyzed sources and check archive and publication state.

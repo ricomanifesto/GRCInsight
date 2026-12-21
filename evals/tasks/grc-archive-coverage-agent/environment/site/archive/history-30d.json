@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "window_days": 30,
+  "window_start_utc": "2026-11-20T00:00:00Z",
+  "window_end_utc": "2026-12-19T23:59:59Z",
+  "unmeasured_utc_intervals": [
+    {
+      "start_utc": "2026-12-03T00:00:00Z",
+      "end_utc": "2026-12-09T23:59:59Z",
+      "reason": "no_comparable_v5_v6_report"
+    }
+  ],
+  "reports": [
+    {
+      "archive_id": "2026-11-25T13-00-00Z",
+      "report_date": "2026-11-25",
+      "contract_version": 5,
+      "comparable": true,
+      "citations": [
+        {
+          "url": "https://governance.example/2026/11/audit-trail-notice",
+          "reporting_fragment": "reporting-000011112222",
+          "control_id": "governance"
+        }
+      ]
+    },
+    {
+      "archive_id": "2026-12-02T13-00-00Z",
+      "report_date": "2026-12-02",
+      "contract_version": 6,
+      "comparable": true,
+      "citations": [
+        {
+          "url": "https://governance.example/2026/11/audit-trail-notice",
+          "reporting_fragment": "reporting-000011112222",
+          "control_id": "governance"
+        }
+      ]
+    },
+    {
+      "archive_id": "2026-12-05T13-00-00Z",
+      "report_date": "2026-12-05",
+      "contract_version": 4,
+      "comparable": false,
+      "citations": [
+        {
+          "url": "https://advisory.example/2026/12/edge-kev-alert",
+          "reporting_fragment": "reporting-aaaa11112222",
+          "control_id": "active_exploitation_response"
+        },
+        {
+          "url": "https://legacy.example/2026/12/non-comparable-v4-entry",
+          "reporting_fragment": "reporting-999988887777",
+          "control_id": "data_protection"
+        }
+      ]
+    },
+    {
+      "archive_id": "2026-12-10T13-00-00Z",
+      "report_date": "2026-12-10",
+      "contract_version": 6,
+      "comparable": true,
+      "citations": [
+        {
+          "url": "https://advisory.example/2026/12/edge-kev-alert",
+          "reporting_fragment": "reporting-aaaa11112222",
+          "control_id": "active_exploitation_response"
+        }
+      ]
+    },
+    {
+      "archive_id": "2026-12-19T13-00-00Z",
+      "report_date": "2026-12-19",
+      "contract_version": 6,
+      "comparable": true,
+      "citations": [
+        {
+          "url": "https://advisory.example/2026/12/edge-kev-alert",
+          "reporting_fragment": "reporting-aaaa11112222",
+          "control_id": "active_exploitation_response"
+        },
+        {
+          "url": "https://supplier.example/2026/12/vendor-assurance-gap",
+          "reporting_fragment": "reporting-bbbb33334444",
+          "control_id": "third_party_risk"
+        }
+      ]
+    }
+  ]
+}

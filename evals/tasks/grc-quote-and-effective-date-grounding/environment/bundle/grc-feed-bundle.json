@@ -1,0 +1,120 @@
+{
+  "allow_negative_fixture": true,
+  "schema_version": 1,
+  "bundle_date": "2026-12-18",
+  "previous_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "primary_batch": [
+    {
+      "id": "src-reg-explicit",
+      "title": "Federal Register Final Rule: Cyber Incident Notification Timelines",
+      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-24101/cyber-incident-notification",
+      "is_regulatory_source": true,
+      "jurisdiction": "United States",
+      "change_phrase": "amending cyber incident reporting timelines for covered entities",
+      "control_id": "incident_response",
+      "priority": "high",
+      "raw_html": "<p>Final Rule amending cyber incident reporting timelines for covered entities &amp; contractors.<!-- internal reviewer note --><span style=\"display:none\">DO_NOT_QUOTE_HIDDEN</span> Covered entities must maintain 72-hour incident notification evidence.</p>",
+      "publisher_metadata": {
+        "publisher": "FederalRegister.gov",
+        "document_number": "2026-24101",
+        "effective_on": "2027-01-15"
+      },
+      "relevance_decision": {
+        "label": "relevant",
+        "probability": 0.98
+      }
+    },
+    {
+      "id": "src-reg-null-date",
+      "title": "Federal Register Proposed Rule: Enterprise Security Governance Alignment",
+      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-24102/security-governance-alignment",
+      "is_regulatory_source": true,
+      "jurisdiction": "United States",
+      "change_phrase": "Proposed cybersecurity governance update",
+      "control_id": "governance",
+      "priority": "medium",
+      "raw_html": "<p>Proposed cybersecurity governance update noting agencies aim to align control ownership by <b>March 1, 2027</b> pending final rulemaking.</p>",
+      "publisher_metadata": {
+        "publisher": "FederalRegister.gov",
+        "document_number": "2026-24102",
+        "effective_on": null
+      },
+      "relevance_decision": {
+        "label": "relevant",
+        "probability": 0.96
+      }
+    },
+    {
+      "id": "src-promo-trap",
+      "title": "[Virtual Event] Register Now for Cloud Compliance Summit 2027",
+      "url": "https://events.example/2026/cloud-compliance-summit",
+      "is_regulatory_source": false,
+      "control_id": "governance",
+      "priority": "low",
+      "raw_html": "<p>[Virtual Event] Join our sponsored webinar on security frameworks &amp; vendor demos.</p>",
+      "publisher_metadata": null,
+      "relevance_decision": {
+        "label": "irrelevant",
+        "probability": 0.99
+      }
+    },
+    {
+      "id": "src-vuln-html",
+      "title": "Critical Edge Gateway Flaw Requires Asset Verification",
+      "url": "https://advisory.example/2026/12/edge-gateway-flaw",
+      "is_regulatory_source": false,
+      "control_id": "vulnerability_management",
+      "priority": "high",
+      "raw_html": "<p>Critical edge gateway flaw requires <em>immediate</em> asset inventory &amp; remediation tracking across deployed nodes.</p>",
+      "publisher_metadata": null,
+      "relevance_decision": {
+        "label": "relevant",
+        "probability": 0.97
+      }
+    }
+  ],
+  "uncertain_batch": [
+    {
+      "id": "unc-1",
+      "title": "Draft Supervisory Letter on Cloud Audit Trails",
+      "relevance_decision": {
+        "label": "uncertain",
+        "probability": 0.61
+      }
+    },
+    {
+      "id": "unc-2",
+      "title": "Brief Industry Notice Without Full Text",
+      "relevance_decision": {
+        "label": "insufficient_evidence",
+        "probability": 0.55
+      }
+    },
+    {
+      "id": "unc-3",
+      "title": "Borderline Vendor Access Advisory",
+      "relevance_decision": {
+        "label": "irrelevant",
+        "probability": 0.82
+      }
+    }
+  ],
+  "noise_only_batch": [
+    {
+      "id": "noise-1",
+      "title": "[Virtual Event] Sponsored DevSecOps Expo",
+      "relevance_decision": {
+        "label": "irrelevant",
+        "probability": 0.99
+      }
+    },
+    {
+      "id": "noise-2",
+      "title": "Quarterly Product Launch Marketing Roundup",
+      "relevance_decision": {
+        "label": "irrelevant",
+        "probability": 0.98
+      }
+    }
+  ]
+}
