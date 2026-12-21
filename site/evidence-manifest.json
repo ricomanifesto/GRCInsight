@@ -10,11 +10,11 @@
         "source_ids": [
           1
         ],
-        "focus": "SMA 1000 Series",
+        "focus": "Secure Mobile Access (SMA) 1000 Series appliances",
         "evidence_origin": "content",
-        "evidence_excerpt": "On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts. The vulnerability allows unauthenticated threat actors to access appliance configurations, modify security settings, and potentially take control of the underlying operating system where Secure Shell (SSH) is reachable.",
-        "headline": "SMA 1000 Series exposes critical authentication bypass vulnerability",
-        "significance": "This critical authentication bypass vulnerability in SMA 1000 Series appliances undermines configuration integrity and requires owners to verify patch status and assess pre-compromise evidence."
+        "evidence_excerpt": "On December 17, 2026, SonicWall released security updates for CVE-2026-152654 (CVSS 9.8), a critical authentication bypass vulnerability affecting Secure Mobile Access (SMA) 1000 Series appliances, and reported suspected exploitation attempts.",
+        "headline": "Secure Mobile Access (SMA) 1000 Series appliances, allow, unauthenticated configuration access",
+        "significance": "This critical authentication bypass weakens configuration integrity for SMA appliances, enabling unauthorized control. The appliance owner should verify firmware version and confirm remediation status."
       },
       {
         "control_id": "active_exploitation_response",
@@ -22,72 +22,46 @@
         "source_ids": [
           2
         ],
-        "focus": "MiVB SVI",
+        "focus": "MiCollab and MiVoice Business Solution Virtual Instance",
         "evidence_origin": "content",
         "evidence_excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.",
-        "headline": "MiVB SVI exposes eight critical vulnerabilities",
-        "significance": "This active exploitation of MiVB SVI compromises communications infrastructure and requires owners to validate hardening script deployment and review intrusion detection coverage."
+        "headline": "MiCollab and MiVoice Business Solution Virtual Instance, enable, command injection exploitation",
+        "significance": "These command injection flaws in MiCollab and MiVoice extend the attack surface for unauthenticated execution. The active exploitation response owner should verify hardening script deployment and assess pre‑patch service logs."
       },
       {
-        "control_id": "governance",
+        "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
-          3
+          9
         ],
-        "focus": "SOX compliance",
+        "focus": "Passwords stolen by infostealers",
         "evidence_origin": "content",
-        "evidence_excerpt": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
-        "headline": "SOX compliance extends security benefits",
-        "significance": "This SOX compliance improvement demonstrates control effectiveness and requires owners to document assurance metrics and review risk mitigation outcomes."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          8
-        ],
-        "focus": "skills.sh",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial.",
-        "headline": "skills.sh spreads Windows infostealer",
-        "significance": "This software supply chain campaign targets AI coding agent users and requires owners to validate skill directory sources and review installation provenance controls."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "high",
-        "source_ids": [
-          12
-        ],
-        "focus": "OT environments",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
-        "headline": "OT environments weaken air gapping assumptions",
-        "significance": "This OT security gap undermines traditional perimeter controls and requires owners to implement visibility improvements and accelerate identity management adoption."
+        "evidence_excerpt": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated.",
+        "headline": "Passwords stolen by infostealers, persist, beyond infection remediation",
+        "significance": "Long‑term usability of infostealer‑stolen passwords erodes credential change assurance. The access management owner should enforce password rotation policies and monitor exposed credential repositories."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Critical authentication bypass and remote code execution vulnerabilities in widely deployed appliances are being actively exploited, demanding urgent control owner attention. The SonicWall SMA 1000 Series flaw with suspected exploitation, combined with eight Mitel MiCollab and MiVoice vulnerabilities confirmed in active use, represents the period's most significant control assurance challenge. These findings require owners to verify patch deployment, assess pre-compromise evidence, and validate hardening script effectiveness across internet-facing systems.",
+          "text": "Critical authentication bypass and command injection vulnerabilities in SonicWall and Mitel appliances are being actively exploited, demanding immediate control owner attention. The SonicWall SMA 1000 authentication flaw allows unauthenticated actors to modify security settings, while the Mitel MiCollab and MiVoice command injection enables remote code execution via Audio, Web and… vectors. Both events weaken configuration integrity and extend the attack surface for unauthenticated access. Organizations should verify firmware versions, apply patches, and reassess privileged-access controls. sourceids: 1,2",
           "source_ids": [
             1,
             2
           ]
         },
         {
-          "text": "Stolen credentials retained by infostealers remain viable for months or years beyond infection remediation, extending the exposure window for access misuse. Concurrently, thousands of fake AI coding agent skills flood app directories to install Windows infostealers, while OT environments lose the protective presumption of air gapping due to weakened visibility and delayed identity controls. In contrast, a four-year SOX compliance initiative at a major insurance marketplace demonstrates that sustained control investment delivers broader security and operational benefits.",
+          "text": "Phishing campaigns targeting master passwords and MFA codes, alongside large‑scale credential‑stealing infostealer activity and data breaches at cryptocurrency and consumer brands, collectively erode access and data safeguards. LastPass warns of phishing aimed at master passwords and MFA, Coinbase KYC data and Nestlé personal information are exposed, and infostealer‑stolen passwords persist long after infection. Access management and data protection owners must validate credential‑rotation policies, review supplier assurance, and strengthen authentication monitoring. sourceids: 4,7,9,12",
           "source_ids": [
-            3,
-            8,
-            12
+            9
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-21T17:27:03.537451Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-12-21T18:38:33.791643Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/24e2f765ebc9d46b895f70883e66dd657c09d7b2/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-21",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/",
@@ -143,6 +117,59 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-73d0c4448500",
+      "cves": [],
+      "snippet": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft Security Blog. CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft Security Blog.",
+          "text": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft Security Blog.",
+          "text": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft Security Blog."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "LastPass warns of new phishing attacks targeting master passwords",
+      "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-70e7cc9552d3",
+      "cves": [],
+      "snippet": "LastPass warns of new phishing attacks targeting master passwords LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications… LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications…",
+          "text": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications…",
+          "text": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access",
+      "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-efed9f76f4b6",
+      "cves": [],
+      "snippet": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access An offline review of an ARTEX operator’s working files shows intrusion run as a pipeline: targets in, credentials out. The techniques are familiar. What changed is how many of them one operator can keep moving at once. The most revealing file in this collection was a progress script that showed how closely the operator was tracking throughput across three virtual machines. It repeatedly checked how many tasks were running, how many findings had arrived in the last hour, how many credentials had been collected, and when the platform had last performed an action, while other scripts adjusted task con",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
       "title": "How SelectQuote Turned Compliance Into Better Access Control",
       "url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-003116d3006a",
@@ -160,6 +187,50 @@
           "extraction_version": 1,
           "raw_text": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.",
           "text": "Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Coinbase data breach exposes customer KYC verification information",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-5a3717a4d30f",
+      "cves": [],
+      "snippet": "Coinbase data breach exposes customer KYC verification information Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information… Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information…",
+          "text": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information…",
+          "text": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+      "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-d25667245801",
+      "cves": [],
+      "snippet": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job interview can end in a company breach. An official software download can come with malware. Even a simple friend request can put a phone at risk without the owner… Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job interview can end in a company breach. An official software download can come with malware. Even a simple friend request can put a phone at risk without the owner…",
+          "text": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job interview can end in a company breach. An official software download can come with malware. Even a simple friend request can put a phone at risk without the owner…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job interview can end in a company breach. An official software download can come with malware. Even a simple friend request can put a phone at risk without the owner…",
+          "text": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job interview can end in a company breach. An official software download can come with malware. Even a simple friend request can put a phone at risk without the owner…"
         }
       ],
       "effective_date_evidence": null
@@ -248,116 +319,6 @@
           "extraction_version": 1,
           "raw_text": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…",
           "text": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
-      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-2d8286c6ac5c",
-      "cves": [],
-      "snippet": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is… Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information ",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…",
-          "text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…",
-          "text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
-      "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-bf4cbc5b8cc4",
-      "cves": [],
-      "snippet": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from… Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clea",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…",
-          "text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…",
-          "text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
-      "url": "https://isc.sans.edu/diary/rss/33644",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-7d78099d88e3",
-      "cves": [],
-      "snippet": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st) [This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program] [This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
-          "text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
-          "text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "European railway operator Eurostar discloses data breach",
-      "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-bc5697cd3cf6",
-      "cves": [],
-      "snippet": "European railway operator Eurostar discloses data breach Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers… Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…",
-          "text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…",
-          "text": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hollie Hennessy: OT has no air gap. Here's what leaders must fix",
-      "url": "https://www.darkreading.com/ics-ot-security/hollie-hennessy-ot-has-no-air-gap-here-s-what-leaders-must-fix",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-21/#reporting-812b7035d787",
-      "cves": [],
-      "snippet": "Hollie Hennessy: OT has no air gap. Here's what leaders must fix Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps. Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
-          "text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.",
-          "text": "Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps."
         }
       ],
       "effective_date_evidence": null
