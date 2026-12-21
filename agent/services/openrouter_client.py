@@ -22,6 +22,9 @@ from services.model_route import RouteActivation, selected_route, validate_compl
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 SERVER_MAX_OUTPUT_TOKENS = 16000
+ANALYSIS_TIMEOUT_SECONDS = 360.0
+EXTENDED_PLAN_TIMEOUT_SECONDS = 600.0
+EXTENDED_PLAN_TOKENS = 32000
 
 
 def validate_output_limit(value) -> None:
@@ -59,6 +62,14 @@ def parse_openrouter_model(model_name: str) -> OpenRouterModel:
     return OpenRouterModel(model_id=model_id)
 
 
+def validate_extended_report_budget(model: OpenRouterModel, max_tokens: int) -> None:
+    if (
+        model != OpenRouterModel("nvidia/nemotron-3.5-lightning:free")
+        or max_tokens != SERVER_MAX_OUTPUT_TOKENS
+    ):
+        raise ValueError("The extended report budget requires free Lightning and 16000 base tokens")
+
+
 class OpenRouterError(RuntimeError):
     """Raised when OpenRouter cannot return usable model output."""
 
@@ -90,6 +101,7 @@ class OpenRouterClient:
         max_attempts: int = 2,
         clock: Callable[[], float] = time.monotonic,
         activation: RouteActivation = RouteActivation.DISABLED,
+        extended_report_budget: bool = False,
     ) -> None:
         validate_output_limit(max_tokens)
         if max_attempts < 1:
@@ -109,6 +121,7 @@ class OpenRouterClient:
         self._deadline = deadline
         self._total_timeout_applied = False
         self.activation = activation
+        self.extended_report_budget = extended_report_budget
 
     async def generate(
         self,
@@ -133,9 +146,18 @@ class OpenRouterClient:
                 raise ValueError("Unowned indirect model configuration is disabled")
         if not isinstance(mode, GenerationMode):
             raise ValueError("Unsupported generation mode")
+        max_tokens = self.max_tokens
+        attempt_timeout = self.timeout
+        if self.extended_report_budget is True:
+            validate_extended_report_budget(model, max_tokens)
+            if mode is GenerationMode.REPORT_PLAN:
+                max_tokens = EXTENDED_PLAN_TOKENS
+                attempt_timeout = min(self.timeout, EXTENDED_PLAN_TIMEOUT_SECONDS)
+            else:
+                attempt_timeout = min(self.timeout, ANALYSIS_TIMEOUT_SECONDS)
         payload: dict[str, Any] = {
             "model": model.model_id,
-            "max_tokens": self.max_tokens,
+            "max_tokens": max_tokens,
             "stream": False,
             "messages": [
                 {"role": "system", "content": system_prompt},
@@ -175,10 +197,12 @@ class OpenRouterClient:
         ) as client:
             for attempt in range(attempts):
                 try:
-                    async with asyncio.timeout(self._remaining_timeout()):
+                    remaining = min(attempt_timeout, self._remaining_timeout())
+                    async with asyncio.timeout(remaining):
                         response = await client.post(
                             "/chat/completions",
                             json=payload,
+                            timeout=remaining,
                         )
                     self._raise_for_status(response)
                     decoded = self._decode_payload(response)

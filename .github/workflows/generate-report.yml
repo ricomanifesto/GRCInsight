@@ -291,7 +291,7 @@ jobs:
     - name: Generate GRC report
       id: generate
       if: steps.admission.outputs.decision == 'admitted'
-      timeout-minutes: 20
+      timeout-minutes: 30
       env:
         FEED_URL: ${{ steps.feed-url.outputs.FEED_URL }}
         REPORT_ID: ${{ steps.start.outputs.REPORT_ID }}
@@ -306,13 +306,17 @@ jobs:
         if [ -f site/evidence-manifest.json ]; then
           MANIFEST_ARGS=(--current-manifest site/evidence-manifest.json)
         fi
+        BUDGET_ARGS=(--deadline-seconds 900)
+        if [ "$LLM_MODEL" = "openrouter/nvidia/nemotron-3.5-lightning:free" ]; then
+          BUDGET_ARGS=(--extended-report-budget --deadline-seconds 1680)
+        fi
         uv run --project agent python scripts/generate_report.py \
           --feed-url "$FEED_URL" \
           --model "$LLM_MODEL" \
           --max-tokens 16000 \
           --focus-areas governance compliance risk \
           --report-id "$REPORT_ID" \
-          --deadline-seconds 900 \
+          "${BUDGET_ARGS[@]}" \
           "${ARCHIVE_ARGS[@]}" \
           "${MANIFEST_ARGS[@]}" \
           --output report-data.json

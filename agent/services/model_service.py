@@ -34,6 +34,8 @@ from core.report_plan import (
 from core.run_outcome import RefusalCategory, classify_model_exception
 from models.api import ArticleInput, validate_article_batch
 from services.openrouter_client import (
+    ANALYSIS_TIMEOUT_SECONDS,
+    EXTENDED_PLAN_TIMEOUT_SECONDS,
     OpenRouterClient,
     OpenRouterGeneration,
     parse_openrouter_model,
@@ -55,7 +57,6 @@ from services.relevance_selection import (
 REPORT_CVE_LIMIT = 10
 CVE_PATTERN = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.IGNORECASE)
 CVE_OMISSION_MARKER = "[additional CVE omitted]"
-OPENROUTER_ATTEMPT_TIMEOUT_SECONDS = 360.0
 OPENROUTER_TOTAL_TIMEOUT_SECONDS = 780.0
 
 
@@ -212,6 +213,7 @@ class GRCModelService:
         max_tokens: int | None = None,
         model_deadline: float | None = None,
         *,
+        extended_report_budget: bool = False,
         activation: RouteActivation = RouteActivation.DISABLED,
         transport: httpx.AsyncBaseTransport | None = None,
     ):
@@ -229,15 +231,20 @@ class GRCModelService:
         else:
             validate_output_limit(configured_max_tokens)
         self.max_tokens = configured_max_tokens
-        timeout = max(120.0, float(configured_max_tokens) / 20)
+        timeout = min(ANALYSIS_TIMEOUT_SECONDS, max(120.0, float(configured_max_tokens) / 20))
+        total_timeout = OPENROUTER_TOTAL_TIMEOUT_SECONDS
+        if extended_report_budget is True:
+            timeout = EXTENDED_PLAN_TIMEOUT_SECONDS
+            total_timeout = ANALYSIS_TIMEOUT_SECONDS + 2 * EXTENDED_PLAN_TIMEOUT_SECONDS
         api_key = OFFLINE_KEY if route else settings.openrouter_api_key
         if not api_key:
             raise ValueError("OPENROUTER_API_KEY is required for model-backed analysis")
         self.client = OpenRouterClient(
             api_key=api_key,
             max_tokens=configured_max_tokens,
-            timeout=min(timeout, OPENROUTER_ATTEMPT_TIMEOUT_SECONDS),
-            total_timeout=OPENROUTER_TOTAL_TIMEOUT_SECONDS,
+            timeout=timeout,
+            total_timeout=total_timeout,
+            extended_report_budget=extended_report_budget,
             deadline=model_deadline,
             **({"activation": activation, "transport": transport} if route else {}),
         )

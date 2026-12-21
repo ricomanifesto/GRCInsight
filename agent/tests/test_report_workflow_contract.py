@@ -612,7 +612,7 @@ def test_report_generation_workflow_uses_direct_python_runner_without_aws_lambda
 
     assert "uv run --project agent python scripts/generate_report.py" in workflow
     assert "--deadline-seconds 900" in workflow
-    assert "timeout-minutes: 20" in workflow
+    assert "timeout-minutes: 30" in workflow
     assert "aws lambda" not in workflow
     assert "aws-actions/configure-aws-credentials" not in workflow
     assert "id-token: write" not in workflow
@@ -733,19 +733,26 @@ def test_report_generation_workflow_bounds_the_completion_budget(tmp_path):
     workflow = REPORT_WORKFLOW.read_text()
     step = workflow.split("- name: Generate GRC report\n", 1)[1].split("\n    - name:", 1)[0]
     shell = step.split("      run: |\n", 1)[1]
-    result = subprocess.run(
-        ["bash", "-ec", """uv() { printf '%s\\n' "$@"; }\n""" + shell],
-        cwd=tmp_path,
-        env={"LLM_MODEL": DEFAULT_LLM_MODEL, "FEED_URL": "https://feed.example.test/rss"},
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    args = result.stdout.splitlines()
-    assert "scripts/generate_report.py" in args
-    # argparse accepts abbreviated and equals-form overrides as well.
-    assert [arg for arg in args if arg.startswith("--ma")] == ["--max-tokens"]
-    assert args[args.index("--max-tokens") + 1] == "16000"
+    for model, deadline, extended in (
+        (DEFAULT_LLM_MODEL, "1680", True),
+        ("openrouter/other/model:free", "900", False),
+    ):
+        result = subprocess.run(
+            ["bash", "-ec", """uv() { printf '%s\\n' "$@"; }\n""" + shell],
+            cwd=tmp_path,
+            env={"LLM_MODEL": model, "FEED_URL": "https://feed.example.test/rss"},
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        args = result.stdout.splitlines()
+        assert "scripts/generate_report.py" in args
+        # argparse accepts abbreviated and equals-form overrides as well.
+        assert [arg for arg in args if arg.startswith("--ma")] == ["--max-tokens"]
+        assert args[args.index("--max-tokens") + 1] == "16000"
+        assert args.count("--extended-report-budget") == int(extended)
+        assert args.count("--deadline-seconds") == 1
+        assert args[args.index("--deadline-seconds") + 1] == deadline
 
 
 def test_report_generation_workflow_uses_deterministic_report_composer():

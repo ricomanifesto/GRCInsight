@@ -396,3 +396,65 @@ def test_empty_completion_only_logs_a_fixed_length_diagnostic(finish_reason):
         if finish_reason == "length"
         else []
     )
+
+
+@pytest.mark.parametrize("deadline,expected", [(None, [360, 600, 600]), (800, [360, 340])])
+def test_extended_plan_attempts_share_one_deadline(monkeypatch, deadline, expected):
+    from services import model_service
+
+    clock = FakeClock()
+    calls = []
+
+    def respond(request):
+        calls.append(request.extensions["timeout"]["read"])
+        clock.advance(calls[-1])
+        if len(calls) == 2:
+            return httpx.Response(503)
+        return httpx.Response(
+            200, json={"model": "test/model", "choices": [{"message": {"content": "answer"}}]}
+        )
+
+    monkeypatch.setattr(model_service.settings, "openrouter_api_key", "synthetic")
+    service = model_service.GRCModelService(
+        model_name="openrouter/nvidia/nemotron-3.5-lightning:free",
+        max_tokens=16000,
+        extended_report_budget=True,
+        model_deadline=deadline,
+    )
+    service.client.clock = clock
+    service.client.transport = httpx.MockTransport(respond)
+
+    async def invoke(mode):
+        return await service._invoke(
+            system_prompt="system", user_prompt="user", title="test", mode=mode
+        )
+
+    asyncio.run(invoke(GenerationMode.TEXT))
+    if deadline is None:
+        asyncio.run(invoke(GenerationMode.REPORT_PLAN))
+    with pytest.raises(OpenRouterError, match="total request budget"):
+        asyncio.run(invoke(GenerationMode.REPORT_PLAN))
+    assert calls == expected
+
+
+@pytest.mark.parametrize(
+    ("model", "cap"),
+    [("openrouter/other:free", 16000), ("openrouter/nvidia/nemotron-3.5-lightning:free", 8000)],
+)
+def test_transport_refuses_ineligible_extended_plans(model, cap):
+    client = OpenRouterClient(
+        api_key="synthetic",
+        max_tokens=cap,
+        extended_report_budget=True,
+        transport=httpx.MockTransport(lambda request: pytest.fail()),
+    )
+    with pytest.raises(ValueError, match="extended report budget"):
+        asyncio.run(
+            client.generate(
+                system_prompt="system",
+                user_prompt="user",
+                title="test",
+                model=parse_openrouter_model(model),
+                mode=GenerationMode.REPORT_PLAN,
+            )
+        )

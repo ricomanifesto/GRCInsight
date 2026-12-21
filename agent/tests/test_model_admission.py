@@ -176,7 +176,8 @@ def test_direct_service_rejects_oversize_before_key_attribute(monkeypatch):
         model_service.GRCModelService(model_name="openrouter/vendor/paid", max_tokens=16001)
 
 
-def test_direct_python_workflow_cannot_override_unowned_zero_price_policy(monkeypatch):
+@pytest.mark.parametrize("extended", [False, True])
+def test_free_policy_and_report_budget_through_workflow(monkeypatch, tmp_path, extended):
     from core import workflow
 
     case = json.loads((Path(__file__).parent / "fixtures/selected_model_case.json").read_text())
@@ -227,19 +228,41 @@ def test_direct_python_workflow_cannot_override_unowned_zero_price_policy(monkey
     monkeypatch.setattr(workflow, "GRCModelService", service)
     monkeypatch.setattr(workflow.rss_service, "fetch_feed", fetch)
     monkeypatch.setattr(workflow.rss_service, "enrich_articles", enrich)
-    response = asyncio.run(
-        workflow.run_grc_analysis_endpoint(
-            feed_url,
-            GRCAnalysisConfig.model_validate(
-                {
-                    "model": "openrouter/vendor/paid",
-                    "max_tokens": 8000,
-                    "provider": {"allow_fallbacks": True, "max_price": {"prompt": 100}},
-                }
-            ),
+    if extended:
+        cli = _load_cli()
+        result = cli.main(
+            [
+                "--feed-url",
+                feed_url,
+                "--max-tokens",
+                "16000",
+                "--extended-report-budget",
+                "--deadline-seconds",
+                "1680",
+                "--output",
+                str(tmp_path / "report-data.json"),
+            ],
+            env={},
         )
-    )
-    assert response.status == "completed" and len(payloads) == 2
+        assert result == 0
+        assert [p["max_tokens"] for p in payloads] == [16000, 32000]
+    else:
+        response = asyncio.run(
+            workflow.run_grc_analysis_endpoint(
+                feed_url,
+                GRCAnalysisConfig.model_validate(
+                    {
+                        "model": "openrouter/vendor/paid",
+                        "max_tokens": 8000,
+                        "extended_report_budget": True,
+                        "provider": {"allow_fallbacks": True, "max_price": {"prompt": 100}},
+                    }
+                ),
+            )
+        )
+        assert response.status == "completed" and len(payloads) == 2
+        assert [p["max_tokens"] for p in payloads] == [8000, 8000]
+    assert all("reasoning" not in p for p in payloads)
     assert all(
         payload["provider"]
         == {

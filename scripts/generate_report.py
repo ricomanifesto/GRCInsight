@@ -43,6 +43,10 @@ from core.versioning import (  # noqa: E402
 )
 from core.workflow import run_grc_analysis_endpoint  # noqa: E402
 from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E402
+from services.openrouter_client import (
+    parse_openrouter_model,
+    validate_extended_report_budget,
+)  # noqa: E402
 from services.model_route_provenance import (  # noqa: E402
     ModelRouteAttemptObservation,
     ModelRouteAttemptOutcome,
@@ -73,6 +77,7 @@ class RuntimeConfig:
     archive_dir: Path | None = None
     current_manifest: Path | None = None
     cve_signals_url: str = ""
+    extended_report_budget: bool = False
 
 
 def default_report_id(now: datetime | None = None) -> str:
@@ -159,6 +164,7 @@ def validate_runtime_config(
     *,
     model: str | None = None,
     max_tokens: int = DEFAULT_MAX_TOKENS,
+    extended_report_budget: bool = False,
     focus_areas: list[str] | tuple[str, ...] | None = None,
     deadline_seconds: float | None = None,
     feed_url: str | None = None,
@@ -183,6 +189,8 @@ def validate_runtime_config(
         or not 1 <= max_tokens <= 16000
     ):
         raise ValueError("Invalid max_tokens; expected integer between 1 and 16000")
+    if extended_report_budget is True:
+        validate_extended_report_budget(parse_openrouter_model(selected_model), max_tokens)
 
     relevance_mode = env["GRC_RELEVANCE_MODE"] if "GRC_RELEVANCE_MODE" in env else "off"
     if relevance_mode not in VALID_RELEVANCE_MODES:
@@ -231,6 +239,7 @@ def validate_runtime_config(
     areas = tuple(focus_areas) if focus_areas is not None else DEFAULT_FOCUS_AREAS
     return RuntimeConfig(
         model=validated_model,
+        extended_report_budget=extended_report_budget,
         max_tokens=max_tokens,
         focus_areas=areas,
         relevance_mode=relevance_mode,
@@ -453,6 +462,8 @@ async def execute_generation(
             focus_areas=list(runtime_config.focus_areas),
         )
         workflow_kwargs: dict[str, Any] = {"model_deadline": model_deadline}
+        if runtime_config.extended_report_budget is True:
+            workflow_kwargs["extended_report_budget"] = True
         if runtime_config.archive_dir is not None:
             workflow_kwargs["archive_dir"] = runtime_config.archive_dir
         effective_manifest = (
@@ -473,19 +484,38 @@ async def execute_generation(
         _restore_runtime_settings(previous_settings)
 
 
+class _BudgetArgument(argparse.Action):
+    """Detect conflicting assignments before opting into extended limits."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        seen = vars(namespace).setdefault("_budget_arguments", set())
+        if self.dest in seen:
+            namespace.repeated_budget_argument = True
+        seen.add(self.dest)
+        setattr(namespace, self.dest, values)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Generate a GRCInsight report directly.")
     parser.add_argument("--feed-url", required=True, help="RSS feed URL to analyze")
     parser.add_argument(
         "--model",
+        action=_BudgetArgument,
         default=None,
         help="OpenRouter model route (defaults to LLM_MODEL env or server default)",
     )
     parser.add_argument(
         "--max-tokens",
         type=int,
+        action=_BudgetArgument,
         default=DEFAULT_MAX_TOKENS,
         help=f"Maximum completion tokens (default: {DEFAULT_MAX_TOKENS})",
+    )
+    parser.add_argument(
+        "--extended-report-budget",
+        action="count",
+        default=0,
+        help="Allow 32000 report-plan tokens on free Lightning with --max-tokens 16000",
     )
     parser.add_argument(
         "--focus-areas",
@@ -506,6 +536,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--deadline-seconds",
+        action=_BudgetArgument,
         type=float,
         default=None,
         help="Bounded model deadline in seconds from start",
@@ -539,10 +570,15 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
     effective_env = os.environ if env is None else env
 
     try:
+        if args.extended_report_budget and (
+            args.extended_report_budget != 1 or getattr(args, "repeated_budget_argument", False)
+        ):
+            raise ValueError("Repeated extended budget arguments")
         runtime_config = validate_runtime_config(
             effective_env,
             model=args.model,
             max_tokens=args.max_tokens,
+            extended_report_budget=bool(args.extended_report_budget),
             focus_areas=args.focus_areas,
             deadline_seconds=args.deadline_seconds,
             feed_url=args.feed_url,

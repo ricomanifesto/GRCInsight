@@ -503,6 +503,8 @@ async def run_grc_analysis_endpoint(
     archive_dir: Path | str | None = None,
     current_manifest_path: Path | str | None = None,
     cve_signals_url: str | None = None,
+    *,
+    extended_report_budget: bool = False,
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -629,6 +631,7 @@ async def run_grc_analysis_endpoint(
                 model_name=config.model,
                 max_tokens=config.max_tokens,
                 model_deadline=model_deadline,
+                **({"extended_report_budget": True} if extended_report_budget is True else {}),
             )
         except ValueError as e:
             fallback_reason = "Model service unavailable"
