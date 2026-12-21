@@ -950,6 +950,16 @@
       "at": "2026-12-21T15:19:24.203Z",
       "run_id": "50832306701",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:6c4cedc53039358a9dc02b9c82006114cbd96f22",
+      "at": "2026-12-21T15:32:42.447Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "1161357ffffd474f19a552d82cf30300f762a3626ce3218c783253d13fbec074",
+      "outcome": "retained",
+      "release_key": "aef63caecc5a7838154e6b7b07eefe7dcb7b082fdb8f440b7cae4c8dd3000ae9",
+      "run_id": "50832306701",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
