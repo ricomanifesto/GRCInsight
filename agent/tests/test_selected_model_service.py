@@ -120,6 +120,63 @@ def test_real_selected_service_uses_one_plan_post_and_host_grounded_rendering(va
         assert generation.failure_reason
 
 
+@pytest.mark.parametrize("corrected", [True, False])
+def test_lightning_retries_a_missing_source_array_without_guessing_the_source(
+    monkeypatch, corrected
+):
+    monkeypatch.setattr("services.model_service.settings.openrouter_api_key", "synthetic")
+    service = GRCModelService(
+        model_name="openrouter/nvidia/nemotron-3.5-lightning:free",
+        max_tokens=16000,
+        extended_report_budget=True,
+    )
+    prompts = []
+    invalid = deepcopy(CASE["calibration_plan"])
+    finding = invalid["control_implications"][0]
+    finding["source_id"] = finding.pop("source_ids")[0]
+
+    def respond(request):
+        payload = json.loads(request.content)
+        prompts.append(payload["messages"][-1]["content"])
+        assert "reasoning" not in payload
+        assert payload["max_tokens"] == 32000
+        plan = CASE["calibration_plan"] if corrected and len(prompts) == 2 else invalid
+        return httpx.Response(
+            200,
+            json={
+                "model": service.model.model_id,
+                "choices": [{"message": {"content": json.dumps(plan)}}],
+            },
+        )
+
+    service.client.transport = httpx.MockTransport(respond)
+    result = asyncio.run(service.generate_grc_report(CASE["analysis_data"], CASE["feed_info"]))
+
+    assert len(prompts) == 2
+    first = prompts[0]
+    for number, source in enumerate(CASE["analysis_data"]["source_evidence"], 1):
+        heading = f"{number}. Markdown Link: [{source['title']}]"
+        assert (
+            first.index(heading)
+            < first.index(f'Finding citation field: "source_ids":[{number}]')
+            < first.index(source["snippet"])
+        )
+    assert "one-element JSON array" in first
+    assert "Use source_id only for regulatory_changes" in first
+    assert "exactly one source integer" not in first
+    assert "Copy the source_ids field" in prompts[1]
+    assert "one integer from 1 to 2" in prompts[1]
+    assert "source_id=unknown" not in prompts[1]
+    if corrected:
+        assert result.report_plan is not None
+        assert result.report_plan.as_json() == CASE["calibration_plan"]
+    else:
+        assert result.report_plan is None
+        assert result.resolved_model == ""
+        assert result.failure_reason
+        assert "finding requires a listed source ID" in result.failure_reason
+
+
 def test_real_legacy_article_analysis_remains_text_without_report_schema(monkeypatch):
     monkeypatch.setattr(
         "services.model_service.settings.openrouter_api_key", "offline-synthetic-key"

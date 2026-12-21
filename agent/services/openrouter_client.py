@@ -45,6 +45,9 @@ class OpenRouterModel:
     provider_id: str = "openrouter"
 
 
+FREE_LIGHTNING = OpenRouterModel("nvidia/nemotron-3.5-lightning:free")
+
+
 @dataclass(frozen=True)
 class OpenRouterGeneration:
     """Provider-attested text and the upstream model that generated it."""
@@ -63,10 +66,7 @@ def parse_openrouter_model(model_name: str) -> OpenRouterModel:
 
 
 def validate_extended_report_budget(model: OpenRouterModel, max_tokens: int) -> None:
-    if (
-        model != OpenRouterModel("nvidia/nemotron-3.5-lightning:free")
-        or max_tokens != SERVER_MAX_OUTPUT_TOKENS
-    ):
+    if model != FREE_LIGHTNING or max_tokens != SERVER_MAX_OUTPUT_TOKENS:
         raise ValueError("The extended report budget requires free Lightning and 16000 base tokens")
 
 
