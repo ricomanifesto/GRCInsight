@@ -12,6 +12,7 @@ import time
 from typing import Any
 
 import httpx
+from loguru import logger
 from core.run_outcome import (
     RefusalCategory,
     classify_http_status_category,
@@ -299,6 +300,8 @@ class OpenRouterClient:
                 resolved_model=resolved_model,
             )
 
+        if any(isinstance(c, dict) and c.get("finish_reason") == "length" for c in choices):
+            logger.warning("OpenRouter completion reached the token limit without text")
         raise OpenRouterError(
             "OpenRouter response did not include text output",
             retryable=True,

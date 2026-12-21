@@ -2,9 +2,16 @@ import asyncio
 import json
 
 import httpx
+import pytest
+from loguru import logger
 
 from config.settings import Settings
-from services.openrouter_client import OpenRouterClient, parse_openrouter_model
+from services.openrouter_client import (
+    GenerationMode,
+    OpenRouterClient,
+    OpenRouterError,
+    parse_openrouter_model,
+)
 
 
 class SlowOpenRouterTransport(httpx.AsyncBaseTransport):
@@ -44,7 +51,10 @@ def test_parse_openrouter_model_rejects_bare_model():
         raise AssertionError("bare models must be rejected")
 
 
-def test_openrouter_client_posts_chat_completion_with_nested_model_id():
+@pytest.mark.parametrize(
+    ("mode", "allowance"), [(GenerationMode.TEXT, 4096), (GenerationMode.REPORT_PLAN, 16000)]
+)
+def test_openrouter_client_posts_chat_completion_with_nested_model_id(mode, allowance):
     requests = []
 
     def handler(request):
@@ -53,7 +63,8 @@ def test_openrouter_client_posts_chat_completion_with_nested_model_id():
         assert request.url.path == "/api/v1/chat/completions"
         assert request.headers["authorization"] == "Bearer test-key"
         assert payload["model"] == "nvidia/nemotron-3.5-lightning:free"
-        assert payload["max_tokens"] == 4096
+        assert payload["max_tokens"] == allowance
+        assert "reasoning" not in payload
         assert payload["stream"] is False
         assert payload["provider"] == {
             "allow_fallbacks": False,
@@ -74,7 +85,7 @@ def test_openrouter_client_posts_chat_completion_with_nested_model_id():
 
     client = OpenRouterClient(
         api_key="test-key",
-        max_tokens=4096,
+        max_tokens=allowance,
         base_url="https://openrouter.test/api/v1",
         transport=httpx.MockTransport(handler),
     )
@@ -85,6 +96,7 @@ def test_openrouter_client_posts_chat_completion_with_nested_model_id():
             user_prompt="user",
             model=parse_openrouter_model(Settings.model_fields["llm_model"].default),
             title="test",
+            mode=mode,
         )
     )
 
@@ -334,3 +346,53 @@ def test_openrouter_error_redacts_response_body():
         assert len(requests) == 1
     else:
         raise AssertionError("failed OpenRouter responses must raise")
+
+
+@pytest.mark.parametrize("finish_reason", ["length", "private-finish"])
+def test_empty_completion_only_logs_a_fixed_length_diagnostic(finish_reason):
+    def handler(request):
+        return httpx.Response(
+            200,
+            json={
+                "model": "nvidia/nemotron-3.5-lightning:free",
+                "choices": [
+                    {
+                        "finish_reason": finish_reason,
+                        "message": {"content": None, "reasoning": "private-reasoning"},
+                    }
+                ],
+                "usage": {
+                    "completion_tokens": 8000,
+                    "completion_tokens_details": {"reasoning_tokens": 8000},
+                },
+            },
+        )
+
+    client = OpenRouterClient(
+        api_key="private-key",
+        max_tokens=8000,
+        max_attempts=1,
+        transport=httpx.MockTransport(handler),
+    )
+    messages = []
+    sink = logger.add(lambda entry: messages.append(entry.record["message"]))
+    try:
+        with pytest.raises(OpenRouterError, match="did not include text output") as failure:
+            asyncio.run(
+                client.generate(
+                    system_prompt="private-system",
+                    user_prompt="private-user",
+                    model=parse_openrouter_model(Settings.model_fields["llm_model"].default),
+                    title="private-title",
+                    mode=GenerationMode.REPORT_PLAN,
+                )
+            )
+    finally:
+        logger.remove(sink)
+
+    assert failure.value.retryable
+    assert messages == (
+        ["OpenRouter completion reached the token limit without text"]
+        if finish_reason == "length"
+        else []
+    )

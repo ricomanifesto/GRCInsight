@@ -727,11 +727,25 @@ def test_report_generation_workflow_requires_feed_owned_issue_provenance():
     assert "Refusing to publish a report with mismatched digest issue provenance" in workflow
 
 
-def test_report_generation_workflow_bounds_the_completion_budget():
-    workflow = REPORT_WORKFLOW.read_text()
+def test_report_generation_workflow_bounds_the_completion_budget(tmp_path):
+    import subprocess
 
-    assert "--max-tokens 8000" in workflow
-    assert "--max-tokens 16000" not in workflow
+    workflow = REPORT_WORKFLOW.read_text()
+    step = workflow.split("- name: Generate GRC report\n", 1)[1].split("\n    - name:", 1)[0]
+    shell = step.split("      run: |\n", 1)[1]
+    result = subprocess.run(
+        ["bash", "-ec", """uv() { printf '%s\\n' "$@"; }\n""" + shell],
+        cwd=tmp_path,
+        env={"LLM_MODEL": DEFAULT_LLM_MODEL, "FEED_URL": "https://feed.example.test/rss"},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    args = result.stdout.splitlines()
+    assert "scripts/generate_report.py" in args
+    # argparse accepts abbreviated and equals-form overrides as well.
+    assert [arg for arg in args if arg.startswith("--ma")] == ["--max-tokens"]
+    assert args[args.index("--max-tokens") + 1] == "16000"
 
 
 def test_report_generation_workflow_uses_deterministic_report_composer():

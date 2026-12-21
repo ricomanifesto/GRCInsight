@@ -309,7 +309,7 @@ jobs:
         uv run --project agent python scripts/generate_report.py \
           --feed-url "$FEED_URL" \
           --model "$LLM_MODEL" \
-          --max-tokens 8000 \
+          --max-tokens 16000 \
           --focus-areas governance compliance risk \
           --report-id "$REPORT_ID" \
           --deadline-seconds 900 \
