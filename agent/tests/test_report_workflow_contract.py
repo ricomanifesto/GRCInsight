@@ -24,7 +24,7 @@ MODEL_SERVICE = REPO_ROOT / "agent" / "services" / "model_service.py"
 RENDERER_JS = REPO_ROOT / "site" / "static" / "renderer.js"
 WORKFLOWS = (CI_WORKFLOW, REPORT_WORKFLOW)
 PUBLISHED_AT = datetime(2026, 6, 1, tzinfo=timezone.utc)
-DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3.5-lightning:free"
 
 
 def complete_report_body(

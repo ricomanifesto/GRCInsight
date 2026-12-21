@@ -214,7 +214,7 @@ def test_completion_records_publication_outcome_separately(
 @pytest.mark.parametrize(
     "llm_model,input_readmit,expected_readmit",
     [
-        ("openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", "false", "true"),
+        ("openrouter/nvidia/nemotron-3.5-lightning:free", "false", "true"),
         ("openrouter/test/model", "false", "false"),
         ("openrouter/test/model", "true", "true"),
     ],

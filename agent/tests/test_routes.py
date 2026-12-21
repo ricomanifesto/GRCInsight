@@ -63,7 +63,7 @@ def test_analyze_with_fake_model_service(monkeypatch):
             }
         ],
         "config": {
-            "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
             "max_tokens": 16000,
             "focus_areas": [],
         },

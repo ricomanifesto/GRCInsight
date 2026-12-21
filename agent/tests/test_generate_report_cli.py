@@ -329,7 +329,7 @@ def test_cli_failed_workflow_sanitizes_error_and_exits_nonzero(tmp_path, monkeyp
 def test_cli_defaults_relevance_mode_to_off_when_unset():
     cli = load_cli_module()
     cfg = cli.validate_runtime_config({}, feed_url="https://digest.example/feed.xml")
-    assert cfg.model == "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert cfg.model == "openrouter/nvidia/nemotron-3.5-lightning:free"
     assert cfg.max_tokens == 8000
     assert cfg.focus_areas == ("governance", "compliance", "risk")
     assert cfg.relevance_mode == "off"

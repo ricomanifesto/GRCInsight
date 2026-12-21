@@ -10,7 +10,7 @@ This guide summarizes local environment setup, direct report generation, FastAPI
 ## Environment Variables
 
 - `OPENROUTER_API_KEY`: required for model-backed analysis and report generation.
-- `LLM_MODEL`: server-owned OpenRouter model route (default `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`).
+- `LLM_MODEL`: server-owned OpenRouter model route (default `openrouter/nvidia/nemotron-3.5-lightning:free`).
 - `GRC_RELEVANCE_MODE`: optional article-relevance pilot (`off`, `shadow`, or `enabled`; application default `off`).
 - `GRC_RELEVANCE_MIN_PROBABILITY`: finite float in `[0.5, 1.0]` (default `0.95`).
 - `GRC_RELEVANCE_TIMEOUT_SECONDS`: finite float in `(0, 10.0]` (default `4`).
@@ -25,7 +25,7 @@ Generate `report-data.json` directly with the Python CLI:
 uv sync --locked --project agent
 uv run --project agent python scripts/generate_report.py \
   --feed-url "https://sentrydigest.ricomanifesto.com/feed.xml" \
-  --model "${LLM_MODEL:-openrouter/nvidia/nemotron-3-ultra-550b-a55b:free}" \
+  --model "${LLM_MODEL:-openrouter/nvidia/nemotron-3.5-lightning:free}" \
   --max-tokens 8000 \
   --focus-areas governance compliance risk \
   --output report-data.json
@@ -70,5 +70,5 @@ The script performs:
 - `POST /api/v1/workflow/run`
 
 ## Notes
-- Default model is `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`.
+- Default model is `openrouter/nvidia/nemotron-3.5-lightning:free`.
 - Scheduled and event-driven report generation runs directly inside `.github/workflows/generate-report.yml` via `scripts/generate_report.py`.

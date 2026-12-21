@@ -39,7 +39,7 @@ from runtime_adapter.worker import (
 )
 
 CRASH_EXIT = 86
-DEFAULT_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+DEFAULT_MODEL = "openrouter/nvidia/nemotron-3.5-lightning:free"
 MUTATIONS = {
     "source-url": lambda response: setattr(
         response.metadata, "source_url", "https://feeds.synthetic.test/mutated"

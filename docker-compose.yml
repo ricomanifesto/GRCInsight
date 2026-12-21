@@ -9,7 +9,7 @@ services:
       - "127.0.0.1:8081:8081"
     environment:
       - PYTHONPATH=/app
-      - LLM_MODEL=${LLM_MODEL:-openrouter/nvidia/nemotron-3-ultra-550b-a55b:free}
+      - LLM_MODEL=${LLM_MODEL:-openrouter/nvidia/nemotron-3.5-lightning:free}
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}
       - GRC_RELEVANCE_MODE=${GRC_RELEVANCE_MODE:-off}
       - GRC_RELEVANCE_MIN_PROBABILITY=${GRC_RELEVANCE_MIN_PROBABILITY:-0.95}

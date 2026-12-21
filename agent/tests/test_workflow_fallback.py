@@ -5,6 +5,7 @@ import socket
 import httpx
 import pytest
 
+from config.settings import settings
 from core import workflow as workflow_mod
 from models.api import GRCAnalysisConfig
 from services.model_service import GRCReportGeneration
@@ -181,7 +182,7 @@ def test_run_grc_analysis_endpoint_marks_model_backed_reports(monkeypatch):
         "dropped_positions": 0,
     }
     assert response.metadata.analysis_period
-    assert response.metadata.requested_model == "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert response.metadata.requested_model == "openrouter/nvidia/nemotron-3.5-lightning:free"
     assert response.metadata.resolved_model == "google/example-model"
     digest_url = workflow_mod._sentrydigest_item_url(
         "https://digest.example/", "2026-03-20", "https://example.com/nist"
@@ -428,19 +429,23 @@ def test_run_grc_analysis_endpoint_passes_request_model_config(monkeypatch):
     monkeypatch.setattr(workflow_mod.rss_service, "enrich_articles", fake_enrich_articles)
     monkeypatch.setattr(workflow_mod, "GRCModelService", FakeGRCModelService)
 
+    # Admit the request under its configured route, then verify the workflow
+    # uses that validated input even when the server default differs.
+    requested = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+    with monkeypatch.context() as configured:
+        configured.setattr(settings, "llm_model", requested)
+        config = GRCAnalysisConfig(model=requested, max_tokens=4096)
+
     response = asyncio.run(
         workflow_mod.run_grc_analysis_endpoint(
             "https://example.com/feed.xml",
-            GRCAnalysisConfig(
-                model="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
-                max_tokens=4096,
-            ),
+            config,
             model_deadline=750.0,
         )
     )
 
     assert response.status == "completed"
-    assert captured_configs == [("openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", 4096, 750.0)]
+    assert captured_configs == [(requested, 4096, 750.0)]
 
 
 def test_rss_service_fetch_feed_survives_multiple_event_loops(monkeypatch, public_feed_dns):

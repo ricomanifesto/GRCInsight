@@ -33,7 +33,7 @@ from runtime_adapter_support import (
 )
 
 CONFIG = {
-    "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
     "max_tokens": 16000,
     "focus_areas": [],
 }

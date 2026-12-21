@@ -3,6 +3,7 @@ import json
 
 import httpx
 
+from config.settings import Settings
 from services.openrouter_client import OpenRouterClient, parse_openrouter_model
 
 
@@ -51,7 +52,7 @@ def test_openrouter_client_posts_chat_completion_with_nested_model_id():
         payload = json.loads(request.content.decode())
         assert request.url.path == "/api/v1/chat/completions"
         assert request.headers["authorization"] == "Bearer test-key"
-        assert payload["model"] == "nvidia/nemotron-3-ultra-550b-a55b:free"
+        assert payload["model"] == "nvidia/nemotron-3.5-lightning:free"
         assert payload["max_tokens"] == 4096
         assert payload["stream"] is False
         assert payload["provider"] == {
@@ -66,7 +67,7 @@ def test_openrouter_client_posts_chat_completion_with_nested_model_id():
         return httpx.Response(
             200,
             json={
-                "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+                "model": "nvidia/nemotron-3.5-lightning:free",
                 "choices": [{"message": {"content": "Generated report"}}],
             },
         )
@@ -82,13 +83,13 @@ def test_openrouter_client_posts_chat_completion_with_nested_model_id():
         client.generate(
             system_prompt="system",
             user_prompt="user",
-            model=parse_openrouter_model("openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"),
+            model=parse_openrouter_model(Settings.model_fields["llm_model"].default),
             title="test",
         )
     )
 
     assert result.text == "Generated report"
-    assert result.resolved_model == "nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert result.resolved_model == "nvidia/nemotron-3.5-lightning:free"
     assert [request.url.path for request in requests] == ["/api/v1/chat/completions"]
 
 

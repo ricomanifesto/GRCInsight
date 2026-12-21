@@ -2,29 +2,31 @@ import pytest
 
 from config.settings import Settings
 from core.runtime import get_report_id, reset_report_id, set_report_id
+from runtime_adapter.__main__ import DEFAULT_MODEL
 from services import model_service
 from services.model_service import GRCModelService
 from services.openrouter_client import OpenRouterClient, parse_openrouter_model
 
-DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3.5-lightning:free"
 
 
 def test_settings_default_uses_free_openrouter_report_model():
     assert Settings.model_fields["llm_model"].default == DEFAULT_LLM_MODEL
+    assert DEFAULT_MODEL == DEFAULT_LLM_MODEL
 
 
 def test_openrouter_report_model_parses_to_provider_and_nested_model_id():
-    model = parse_openrouter_model("openrouter/nvidia/nemotron-3-ultra-550b-a55b:free")
+    model = parse_openrouter_model(DEFAULT_LLM_MODEL)
 
     assert model.provider_id == "openrouter"
-    assert model.model_id == "nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert model.model_id == "nvidia/nemotron-3.5-lightning:free"
 
 
 def test_model_service_uses_openrouter_client_when_api_key_is_configured(monkeypatch):
     monkeypatch.setattr(model_service.settings, "openrouter_api_key", "test-key")
 
     service = GRCModelService(
-        model_name="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        model_name=DEFAULT_LLM_MODEL,
         max_tokens=4096,
     )
 
@@ -64,7 +66,7 @@ def test_model_service_requires_an_openrouter_key(monkeypatch):
 
     try:
         GRCModelService(
-            model_name="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            model_name=DEFAULT_LLM_MODEL,
             max_tokens=4096,
         )
     except ValueError as exc:

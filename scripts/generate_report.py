@@ -50,7 +50,7 @@ from services.model_route_provenance import (  # noqa: E402
     ModelRoutePurpose,
 )
 
-DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3.5-lightning:free"
 DEFAULT_MAX_TOKENS = 8000
 DEFAULT_FOCUS_AREAS = ("governance", "compliance", "risk")
 VALID_RELEVANCE_MODES = frozenset({"off", "shadow", "enabled"})

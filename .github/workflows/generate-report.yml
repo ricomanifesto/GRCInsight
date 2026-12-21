@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  LLM_MODEL: ${{ vars.LLM_MODEL || 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free' }}
+  LLM_MODEL: ${{ vars.LLM_MODEL || 'openrouter/nvidia/nemotron-3.5-lightning:free' }}
   # Production runs the relevance pilot enabled; set the repository variable to
   # off (or shadow) to roll back.
   GRC_RELEVANCE_MODE: ${{ vars.GRC_RELEVANCE_MODE || 'enabled' }}

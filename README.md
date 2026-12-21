@@ -54,7 +54,7 @@ For model-backed analysis, set:
 
 ```bash
 export OPENROUTER_API_KEY=...
-export LLM_MODEL=openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+export LLM_MODEL=openrouter/nvidia/nemotron-3.5-lightning:free
 ```
 
 Run the direct report generation CLI from the repository root:

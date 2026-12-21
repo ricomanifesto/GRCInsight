@@ -30,7 +30,7 @@ def test_compose_service_binds_loopback_and_receives_the_auth_key():
     assert '"127.0.0.1:8081:8081"' in source
     assert "API_KEY=${API_KEY:?API_KEY is required}" in source
     assert (
-        "LLM_MODEL=${LLM_MODEL:-openrouter/nvidia/nemotron-3-ultra-550b-a55b:free}"
+        "LLM_MODEL=${LLM_MODEL:-openrouter/nvidia/nemotron-3.5-lightning:free}"
         in source
     )
 
