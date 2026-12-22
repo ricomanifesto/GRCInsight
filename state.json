@@ -1083,6 +1083,12 @@
       "run_id": "51173785708",
       "source_revision": "17f56a89645b21354cf4914470aa79cb73554306",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:17f56a89645b21354cf4914470aa79cb73554306",
+      "at": "2026-12-22T21:25:42.369Z",
+      "run_id": "51173785708",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
