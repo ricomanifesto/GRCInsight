@@ -1,0 +1,338 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 6,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "PyPI package",
+        "evidence_origin": "content",
+        "evidence_excerpt": "version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline.",
+        "headline": "PyPI package, ships with, buggy credential stealer",
+        "significance": "This finding matters for control assurance because it reveals a software supply chain vulnerability that could expose developer credentials to malicious actors. The accountable owner should confirm affected-asset inventory, installed versions, remediation status and an exception owner."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "Ivanti’s cloud-hosted IT Service Management (ITSM) platform",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants.",
+        "headline": "Ivanti’s cloud-hosted IT Service Management (ITSM) platform, compromised by, Storm-3429 attack",
+        "significance": "This finding matters for control assurance because it demonstrates attacker integration secret theft enabling unauthorized Microsoft 365 access through Ivanti cloud ITSM platform compromise. The accountable owner should review integration secret management, authentication coverage and account revocation evidence."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "medium",
+        "source_ids": [
+          2
+        ],
+        "focus": "Incident response calls",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens.",
+        "headline": "Incident response calls, increased by, 3,000% since December",
+        "significance": "This finding matters for control assurance because the sudden surge in incident response volume indicates attacker activity that may outpace existing procedures. The accountable owner should review response ownership, containment procedures and incident evidence retention."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "iOS and iPadOS",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.",
+        "headline": "iOS and iPadOS, patched after, zero-day exploitation",
+        "significance": "This finding matters for control assurance because an exploited zero-day vulnerability in mobile operating systems requires urgent patching and pre-patch compromise checks. The accountable owner should verify emergency patching or compensating mitigations, required service restarts and pre-patch exposure checks with accountable owners."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Ivanti's cloud-hosted IT Service Management platform compromise through integration secret theft enables unauthorized Microsoft 365 tenant access as tracked by Storm-3429, exposing tenant mailboxes and establishing persistent access. This finding matters for control assurance because integration secret management controls must detect and prevent such credential theft. The accountable owner should confirm integration secret rotation, access scope and session revocation evidence.",
+          "source_ids": [
+            6
+          ]
+        },
+        {
+          "text": "Additional developments include Apple iOS and iPadOS zero-day patching addressing a security flaw exploited in targeted attacks, PyPI package 3.0.6 compromise through a software supply chain attack on the PyMilvus SDK, a 3,000% surge in incident response calls driven by agentic AI frameworks targeting APIs and stolen tokens, and malicious AI agent skills flooding Vercel's skills.sh rankings delivering Windows credential-stealing malware. The accountable owner should verify affected-asset inventory, remediation status and compensating controls across all reported exposures.",
+          "source_ids": [
+            1,
+            5,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-22T18:13:42.430642Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/14b92c89a810f86e7374af560e0f48255b52b305/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-22",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/",
+  "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "resolved_model": "nvidia/nemotron-3.5-lightning:free",
+  "sources": [
+    {
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-1275d9a358d9",
+      "cves": [
+        "CVE-2026-145459"
+      ],
+      "snippet": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting… Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting…",
+          "text": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting…",
+          "text": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-4d01301b1d80",
+      "cves": [],
+      "snippet": "Lessons from the front lines: Defending against AI-powered cyber attacks Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them. Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+          "text": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+          "text": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-bf5cae539fd5",
+      "cves": [],
+      "snippet": "Vercel removes 9,100 malicious AI skills stealing Windows credentials Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions… Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions…",
+          "text": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions…",
+          "text": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-2b58a55869d5",
+      "cves": [],
+      "snippet": "USPS confirms cyberattack after 'The Cabal' claims data theft The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency… The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency…",
+          "text": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency…",
+          "text": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-cff8b466aade",
+      "cves": [],
+      "snippet": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and StepSecurity, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline. The… Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDe",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and StepSecurity, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline. The…",
+          "text": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and StepSecurity, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline. The…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and StepSecurity, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline. The…",
+          "text": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and StepSecurity, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline. The…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Ivanti ITSM Breach: Storm-3429 Hits Microsoft 365 Tenants",
+      "url": "https://socradar.io/blog/ivanti-itsm-breach-storm-3429-microsoft-365/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-604c22e2cbe7",
+      "cves": [],
+      "snippet": "Ivanti ITSM Breach: Storm-3429 Hits Microsoft 365 Tenants Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants. Microsoft tracks the activity as Storm-3429 and says the actor searched mailboxes and established persistent access. Ivanti has suspended every cloud ITSM environment worldwide while customers… Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants. Microsoft tracks the activity as Storm-3",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants. Microsoft tracks the activity as Storm-3429 and says the actor searched mailboxes and established persistent access. Ivanti has suspended every cloud ITSM environment worldwide while customers…",
+          "text": "Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants. Microsoft tracks the activity as Storm-3429 and says the actor searched mailboxes and established persistent access. Ivanti has suspended every cloud ITSM environment worldwide while customers…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants. Microsoft tracks the activity as Storm-3429 and says the actor searched mailboxes and established persistent access. Ivanti has suspended every cloud ITSM environment worldwide while customers…",
+          "text": "Attackers broke into Ivanti’s cloud-hosted IT Service Management (ITSM) platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants. Microsoft tracks the activity as Storm-3429 and says the actor searched mailboxes and established persistent access. Ivanti has suspended every cloud ITSM environment worldwide while customers…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Archetyp dark web marketplace admin gets nine years in prison",
+      "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-3e2165c83fe6",
+      "cves": [],
+      "snippet": "Archetyp dark web marketplace admin gets nine years in prison The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday… The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday…",
+          "text": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday…",
+          "text": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-333b82c64546",
+      "cves": [],
+      "snippet": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and Sonnet 5.6, said both models are major improvements over their predecessors, Claude Opus 5.5 and Sonnet 5.5. \"Like previous models, Opus 5.6 and Sonnet 5.6… Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Cl",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and Sonnet 5.6, said both models are major improvements over their predecessors, Claude Opus 5.5 and Sonnet 5.5. \"Like previous models, Opus 5.6 and Sonnet 5.6…",
+          "text": "Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and Sonnet 5.6, said both models are major improvements over their predecessors, Claude Opus 5.5 and Sonnet 5.5. \"Like previous models, Opus 5.6 and Sonnet 5.6…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and Sonnet 5.6, said both models are major improvements over their predecessors, Claude Opus 5.5 and Sonnet 5.5. \"Like previous models, Opus 5.6 and Sonnet 5.6…",
+          "text": "Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and Sonnet 5.6, said both models are major improvements over their predecessors, Claude Opus 5.5 and Sonnet 5.5. \"Like previous models, Opus 5.6 and Sonnet 5.6…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-02c455e249e0",
+      "cves": [],
+      "snippet": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation. Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI r",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation.",
+          "text": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation.",
+          "text": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Escaping the Lean web editor's sandbox",
+      "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-d01216ade4a6",
+      "cves": [],
+      "snippet": "Escaping the Lean web editor's sandbox We found a sandbox escape bug in Lean’s web editor that allows one user’s session to read messages created in another user’s session, breaking the editor’s intended isolation. The issue was caused by a missing flag in the editor’s sandbox configuration, which affected the interprocess communication (IPC) message queue. Lean fixed the bug last month by adding --unshare-ipc to the web editor’s Bubblewrap configuration, giving each sandbox its own IPC namespace. If your team uses Lean or shares it with other systems that run untrusted code on shared infrastructure, define what sandboxed sessions are allowed to share and test whether they can access private",
+      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-a975261c6ae6",
+      "cves": [],
+      "snippet": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region… Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region…",
+          "text": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region…",
+          "text": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-274032c4af2c",
+      "cves": [],
+      "snippet": "Apple patches MobileBackup zero-day flaw exploited in attacks Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices… Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices…",
+          "text": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices…",
+          "text": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
