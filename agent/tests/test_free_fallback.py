@@ -1110,3 +1110,217 @@ def test_stage_policy_configuration_is_explicit():
     assert not cli.validate_runtime_config({}).stage_routing
     assert not cli.validate_runtime_config({ROUTING: "off"}).stage_routing
     assert not cli.validate_runtime_config({ROUTING: "on"}, model=ALTERNATE).stage_routing
+
+
+def circuit_run(generate, tmp_path, admission, responses, **options):
+    current = tmp_path / "model-deadlines.json"
+    update = tmp_path / "next-model-deadlines.json"
+    calls, metadata = generate(
+        responses,
+        {
+            ROUTING: "on",
+            "GRC_ADMISSION_KEY": f"run:{admission}",
+            "RUNNER_TEMP": str(tmp_path),
+            **options,
+        },
+    )
+    if update.exists():
+        update.replace(current)
+    return [call["model"] for call in calls], metadata
+
+
+def test_two_analysis_deadlines_divert_only_next_admission(generate, tmp_path):
+    for key in (1, 2):
+        models, metadata = circuit_run(generate, tmp_path, key, [httpx.ReadTimeout("unknown")])
+        assert models == [PRIMARY] and metadata["analysis_mode"] == "fallback"
+    models, metadata = circuit_run(
+        generate, tmp_path, 3, [paid_answer(analysis_stage=True), paid_answer()]
+    )
+    assert models == [PAID, PAID]
+    assert not metadata["route_provenance"]["used_fallback"]
+    assert metadata["route_provenance"]["requested_models"] == [PAID]
+    receipt = json.loads((tmp_path / "model-deadlines.json").read_text())
+    assert set(receipt) == {"version", "analysis"}
+    assert [key for key, _ in receipt["analysis"]] == ["run:1", "run:2"]
+
+
+def test_open_report_circuit_cannot_reenter_paid_even_on_rejection(generate, tmp_path):
+    for key in (1, 2):
+        models, _ = circuit_run(generate, tmp_path, key, [analysis(), TimeoutError()])
+        assert models == [PRIMARY, PAID]
+    for key, result in enumerate(
+        [rejected(), httpx.ReadTimeout("unknown"), answer(PRIMARY, "{}")], 3
+    ):
+        models, metadata = circuit_run(generate, tmp_path, key, [analysis(), result])
+        assert models == [PRIMARY, PRIMARY]
+        assert metadata["analysis_mode"] == "fallback"
+    models, metadata = circuit_run(generate, tmp_path, 6, [analysis(), answer(PRIMARY)])
+    assert models == [PRIMARY, PRIMARY]
+    assert metadata["resolved_model"] == PRIMARY
+
+
+@pytest.mark.parametrize(
+    "interruption", [rejected(504), httpx.ConnectError("unknown"), analysis(), rejected(503)]
+)
+def test_only_consecutive_primary_transport_deadlines_count(generate, tmp_path, interruption):
+    circuit_run(generate, tmp_path, 1, [TimeoutError()])
+    circuit_run(generate, tmp_path, 2, [interruption, TimeoutError()])
+    circuit_run(generate, tmp_path, 3, [TimeoutError()])
+    models, _ = circuit_run(generate, tmp_path, 4, [analysis(), paid_answer()])
+    assert models == [PRIMARY, PAID]
+
+
+def test_cooldown_probe_reopens_then_success_clears(generate, tmp_path, monkeypatch):
+    from services import stage_routing
+
+    now = 200000
+    monkeypatch.setattr(stage_routing, "now_seconds", lambda: now)
+    for key in (1, 2):
+        now += 1
+        circuit_run(generate, tmp_path, key, [TimeoutError()])
+    now += 21600
+    models, _ = circuit_run(generate, tmp_path, 3, [TimeoutError()])
+    assert models == [PRIMARY]
+    models, _ = circuit_run(
+        generate, tmp_path, 4, [paid_answer(analysis_stage=True), paid_answer()]
+    )
+    assert models == [PAID, PAID]
+    now += 21600
+    models, _ = circuit_run(generate, tmp_path, 5, [analysis(), paid_answer()])
+    assert models == [PRIMARY, PAID]
+    assert json.loads((tmp_path / "model-deadlines.json").read_text()) == {"version": 1}
+    circuit_run(generate, tmp_path, 6, [TimeoutError()])
+    models, _ = circuit_run(generate, tmp_path, 7, [analysis(), paid_answer()])
+    assert models == [PRIMARY, PAID]
+
+
+def test_duplicate_admission_and_rollback(generate, tmp_path):
+    circuit_run(generate, tmp_path, 1, [TimeoutError()])
+    models, _ = circuit_run(generate, tmp_path, 1, [TimeoutError()])
+    assert models == []
+    circuit_run(generate, tmp_path, 2, [TimeoutError()])
+    state = tmp_path / "model-deadlines.json"
+    before = state.read_bytes()
+    models, _ = circuit_run(
+        generate, tmp_path, 3, [analysis(), answer(PRIMARY)], **{ROUTING: "off"}
+    )
+    assert models == [PRIMARY, PRIMARY] and state.read_bytes() == before
+    models, _ = circuit_run(
+        generate,
+        tmp_path,
+        4,
+        [rejected(), analysis(SECONDARY), paid_answer()],
+        **{ANALYSIS: ALTERNATE},
+    )
+    assert models == [PRIMARY, SECONDARY, PAID]
+
+
+@pytest.mark.parametrize(
+    "malformed",
+    [
+        "",
+        "{}",
+        '{"version":1,"analysis":[["run:1",199999],["run:1",200000]]}',
+        '{"version":1,"analysis":[["run:1",1],["run:2",200000]]}',
+        '{"version":1,"analysis":[["run:1",199999],["run:2",200001]]}',
+        '{"version":1,"analysis":[["run:1",199999],["run:2",200000]],"analysis":[]}',
+        '{"version":1,"analysis":[["run:1",200000],["run:2",199999]]}',
+        '{"version":1,"analysis":[["run:1",199999],["bad",200000]]}',
+        '{"version":true,"analysis":[["run:1",199999],["run:2",200000]]}',
+        '{"version":1,"analysis":[["run:1",199999],["run:2",200000]],"unexpected":0}',
+    ],
+)
+def test_invalid_circuit_input_never_enables_paid_analysis(
+    generate, tmp_path, monkeypatch, malformed
+):
+    from services import stage_routing
+
+    monkeypatch.setattr(stage_routing, "now_seconds", lambda: 200000)
+    (tmp_path / "model-deadlines.json").write_text(malformed)
+    models, _ = circuit_run(generate, tmp_path, 3, [analysis(), paid_answer()])
+    assert models == [PRIMARY, PAID]
+
+
+def test_pair_window_is_independent_from_cooldown(generate, tmp_path, monkeypatch, capfd):
+    from services import stage_routing
+
+    now = 200000
+    monkeypatch.setattr(stage_routing, "now_seconds", lambda: now)
+    circuit_run(generate, tmp_path, 1, [TimeoutError()])
+    assert "stage_route stage=analysis decision=default" in capfd.readouterr().err
+    now += 23 * 3600
+    circuit_run(generate, tmp_path, 2, [TimeoutError()])
+    now += 5 * 3600
+    models, _ = circuit_run(
+        generate, tmp_path, 3, [paid_answer(analysis_stage=True), paid_answer()]
+    )
+    assert models == [PAID, PAID]
+    assert "stage_route stage=analysis decision=diverted" in capfd.readouterr().err
+    now += 3600
+    models, _ = circuit_run(generate, tmp_path, 4, [rejected(503)])
+    assert models == [PRIMARY]
+    assert "stage_route stage=analysis decision=probe" in capfd.readouterr().err
+
+
+def test_expired_pair_restores_ordinary_rejection_handling(generate, tmp_path, monkeypatch, capfd):
+    from services import stage_routing
+
+    now = 200000
+    monkeypatch.setattr(stage_routing, "now_seconds", lambda: now)
+    circuit_run(generate, tmp_path, 1, [TimeoutError()])
+    circuit_run(generate, tmp_path, 2, [TimeoutError()])
+    now += 24 * 3600
+    models, _ = circuit_run(
+        generate, tmp_path, 3, [rejected(), paid_answer(analysis_stage=True), paid_answer()]
+    )
+    assert models == [PRIMARY, PAID, PAID]
+    assert "stage_route stage=analysis decision=probe" not in capfd.readouterr().err
+
+
+def test_paid_stage_cannot_be_dispatched_twice_or_exceed_time_limit(monkeypatch):
+    monkeypatch.setattr("services.model_service.settings.openrouter_api_key", "synthetic")
+    config = load_cli_module().validate_runtime_config(
+        {ROUTING: "on"}, extended_report_budget=True, max_tokens=16000
+    )
+    calls = []
+
+    def respond(request):
+        calls.append(request.extensions["timeout"]["read"])
+        return paid_answer()
+
+    service = GRCModelService(
+        model_name="openrouter/" + PRIMARY,
+        max_tokens=16000,
+        extended_report_budget=True,
+        fallback_models=config.fallback_models,
+        stage_routing=config.stage_routing,
+        transport=httpx.MockTransport(respond),
+    )
+
+    async def invoke(correction=False):
+        return await service._invoke(
+            system_prompt="test",
+            user_prompt="test",
+            title="test",
+            mode=GenerationMode.REPORT_PLAN,
+            correction=correction,
+        )
+
+    asyncio.run(invoke())
+    for correction in (True, False):
+        with pytest.raises(OpenRouterError):
+            asyncio.run(invoke(correction))
+    assert calls == [360.0]
+
+
+def test_no_paid_circuit_evidence_from_alternate_or_unsent_preflight(
+    generate, tmp_path, monkeypatch
+):
+    for key in (1, 2):
+        circuit_run(generate, tmp_path, key, [rejected(), TimeoutError()])
+    assert not (tmp_path / "model-deadlines.json").exists()
+    monkeypatch.setattr("services.model_route.BACKUP_CAP_USD", 0)
+    models, metadata = circuit_run(generate, tmp_path, 3, [analysis()])
+    assert models == [PRIMARY]
+    assert len(metadata["route_provenance"]["attempts"]) == 1
+    assert not (tmp_path / "model-deadlines.json").exists()

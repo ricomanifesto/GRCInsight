@@ -71,6 +71,8 @@ uv run --project agent python scripts/generate_report.py \
 
 **The production workflow normally pays for the first report plan.** With the default Lightning configuration, analysis starts on free Lightning and the initial plan goes directly to DeepSeek. The standalone command retains Lightning first for both stages. Set the repository variable `GRC_STAGE_ROUTING=off` to restore that behavior in the workflow. Explicit stage controls take precedence.
 
+Two consecutive saved primary timeouts on distinct admissions within 24 hours divert that stage for six hours. Analysis then uses the paid route, or report planning uses free Lightning. The next ordinary attempt after cooldown tests the original route once. The workflow never retries an ambiguous paid failure. [Routing limits and state persistence](docs/verification-and-contracts.md#provider-price-controls-model-profiles-and-generation-admission) describe when these observations can be incomplete.
+
 The paid route is `deepseek/deepseek-v4.1-flash-1214` through OpenRouter, restricted to DigitalOcean with zero data retention required and data collection denied. The paid budget is $0.17 per stage, up to $0.34 across both stages per run. The separate relevance pilot has its own costs.
 
 - `GRC_ANALYSIS_FALLBACK_MODEL` controls article analysis.

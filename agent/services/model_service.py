@@ -57,6 +57,7 @@ from services.model_route_provenance import (
 )
 from services.model_route import ENDPOINT_BASE, OFFLINE_KEY, RouteActivation, selected_route
 from services.relevance_decisions import DecisionError, RelevanceClient, RelevanceResult
+from services.stage_routing import StageRouting
 from services.relevance_selection import (
     LEGACY_FULL,
     SELECTION_POLICY,
@@ -221,6 +222,7 @@ class GRCModelService:
     """Service for model-powered GRC analysis."""
 
     fallback_models: FallbackModels = NO_FALLBACKS
+    stage_routing: StageRouting | None = None
 
     def __init__(
         self,
@@ -230,7 +232,7 @@ class GRCModelService:
         *,
         extended_report_budget: bool = False,
         fallback_models: FallbackModels = NO_FALLBACKS,
-        stage_routing: bool = False,
+        stage_routing: StageRouting | None = None,
         activation: RouteActivation = RouteActivation.DISABLED,
         transport: httpx.AsyncBaseTransport | None = None,
     ):
@@ -329,19 +331,25 @@ class GRCModelService:
 
         alternate = self.fallback_models.get(mode)
         requested = self.model
-        if self.stage_routing and alternate == PAID_BACKUP:
+        routing = self.stage_routing if alternate == PAID_BACKUP else None
+        choice = None
+        if routing:
             if correction or mode in self._started_stages:
                 raise OpenRouterError("Stage already attempted", sent=False)
             self._started_stages.add(mode)
-            if mode is GenerationMode.REPORT_PLAN:
+            choice = routing.choose(mode)
+            if choice.paid_first:
                 requested = PAID_BACKUP
         selected = requested
+        track_primary = choice is not None and choice.decision != "diverted"
         observation = model_failure.get()
         if observation:
             observation.reset()
 
         def record_failure(error: OpenRouterError, *, retryable: bool = True) -> None:
             nonlocal selected
+            if routing and track_primary and selected == requested and error.sent:
+                routing.observe_primary(mode, timed_out=error.transport_timeout)
             if self.fallback_models and error.sent:
                 self.route_attempts.append(
                     ModelRouteAttemptObservation(
@@ -365,8 +373,12 @@ class GRCModelService:
                 title=title,
                 mode=mode,
                 single_free_attempt=alternate is not None,
-                start_on_backup=requested == PAID_BACKUP and alternate == PAID_BACKUP,
-                fallback_on_rejection=None if correction else alternate,
+                start_on_backup=choice.paid_first if choice else False,
+                fallback_on_rejection=(
+                    None
+                    if correction or (choice and not choice.paid_first and not choice.allow_backup)
+                    else alternate
+                ),
                 on_retry=record_failure if self.fallback_models else None,
             )
         except OpenRouterError as error:
@@ -375,9 +387,11 @@ class GRCModelService:
                 observation.finish(
                     mode,
                     correction=correction,
-                    configured=alternate is not None and requested != PAID_BACKUP,
+                    configured=choice.allow_backup if choice else alternate is not None,
                 )
             raise
+        if routing and track_primary and selected == requested:
+            routing.observe_primary(mode, timed_out=False)
         if self.fallback_models:
             self.route_attempts.append(
                 ModelRouteAttemptObservation(
@@ -812,8 +826,13 @@ class GRCModelService:
                 except ValueError as error:
                     last_validation_error = str(error)[:240]
                     alternate = self.fallback_models.get(GenerationMode.REPORT_PLAN)
-                    if attempt + 1 >= attempts or (
-                        alternate is not None and generation.resolved_model == alternate.model_id
+                    if (
+                        attempt + 1 >= attempts
+                        or (self.stage_routing and alternate == PAID_BACKUP)
+                        or (
+                            alternate is not None
+                            and generation.resolved_model == alternate.model_id
+                        )
                     ):
                         raise ReportQualityError(
                             "Report quality validation failed: model did not return a valid report plan after retry; "

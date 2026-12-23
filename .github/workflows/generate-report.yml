@@ -300,6 +300,9 @@ jobs:
         ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
       run: |
         REPORT_ID="report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+        if [ "$GRC_STAGE_ROUTING" = "on" ]; then
+          bash scripts/model_deadlines.sh read
+        fi
         node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID"
         printf 'REPORT_ID=%s\n' "$REPORT_ID" >> "$GITHUB_OUTPUT"
 
@@ -309,6 +312,7 @@ jobs:
       timeout-minutes: 30
       env:
         FEED_URL: ${{ steps.feed-url.outputs.FEED_URL }}
+        GRC_ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}
         REPORT_ID: ${{ steps.start.outputs.REPORT_ID }}
         OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       run: |
@@ -540,6 +544,9 @@ jobs:
           echo "Retained publication state is already current"
           exit 0
         fi
+        if [ "$GRC_STAGE_ROUTING" = "on" ]; then
+          bash scripts/model_deadlines.sh stage
+        fi
         git commit -m "Record retained report publication [automated]"
 
         attempts=1
@@ -580,6 +587,9 @@ jobs:
             if git diff --cached --quiet; then
               echo "Retained publication state is already current"
               exit 0
+            fi
+            if [ "$GRC_STAGE_ROUTING" = "on" ]; then
+              bash scripts/model_deadlines.sh stage
             fi
             git commit --amend --no-edit
           fi
@@ -658,6 +668,9 @@ jobs:
           make check-site
           python3 scripts/check_site_report.py --require-current-contract
           git add site/index.md site/index.html site/evidence-manifest.json site/publication-state.json site/publication-history.json site/publication-history site/archive site/current-findings.json site/llms.txt
+          if [ "$GRC_STAGE_ROUTING" = "on" ]; then
+            bash scripts/model_deadlines.sh stage
+          fi
           git commit --amend --no-edit
 
           if git push origin HEAD:"$GITHUB_REF_NAME"; then

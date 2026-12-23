@@ -94,12 +94,14 @@ class OpenRouterError(RuntimeError):
         retryable: bool = False,
         rejection_reason: Literal["provider_rate_limit", "provider_unavailable"] | None = None,
         sent: bool = True,
+        transport_timeout: bool = False,
         refusal_category: RefusalCategory = RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
     ) -> None:
         super().__init__(message)
         self.retryable = retryable
         self.rejection_reason = rejection_reason
         self.sent = sent
+        self.transport_timeout = transport_timeout
         self.refusal_category = refusal_category
 
 
@@ -411,6 +413,7 @@ class OpenRouterClient:
                 except TimeoutError as exc:
                     error = OpenRouterError(
                         "OpenRouter request deadline exceeded",
+                        transport_timeout=True,
                         retryable=True,
                         refusal_category=RefusalCategory.PROVIDER_DEADLINE,
                     )
@@ -419,6 +422,7 @@ class OpenRouterClient:
                 except httpx.RequestError as exc:
                     error = OpenRouterError(
                         "OpenRouter request failed",
+                        transport_timeout=isinstance(exc, httpx.TimeoutException),
                         retryable=True,
                         refusal_category=(
                             RefusalCategory.PROVIDER_DEADLINE

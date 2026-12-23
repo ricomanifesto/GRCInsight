@@ -30,6 +30,7 @@ from services.public_fetch import validate_public_url
 from services.model_service import ArticleAnalysisResult, GRCModelService
 from services.openrouter_client import NO_FALLBACKS, FallbackModels
 from services.model_route_provenance import ModelRouteProvenance
+from services.stage_routing import StageRouting
 from services.regulatory_sources import enrich_regulatory_sources
 from core.article_evidence import capture_article_evidence
 from core.content_policy import contains_virtual_event
@@ -524,7 +525,7 @@ async def run_grc_analysis_endpoint(
     *,
     extended_report_budget: bool = False,
     fallback_models: FallbackModels = NO_FALLBACKS,
-    stage_routing: bool = False,
+    stage_routing: StageRouting | None = None,
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -651,7 +652,7 @@ async def run_grc_analysis_endpoint(
                 model_name=config.model,
                 max_tokens=config.max_tokens,
                 model_deadline=model_deadline,
-                **({"stage_routing": True} if stage_routing else {}),
+                **({"stage_routing": stage_routing} if stage_routing else {}),
                 **({"fallback_models": fallback_models} if fallback_models else {}),
                 **({"extended_report_budget": True} if extended_report_budget is True else {}),
             )

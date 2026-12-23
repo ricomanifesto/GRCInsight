@@ -55,6 +55,7 @@ from services.openrouter_client import (  # noqa: E402
     parse_openrouter_model,
     validate_extended_report_budget,
 )
+from services.stage_routing import STAGES, StageRouting  # noqa: E402
 from services.model_route_provenance import (  # noqa: E402
     ModelRouteAttemptObservation,
     ModelRouteAttemptOutcome,
@@ -82,7 +83,7 @@ class RuntimeConfig:
     relevance_min_probability: float
     relevance_timeout_seconds: float
     fallback_models: FallbackModels
-    stage_routing: bool = False
+    stage_routing: StageRouting | None = None
     deadline_seconds: float | None = None
     archive_dir: Path | None = None
     current_manifest: Path | None = None
@@ -167,6 +168,20 @@ def _validate_bounded_float(
     ):
         raise ValueError(f"Invalid {name}")
     return value
+
+
+def _stage_policy(env: Mapping[str, str]) -> StageRouting:
+    key = env.get("GRC_ADMISSION_KEY")
+    if key is None:
+        return StageRouting()  # A standalone opt-in has no cross-run history.
+    if not env.get("RUNNER_TEMP"):
+        raise ValueError("Missing deadline state directory")
+    try:
+        with (Path(env["RUNNER_TEMP"]) / "model-deadlines.json").open("rb") as stream:
+            raw = stream.read(2049)
+    except OSError:
+        raw = b""
+    return StageRouting.load(key, raw if len(raw) <= 2048 else b"")
 
 
 def validate_runtime_config(
@@ -272,7 +287,7 @@ def validate_runtime_config(
     return RuntimeConfig(
         model=validated_model,
         fallback_models=MappingProxyType(fallback_models),
-        stage_routing=stage_routing,
+        stage_routing=_stage_policy(env) if stage_routing else None,
         extended_report_budget=extended_report_budget,
         max_tokens=max_tokens,
         focus_areas=areas,
@@ -533,7 +548,7 @@ async def execute_generation(
         )
         workflow_kwargs: dict[str, Any] = {"model_deadline": model_deadline}
         if runtime_config.stage_routing:
-            workflow_kwargs["stage_routing"] = True
+            workflow_kwargs["stage_routing"] = runtime_config.stage_routing
         if runtime_config.fallback_models:
             workflow_kwargs["fallback_models"] = runtime_config.fallback_models
         if runtime_config.extended_report_budget is True:
@@ -691,6 +706,22 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
 
     payload = serialize_report_data(report_id, result, env=effective_env)
     write_json_atomic(args.output, payload)
+    routing = runtime_config.stage_routing
+    if routing and sys.stderr is not None:
+        for choice in routing.choices:
+            line = f"stage_route stage={STAGES[choice.mode]} decision={choice.decision}\n"
+            try:
+                os.write(sys.stderr.fileno(), line.encode("ascii"))
+            except (AttributeError, OSError, TypeError, ValueError):
+                break
+    if routing and routing.changed:
+        try:
+            write_json_atomic(
+                Path(effective_env["RUNNER_TEMP"]) / "next-model-deadlines.json",
+                {"version": 1, **routing.history},
+            )
+        except OSError:
+            print("Model deadline state unavailable", file=sys.stderr)
     _log_route_attempts(result)
     if payload.get("outcome") == GenerationOutcomeKind.FALLBACK_REFUSED.value:
         try:
