@@ -1,9 +1,9 @@
-# GRC Intelligence Report - 2026-12-22
-**Generated:** 2026-12-22T18:13:42.430642Z
+# GRC Intelligence Report - 2026-12-23
+**Generated:** 2026-12-23T03:29:15.120314Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/14b92c89a810f86e7374af560e0f48255b52b305/site/feed.xml)
-**Source Issue:** [SentryDigest 2026-12-22](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/d0d34da2fb7b56061c909710f41b6724255fb3ea/site/feed.xml)
+**Source Issue:** [SentryDigest 2026-12-23](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 45
 **Authoring Model:** nvidia/nemotron-3.5-lightning:free
@@ -12,9 +12,7 @@
 
 ## Executive Summary
 
-Ivanti's cloud-hosted IT Service Management platform compromise through integration secret theft enables unauthorized Microsoft 365 tenant access as tracked by Storm-3429, exposing tenant mailboxes and establishing persistent access. This finding matters for control assurance because integration secret management controls must detect and prevent such credential theft. The accountable owner should confirm integration secret rotation, access scope and session revocation evidence. [Ivanti ITSM Breach: Storm-3429 Hits Microsoft 365 Tenants](https://socradar.io/blog/ivanti-itsm-breach-storm-3429-microsoft-365/)
-
-Additional developments include Apple iOS and iPadOS zero-day patching addressing a security flaw exploited in targeted attacks, PyPI package 3.0.6 compromise through a software supply chain attack on the PyMilvus SDK, a 3,000&#37; surge in incident response calls driven by agentic AI frameworks targeting APIs and stolen tokens, and malicious AI agent skills flooding Vercel's skills.sh rankings delivering Windows credential-stealing malware. The accountable owner should verify affected-asset inventory, remediation status and compensating controls across all reported exposures. [Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html); [Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials](https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html); [Lessons from the front lines: Defending against AI-powered cyber attacks](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/)
+The CISA Known Exploited Vulnerabilities catalog expansion based on active exploitation evidence, combined with critical Mirth Connect exploitation targeting healthcare integration servers via default credentials and a large-scale Sompo Japan Insurance breach exposing 27.57 million customer records, demonstrates elevated risk across vulnerability management, access controls and data protection. These developments require updated asset inventories, remediation verification and supplier assurance reviews. [CISA Adds Two Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog); [Critical Mirth Connect vulnerability exploited](https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited); [Insurance giant Sompo warns of breach exposing 27.6 million records](https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/)
 
 Scope: 4 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,73 +24,73 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Ivanti’s cloud-hosted IT Service Management &#40;ITSM&#41; platform, compromised by, Storm-3429 attack
+### Vulnerability management, exposes, federal enterprise risks
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** This finding matters for control assurance because the CISA KEV catalog addition indicates active exploitation of vulnerabilities, necessitating updated risk assessments. Vulnerability and asset owners should confirm deployed products and configurations meet the reported exposure conditions with installed versions, remediation status and an exception owner.
+
+**Source evidence:** “CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive &#40;BOD&#41; 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements” [CISA Adds Two Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### Mirth Connect, exposes, healthcare integration servers
+
+**Review priority:** High · Access management · Owner: Identity and access owner
+
+**Why it matters:** This finding matters for control assurance because the critical Mirth Connect vulnerability was exploited less than 13 hours after public disclosure, exposing healthcare integration servers to unauthorized command execution. Access management owners should confirm default administrator credentials are disabled, account policies enforce strong authentication and session revocation controls for integration server deployments.
+
+**Source evidence:** “On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected.” [Critical Mirth Connect vulnerability exploited](https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited)
+
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+
+### 27.57 million customer data records, exposes, Sompo Japan Insurance
+
+**Review priority:** High · Data protection · Owner: Data and privacy owners
+
+**Why it matters:** This finding matters for control assurance because the Sompo Japan Insurance breach potentially exposed 27.57 million customer data records, representing a significant personal information exposure event. Data and privacy owners should confirm data inventory classifications, access restrictions, audit logs and a documented exposure assessment for affected customer records.
+
+**Source evidence:** “Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records…” [Insurance giant Sompo warns of breach exposing 27.6 million records](https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/)
+
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
+
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
+
+### Microsoft Cloud Solution Provider, breaches, Dicker Data tenancies
 
 **Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** This finding matters for control assurance because it demonstrates attacker integration secret theft enabling unauthorized Microsoft 365 access through Ivanti cloud ITSM platform compromise. The accountable owner should review integration secret management, authentication coverage and account revocation evidence.
+**Why it matters:** This finding matters for control assurance because the Dicker Data Microsoft Cloud Solution Provider environments were breached, allowing access to multiple customer tenancies. Supplier risk owners should confirm CSP management environment access controls, tenancy isolation measures and supplier assurance evidence with Dicker Data.
 
-**Source evidence:** “Attackers broke into Ivanti’s cloud-hosted IT Service Management &#40;ITSM&#41; platform, obtained the integration secrets customers had stored there and used them to sign in to customers’ Microsoft 365 tenants.” [Ivanti ITSM Breach: Storm-3429 Hits Microsoft 365 Tenants](https://socradar.io/blog/ivanti-itsm-breach-storm-3429-microsoft-365/)
-
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
-
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
-
-### iOS and iPadOS, patched after, zero-day exploitation
-
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** This finding matters for control assurance because an exploited zero-day vulnerability in mobile operating systems requires urgent patching and pre-patch compromise checks. The accountable owner should verify emergency patching or compensating mitigations, required service restarts and pre-patch exposure checks with accountable owners.
-
-**Source evidence:** “Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.” [Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### PyPI package, ships with, buggy credential stealer
-
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
-
-**Why it matters:** This finding matters for control assurance because it reveals a software supply chain vulnerability that could expose developer credentials to malicious actors. The accountable owner should confirm affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Source evidence:** “version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline.” [Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials](https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html)
+**Source evidence:** “Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider &#40;CSP&#41; management environments and accessed several tenancies…” [Hackers breach Microsoft Cloud Partner environments at Dicker Data](https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/)
 
 **Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
 **Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
-
-### Incident response calls, increased by, 3,000&#37; since December
-
-**Review priority:** Medium · Incident response · Owner: Incident response lead
-
-**Why it matters:** This finding matters for control assurance because the sudden surge in incident response volume indicates attacker activity that may outpace existing procedures. The accountable owner should review response ownership, containment procedures and incident evidence retention.
-
-**Source evidence:** “Incident response calls have jumped 3,000&#37; since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens.” [Lessons from the front lines: Defending against AI-powered cyber attacks](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/)
-
-**Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
-
-**Decision trigger:** If an exercise exposes an ownership or evidence gap, assign a response-plan correction and retest it.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
 
 ## Source Highlights
 
-- [Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-1275d9a358d9)
-- [Lessons from the front lines: Defending against AI-powered cyber attacks](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-4d01301b1d80)
-- [Vercel removes 9,100 malicious AI skills stealing Windows credentials](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-bf5cae539fd5)
-- [USPS confirms cyberattack after 'The Cabal' claims data theft](https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-2b58a55869d5)
-- [Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials](https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-cff8b466aade)
-- [Ivanti ITSM Breach: Storm-3429 Hits Microsoft 365 Tenants](https://socradar.io/blog/ivanti-itsm-breach-storm-3429-microsoft-365/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-604c22e2cbe7)
-- [Archetyp dark web marketplace admin gets nine years in prison](https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-3e2165c83fe6)
-- [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-333b82c64546)
-- [Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym](https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-02c455e249e0)
-- [Escaping the Lean web editor's sandbox](https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-d01216ade4a6)
-- [Ivanti shuts down ITSM cloud services after AI-driven cyberattack](https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-a975261c6ae6)
-- [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-22/#reporting-274032c4af2c)
+- [CISA Adds Two Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-a05aa314a345)
+- [Critical Mirth Connect vulnerability exploited](https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-e1c6a0a38ef9)
+- [CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs](https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-e075e7e39ca8)
+- [ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, \(Wed, Dec 23rd\)](https://isc.sans.edu/diary/rss/33652) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-8e485a1889e4)
+- [A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127](https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-a4f27b69839e)
+- [Insurance giant Sompo warns of breach exposing 27.6 million records](https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-f3449fcf073e)
+- [Alleged ShinyHunters Members, BreachForums Founders Indicted](https://www.darkreading.com/cyberattacks-data-breaches/alleged-shinyhunters-hackers-breachforums-founders-indicted) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-a9e7537bd023)
+- [Hackers breach Microsoft Cloud Partner environments at Dicker Data](https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-f3f81b378d71)
+- [Introducing Autonomous WAF: The attack is in the pattern](https://blog.cloudflare.com/autonomous-waf/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-e12c09c1f45a)
+- [Zero-Click RCE Chain Opens Devices to Takeover via Google Messages](https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-320c4a6b64f2)
+- [German police investigate teen behind AI-built Prime Market drug platform](https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-93602a7abf7a)
+- [Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes](https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-103d800d193f)
