@@ -1207,6 +1207,14 @@
       "at": "2026-12-23T09:23:26.945Z",
       "run_id": "51296921988",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:51296921988",
+      "at": "2026-12-23T09:31:08.767Z",
+      "binding": "none",
+      "outcome": "published",
+      "run_id": "51296921988",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
