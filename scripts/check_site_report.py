@@ -2,6 +2,7 @@
 """Validate the committed GitHub Pages report artifact."""
 
 import hashlib
+from html import escape
 import json
 import re
 import struct
@@ -26,7 +27,11 @@ from build_site import (  # noqa: E402
     ARCHIVE_CONTEXT_START,
     DATED_DIGEST_HANDOFF_BOUNDARY,
     NEWSLETTER_URL,
+    archive_detail_description,
+    archive_detail_title,
     current_findings_payload,
+    parse_generated,
+    report_fields,
 )
 from public_site import emitted_origin  # noqa: E402
 from publication_state import (  # noqa: E402
@@ -225,6 +230,21 @@ def is_report_section(line: str) -> bool:
     return report_section_label(line) is not None
 
 
+def _parse_json_ld(html: str, page_name: str) -> dict:
+    match = re.search(
+        r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL
+    )
+    if match is None:
+        fail(f"{page_name} missing JSON-LD project identity")
+    try:
+        identity = json.loads(match.group(1))
+    except json.JSONDecodeError as error:
+        fail(f"{page_name} JSON-LD is invalid: {error}")
+    if not isinstance(identity, dict):
+        fail(f"{page_name} JSON-LD must be a JSON object")
+    return identity
+
+
 def validate_site_identity(html: str, sitemap_xml: str) -> None:
     expected_html = (
         f'<meta name="description" content="{PUBLIC_DESCRIPTION}">',
@@ -242,16 +262,7 @@ def validate_site_identity(html: str, sitemap_xml: str) -> None:
         if expected not in html:
             fail(f"index.html missing public identity contract: {expected}")
 
-    match = re.search(
-        r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL
-    )
-    if match is None:
-        fail("index.html missing JSON-LD project identity")
-    try:
-        identity = json.loads(match.group(1))
-    except json.JSONDecodeError as error:
-        fail(f"index.html JSON-LD is invalid: {error}")
-
+    identity = _parse_json_ld(html, "index.html")
     expected_author = {
         "@type": "Person",
         "name": "Michael Rico",
@@ -282,6 +293,105 @@ def validate_site_identity(html: str, sitemap_xml: str) -> None:
         f"{PUBLIC_SITE_URL}publication-history/",
     ]:
         fail("sitemap.xml does not match the canonical GRCInsight public routes")
+
+
+def validate_secondary_page_identity(
+    archive_html: str, publication_history_html: str
+) -> None:
+    expected_author = {
+        "@type": "Person",
+        "name": "Michael Rico",
+        "url": "https://ricomanifesto.com/",
+    }
+    expected_publisher = {
+        "@type": "Organization",
+        "name": "Rico Manifesto",
+        "url": "https://ricomanifesto.com/",
+    }
+    expected_site = {
+        "@type": "WebSite",
+        "name": "GRCInsight",
+        "url": PUBLIC_SITE_URL,
+    }
+    pages = (
+        (
+            "archive/index.html",
+            archive_html,
+            "CollectionPage",
+            "Report Archive | GRCInsight",
+            "Dated, model-backed GRCInsight intelligence reports.",
+            f"{PUBLIC_SITE_URL}archive/",
+        ),
+        (
+            "publication-history/index.html",
+            publication_history_html,
+            "WebPage",
+            "Publication History | GRCInsight",
+            "Recent GRCInsight report publication and retention outcomes.",
+            f"{PUBLIC_SITE_URL}publication-history/",
+        ),
+    )
+    for page_name, page_html, schema_type, name, description, url in pages:
+        if 'href="https://ricomanifesto.com/">Michael Rico</a>' not in page_html:
+            fail(f"{page_name} missing visible Michael Rico authorship link")
+        identity = _parse_json_ld(page_html, page_name)
+        expected_identity = {
+            "@context": "https://schema.org",
+            "@type": schema_type,
+            "name": name,
+            "description": description,
+            "url": url,
+            "isPartOf": expected_site,
+            "author": expected_author,
+            "publisher": expected_publisher,
+            "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+        }
+        if identity != expected_identity:
+            fail(f"{page_name} JSON-LD does not match the public identity contract")
+
+
+def validate_archive_metadata_uniqueness(archive_dir: Path) -> None:
+    snapshots = sorted(path for path in archive_dir.iterdir() if path.is_dir())
+    if not snapshots:
+        fail("archive contains no timestamped report snapshots")
+    seen_titles: dict[str, str] = {}
+    seen_descriptions: dict[str, str] = {}
+    for snapshot in snapshots:
+        markdown = (snapshot / "report.md").read_text(encoding="utf-8")
+        page = (snapshot / "index.html").read_text(encoding="utf-8")
+        fields = report_fields(markdown)
+        generated = parse_generated(fields.get("generated", ""))
+        expected_title = archive_detail_title(
+            fields.get("title", "GRC Intelligence Report"), generated
+        )
+        expected_description = archive_detail_description(generated)
+
+        title_match = re.search(r"<title>(.*?)</title>", page, re.DOTALL)
+        if title_match is None or title_match.group(1) != escape(expected_title):
+            fail(
+                f"archive {snapshot.name} page title does not include its UTC timestamp"
+            )
+        desc_match = re.search(
+            r'<meta name="description" content="([^"]*)">', page
+        )
+        if desc_match is None or desc_match.group(1) != escape(
+            expected_description, quote=True
+        ):
+            fail(
+                f"archive {snapshot.name} page description does not include its UTC timestamp"
+            )
+        title_value = title_match.group(1)
+        desc_value = desc_match.group(1)
+        if title_value in seen_titles:
+            fail(
+                f"archive {snapshot.name} duplicates title of {seen_titles[title_value]}"
+            )
+        if desc_value in seen_descriptions:
+            fail(
+                f"archive {snapshot.name} duplicates description of {seen_descriptions[desc_value]}"
+            )
+        seen_titles[title_value] = snapshot.name
+        seen_descriptions[desc_value] = snapshot.name
 
 
 def validate_required_report_sections(markdown: str, artifact: str) -> None:
@@ -1336,6 +1446,7 @@ def main() -> None:
     publication_history_html = read_text(PUBLICATION_HISTORY_INDEX)
 
     validate_site_identity(html, sitemap_xml)
+    validate_secondary_page_identity(archive_html, publication_history_html)
     validate_social_preview(SOCIAL_PREVIEW_PNG)
     validate_brand_assets()
 
@@ -1450,6 +1561,7 @@ def main() -> None:
     if archived_manifest != evidence_manifest_text:
         fail("current evidence manifest does not match its archived snapshot")
     validate_archive_history(ARCHIVE_DIR, archive_html)
+    validate_archive_metadata_uniqueness(ARCHIVE_DIR)
     validate_llms_txt(llms_txt_text, ARCHIVE_DIR)
     if 'href="archive/"' not in html or 'href="index.md"' not in html:
         fail("index.html is missing report archive or Markdown navigation")

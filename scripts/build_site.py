@@ -139,6 +139,29 @@ def display_timestamp(value: datetime) -> str:
     return f"{display_date(value)} at {hour}{value.strftime(':%M:%S %p')} UTC"
 
 
+def display_utc_timestamp(value: datetime) -> str:
+    utc = value.astimezone(timezone.utc)
+    return f"{display_date(utc)} at {utc.strftime('%H:%M:%S')} UTC"
+
+
+def archive_detail_title(title: str, generated: datetime) -> str:
+    utc = generated.astimezone(timezone.utc)
+    utc_date = utc.strftime("%Y-%m-%d")
+    utc_time = utc.strftime("%H:%M:%S UTC")
+    if title.endswith(utc_date):
+        edition_title = f"{title} {utc_time}"
+    else:
+        edition_title = f"{title} - {utc_date} {utc_time}"
+    return f"{edition_title} | GRCInsight Archive"
+
+
+def archive_detail_description(generated: datetime) -> str:
+    return (
+        "Archived GRCInsight intelligence report generated "
+        f"{display_utc_timestamp(generated)}."
+    )
+
+
 def schedule_clause(history: dict[str, object]) -> str:
     schedule = history["schedule"]
     assert isinstance(schedule, dict)
@@ -620,13 +643,15 @@ def archive_detail_html(
     generated = parse_generated(generated_raw)
     if report_html is None:
         report_html = render_report(markdown, manifest)
+    page_title = archive_detail_title(title, generated)
+    page_description = archive_detail_description(generated)
     html = f"""<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{escape(title)} | GRCInsight Archive</title>
-    <meta name="description" content="Archived GRCInsight intelligence report generated {escape(display_date(generated))}.">
+    <title>{escape(page_title)}</title>
+    <meta name="description" content="{escape(page_description, quote=True)}">
     <link rel="stylesheet" href="../../static/style.css">
   </head>
   <body>
@@ -790,11 +815,50 @@ def _coerce_archive_entry(
     )
 
 
+def _secondary_page_json_ld(
+    *,
+    schema_type: str,
+    name: str,
+    description: str,
+    canonical_url: str,
+) -> str:
+    payload = {
+        "@context": "https://schema.org",
+        "@type": schema_type,
+        "name": name,
+        "description": description,
+        "url": canonical_url,
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "GRCInsight",
+            "url": PUBLIC_SITE_URL,
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Michael Rico",
+            "url": "https://ricomanifesto.com/",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Rico Manifesto",
+            "url": "https://ricomanifesto.com/",
+        },
+        "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+    }
+    return (
+        json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+
+
 def _secondary_page_html(
     *,
     page_title: str,
     description: str,
     canonical_path: str,
+    schema_type: str,
     heading: str,
     subtitle: str,
     nav_links_html: str,
@@ -803,6 +867,13 @@ def _secondary_page_html(
     footer_label: str,
     extra_head_html: str = "",
 ) -> str:
+    canonical_url = f"{PUBLIC_SITE_URL}{canonical_path}"
+    json_ld = _secondary_page_json_ld(
+        schema_type=schema_type,
+        name=page_title,
+        description=description,
+        canonical_url=canonical_url,
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -810,8 +881,9 @@ def _secondary_page_html(
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{page_title}</title>
     <meta name="description" content="{description}">
-    <link rel="canonical" href="{PUBLIC_SITE_URL}{canonical_path}">
-{extra_head_html}    <link rel="icon" href="../static/favicon.ico" sizes="48x48">
+    <link rel="canonical" href="{canonical_url}">
+{extra_head_html}    <script type="application/ld+json">{json_ld}</script>
+    <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
     <link rel="stylesheet" href="../static/style.css">
@@ -831,7 +903,7 @@ def _secondary_page_html(
     </header>
     <main class="container {main_class}">
 {main_body}    </main>
-    <footer class="app-footer"><div class="container"><span>{footer_label}</span>{portfolio_footer_links_html()}</div></footer>
+    <footer class="app-footer"><div class="container"><span>{footer_label} · A Rico Manifesto project by <a href="https://ricomanifesto.com/">Michael Rico</a>.</span>{portfolio_footer_links_html()}</div></footer>
     <script src="../static/app.js"></script>
   </body>
 </html>
@@ -913,6 +985,7 @@ def archive_index_html(
         page_title="Report Archive | GRCInsight",
         description="Dated, model-backed GRCInsight intelligence reports.",
         canonical_path="archive/",
+        schema_type="CollectionPage",
         heading="Report Archive",
         subtitle="Dated model-backed reports preserved at publication.",
         nav_links_html='<a href="../">Latest report</a><a href="../publication-history/">Publication history</a>',
@@ -958,6 +1031,7 @@ def publication_history_html(history: dict[str, object]) -> str:
         page_title="Publication History | GRCInsight",
         description="Recent GRCInsight report publication and retention outcomes.",
         canonical_path="publication-history/",
+        schema_type="WebPage",
         heading="Publication History",
         subtitle="Recent report publication and retention outcomes.",
         nav_links_html='<a href="../">Latest report</a><a href="../archive/">Report archive</a><a href="../publication-history.json">Machine-readable history</a>',
