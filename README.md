@@ -69,20 +69,15 @@ uv run --project agent python scripts/generate_report.py \
   --output report-data.json
 ```
 
-**The production workflow normally pays for the first report plan.** With the default Lightning configuration, analysis starts on free Lightning and the initial plan goes directly to DeepSeek. The standalone command retains Lightning first for both stages. Set the repository variable `GRC_STAGE_ROUTING=off` to restore that behavior in the workflow. Explicit stage controls take precedence.
+**The workflow defaults to free Lightning analysis and paid DeepSeek report planning.** Set `GRC_STAGE_ROUTING=off` to start both stages on Lightning, as the standalone CLI does.
 
-Two consecutive saved primary timeouts on distinct admissions within 24 hours divert that stage for six hours. Analysis then uses the paid route, or report planning uses free Lightning. The next ordinary attempt after cooldown tests the original route once. The workflow never retries an ambiguous paid failure. [Routing limits and state persistence](docs/verification-and-contracts.md#provider-price-controls-model-profiles-and-generation-admission) describe when these observations can be incomplete.
+The paid route pins `deepseek/deepseek-v4.1-flash-1214` to DigitalOcean via OpenRouter, requires zero data retention and denies data collection. Limits are $0.17 per stage and $0.34 per run, excluding the relevance pilot.
 
-The paid route is `deepseek/deepseek-v4.1-flash-1214` through OpenRouter, restricted to DigitalOcean with zero data retention required and data collection denied. The paid budget is $0.17 per stage, up to $0.34 across both stages per run. The separate relevance pilot has its own costs.
+`GRC_ANALYSIS_FALLBACK_MODEL` and `GRC_REPORT_FALLBACK_MODEL` override stage defaults independently. Blank or unset permits paid use. For free-only chat, set **both** environment or repository variables to `openrouter/z-ai/glm-5.3:free`, `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` or `off` for Lightning-only retries. Other primary models reject alternate settings.
 
-- `GRC_ANALYSIS_FALLBACK_MODEL` controls article analysis.
-- `GRC_REPORT_FALLBACK_MODEL` controls the initial report plan. A correction stays on Lightning.
+Two consecutive saved primary timeouts on distinct admissions within 24 hours divert that stage to the other route for six hours. The next invocation probes the original route once. A mid-stage switch requires a Lightning HTTP 429 or 503 with a matching integer code in a single error object. Unexpected metadata, conflicting signals, usage or partial output disqualify it. Ambiguous paid failures are never retried. Corrections stay on Lightning. Only Lightning supports 32,000 report tokens. Other routes allow up to 16,000 and require exact model identity and the same evidence checks.
 
-Set these independently in the environment or the matching GitHub repository variables. An unset or blank value permits the paid route for that stage. To keep both stages on free models, set **both** variables to `openrouter/z-ai/glm-5.3:free`, `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` or `off` for primary-only retries. Other primary models have no automatic backup and reject explicit alternate models.
-
-When Lightning starts a stage with a configured backup, the backup replaces the retry only when HTTP 429 or 503 matches the integer code in a single error object. A second field alongside the error, unrecognized error metadata, conflicting signals, usage or partial output disqualifies the response. Timeouts and ambiguous failures stop the stage without a retry. Only Lightning can use the extended 32,000-token report allowance. All alternates use the base limit (at most 16,000 tokens), must return their exact model identity and must pass the same evidence checks.
-
-Inspect `metadata.route_provenance.attempts` in `report-data.json` for the selected model and outcome by purpose. A confirmed rejection records `provider_rate_limit` or `provider_unavailable`. If the alternate fails, the workflow retains the last verified report.
+Inspect `metadata.route_provenance.attempts` in `report-data.json` for stage outcomes, including `provider_rate_limit` and `provider_unavailable`. Failed alternates retain the last verified report. See [routing and persistence limits](docs/verification-and-contracts.md#provider-price-controls-model-profiles-and-generation-admission).
 
 Or start the local Python FastAPI service:
 
