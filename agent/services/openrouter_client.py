@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable, Mapping
+from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import Enum
 import re
 import time
+from time import monotonic
 from types import MappingProxyType
 from typing import Any, Literal
 
@@ -99,6 +101,104 @@ class OpenRouterError(RuntimeError):
         self.rejection_reason = rejection_reason
         self.sent = sent
         self.refusal_category = refusal_category
+
+
+@dataclass
+class ModelFailure:
+    """Invocation-local CLI diagnostics, independent of routing and report provenance."""
+
+    started: float | None = None
+    budget: float | None = None
+    alternate: bool = False
+    state: Literal["transport", "budget", "preflight", "response", "rejected"] | None = None
+    phase: Literal["analysis", "report_plan", "report_correction"] | None = None
+    configured: bool = False
+    elapsed_ms: int | None = None
+    remaining_ms: int | None = None
+
+    def reset(self, *, alternate: bool = False) -> None:
+        self.phase = None
+        self.configured = False
+        self.alternate = alternate
+        self.state = "preflight" if alternate else None
+        self.started = self.budget = None
+        self.elapsed_ms = self.remaining_ms = None
+
+    def start_request(self) -> None:
+        self.reset(alternate=self.alternate)
+        self.state = "transport"
+        try:
+            started = monotonic()
+            if type(started) in (float, int) and started >= 0:
+                self.started = started
+        except Exception:
+            pass  # An observation must not interrupt a request.
+
+    def finish(self, mode: GenerationMode, *, correction: bool, configured: bool) -> None:
+        self.phase = "analysis" if mode is GenerationMode.TEXT else "report_plan"
+        if correction:
+            self.phase = "report_correction"
+        self.configured = configured
+        # Project the effective shared budget from the original deadline check.
+        # The observer's clock may have a different origin from the client's.
+        try:
+            if self.started is None:
+                return
+            now = monotonic()
+            if type(now) not in (float, int):
+                return
+            elapsed = now - self.started
+            if not 0 <= elapsed <= 86400:
+                return
+            self.elapsed_ms = int(elapsed * 1000)
+            if self.budget is not None and -86400 <= self.budget <= 86400:
+                self.remaining_ms = int(max(0, self.budget - elapsed) * 1000)
+        except Exception:
+            return
+
+    def diagnostic(self) -> str | None:
+        if type(self.phase) is not str or self.phase not in (
+            "analysis",
+            "report_plan",
+            "report_correction",
+        ):
+            return None
+        evidence = {
+            "transport": ("unknown", "unknown"),
+            "response": ("response_observed", "unknown"),
+            "rejected": ("response_observed", "rejection_confirmed"),
+            "budget": ("not_sent", "not_started"),
+            "preflight": ("not_sent", "not_started"),
+        }
+        if type(self.state) is not str or self.state not in evidence:
+            return None
+        leg = "alternate" if self.alternate else "primary"
+        dispatch, completion = evidence[self.state]
+        if self.state in ("budget", "preflight"):
+            reason = "budget_exhausted" if self.state == "budget" else "preflight_refused"
+        elif self.alternate:
+            reason = "alternate_exhausted"
+        elif self.phase == "report_correction":
+            reason = "correction"
+        elif not self.configured:
+            reason = "unconfigured"
+        elif self.state == "rejected":
+            reason = "attempt_limit"
+        else:
+            reason = "no_confirmed_rejection"
+
+        def milliseconds(value: int | None) -> str:
+            return str(value) if type(value) is int and 0 <= value <= 86400000 else "unknown"
+
+        elapsed = milliseconds(self.elapsed_ms)
+        remaining = milliseconds(self.remaining_ms)
+        return (
+            f"model_failure phase={self.phase} leg={leg} dispatch={dispatch} completion={completion} "
+            f"alternate_reason={reason} elapsed_ms={elapsed} remaining_ms={remaining}"
+        )
+
+
+model_failure: ContextVar[ModelFailure | None] = ContextVar("model_failure", default=None)
 
 
 def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -256,6 +356,8 @@ class OpenRouterClient:
                             raise
                         if on_retry is not None:
                             on_retry(rejection)
+                        if observation := model_failure.get():
+                            observation.reset(alternate=True)
                         model = fallback_on_rejection
                         max_tokens = self.max_tokens
                         validate_output_limit(max_tokens)
@@ -318,6 +420,9 @@ class OpenRouterClient:
 
     def _remaining_timeout(self) -> float:
         """Return this attempt's limit within all workflow runtime budgets."""
+        observation = model_failure.get()
+        if observation:
+            observation.start_request()
         now = self.clock()
         if self.total_timeout is not None and not self._total_timeout_applied:
             total_deadline = now + self.total_timeout
@@ -330,7 +435,11 @@ class OpenRouterClient:
             return self.timeout
 
         remaining = self._deadline - now
+        if observation:
+            observation.budget = remaining
         if remaining <= 0:
+            if observation:
+                observation.state = "budget"
             raise OpenRouterError(
                 "OpenRouter total request budget exceeded",
                 sent=False,
@@ -339,6 +448,9 @@ class OpenRouterClient:
         return min(self.timeout, remaining)
 
     def _decode_payload(self, response: httpx.Response) -> dict[str, Any]:
+        observation = model_failure.get()
+        if observation:
+            observation.state = "response"
         try:
             payload = response.json(object_pairs_hook=_unique_fields) if response.content else {}
         except ValueError:
@@ -347,11 +459,14 @@ class OpenRouterClient:
             # An HTTP status alone can justify a retry on the original route.
             # Only a bare, corroborating error object can justify switching.
             envelope = payload if isinstance(payload, dict) else {}
-            raise self._provider_error(
+            error = self._provider_error(
                 envelope.get("error", {}),
                 response.status_code,
                 envelope=envelope,
             )
+            if observation and error.rejection_reason is not None:
+                observation.state = "rejected"
+            raise error
         if not isinstance(payload, dict):
             raise OpenRouterError("OpenRouter returned invalid JSON", retryable=True)
         return payload

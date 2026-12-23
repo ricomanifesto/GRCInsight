@@ -50,6 +50,8 @@ from services.openrouter_client import (  # noqa: E402
     PAID_BACKUP,
     FallbackModels,
     GenerationMode,
+    ModelFailure,
+    model_failure,
     parse_openrouter_model,
     validate_extended_report_budget,
 )
@@ -656,6 +658,8 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
         print("Configuration validation failed: invalid report_id", file=sys.stderr)
         return 2
 
+    failure = ModelFailure()
+    failure_token = model_failure.set(failure)
     try:
         result = asyncio.run(
             execute_generation(
@@ -671,10 +675,18 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
             outcome=GenerationOutcomeKind.PRE_MODEL_FAILED,
             error=APIError(code="WORKFLOW_EXECUTION_ERROR", message="Workflow execution failed"),
         )
+    finally:
+        model_failure.reset(failure_token)
 
     payload = serialize_report_data(report_id, result, env=effective_env)
     write_json_atomic(args.output, payload)
     _log_route_attempts(result)
+    if payload.get("outcome") == GenerationOutcomeKind.FALLBACK_REFUSED.value:
+        try:
+            if line := failure.diagnostic():
+                os.write(sys.stderr.fileno(), (line + "\n").encode("ascii"))
+        except Exception:
+            pass  # Diagnostics cannot change the result of an atomic write.
 
     if payload["status"] != "completed":
         print("Report generation failed; details recorded in output JSON.", file=sys.stderr)

@@ -47,6 +47,7 @@ from services.openrouter_client import (
     OpenRouterGeneration,
     parse_openrouter_model,
     GenerationMode,
+    model_failure,
     validate_output_limit,
 )
 from services.model_route_provenance import (
@@ -325,6 +326,9 @@ class GRCModelService:
 
         alternate = self.fallback_models.get(mode)
         selected = self.model
+        observation = model_failure.get()
+        if observation:
+            observation.reset()
 
         def record_failure(error: OpenRouterError, *, retryable: bool = True) -> None:
             nonlocal selected
@@ -356,6 +360,8 @@ class GRCModelService:
             )
         except OpenRouterError as error:
             record_failure(error, retryable=False)
+            if observation:
+                observation.finish(mode, correction=correction, configured=alternate is not None)
             raise
         if self.fallback_models:
             self.route_attempts.append(

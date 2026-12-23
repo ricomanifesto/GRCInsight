@@ -1,6 +1,7 @@
 """Exercise the direct report command with a local feed and scripted completions."""
 
 import asyncio
+from contextvars import ContextVar
 import json
 from typing import Any
 from unittest.mock import Mock
@@ -72,7 +73,7 @@ def generate(monkeypatch, tmp_path):
 
     monkeypatch.setattr(workflow, "enrich_regulatory_sources", undated)
 
-    def run(responses, options):
+    def run(responses, options, *, clock=None):
         calls = []
 
         def respond(request):
@@ -84,7 +85,10 @@ def generate(monkeypatch, tmp_path):
             return result
 
         def service(**kwargs):
-            return GRCModelService(transport=httpx.MockTransport(respond), **kwargs)
+            model_service = GRCModelService(transport=httpx.MockTransport(respond), **kwargs)
+            if clock is not None:
+                model_service.client.clock = clock
+            return model_service
 
         monkeypatch.setattr(workflow, "GRCModelService", service)
         output = tmp_path / "result.json"
@@ -873,3 +877,149 @@ def test_backup_needs_routed_lightning_with_a_spare_attempt(case):
             )
         )
     assert calls == ([PRIMARY] if case == "one_attempt" else [])
+
+
+def failure_lines(capfd):
+    return [
+        line for line in capfd.readouterr().err.splitlines() if line.startswith("model_failure")
+    ]
+
+
+@pytest.mark.parametrize(
+    "failure,dispatch",
+    [
+        (httpx.ReadTimeout("private"), "unknown"),
+        (OpenRouterError("private", sent=False, rejection_reason="provider_rate_limit"), "unknown"),
+        (
+            httpx.Response(503, json={"error": {"code": 503}, "usage": {"cost": 0}}),
+            "response_observed",
+        ),
+        (answer(PAID, "private"), "response_observed"),
+    ],
+)
+def test_retained_failure_does_not_infer_completion(generate, capfd, failure, dispatch):
+    calls, metadata = generate([analysis(), failure], {})
+    assert [call["model"] for call in calls] == [PRIMARY, PRIMARY]
+    assert metadata["outcome"] == "fallback_refused"
+    (line,) = failure_lines(capfd)
+    assert line.startswith(
+        f"model_failure phase=report_plan leg=primary dispatch={dispatch} completion=unknown "
+        "alternate_reason=no_confirmed_rejection elapsed_ms="
+    )
+    assert "private" not in line
+
+
+@pytest.mark.parametrize(
+    "responses,options,phase,leg,reason",
+    [
+        (
+            [analysis(), answer(PRIMARY, "{}"), rejected()],
+            {},
+            "report_correction",
+            "primary",
+            "correction",
+        ),
+        ([rejected(), rejected()], {ANALYSIS: "off"}, "analysis", "primary", "unconfigured"),
+        (
+            [analysis(), rejected(), rejected(503)],
+            {},
+            "report_plan",
+            "alternate",
+            "alternate_exhausted",
+        ),
+    ],
+)
+def test_retained_rejection(generate, capfd, responses, options, phase, leg, reason):
+    calls, metadata = generate(responses, options)
+    assert len(calls) == len(responses)
+    assert metadata["outcome"] == "fallback_refused"
+    (line,) = failure_lines(capfd)
+    assert line.startswith(
+        f"model_failure phase={phase} leg={leg} dispatch=response_observed "
+        f"completion=rejection_confirmed alternate_reason={reason} elapsed_ms="
+    )
+
+
+def test_failure_timing_resets_on_switch_without_consuming_budget_clock(
+    generate, capfd, monkeypatch
+):
+    # The enforcement clock is read exactly once for each send.
+    clock = Mock(side_effect=[100.0, 120.0, 150.0])
+    # Observations use a different monotonic origin from the deadline clock.
+    monkeypatch.setattr(
+        "services.openrouter_client.monotonic", Mock(side_effect=[5, 25, 55, 62.25])
+    )
+    calls, metadata = generate([analysis(), rejected(), TimeoutError("private")], {}, clock=clock)
+    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY, PAID]
+    assert metadata["refusal_category"] == "provider_deadline"
+    assert clock.call_count == 3
+    (line,) = failure_lines(capfd)
+    assert line == (
+        "model_failure phase=report_plan leg=alternate dispatch=unknown completion=unknown "
+        "alternate_reason=alternate_exhausted elapsed_ms=7250 remaining_ms=1502750"
+    )
+
+
+@pytest.mark.parametrize("budget", [True, False])
+def test_unsent_alternate_is_no_attempt(generate, capfd, monkeypatch, budget):
+    if not budget:
+        monkeypatch.setattr("services.model_route.BACKUP_CAP_USD", 0.16688)
+    clock = Mock(side_effect=[100.0, 120.0, 1660.0])
+    monkeypatch.setattr("services.openrouter_client.monotonic", lambda: 1661.0 if budget else 125.0)
+    calls, metadata = generate([analysis(), rejected()], {}, clock=clock)
+    assert len(calls) == len(metadata["route_provenance"]["attempts"]) == 2
+    (line,) = failure_lines(capfd)
+    reason = "budget_exhausted" if budget else "preflight_refused"
+    assert line.startswith(
+        "model_failure phase=report_plan leg=alternate dispatch=not_sent "
+        f"completion=not_started alternate_reason={reason} "
+    )
+    assert line.endswith("remaining_ms=0" if budget else "elapsed_ms=unknown remaining_ms=unknown")
+
+
+@pytest.mark.parametrize("value", [float("nan"), -1, 1e300, RuntimeError("private")])
+def test_diagnostic_clock_failure_is_isolated(generate, monkeypatch, capfd, value):
+    monkeypatch.setattr("services.openrouter_client.monotonic", Mock(side_effect=[100, value]))
+    calls, metadata = generate([httpx.ConnectError("private")], {}, clock=lambda: 100)
+    assert len(calls) == 1
+    assert metadata["refusal_category"] == "unclassified_provider_failure"
+    (line,) = failure_lines(capfd)
+    assert line == (
+        "model_failure phase=analysis leg=primary dispatch=unknown completion=unknown "
+        "alternate_reason=no_confirmed_rejection elapsed_ms=unknown remaining_ms=unknown"
+    )
+
+
+def test_retained_diagnostics_are_best_effort(generate, monkeypatch):
+    monkeypatch.setattr("sys.stderr", Mock(fileno=Mock(side_effect=BrokenPipeError)))
+    calls, metadata = generate([httpx.ReadTimeout("private")], {})
+    assert len(calls) == 1
+    assert metadata["outcome"] == "fallback_refused"
+
+
+def test_no_failure_line_after_recovery_or_validation_failure(generate, capfd):
+    for response in (paid_answer(), paid_answer(text="{}")):
+        calls, _ = generate([analysis(), rejected(), response], {})
+        assert len(calls) == 3
+        assert failure_lines(capfd) == []
+
+
+def test_diagnostics_leave_requests_and_metadata_unchanged(generate, monkeypatch, capfd):
+    def run():
+        return generate([analysis(), httpx.ReadTimeout("private\n::warning::secret")], {})
+
+    fixed = Mock(now=Mock(return_value=workflow._utc_now()))
+    monkeypatch.setattr(workflow, "datetime", fixed)
+    monkeypatch.setattr("services.model_service.datetime", fixed)
+    observed = run()
+    error_output = capfd.readouterr().err
+    assert "model_failure" in error_output
+    assert all(
+        value not in error_output
+        for value in ("private", "::warning::", "secret", "synthetic", SOURCE["title"])
+    )
+    disabled: ContextVar[None] = ContextVar("disabled", default=None)
+    monkeypatch.setattr("services.model_service.model_failure", disabled)
+    monkeypatch.setattr("services.openrouter_client.model_failure", disabled)
+    assert run() == observed
+    assert failure_lines(capfd) == []
