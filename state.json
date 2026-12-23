@@ -1964,6 +1964,17 @@
       "release_key": "d2c6cafbb7ab4bc71d761097616c3b93f3c2450c00da94fde73b7af0026d2069",
       "release_ref": "6eb6bac2c9a70a8907becf5044d3c27994b4f596",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-23T04:24:44.278Z",
+      "kind": "release",
+      "payload_digest": "5896e8997f6d996c0dcc41701a9e2af79a107f1f60c2249a803292e7a8b70b63",
+      "proof": "on",
+      "release_key": "f9473fd04e4468a6ddbaae3154dd078cadf18cf1089f52106a1333be20a119f2",
+      "release_ref": "ae717531882b6c4486656d4f2d19294ad983e439",
+      "source_revision": "61fc5a5743792835be42867ab4196b1d417c7839",
+      "stage": "released",
+      "tree_digest": "91c436d7f5e2986c340d74fb98ddf14f5b7a1c4c783e5aa29c6e4d06cdadc9e2"
     }
   ],
   "schema_version": 2,
