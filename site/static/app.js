@@ -89,11 +89,213 @@
     }
   }
 
+  function setElementHidden(el, hidden) {
+    el.hidden = hidden;
+    if (el.style) {
+      el.style.display = hidden ? 'none' : '';
+    }
+  }
+
+  function readRowPriority(row, priorityCell) {
+    const classList = row.classList;
+    if (classList && typeof classList.contains === 'function') {
+      if (classList.contains('priority-high')) return 'High';
+      if (classList.contains('priority-medium')) return 'Medium';
+      if (classList.contains('priority-low')) return 'Low';
+    }
+    const raw = (priorityCell ? priorityCell.textContent : '').replace(/Review priority:\s*/i, '').trim();
+    return raw;
+  }
+
+  function buildSelectField(id, labelText, defaultLabel, values) {
+    const field = document.createElement('div');
+    field.className = 'archive-field';
+
+    const label = document.createElement('label');
+    label.setAttribute('for', id);
+    label.textContent = labelText;
+
+    const select = document.createElement('select');
+    select.id = id;
+
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = defaultLabel;
+    select.appendChild(defaultOption);
+
+    values.forEach(value => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+
+    field.appendChild(label);
+    field.appendChild(select);
+    return { field, select };
+  }
+
+  function bindEvidenceFocus(link) {
+    if (!link || typeof link.addEventListener !== 'function') return;
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#')) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target || typeof target.focus !== 'function') return;
+      if (typeof target.setAttribute === 'function' && !target.getAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+      }
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  function initReviewMapFilter() {
+    if (
+      !document ||
+      typeof document.querySelector !== 'function' ||
+      typeof document.createElement !== 'function'
+    ) {
+      return;
+    }
+    const reviewMap = (
+      reportEl && typeof reportEl.querySelector === 'function'
+        ? reportEl.querySelector('nav.review-map')
+        : null
+    ) || document.querySelector('nav.review-map');
+    if (!reviewMap || reviewMap.querySelector('[data-review-map-filter="true"]')) return;
+
+    const findingsTable = reviewMap.querySelector('.findings-table');
+    const findingRows = findingsTable ? Array.from(findingsTable.querySelectorAll('tbody tr')) : [];
+    if (!findingRows.length) return;
+
+    const coverageTable = reviewMap.querySelector('.coverage-table');
+    const coverageRows = coverageTable ? Array.from(coverageTable.querySelectorAll('tbody tr')) : [];
+
+    const controls = [];
+    const seenControls = new Set();
+    const findingEntries = findingRows.map(row => {
+      const cells = Array.from(row.querySelectorAll('td'));
+      const control = (cells[2] ? cells[2].textContent : '').trim();
+      const priority = readRowPriority(row, cells[3]);
+      const link = row.querySelector('a[href^="#finding-"]');
+      if (control && !seenControls.has(control)) {
+        seenControls.add(control);
+        controls.push(control);
+      }
+      bindEvidenceFocus(link);
+      return { row, control, priority };
+    });
+
+    const coverageEntries = coverageRows.map(row => {
+      const heading = row.querySelector('th');
+      return { row, control: (heading ? heading.textContent : '').trim() };
+    });
+
+    const controlsSection = document.createElement('section');
+    controlsSection.className = 'archive-controls';
+    controlsSection.setAttribute('aria-label', 'Filter review map');
+    controlsSection.setAttribute('data-review-map-filter', 'true');
+
+    const grid = document.createElement('div');
+    grid.className = 'archive-controls-grid';
+
+    const controlField = buildSelectField(
+      'review-map-control',
+      'Control area',
+      'All control areas',
+      controls,
+    );
+    const priorityField = buildSelectField(
+      'review-map-priority',
+      'Inferred priority',
+      'All priorities',
+      ['High', 'Medium', 'Low'],
+    );
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.id = 'review-map-reset';
+    resetBtn.className = 'archive-reset';
+    resetBtn.textContent = 'All';
+    resetBtn.setAttribute('aria-label', 'Show all findings');
+    resetBtn.setAttribute('data-active', 'false');
+
+    grid.appendChild(controlField.field);
+    grid.appendChild(priorityField.field);
+    grid.appendChild(resetBtn);
+
+    const statusEl = document.createElement('p');
+    statusEl.id = 'review-map-status';
+    statusEl.className = 'archive-filter-status';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+
+    const emptyEl = document.createElement('p');
+    emptyEl.id = 'review-map-empty';
+    emptyEl.className = 'archive-filter-empty';
+    emptyEl.textContent = 'No findings in this report match the selected control and priority filter.';
+    setElementHidden(emptyEl, true);
+
+    controlsSection.appendChild(grid);
+    controlsSection.appendChild(statusEl);
+    controlsSection.appendChild(emptyEl);
+    reviewMap.insertBefore(controlsSection, reviewMap.firstChild || null);
+
+    function applyReviewMapFilter() {
+      const selectedControl = controlField.select.value;
+      const selectedPriority = priorityField.select.value;
+      const hasActiveFilter = Boolean(selectedControl || selectedPriority);
+      let visibleCount = 0;
+      const visibleControls = new Set();
+
+      findingEntries.forEach(entry => {
+        const matchesControl = !selectedControl || entry.control === selectedControl;
+        const matchesPriority = !selectedPriority || entry.priority === selectedPriority;
+        const visible = matchesControl && matchesPriority;
+        setElementHidden(entry.row, !visible);
+        if (visible) {
+          visibleCount += 1;
+          visibleControls.add(entry.control);
+        }
+      });
+
+      coverageEntries.forEach(entry => {
+        let visible = true;
+        if (hasActiveFilter) {
+          const matchesControl = !selectedControl || entry.control === selectedControl;
+          visible = selectedPriority
+            ? matchesControl && visibleControls.has(entry.control)
+            : matchesControl;
+        }
+        setElementHidden(entry.row, !visible);
+      });
+
+      const noun = findingEntries.length === 1 ? 'finding' : 'findings';
+      statusEl.textContent = `Showing ${visibleCount} of ${findingEntries.length} ${noun}`;
+      setElementHidden(emptyEl, visibleCount > 0);
+      resetBtn.setAttribute('data-active', hasActiveFilter ? 'true' : 'false');
+    }
+
+    controlField.select.addEventListener('change', applyReviewMapFilter);
+    priorityField.select.addEventListener('change', applyReviewMapFilter);
+    resetBtn.addEventListener('click', () => {
+      controlField.select.value = '';
+      priorityField.select.value = '';
+      applyReviewMapFilter();
+      if (typeof controlField.select.focus === 'function') {
+        controlField.select.focus();
+      }
+    });
+
+    applyReviewMapFilter();
+  }
+
   function renderReport(markdown) {
     setGeneratedLabel(markdown);
     reportEl.innerHTML = renderer.renderReportDocument(markdown, [], JSON.parse(reportEl.dataset.publicOrigins || "{}"));
     prepareSections();
     buildNavigation();
+    initReviewMapFilter();
   }
 
   if (reportEl) {
@@ -101,6 +303,7 @@
     if (hasPrerenderedReport) {
       prepareSections();
       buildNavigation();
+      initReviewMapFilter();
     } else {
       reportEl.innerHTML = '<section class="card report-status"><p>Loading report…</p></section>';
     }
@@ -251,6 +454,9 @@
     hydrateFromUrl();
   }
 
+  if (!reportEl) {
+    initReviewMapFilter();
+  }
   initArchiveFilter();
 
   function applyTheme(mode) {

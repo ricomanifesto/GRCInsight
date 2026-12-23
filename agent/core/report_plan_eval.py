@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 import json
+import math
 import re
 from typing import Any, Literal, cast
 
@@ -56,6 +57,39 @@ CONTROL_ROW_KEYS = frozenset(
 )
 PARAGRAPH_KEYS = frozenset({"text", "source_ids"})
 
+DEFAULT_MAX_WORDS_PER_FINDING = 80.0
+
+EXECUTIVE_FILLER_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
+    (label, re.compile(pattern, re.IGNORECASE))
+    for label, pattern in (
+        (
+            "in today's rapidly evolving landscape",
+            r"\bin\s+today['’]?s\s+rapidly\s+evolving\b(?:\s+\w+){0,3}\s+landscape\b",
+        ),
+        (
+            "it is important to note that",
+            r"\bit\s+is\s+(?:important|worth|essential|crucial)\s+to\s+note\s+that\b",
+        ),
+        (
+            "this report provides a comprehensive overview",
+            r"\bthis\s+(?:report|briefing|summary|analysis)\s+(?:provides|offers|presents)\s+"
+            r"a\s+(?:comprehensive|thorough|detailed|holistic)\s+(?:overview|summary|look)\b",
+        ),
+        ("in an era of", r"\bin\s+an\s+era\s+of\b"),
+        ("as organizations navigate", r"\bas\s+organizations\s+navigate\b"),
+        ("it goes without saying", r"\bit\s+goes\s+without\s+saying\b"),
+        ("in conclusion", r"\bin\s+conclusion\b"),
+        ("needless to say", r"\bneedless\s+to\s+say\b"),
+        ("as a reminder", r"\bas\s+a\s+reminder\b"),
+        (
+            "overall, this highlights",
+            r"\boverall,\s+this\s+(?:highlights|underscores|demonstrates)\b",
+        ),
+        ("at the end of the day", r"\bat\s+the\s+end\s+of\s+the\s+day\b"),
+        ("staying ahead of threats", r"\bstaying\s+ahead\s+of\s+(?:emerging\s+)?threats?\b"),
+    )
+)
+
 STEP_CHECK_IDS: tuple[str, ...] = (
     "json_object_valid",
     "industry_impacts_empty",
@@ -67,6 +101,23 @@ STEP_CHECK_IDS: tuple[str, ...] = (
     "narrative_grounding_and_boundaries",
     "canonical_parse_accepted",
 )
+
+
+@dataclass(frozen=True)
+class ExecutiveConcisenessDiagnostic:
+    """Deterministic executive summary claim-density and anti-verbosity diagnostic."""
+
+    passed: bool
+    word_count: int
+    words_per_finding: float | None
+    filler_matches: tuple[str, ...]
+    finding_count: int = 0
+    max_words_per_finding: float = DEFAULT_MAX_WORDS_PER_FINDING
+    reasons: tuple[str, ...] = ()
+
+    @property
+    def executive_words_per_finding(self) -> float | None:
+        return self.words_per_finding
 
 
 @dataclass(frozen=True)
@@ -88,6 +139,13 @@ class ReportPlanEvaluation:
     failed_count: int
     not_evaluated_count: int
     failed_check_ids: tuple[str, ...]
+    executive_conciseness: ExecutiveConcisenessDiagnostic | None = None
+
+    @property
+    def executive_words_per_finding(self) -> float | None:
+        if self.executive_conciseness is None:
+            return None
+        return self.executive_conciseness.words_per_finding
 
 
 def _reject_json_constant(_token: str) -> Any:
@@ -580,7 +638,96 @@ def _check_canonical_parse_accepted(
     return PlanStepCheck("canonical_parse_accepted", "pass")
 
 
-def _build_evaluation(checks: dict[str, PlanStepCheck]) -> ReportPlanEvaluation:
+def _is_non_string_sequence(value: Any) -> bool:
+    return isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray))
+
+
+def _executive_texts_and_finding_count(
+    plan: Any,
+) -> tuple[tuple[str, ...], int]:
+    if isinstance(plan, ReportPlan):
+        paragraphs = (
+            tuple(paragraph.text for paragraph in plan.executive_brief.paragraphs)
+            if plan.executive_brief is not None
+            else ()
+        )
+        finding_count = len(plan.control_implications) + len(plan.regulatory_changes)
+        return paragraphs, finding_count
+
+    if not isinstance(plan, Mapping):
+        return (), 0
+
+    brief = plan.get("executive_brief")
+    raw_paragraphs = brief.get("paragraphs") if isinstance(brief, Mapping) else ()
+    paragraphs = tuple(
+        item["text"]
+        for item in (raw_paragraphs if _is_non_string_sequence(raw_paragraphs) else ())
+        if isinstance(item, Mapping) and isinstance(item.get("text"), str)
+    )
+    controls = plan.get("control_implications")
+    regulatory = plan.get("regulatory_changes")
+    control_count = (
+        sum(1 for item in controls if isinstance(item, Mapping))
+        if _is_non_string_sequence(controls)
+        else 0
+    )
+    regulatory_count = (
+        sum(1 for item in regulatory if isinstance(item, Mapping))
+        if _is_non_string_sequence(regulatory)
+        else 0
+    )
+    return paragraphs, control_count + regulatory_count
+
+
+def evaluate_executive_conciseness(
+    plan: Any,
+    *,
+    max_words_per_finding: float = DEFAULT_MAX_WORDS_PER_FINDING,
+) -> ExecutiveConcisenessDiagnostic:
+    """Evaluate executive summary claim density and conversational filler deterministically."""
+    if (
+        isinstance(max_words_per_finding, bool)
+        or not isinstance(max_words_per_finding, (int, float))
+        or not math.isfinite(max_words_per_finding)
+        or max_words_per_finding <= 0
+    ):
+        raise ValueError("max_words_per_finding must be a finite positive number")
+
+    paragraphs, finding_count = _executive_texts_and_finding_count(plan)
+    combined = " ".join(paragraphs)
+    word_count = sum(len(text.split()) for text in paragraphs)
+    words_per_finding = round(word_count / finding_count, 2) if finding_count > 0 else None
+
+    filler_matches = tuple(
+        label for label, pattern in EXECUTIVE_FILLER_PATTERNS if pattern.search(combined)
+    )
+
+    reasons: list[str] = []
+    if finding_count == 0:
+        reasons.append("Executive conciseness cannot be measured without selected findings.")
+    if word_count == 0:
+        reasons.append("Executive summary contains no narrative text.")
+    if words_per_finding is not None and words_per_finding > max_words_per_finding:
+        reasons.append("Executive summary exceeds the maximum words-per-finding ratio.")
+    if filler_matches:
+        reasons.append("Executive summary contains non-substantive conversational filler.")
+
+    return ExecutiveConcisenessDiagnostic(
+        passed=not reasons,
+        word_count=word_count,
+        words_per_finding=words_per_finding,
+        filler_matches=filler_matches,
+        finding_count=finding_count,
+        max_words_per_finding=max_words_per_finding,
+        reasons=tuple(reasons),
+    )
+
+
+def _build_evaluation(
+    checks: dict[str, PlanStepCheck],
+    *,
+    executive_conciseness: ExecutiveConcisenessDiagnostic | None = None,
+) -> ReportPlanEvaluation:
     ordered = {check_id: checks[check_id] for check_id in STEP_CHECK_IDS}
     passed_count = sum(1 for check in ordered.values() if check.state == "pass")
     failed_check_ids = tuple(
@@ -594,6 +741,7 @@ def _build_evaluation(checks: dict[str, PlanStepCheck]) -> ReportPlanEvaluation:
         failed_count=len(failed_check_ids),
         not_evaluated_count=not_evaluated_count,
         failed_check_ids=failed_check_ids,
+        executive_conciseness=executive_conciseness,
     )
 
 
@@ -611,7 +759,7 @@ def evaluate_report_plan_candidate(
         }
         for check_id in STEP_CHECK_IDS[1:]:
             checks[check_id] = PlanStepCheck(check_id, "not_evaluated", PREREQUISITE_FAILED_REASON)
-        return _build_evaluation(checks)
+        return _build_evaluation(checks, executive_conciseness=None)
 
     step_results = (
         PlanStepCheck("json_object_valid", "pass"),
@@ -624,7 +772,10 @@ def evaluate_report_plan_candidate(
         _check_narrative_grounding_and_boundaries(parsed, sources),
         _check_canonical_parse_accepted(candidate_text, sources),
     )
-    return _build_evaluation({check.check_id: check for check in step_results})
+    return _build_evaluation(
+        {check.check_id: check for check in step_results},
+        executive_conciseness=evaluate_executive_conciseness(parsed),
+    )
 
 
 def run_report_plan_regression_suite(cases: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
@@ -666,6 +817,7 @@ def run_report_plan_regression_suite(cases: Sequence[Mapping[str, Any]]) -> dict
         )
         if matched:
             matched_cases += 1
+        conciseness = evaluation.executive_conciseness
         results.append(
             {
                 "case_id": case_id,
@@ -681,6 +833,12 @@ def run_report_plan_regression_suite(cases: Sequence[Mapping[str, Any]]) -> dict
                 "passed_count": evaluation.passed_count,
                 "failed_count": evaluation.failed_count,
                 "not_evaluated_count": evaluation.not_evaluated_count,
+                "executive_words_per_finding": (
+                    conciseness.words_per_finding if conciseness is not None else None
+                ),
+                "executive_conciseness_passed": (
+                    conciseness.passed if conciseness is not None else None
+                ),
                 "checks": {
                     check_id: {"state": check.state, "reason": check.reason}
                     for check_id, check in evaluation.checks.items()

@@ -507,6 +507,7 @@ class GRCModelService:
                 "selection_basis",
                 "selection_status",
                 "keep_violations",
+                "rescued_co_mention_count",
                 "article_count",
                 "uncertain_count",
                 "input_tokens",
@@ -531,7 +532,9 @@ class GRCModelService:
     def _plan(
         self, articles: List[ArticleInput], result: RelevanceResult | None, failure: str | None
     ) -> SelectionPlan:
-        return plan_selection(result, failure, len(articles), self.relevance_min_probability)
+        return plan_selection(
+            result, failure, len(articles), self.relevance_min_probability, articles=articles
+        )
 
     def _record_legacy_selection(
         self,
@@ -601,6 +604,7 @@ class GRCModelService:
             fallback_size=size,
             selection_basis=basis,
             keep_violations=len(violations),
+            rescued_co_mention_count=plan.rescued_co_mention_count,
         )
         self.last_selection_records = records
         logger.info(
@@ -616,6 +620,7 @@ class GRCModelService:
                         "fallback_size": size,
                         "selection_basis": basis,
                         "keep_violations": len(violations),
+                        "rescued_co_mention_count": plan.rescued_co_mention_count,
                         "records": [record.as_dict() for record in records],
                     }
                 )
