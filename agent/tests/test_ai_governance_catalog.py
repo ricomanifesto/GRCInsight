@@ -232,34 +232,51 @@ def test_v7_ai_governance_finding_validates_renders_and_grounds_cleanly():
         report_plan.parse_report_plan(json.dumps(plan_payload), sources, contract_version=6)
 
 
-def test_live_v6_site_and_archive_verify_without_rewrites(tmp_path):
+def test_archived_v6_and_live_site_verify_without_rewrites(tmp_path):
     checker = runpy.run_path(str(REPO_ROOT / "scripts/site_report_checks.py"))
 
-    index_md = (SITE_DIR / "index.md").read_text(encoding="utf-8")
-    manifest_text = (SITE_DIR / "evidence-manifest.json").read_text(encoding="utf-8")
-    manifest_data = json.loads(manifest_text)
-    assert manifest_data["report_contract_version"] == 6
+    # Verify a pinned historical v6 archive snapshot continues to verify without rewrites.
+    v6_archive_dir = SITE_DIR / "archive" / "2026-12-23T17-09-42Z"
+    v6_report_md = (v6_archive_dir / "report.md").read_text(encoding="utf-8")
+    v6_manifest_text = (v6_archive_dir / "evidence-manifest.json").read_text(encoding="utf-8")
+    v6_manifest_data = json.loads(v6_manifest_text)
+    assert v6_manifest_data["report_contract_version"] == 6
 
-    metadata = checker["report_metadata"](index_md)
-    validated = checker["validate_evidence_manifest"](
-        index_md,
-        metadata,
-        manifest_text,
+    v6_metadata = checker["report_metadata"](v6_report_md)
+    validated_v6 = checker["validate_evidence_manifest"](
+        v6_report_md,
+        v6_metadata,
+        v6_manifest_text,
         require_current_schema=True,
         require_current_contract=False,
     )
-    assert validated["report_contract_version"] == 6
-    assert checker["find_reader_surface_defect"](index_md, manifest=validated) is None
+    assert validated_v6["report_contract_version"] == 6
+    assert checker["find_reader_surface_defect"](v6_report_md, manifest=validated_v6) is None
 
-    # New publication checks still require v7 when --require-current-contract is set.
+    # New publication checks still require the current contract when --require-current-contract is set.
     with pytest.raises(SystemExit, match="current report contract"):
         checker["validate_evidence_manifest"](
-            index_md,
-            metadata,
-            manifest_text,
+            v6_report_md,
+            v6_metadata,
+            v6_manifest_text,
             require_current_schema=True,
             require_current_contract=True,
         )
+
+    # Verify the checked-in rolling root verifies cleanly across contract cutovers (>= v7)
+    # without pinning strict equality to a future REPORT_CONTRACT_VERSION before publication.
+    index_md = (SITE_DIR / "index.md").read_text(encoding="utf-8")
+    live_manifest_text = (SITE_DIR / "evidence-manifest.json").read_text(encoding="utf-8")
+    live_metadata = checker["report_metadata"](index_md)
+    validated_live = checker["validate_evidence_manifest"](
+        index_md,
+        live_metadata,
+        live_manifest_text,
+        require_current_schema=True,
+        require_current_contract=False,
+    )
+    assert validated_live["report_contract_version"] >= 7
+    assert checker["find_reader_surface_defect"](index_md, manifest=validated_live) is None
 
     # Prior coverage accepts v5, v6, and v7 snapshots together.
     assert COMPATIBLE_CONTRACT_VERSIONS == frozenset({5, 6, 7})
