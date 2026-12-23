@@ -211,7 +211,14 @@ const withCode = renderer.renderMarkdown('Intro line.\\n\\n```\\nrow one\\nrow t
 assert(withCode.includes('<pre><code>row one\\nrow two</code></pre>'), 'multi-line code blocks must render as a single pre/code with their newlines intact');
 assert(withCode.includes('<p>Intro line.</p>') && withCode.includes('<p>After the block.</p>'), 'paragraphs around a code block must each stay wrapped');
 
-console.log(renderer.renderMarkdown('Evidence &#60;notice&#62; &#38; &#x3c;notice&#x3e;'));
+const evidenceHtml = renderer.renderMarkdown('Evidence &#60;notice&#62; &#38; &#x3c;notice&#x3e;');
+assert(evidenceHtml === '<p>Evidence &lt;notice&gt; &amp; &amp;#x3c;notice&amp;#x3e;</p>', 'literal evidence must use named HTML escapes');
+const punctuation = renderer.renderMarkdown('&#33;&#35;&#37;&#40;&#41;&#42;&#64;&#91;&#92;&#93;&#95;&#96;&#124;');
+const evidenceLink = renderer.renderMarkdown('[Notice &#60;A&#62;](https://example.com/notice)');
+assert(evidenceLink.includes('>Notice &amp;#60;A&amp;#62;</a>'), 'link labels must keep their exact text');
+const evidenceCode = renderer.renderMarkdown('```\\nNotice &#60;A&#62;\\n```');
+assert(evidenceCode === '<pre><code>Notice &amp;#60;A&amp;#62;</code></pre>', 'code must keep its exact text');
+console.log(evidenceHtml + punctuation);
 """
 
     result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
@@ -222,7 +229,8 @@ console.log(renderer.renderMarkdown('Evidence &#60;notice&#62; &#38; &#x3c;notic
     evidence = EvidenceText()
     evidence.feed(result.stdout.strip())
     evidence.close()
-    if evidence.tags != ["p"] or "".join(evidence.text) != "Evidence <notice> & &#x3c;notice&#x3e;":
+    expected = "Evidence <notice> & &#x3c;notice&#x3e;" + r"!#%()*@[\]_`|"
+    if evidence.tags != ["p", "p"] or "".join(evidence.text) != expected:
         fail("numeric references must remain literal evidence text")
 
     print("site renderer check passed")
