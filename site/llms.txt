@@ -40,3 +40,4 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 - [SentryInsight](https://sentryinsight.ricomanifesto.com/llms.txt): Technical vulnerability and threat intelligence briefings.
 - [SentryInsight Threat Trends (JSON)](https://sentryinsight.ricomanifesto.com/reports/trends.json): 30-day vulnerability and exploitation trend metrics from SentryInsight.
 - [Security & GRC Notes](https://newsletter.ricomanifesto.com/): Email briefings combining active exploitation, governance shifts, and security radar.
+- [Security & GRC Notes LLM Context Index](https://newsletter.ricomanifesto.com/llms.txt): Machine-readable context index for Security & GRC Notes.
