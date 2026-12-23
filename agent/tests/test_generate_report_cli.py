@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import importlib.util
 import json
+import os
 from pathlib import Path
 import runpy
 import subprocess
@@ -489,3 +490,74 @@ def test_cli_route_provenance_records_fallback_failure(tmp_path, monkeypatch):
     assert provenance["request_count"] == 0
     assert len(provenance["attempts"]) == 1
     assert provenance["attempts"][0]["outcome"] == "failed"
+
+
+def test_cli_logs_only_known_attempt_fields_in_order(tmp_path, monkeypatch, capfd):
+    cli = load_cli_module()
+    model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+    private = "private\n::warning::unexpected"
+    attempt = {
+        "purpose": "report",
+        "selected_model": model,
+        "actual_model": private,
+        "outcome": "succeeded",
+    }
+    attempts = [
+        None,
+        attempt,
+        dict(attempt, purpose=private),
+        dict(attempt, selected_model=private),
+        dict(attempt, outcome=private),
+        dict(attempt, selected_model=[]),
+        dict(attempt, outcome="failed", error_code=private),
+        attempt,
+    ]
+
+    async def fake_workflow(*args, **kwargs):
+        return WorkflowResponse(
+            status="completed",
+            metadata=ReportMetadata(
+                article_count=1, grc_article_count=1, route_provenance={"attempts": attempts}
+            ),
+        )
+
+    monkeypatch.setattr(cli, "run_grc_analysis_endpoint", fake_workflow)
+    output = tmp_path / "report-data.json"
+    assert (
+        cli.main(["--feed-url", "https://example.org/feed", "--output", str(output)], env={}) == 0
+    )
+    assert json.loads(output.read_text())["metadata"]["route_provenance"]["attempts"] == attempts
+    captured = capfd.readouterr()
+    assert captured.out == ""
+    assert captured.err.splitlines() == [
+        f"model_attempt stage=report model={model} outcome=succeeded",
+        f"model_attempt stage=report model={model} outcome=failed error_code=unknown",
+        f"model_attempt stage=report model={model} outcome=succeeded",
+    ]
+
+
+def test_cli_closed_stderr_pipe_preserves_exit_at_shutdown(tmp_path):
+    output = tmp_path / "report-data.json"
+    program = """
+import sys
+from unittest.mock import AsyncMock
+from scripts import generate_report as cli
+from models.api import ReportMetadata, WorkflowResponse
+
+attempt = {"purpose": "report", "selected_model": cli.FREE_GLM.model_id, "outcome": "succeeded"}
+metadata = ReportMetadata(article_count=1, grc_article_count=1, route_provenance={"attempts": [attempt]})
+cli.execute_generation = AsyncMock(return_value=WorkflowResponse(status="completed", metadata=metadata))
+sys.exit(cli.main(["--feed-url", "https://example.org/feed", "--output", sys.argv[1]], env={}))
+"""
+    reader, writer = os.pipe()
+    os.close(reader)
+    with os.fdopen(writer, "wb") as pipe:
+        result = subprocess.run(
+            [sys.executable, "-E", "-c", program, str(output)],
+            cwd=REPO_ROOT,
+            stderr=pipe,
+            stdout=subprocess.PIPE,
+        )
+    assert json.loads(output.read_text())["status"] == "completed"
+    assert result.returncode == 0
+    assert result.stdout == b""

@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from unittest.mock import Mock
 
 import httpx
 import pytest
@@ -137,7 +138,7 @@ def test_extended_report_recovery_and_return_to_primary(generate):
     "options",
     [{}, {ANALYSIS: "", REPORT: ""}, {ANALYSIS: " ", REPORT: "openrouter/" + GLM}],
 )
-def test_lightning_defaults_recover_both_stages_independently(generate, options):
+def test_lightning_defaults_recover_both_stages_independently(generate, options, capfd):
     calls, metadata = generate([rejected(), analysis(GLM), rejected(503), answer(GLM)], options)
     assert [(c["model"], c["max_tokens"]) for c in calls] == [
         (PRIMARY, 16000),
@@ -152,6 +153,14 @@ def test_lightning_defaults_recover_both_stages_independently(generate, options)
             assert call["reasoning"] == {"effort": "low", "exclude": True}
         else:
             assert "reasoning" not in call
+    assert [
+        line for line in capfd.readouterr().err.splitlines() if line.startswith("model_attempt")
+    ] == [
+        f"model_attempt stage=analysis model={PRIMARY} outcome=failed error_code=provider_rate_limit",
+        f"model_attempt stage=analysis model={GLM} outcome=succeeded",
+        f"model_attempt stage=report model={PRIMARY} outcome=failed error_code=provider_unavailable",
+        f"model_attempt stage=report model={GLM} outcome=succeeded",
+    ]
     assert metadata["resolved_model"] == GLM
     provenance = metadata["route_provenance"]
     assert provenance["used_fallback"]
@@ -192,12 +201,37 @@ def test_custom_primary_gets_no_implicit_fallback(options):
     assert not config.fallback_models
 
 
-def test_disabled_retry_stays_on_primary(generate):
+def test_report_deadline_logs_only_sent_attempts(generate, capfd):
+    calls, metadata = generate([analysis(), httpx.ReadTimeout("private")], {})
+    assert len(calls) == 2
+    assert metadata["outcome"] == "fallback_refused"
+    assert [
+        line for line in capfd.readouterr().err.splitlines() if line.startswith("model_attempt")
+    ] == [
+        f"model_attempt stage=analysis model={PRIMARY} outcome=succeeded",
+        f"model_attempt stage=report model={PRIMARY} outcome=failed error_code=provider_deadline",
+    ]
+
+
+@pytest.mark.parametrize("error", [None, BrokenPipeError, ValueError])
+def test_broken_stderr_preserves_recovered_report(generate, monkeypatch, error, capfd):
+    stream = Mock(write=Mock(side_effect=error), fileno=Mock(side_effect=error)) if error else None
+    monkeypatch.setattr("sys.stderr", stream)
+    calls, metadata = generate([analysis(), rejected(503), answer(GLM)], {})
+    assert len(calls) == 3
+    assert metadata["resolved_model"] == GLM
+    assert metadata["report_plan"] == selection_plan()
+    assert capfd.readouterr().out == ""
+
+
+def test_disabled_retry_stays_on_primary(generate, capfd):
     calls, metadata = generate(
         [analysis(), httpx.Response(503), answer(PRIMARY)], {REPORT: "off", ANALYSIS: "off"}
     )
     assert [c["model"] for c in calls] == [PRIMARY] * 3
     assert metadata["resolved_model"] == PRIMARY
+    assert metadata["route_provenance"]["attempts"]
+    assert "model_attempt" not in capfd.readouterr().err
 
 
 @pytest.mark.parametrize("rejection", [rejected(503), rejected(429)])

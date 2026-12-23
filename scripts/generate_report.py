@@ -31,7 +31,7 @@ if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
 from config.settings import settings  # noqa: E402
-from core.run_outcome import GenerationOutcomeKind  # noqa: E402
+from core.run_outcome import GenerationOutcomeKind, RefusalCategory  # noqa: E402
 from core.runtime import (  # noqa: E402
     reset_model_deadline,
     reset_report_id,
@@ -44,7 +44,7 @@ from core.versioning import (  # noqa: E402
 )
 from core.workflow import run_grc_analysis_endpoint  # noqa: E402
 from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E402
-from services.openrouter_client import (
+from services.openrouter_client import (  # noqa: E402
     FREE_LIGHTNING,
     FREE_ALTERNATES,
     FREE_GLM,
@@ -52,7 +52,7 @@ from services.openrouter_client import (
     GenerationMode,
     parse_openrouter_model,
     validate_extended_report_budget,
-)  # noqa: E402
+)
 from services.model_route_provenance import (  # noqa: E402
     ModelRouteAttemptObservation,
     ModelRouteAttemptOutcome,
@@ -436,6 +436,40 @@ def write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
         raise
 
 
+def _log_route_attempts(result: WorkflowResponse) -> None:
+    """Use workflow observations only. Serialization may synthesize a route summary."""
+    provenance = result.metadata.route_provenance if result.metadata else None
+    attempts = provenance.get("attempts") if isinstance(provenance, dict) else None
+    if sys.stderr is None or not isinstance(attempts, list):
+        return
+
+    stages = (ModelRoutePurpose.ANALYSIS.value, ModelRoutePurpose.REPORT.value)
+    models = tuple(model.model_id for model in (FREE_LIGHTNING, *FREE_ALTERNATES))
+    outcomes = tuple(outcome.value for outcome in ModelRouteAttemptOutcome)
+    errors = (*RefusalCategory, "provider_unavailable")
+    for attempt in attempts:
+        if not isinstance(attempt, dict):
+            continue
+        stage = attempt.get("purpose")
+        model = attempt.get("selected_model")
+        outcome = attempt.get("outcome")
+        if not all(type(field) is str for field in (stage, model, outcome)):
+            continue
+        if stage not in stages or model not in models or outcome not in outcomes:
+            continue
+        line = f"model_attempt stage={stage} model={model} outcome={outcome}"
+        if outcome == ModelRouteAttemptOutcome.FAILED.value:
+            code = attempt.get("error_code")
+            if type(code) is not str or code not in errors:
+                code = "unknown"
+            line += f" error_code={code}"
+        try:
+            # Avoid a buffered retry at shutdown changing a successful exit to 120.
+            os.write(sys.stderr.fileno(), (line + "\n").encode("ascii"))
+        except (AttributeError, OSError, TypeError, ValueError):
+            return
+
+
 def _apply_runtime_settings(
     runtime_config: RuntimeConfig, env: Mapping[str, str]
 ) -> dict[str, Any]:
@@ -640,6 +674,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None) ->
 
     payload = serialize_report_data(report_id, result, env=effective_env)
     write_json_atomic(args.output, payload)
+    _log_route_attempts(result)
 
     if payload["status"] != "completed":
         print("Report generation failed; details recorded in output JSON.", file=sys.stderr)
