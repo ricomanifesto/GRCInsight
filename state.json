@@ -1300,6 +1300,15 @@
       "outcome": "retained",
       "run_id": "51340171404",
       "stage": "completed"
+    },
+    {
+      "admission_key": "run:51351435240",
+      "at": "2026-12-23T14:06:25.025Z",
+      "binding": "none",
+      "event": "workflow_dispatch",
+      "run_attempt": "1",
+      "run_id": "51351435240",
+      "stage": "admitted"
     }
   ],
   "schema_version": 2,
