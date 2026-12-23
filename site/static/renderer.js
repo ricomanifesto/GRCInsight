@@ -324,7 +324,9 @@
     // block parsing or receives a second escaping pass.
     // Bounded numeric references emitted for literal quoted evidence. Restore
     // after Markdown parsing, before links/code: do not alter their identities.
-    html = html.replace(/&amp;#(33|35|37|38|40|41|42|60|62|64|91|92|93|95|96|124);/g, '&#$1;');
+    html = html.replace(/&amp;#(33|35|37|40|41|42|64|91|92|93|95|96|124);/g, '&#$1;');
+    const evidenceEscapes = { 38: '&amp;', 60: '&lt;', 62: '&gt;' };
+    html = html.replace(/&amp;#(38|60|62);/g, (_, code) => evidenceEscapes[code]);
     html = extractedLinks.restore(html, renderLink);
     html = renderEvidenceAffordances(html);
     html = html.replace(/%%CODEBLOCK_(\d+)%%/g, (_, i) => `<pre><code>${escapeHtml(codeBlocks[+i])}</code></pre>`);
