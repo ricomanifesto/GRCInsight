@@ -4,7 +4,7 @@
   "window_days": 30,
   "window_start": "2026-11-23T17:09:42.912825Z",
   "window_end": "2026-12-23T17:09:42.912825Z",
-  "epistemic_disclosure": "Counts reflect distinct canonical source URLs cited under each control area within each 30-day window across archived reports whose structured v5/v6 plan reproduces their published text. A source cited in both windows is counted in each; controls are review topics rather than single incidents, and missing UTC dates leave those intervals unknown rather than zero.",
+  "epistemic_disclosure": "Counts reflect distinct canonical source URLs cited under each control area within each 30-day window across archived reports whose structured v5/v6/v7 plan reproduces their published text. A source cited in both windows is counted in each; controls are review topics rather than single incidents, and missing UTC dates leave those intervals unknown rather than zero.",
   "coverage": {
     "comparable_reports_in_window": 148,
     "comparable_reports_in_prior_window": 140,
@@ -118,6 +118,16 @@
       "distinct_sources_delta": null,
       "comparison_state": "unmeasured",
       "unmeasured_reason": "Control area was added to the catalog on 2026-12-09T19:29:43Z and was not measured across the full prior 30-day window."
+    },
+    {
+      "control_id": "ai_and_agentic_governance",
+      "control_label": "AI and agentic governance",
+      "distinct_sources_30d": 0,
+      "findings_30d": 0,
+      "prior_distinct_sources_30d": null,
+      "distinct_sources_delta": null,
+      "comparison_state": "unmeasured",
+      "unmeasured_reason": "Control area was added to the catalog on 2026-12-23T18:00:00Z and was not measured across the full prior 30-day window."
     }
   ]
 }

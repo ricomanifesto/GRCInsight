@@ -198,8 +198,8 @@ def archive_slug(value: datetime) -> str:
 
 
 def eligible_plan(markdown: str, manifest: object):
-    """The review-map gate: a v5 or v6 plan that exactly reproduces this report's body."""
-    if not isinstance(manifest, dict) or manifest.get("report_contract_version") not in {5, 6}:
+    """The review-map gate: a v5, v6 or v7 plan that exactly reproduces this report's body."""
+    if not isinstance(manifest, dict) or manifest.get("report_contract_version") not in {5, 6, 7}:
         return None
     body_start = re.search(r"^## ", markdown, re.MULTILINE)
     if body_start is None:
@@ -238,7 +238,7 @@ def plan_review_rows(plan) -> list[dict[str, str]]:
 
 
 def review_map_rows(markdown: str, manifest: object) -> list[dict[str, str]]:
-    """Project only a v5 or v6 plan that exactly reproduces this report's body."""
+    """Project only a v5, v6 or v7 plan that exactly reproduces this report's body."""
     return plan_review_rows(eligible_plan(markdown, manifest))
 
 
@@ -470,11 +470,13 @@ def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
         "## Scope and Verification Boundaries",
         "",
         (
-            f"- Control catalog: {control_names} (mapped to ISO/IEC 27001:2022 Annex A "
-            "and NIST CSF 2.0 reference controls as review aids, not compliance determinations)."
+            f"- Control catalog: {control_names} (mapped to ISO/IEC 27001:2022 Annex A, "
+            "NIST CSF 2.0, ISO/IEC 42001:2023, NIST AI RMF 1.0, OWASP Top 10 for LLM and "
+            "Agentic Applications, and MITRE ATLAS reference controls as review aids, not "
+            "compliance determinations)."
         ),
         (
-            "- Grounding contract: New reports use report_plan contract v6 with verbatim "
+            "- Grounding contract: New reports use report_plan contract v7 with verbatim "
             "direct-quote extraction from retained source receipts, exact source-title/URL "
             "linking, and whole-report recomposition checks."
         ),
@@ -493,7 +495,7 @@ def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
         "",
         f"- [Latest Report (Markdown)]({origin}index.md): Current published GRC intelligence report in Markdown.",
         f"- [Current Findings (JSON)]({origin}current-findings.json): Schema v1 summary of active control areas, finding count, and canonical reporting-identity-v1 fragments.",
-        f"- [30-Day Control-Area Trends (JSON)]({origin}control-trends.json): Schema v1 deterministic 30-day control-area source velocity, prior-window comparison, and UTC coverage gaps across comparable v5/v6 reports.",
+        f"- [30-Day Control-Area Trends (JSON)]({origin}control-trends.json): Schema v1 deterministic 30-day control-area source velocity, prior-window comparison, and UTC coverage gaps across comparable v5/v6/v7 reports.",
         f"- [Evidence Manifest (JSON)]({origin}evidence-manifest.json): Retained source titles, URLs, CVEs, report_plan, model provenance, and dated SentryDigest issue handoff.",
         f"- [Publication State (JSON)]({origin}publication-state.json): Latest publish or retention outcome bound to the current evidence manifest digest.",
         f"- [Publication History (JSON)]({origin}publication-history.json): Bounded newest-first journal of up to 30 terminal publication outcomes.",

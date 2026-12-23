@@ -15,6 +15,7 @@ _EXACT_RISK_KEYWORDS = frozenset(
         "ofac",
         "mfa",
         "msp",
+        "mcp",
         "rce",
         "ddos",
         "saas",

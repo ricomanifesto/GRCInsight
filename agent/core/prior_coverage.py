@@ -31,7 +31,7 @@ MAX_MANIFEST_BYTES = 2 * 1024 * 1024
 ARCHIVE_ID_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z$")
 CVE_PATTERN = re.compile(r"^CVE-\d{4}-\d{4,}$", re.IGNORECASE)
 COMPATIBLE_SCHEMA_VERSIONS = frozenset({2, 3})
-COMPATIBLE_CONTRACT_VERSIONS = frozenset({5, 6})
+COMPATIBLE_CONTRACT_VERSIONS = frozenset({5, 6, 7})
 
 
 @dataclass(frozen=True)

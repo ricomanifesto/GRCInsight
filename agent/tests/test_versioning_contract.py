@@ -64,7 +64,7 @@ def test_canonical_schema_and_contract_version_constants():
     assert EVIDENCE_MANIFEST_SCHEMA_VERSION == 3
 
     assert type(REPORT_CONTRACT_VERSION) is int
-    assert REPORT_CONTRACT_VERSION == 6
+    assert REPORT_CONTRACT_VERSION == 7
     assert REPORT_CONTRACT_VERSION == EVIDENCE_REPORT_CONTRACT_VERSION
 
     assert type(EXTRACTION_VERSION) is int
@@ -154,7 +154,7 @@ def test_root_endpoint_reports_dynamic_source_revision_and_contract_version(monk
         "message": "GRCInsight Python Agent Service",
         "version": "unknown",
         "source_revision": "unknown",
-        "report_contract_version": 6,
+        "report_contract_version": 7,
         "status": "running",
     }
 
@@ -166,7 +166,7 @@ def test_root_endpoint_reports_dynamic_source_revision_and_contract_version(monk
         "message": "GRCInsight Python Agent Service",
         "version": "abcdef1234567",
         "source_revision": "abcdef1234567",
-        "report_contract_version": 6,
+        "report_contract_version": 7,
         "status": "running",
     }
     assert data["version"] != "1.0.0"
@@ -178,14 +178,14 @@ def test_health_model_and_endpoint_report_provenance(monkeypatch):
     default_health = HealthStatus(status="healthy", timestamp=datetime.now(timezone.utc))
     assert default_health.version == "unknown"
     assert default_health.source_revision == "unknown"
-    assert default_health.report_contract_version == 6
+    assert default_health.report_contract_version == 7
     assert type(default_health.report_contract_version) is int
 
     monkeypatch.setenv("GITHUB_SHA", "0123456789ABCDEF")
     env_health = HealthStatus(status="healthy", timestamp=datetime.now(timezone.utc))
     assert env_health.version == "0123456789abcdef"
     assert env_health.source_revision == "0123456789abcdef"
-    assert env_health.report_contract_version == 6
+    assert env_health.report_contract_version == 7
 
     from api.routes import health as health_route
 
@@ -205,7 +205,7 @@ def test_health_model_and_endpoint_report_provenance(monkeypatch):
     assert payload["version"] == "0123456789abcdef"
     assert payload["source_revision"] == "0123456789abcdef"
     assert payload["version"] != "1.0.0"
-    assert payload["report_contract_version"] == 6
+    assert payload["report_contract_version"] == 7
     assert type(payload["report_contract_version"]) is int
 
 

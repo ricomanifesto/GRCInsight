@@ -12,10 +12,10 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 |---|---|
 | `index.md` | Current generated report. |
 | `index.html` | Pre-rendered current report, its earlier-coverage block, alternate discovery links (`/index.md`, `/llms.txt`), and page shell. |
-| `llms.txt` | Concise machine-context index describing GRCInsight's control scope, `report_plan` v6 grounding boundaries, machine endpoints, latest 10 archived Markdown issues, and sibling portfolio `/llms.txt` endpoints. |
+| `llms.txt` | Concise machine-context index describing GRCInsight's control scope, `report_plan` v7 grounding boundaries, machine endpoints, latest 10 archived Markdown issues, and sibling portfolio `/llms.txt` endpoints. |
 | `evidence-manifest.json` | Source titles and URLs, CVE coverage, model identity, and the dated SentryDigest issue for the current report. |
 | `current-findings.json` | Machine-readable schema v1 summary of the current report's UTC date, active control areas, finding count, and canonical `reporting-identity-v1` fragments for cited sources. |
-| `control-trends.json` | Machine-readable schema v1 30-day control-area source velocity, prior-window comparison, and UTC coverage disclosure across comparable v5/v6 reports. |
+| `control-trends.json` | Machine-readable schema v1 30-day control-area source velocity, prior-window comparison, and UTC coverage disclosure across comparable v5/v6/v7 reports. |
 | `archive/` | Dated Markdown, evidence manifests, pre-rendered report pages, and an index with 30-day control-area activity and sources by control. |
 | `publication-state.json` | Latest publish or retention outcome. |
 | `publication-history.json` | Newest-first journal of up to 30 terminal outcomes. |
@@ -30,7 +30,7 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 
 `scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, `llms.txt`, `current-findings.json`, `control-trends.json`, archive, publication history, and related navigation. `scripts/check_site_report.py` validates `llms.txt`, `current-findings.json`, `control-trends.json`, and the separately maintained sitemap.
 
-The build also derives the earlier-coverage block, the archive's 30-day control-area activity and sources-by-control section, and `control-trends.json` (`scripts/source_history.py`) from archived reports whose contract v5 or v6 plan reproduces their published text. Sources are deduplicated by canonical URL with first-citation provenance across comparable history; older reports are not compared. If the optional HTML view projection fails during a build those HTML blocks are omitted, while `scripts/check_site_report.py` enforces `control-trends.json` schema and archive consistency on the published site. Archived Markdown and manifests are never rewritten.
+The build also derives the earlier-coverage block, the archive's 30-day control-area activity and sources-by-control section, and `control-trends.json` (`scripts/source_history.py`) from archived reports whose contract v5, v6, or v7 plan reproduces their published text. Sources are deduplicated by canonical URL with first-citation provenance across comparable history; older reports are not compared. If the optional HTML view projection fails during a build those HTML blocks are omitted, while `scripts/check_site_report.py` enforces `control-trends.json` schema and archive consistency on the published site. Archived Markdown and manifests are never rewritten.
 
 `static/renderer.js` is used by both the build and the browser. The controller in `static/app.js` does not contain a second Markdown implementation.
 

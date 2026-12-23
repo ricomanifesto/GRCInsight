@@ -249,7 +249,7 @@ def test_finding_reaches_composition_manifest_and_compact_html():
         data, "https://digest.example/feed.xml", "openrouter/example/model"
     )
     manifest = composer["evidence_manifest"](data, composer["source_articles"](data["metadata"]))
-    assert manifest["report_contract_version"] == 6
+    assert manifest["report_contract_version"] == 7
     checker["validate_evidence_manifest"](
         markdown,
         builder["report_fields"](markdown),
@@ -261,7 +261,7 @@ def test_finding_reaches_composition_manifest_and_compact_html():
     assert "Java support" in html and "proof of concept" in html
     assert 'class="report-citation"' in html
     assert "View in SentryDigest" in html
-    for version in (1, 3, 4, 5, True):
+    for version in (1, 3, 4, 5, 6, True):
         with pytest.raises(SystemExit):
             checker["validate_evidence_manifest"](
                 markdown,

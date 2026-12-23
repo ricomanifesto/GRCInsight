@@ -319,18 +319,26 @@ def test_missing_utc_dates_set_partial_date_coverage_and_disclose_gaps() -> None
     assert by_id["incident_response"]["comparison_state"] == "partial_date_coverage"
     assert by_id["incident_response"]["unmeasured_reason"] is None
 
-    # active_exploitation_response was added 2026-12-09T19:29:43Z, after prior_start,
-    # so it stays explicitly unmeasured rather than fabricating a 0 baseline.
+    # active_exploitation_response (added 2026-12-09T19:29:43Z) and
+    # ai_and_agentic_governance (added 2026-12-23T18:00:00Z) were added after
+    # prior_start, so both stay explicitly unmeasured rather than fabricating a 0 baseline.
     aer = by_id["active_exploitation_response"]
     assert aer["prior_distinct_sources_30d"] is None
     assert aer["distinct_sources_delta"] is None
     assert aer["comparison_state"] == "unmeasured"
     assert "2026-12-09T19:29:43Z" in aer["unmeasured_reason"]
 
+    ai_gov = by_id["ai_and_agentic_governance"]
+    assert ai_gov["prior_distinct_sources_30d"] is None
+    assert ai_gov["distinct_sources_delta"] is None
+    assert ai_gov["comparison_state"] == "unmeasured"
+    assert "2026-12-23T18:00:00Z" in ai_gov["unmeasured_reason"]
+
     html = source_history.control_activity_html(payload)
     assert "2026-12-20" in html
     assert "(partial coverage)" in html
     assert "Added December 9, 2026" in html
+    assert "Added December 23, 2026" in html
 
 
 def test_control_trends_is_independent_of_local_timezone(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -478,3 +486,44 @@ def test_committed_control_trends_archive_surface_and_workflow_wiring() -> None:
     assert len(git_adds) >= 4
     for line in git_adds:
         assert "site/control-trends.json" in line
+
+
+def test_contract_v7_is_comparable_in_source_history_and_control_trends() -> None:
+    assert (
+        source_history.exclusion_reason(
+            {"report_contract_version": 7, "report_plan": {}, "sources": []}
+        )
+        == "not_reproduced"
+    )
+    anchor = datetime(2027, 3, 15, 12, 0, 0, tzinfo=UTC)
+    prior_start = anchor - timedelta(days=60)
+    window_start = anchor - timedelta(days=30)
+    reports = [
+        _report(window_start - timedelta(hours=1)),
+        *_daily_series(
+            prior_start,
+            61,
+            lambda offset, _ts: (
+                [
+                    (
+                        "ai_and_agentic_governance",
+                        [(f"https://example.test/ai-{offset}", f"AI {offset}")],
+                    )
+                ]
+                if offset in (5, 35, 45)
+                else []
+            ),
+        ),
+    ]
+    payload = source_history.control_trends_payload(anchor, reports, [])
+    by_id = {row["control_id"]: row for row in payload["controls"]}
+    assert by_id["ai_and_agentic_governance"] == {
+        "control_id": "ai_and_agentic_governance",
+        "control_label": "AI and agentic governance",
+        "distinct_sources_30d": 2,
+        "findings_30d": 2,
+        "prior_distinct_sources_30d": 1,
+        "distinct_sources_delta": 1,
+        "comparison_state": "measured",
+        "unmeasured_reason": None,
+    }

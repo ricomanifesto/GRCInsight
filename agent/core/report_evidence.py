@@ -12,7 +12,7 @@ from urllib.parse import quote, urlsplit
 from core.regulatory_dates import document_effective_date
 from core.report_catalog import CATALOG
 
-REPORT_CONTRACT_VERSION = 6
+REPORT_CONTRACT_VERSION = 7
 REGULATORY_SECTION = "Sourced Regulatory Changes"
 INFERENCE_SECTION = "Inferred Control and Governance Implications"
 NO_REGULATORY_CHANGES = "No sourced regulatory changes identified in the supplied evidence."

@@ -465,6 +465,18 @@ def test_committed_archive_index_exposes_enriched_controls_and_chrome():
     item_keys = re.findall(r'<li data-report-key="([^"]+)"', archive_html)
     assert len(item_keys) > 100
     assert f"Showing {len(item_keys)} of {len(item_keys)} archived reports." in archive_html
-    for control_id, (label, *_rest) in CONTROLS.items():
+    present_controls = {
+        cid
+        for attr in re.findall(r'data-controls="([^"]+)"', archive_html)
+        for cid in attr.split(",")
+        if cid
+    }
+    assert present_controls
+    for control_id in sorted(present_controls):
+        label = CONTROLS[control_id][0]
         assert f'<option value="{control_id}">{label}</option>' in archive_html
+    option_values = [
+        value for value in re.findall(r'<option value="([^"]+)">', archive_html) if value
+    ]
+    assert set(option_values) == present_controls
 

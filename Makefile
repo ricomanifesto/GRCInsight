@@ -51,7 +51,7 @@ check-node:
 	node_modules/.bin/eslint publication/src scripts/*.mjs scripts/tests/*.mjs site/static/*.js
 	node_modules/.bin/prettier --check scripts/*.mjs scripts/tests/*.mjs package.json eslint.config.mjs knip.json
 	node_modules/.bin/knip --include files,exports,types
-	node_modules/.bin/jscpd --threshold 1 --min-lines 10 --min-tokens 100 agent/core agent/services agent/runtime_adapter publication/src scripts/*.py scripts/*.mjs site/static/*.js
+	node_modules/.bin/jscpd --threshold 1 --min-lines 10 --min-tokens 100 --ignore "**/contracts/*.json" agent/core agent/services agent/runtime_adapter publication/src scripts/*.py scripts/*.mjs site/static/*.js
 	npm run test:schedule
 
 audit:

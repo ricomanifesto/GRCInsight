@@ -743,7 +743,7 @@ def validate_control_trends(
     for phrase in (
         "canonical source urls",
         "within each 30-day window",
-        "v5/v6",
+        "v5/v6/v7",
         "both windows",
         "review topics",
         "missing utc dates",

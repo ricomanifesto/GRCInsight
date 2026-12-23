@@ -125,7 +125,7 @@ def test_readme_and_verification_docs_maintain_modular_structure():
     doc_h2s = re.findall(r"^## (.+)$", verification_doc, re.MULTILINE)
     assert doc_h2s == [
         "Jev Relevance Selection and Offline Replay",
-        "Report Plan v6 and Grounding Verification",
+        "Report Plan v7 and Grounding Verification",
         "Static Artifact and Publication Admission",
     ]
 

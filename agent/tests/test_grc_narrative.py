@@ -211,11 +211,19 @@ def test_reference_controls_are_application_owned_review_aids():
         "monitoring",
         "governance",
         "active_exploitation_response",
+        "ai_and_agentic_governance",
     }
     assert "ISO/IEC 27001:2022 A.8.8" in REFERENCE_CONTROLS["vulnerability_management"]
     assert "ISO/IEC 27001:2022 A.8.8" in REFERENCE_CONTROLS["active_exploitation_response"]
     assert "NIST CSF 2.0 ID.RA" in REFERENCE_CONTROLS["active_exploitation_response"]
     assert "RS.MI (incident mitigation)" in REFERENCE_CONTROLS["active_exploitation_response"]
+    assert "ISO/IEC 42001:2023 A.6" in REFERENCE_CONTROLS["ai_and_agentic_governance"]
+    assert "NIST AI RMF 1.0 GOVERN 1" in REFERENCE_CONTROLS["ai_and_agentic_governance"]
+    assert (
+        "OWASP Top 10 for LLM and Agentic Applications"
+        in REFERENCE_CONTROLS["ai_and_agentic_governance"]
+    )
+    assert "MITRE ATLAS" in REFERENCE_CONTROLS["ai_and_agentic_governance"]
     assert "NIST CSF 2.0 PR.AA" in REFERENCE_CONTROLS["access_management"]
     assert "NIST CSF 2.0 GV.SC" in REFERENCE_CONTROLS["third_party_risk"]
     _plan, body = rendered()

@@ -391,7 +391,7 @@ def test_typed_plan_is_frozen_and_returns_its_stored_form_unchanged():
     plan = load_report_plan(stored, SOURCES)
 
     assert isinstance(plan, ReportPlan)
-    assert plan.contract_version == 6
+    assert plan.contract_version == 7
     assert plan.control_implications[0].source_ids == (1,)
     # Serialization keeps the stored key order, so a manifest round trip is byte-stable.
     assert json.dumps(plan.as_json()) == json.dumps(stored)

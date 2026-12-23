@@ -32,11 +32,12 @@ WINDOW = timedelta(days=30)
 UTC = timezone.utc
 CONTROL_CATALOG_START: dict[str, datetime] = {
     "active_exploitation_response": datetime(2026, 12, 9, 19, 29, 43, tzinfo=UTC),
+    "ai_and_agentic_governance": datetime(2026, 12, 23, 18, 0, 0, tzinfo=UTC),
 }
 CONTROL_TRENDS_SCHEMA_VERSION = 1
 CONTROL_TRENDS_EPISTEMIC_DISCLOSURE = (
     "Counts reflect distinct canonical source URLs cited under each control area "
-    "within each 30-day window across archived reports whose structured v5/v6 plan "
+    "within each 30-day window across archived reports whose structured v5/v6/v7 plan "
     "reproduces their published text. A source cited in both windows is counted in "
     "each; controls are review topics rather than single incidents, and missing UTC "
     "dates leave those intervals unknown rather than zero."
@@ -246,7 +247,7 @@ def exclusion_reason(manifest: object) -> str:
         return "manifest_unavailable"
     if manifest.get("report_plan") is None:
         return "no_plan"
-    if manifest.get("report_contract_version") not in {5, 6}:
+    if manifest.get("report_contract_version") not in {5, 6, 7}:
         return "older_version"
     return "not_reproduced"
 
@@ -625,21 +626,21 @@ def control_trends_payload(
 
     if len(in_window) == 0:
         global_unmeasured_reason: str | None = (
-            "No comparable v5/v6 reports fall in the current 30-day window."
+            "No comparable v5/v6/v7 reports fall in the current 30-day window."
         )
     elif len(in_prior) == 0 or earliest_comparable is None:
         global_unmeasured_reason = (
-            "No comparable v5/v6 reports fall in the prior 30-day window."
+            "No comparable v5/v6/v7 reports fall in the prior 30-day window."
         )
     elif earliest_comparable > prior_start:
         global_unmeasured_reason = (
-            f"Comparable v5/v6 report history begins at {_iso(earliest_comparable)}, "
+            f"Comparable v5/v6/v7 report history begins at {_iso(earliest_comparable)}, "
             f"after the prior 30-day window start ({_iso(prior_start)})."
         )
     elif excluded_in_prior:
         global_unmeasured_reason = (
             f"{_plural(len(excluded_in_prior), 'archived report in the prior 30-day window is', 'archived reports in the prior 30-day window are')} "
-            "not comparable under the v5/v6 plan contract."
+            "not comparable under the v5/v6/v7 plan contract."
         )
     else:
         global_unmeasured_reason = None
@@ -935,12 +936,12 @@ def _control_activity_note(coverage: dict[str, Any]) -> str:
     missing_prior = coverage["missing_utc_dates_in_prior_window"]
     if in_window == 0:
         return (
-            "No comparable v5/v6 reports fall in this 30-day window; "
+            "No comparable v5/v6/v7 reports fall in this 30-day window; "
             "prior-window comparisons are unmeasured."
         )
     if not coverage["prior_window_comparable"]:
         base = (
-            "Prior 30-day comparison is unmeasured because comparable v5/v6 history "
+            "Prior 30-day comparison is unmeasured because comparable v5/v6/v7 history "
             "does not span the full prior 30-day window."
         )
         if missing_win:

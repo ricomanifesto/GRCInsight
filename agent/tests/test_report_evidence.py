@@ -436,7 +436,7 @@ def test_regulatory_contract_survives_composition_manifest_and_publication_valid
     )
     sources = composer["source_articles"](data["metadata"])
     manifest = composer["evidence_manifest"](data, sources)
-    assert manifest["report_contract_version"] == 6
+    assert manifest["report_contract_version"] == 7
     assert manifest["sources"][0]["snippet"] == SOURCE["snippet"]
     validate_manifest = checker["validate_evidence_manifest"]
     validate_manifest(

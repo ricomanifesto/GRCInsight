@@ -3,12 +3,13 @@
 Keep this module dependency-free: publication verifies the same rendering offline.
 Model-selected event excerpts and review focuses must match retained source text.
 From contract version 6 the model also writes the executive narrative and, per finding,
-a headline and a short significance statement. Each narrative field must pass
-deterministic grounding rules against the sources it cites before rendering.
+a headline and a short significance statement. Contract version 7 extends the
+control catalog with AI and agentic governance while keeping each narrative field
+subject to deterministic grounding rules against the sources it cites before rendering.
 Citations, links, owners, evidence requests, triggers and reference controls remain
 application-owned. Regulatory claims remain confined to their separately validated
-primary-source table. Versions 3 to 5 are supported only to verify immutable
-historical publications.
+primary-source table. Versions 3 to 6 are supported to verify immutable historical
+publications.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from typing import Any, Sequence
 from urllib.parse import quote
 
 from core.article_evidence import article_segments, has_non_headline_text
-from core.report_catalog import CATALOG, report_plan_schema
+from core.report_catalog import CATALOG, load_catalog, report_plan_schema
 from core.report_plan_types import (
     ExecutiveBrief,
     Finding,
@@ -45,6 +46,7 @@ from core.report_evidence import (
 # use separate decisions. Reference controls are review aids, not a determination
 # that a framework applies or that a control is deficient.
 _CONTROL_ENTRIES: dict[str, dict[str, Any]] = CATALOG["controls"]
+_V6_CONTROL_IDS: frozenset[str] = frozenset(load_catalog(6)["controls"])
 CONTROLS = {
     key: (entry["label"], entry["implication"], entry["action"])
     for key, entry in _CONTROL_ENTRIES.items()
@@ -654,7 +656,7 @@ def _source_ids(value: Any, sources: list[dict[str, Any]]) -> None:
         raise ValueError("report plan source selections must be nonempty and unique")
 
 
-def _choice(value: Any, choices: dict) -> None:
+def _choice(value: Any, choices: dict | frozenset[str]) -> None:
     if not isinstance(value, str) or value not in choices:
         raise ValueError("report plan contains an unsupported selection")
 
@@ -664,7 +666,7 @@ def _validate_plan(
     sources: list[dict[str, Any]],
     contract_version: int = REPORT_CONTRACT_VERSION,
 ) -> dict[str, Any]:
-    if type(contract_version) is not int or contract_version not in {3, 4, 5, 6}:
+    if type(contract_version) is not int or contract_version not in {3, 4, 5, 6, 7}:
         raise ValueError("unsupported report plan contract version")
     keys = {"regulatory_changes", "control_implications", "industry_impacts"}
     if contract_version >= 5:
@@ -699,11 +701,12 @@ def _validate_plan(
                 or any(character in text for character in "\r\n|")
             ):
                 raise ValueError("report plan regulatory fields must be bounded table cells")
+    control_choices = _V6_CONTROL_IDS if contract_version <= 6 else CONTROLS
     for collection, identity, catalog, keys in (
         (
             "control_implications",
             "control_id",
-            CONTROLS,
+            control_choices,
             {"control_id", "priority", "source_ids"},
         ),
         ("industry_impacts", "sector_id", SECTORS, {"sector_id", "source_ids"}),
@@ -831,9 +834,13 @@ def _repair_focus(focus: Any, excerpt: str) -> str:
 
 
 def repair_report_plan(
-    value: Any, sources: list[dict[str, Any]], notes: list[str] | None = None
+    value: Any,
+    sources: list[dict[str, Any]],
+    notes: list[str] | None = None,
+    *,
+    contract_version: int = REPORT_CONTRACT_VERSION,
 ) -> dict[str, Any]:
-    """Keep every publishable part of a contract version 6 plan.
+    """Keep every publishable part of a contract version 6 or 7 plan.
 
     Findings whose quoted evidence cannot be found in their source, and regulatory
     rows that fail the primary-source rules, are dropped rather than refusing the
@@ -875,6 +882,7 @@ def repair_report_plan(
             continue
         regulatory.append(clean)
 
+    control_choices = _V6_CONTROL_IDS if contract_version <= 6 else CONTROLS
     findings: list[dict[str, Any]] = []
     first_drop = ""
     for index, row in enumerate(items("control_implications")[:12]):
@@ -882,7 +890,7 @@ def repair_report_plan(
             if not isinstance(row, dict):
                 raise ValueError("finding must be an object")
             control = row.get("control_id")
-            _choice(control, CONTROLS)
+            _choice(control, control_choices)
             ids = row.get("source_ids")
             ids = (
                 [i for i in ids if type(i) is int and 1 <= i <= len(sources)]
@@ -989,12 +997,12 @@ def parse_report_plan(
     contract_version: int = REPORT_CONTRACT_VERSION,
     notes: list[str] | None = None,
 ) -> ReportPlan:
-    """Parse a model plan. Version 6 repairs or drops parts instead of refusing."""
+    """Parse a model plan. Versions 6 and 7 repair or drop parts instead of refusing."""
     if not isinstance(text, str) or len(text) > 65536:
         raise ValueError("report plan must be a bounded JSON object")
     value = json.loads(text, object_pairs_hook=_unique_fields)
     if contract_version >= 6:
-        value = repair_report_plan(value, sources, notes)
+        value = repair_report_plan(value, sources, notes, contract_version=contract_version)
     plan = from_validated_plan(_validate_plan(value, sources, contract_version), contract_version)
     render_report_plan(plan, sources)
     return plan
@@ -1260,7 +1268,7 @@ def _count(value: int, noun: str) -> str:
 
 
 def _narrative_sections(plan: ReportPlan, sources, citations, regulatory, highlights):
-    """Render contract version 6: model narrative inside one fixed finding template."""
+    """Render contract versions 6 and 7: model narrative inside one fixed finding template."""
     groups = report_finding_groups(plan)
     paragraphs = [
         f"{_quoted_text(row.text)} {citations(row.source_ids)}" for row in _brief(plan).paragraphs
@@ -1440,7 +1448,7 @@ def finding_evidence_context(
     *,
     include_digest: bool = False,
 ) -> dict[int, list[int]]:
-    """Exact source IDs for v6 finding prose, keyed by zero-based body line.
+    """Exact source IDs for v6 and v7 finding prose, keyed by zero-based body line.
 
     The template places each finding's citation on its source-evidence line.
     Only an exact, validated rendering may inherit that context. Arbitrary or
@@ -1448,7 +1456,7 @@ def finding_evidence_context(
     projection never changes stored Markdown or certifies a CVE itself. Source
     IDs must not be collapsed to URLs: distinct records may share a URL.
     """
-    if plan is None or plan.contract_version != 6:
+    if plan is None or plan.contract_version < 6:
         return {}
     try:
         validate_rendered_report(body, plan, sources, include_digest=include_digest)

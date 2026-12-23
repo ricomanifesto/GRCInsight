@@ -152,7 +152,8 @@ def find_reader_surface_defect(
     body_start = markdown.find("\n## ")
     plan = (
         stored_report_plan(manifest)[0]
-        if (manifest or {}).get("report_contract_version", 1) == 6
+        if (manifest or {}).get("report_contract_version", 1)
+        in {6, REPORT_CONTRACT_VERSION}
         else None
     )
     context = finding_evidence_context(
@@ -162,7 +163,7 @@ def find_reader_surface_defect(
         include_digest=True,
     )
     body_offset = markdown[: body_start + 1].count("\n") if body_start >= 0 else 0
-    # Exact v6 rendering verifies every Source evidence line against retained
+    # Exact v6/v7 rendering verifies every Source evidence line against retained
     # article text. Preserve its spelling (for example watchTowr), but keep
     # generated prose and metadata subject to the identifier-leak heuristic.
     verified_quote_lines = set()
@@ -394,6 +395,7 @@ def validate_evidence_manifest(
             3,
             4,
             5,
+            6,
             REPORT_CONTRACT_VERSION,
         }:
             fail(f"evidence manifest repeats source URL: {url}")
@@ -484,6 +486,7 @@ def validate_evidence_manifest(
         3,
         4,
         5,
+        6,
         REPORT_CONTRACT_VERSION,
     }:
         fail("unsupported report evidence contract version")
@@ -493,10 +496,11 @@ def validate_evidence_manifest(
         3,
         4,
         5,
+        6,
         REPORT_CONTRACT_VERSION,
     }:
         fail("structured reports require the current report contract and retained plan")
-    if contract_version in {3, 4, 5, REPORT_CONTRACT_VERSION}:
+    if contract_version in {3, 4, 5, 6, REPORT_CONTRACT_VERSION}:
         try:
             validate_regulatory_evidence(
                 body, raw_sources, contract_version=contract_version

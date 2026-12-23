@@ -22,14 +22,18 @@ from core.report_plan import (  # noqa: E402
 from core.report_plan import load_report_plan  # noqa: E402
 
 
-def briefing(generated_at: str = "2026-12-10T15:22:02Z"):
-    plan = parse_report_plan(json.dumps(PLAN), SOURCES)
+def briefing(generated_at: str = "2026-12-23T19:00:00Z", *, contract_version: int = 7):
+    plan = parse_report_plan(json.dumps(PLAN), SOURCES, contract_version=contract_version)
     body = render_report_plan(plan, SOURCES, include_digest=True)
     report_date = generated_at[:10]
     markdown = (
         f"# GRC Intelligence Report - {report_date}\n**Generated:** {generated_at}\n\n" + body
     )
-    manifest = {"report_contract_version": 6, "report_plan": plan, "sources": SOURCES}
+    manifest = {
+        "report_contract_version": contract_version,
+        "report_plan": plan,
+        "sources": SOURCES,
+    }
     return BUILDER["render_report"](markdown, manifest), BUILDER["review_map_rows"](
         markdown, manifest
     )
@@ -92,10 +96,18 @@ def test_overview_exhibits_rank_findings_and_show_control_coverage():
         assert f'<th scope="row">{label}</th>' in overview
     assert overview.count('class="coverage-cell is-empty"') == len(CONTROLS) * 3 - 4
 
-    historical_html, _ = briefing(generated_at="2026-10-29T15:22:02Z")
+    v6_html, _ = briefing(generated_at="2026-12-10T15:22:02Z", contract_version=6)
+    v6_overview = section(v6_html, "Findings at a glance")
+    assert "Findings span 4 of 9 control areas" in v6_overview
+    assert '<th scope="row">Active exploitation response</th>' in v6_overview
+    assert '<th scope="row">AI and agentic governance</th>' not in v6_overview
+    assert v6_overview.count('class="coverage-cell is-empty"') == 9 * 3 - 4
+
+    historical_html, _ = briefing(generated_at="2026-10-29T15:22:02Z", contract_version=6)
     historical_overview = section(historical_html, "Findings at a glance")
     assert "Findings span 4 of 8 control areas" in historical_overview
     assert '<th scope="row">Active exploitation response</th>' not in historical_overview
+    assert '<th scope="row">AI and agentic governance</th>' not in historical_overview
     assert historical_overview.count('class="coverage-cell is-empty"') == 8 * 3 - 4
 
 
@@ -212,3 +224,87 @@ def test_publication_history_has_masthead_kicker_and_theme_toggle():
     assert 'href="https://sentryinsight.ricomanifesto.com/">SentryInsight</a>' in html
     assert 'href="https://newsletter.ricomanifesto.com/"' in html
     assert "Security &amp; GRC Notes</a>" in html
+
+
+def test_contract_v7_plan_with_ai_governance_passes_eligible_plan_and_renders():
+    excerpt = (
+        "Security researchers reported indirect prompt injection in a third-party coding-agent "
+        "skill package that invoked shell tools beyond workspace permissions."
+    )
+    sources = [
+        {
+            "title": "Indirect Prompt Injection in Coding-Agent Skill Package",
+            "url": "https://security.example/advisories/2026/12/23/agent-skill-injection",
+            "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-0123456789ab",
+            "cves": [],
+            "snippet": excerpt,
+            "article_evidence": [
+                {
+                    "origin": "summary",
+                    "text": excerpt,
+                    "extraction_version": 1,
+                    "raw_text": excerpt,
+                }
+            ],
+        }
+    ]
+    plan_payload = {
+        "regulatory_changes": [],
+        "industry_impacts": [],
+        "executive_brief": {
+            "paragraphs": [
+                {
+                    "text": (
+                        "Indirect prompt injection in a third-party coding-agent skill package "
+                        "raises tool-permission and provenance questions for AI governance owners, "
+                        "who should confirm whether untrusted inputs are isolated before allowing "
+                        "shell execution."
+                    ),
+                    "source_ids": [1],
+                }
+            ]
+        },
+        "control_implications": [
+            {
+                "control_id": "ai_and_agentic_governance",
+                "priority": "high",
+                "source_ids": [1],
+                "focus": "third-party coding-agent skill package",
+                "evidence_origin": "summary",
+                "evidence_excerpt": excerpt,
+                "headline": (
+                    "Third-party coding-agent skill package crosses shell permission boundaries"
+                ),
+                "significance": (
+                    "Indirect prompt injection triggering shell tools beyond workspace bounds "
+                    "tests agent tool permissions, skill provenance and pre-deployment evaluation."
+                ),
+            }
+        ],
+    }
+    plan = parse_report_plan(json.dumps(plan_payload), sources, contract_version=7)
+    body = render_report_plan(plan, sources, include_digest=True)
+    markdown = (
+        "# GRC Intelligence Report - 2026-12-23\n"
+        "**Generated:** 2026-12-23T19:00:00Z\n\n"
+        + body
+    )
+    manifest = {
+        "report_contract_version": 7,
+        "report_plan": plan.as_json(),
+        "sources": sources,
+    }
+
+    eligible = BUILDER["eligible_plan"](markdown, manifest)
+    assert eligible is not None
+    assert eligible.contract_version == 7
+
+    rows = BUILDER["review_map_rows"](markdown, manifest)
+    assert len(rows) == 1
+    assert rows[0]["control"] == "AI and agentic governance"
+    assert rows[0]["owner"] == "AI systems and security governance owner"
+
+    html = BUILDER["render_report"](markdown, manifest)
+    assert "Findings span 1 of 10 control areas" in html
+    assert '<th scope="row">AI and agentic governance</th>' in html
+    assert "ISO/IEC 42001:2023" in html
