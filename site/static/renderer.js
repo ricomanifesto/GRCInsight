@@ -480,9 +480,12 @@
     'Monitoring and detection',
     'Governance and accountability',
     'Active exploitation response',
+    'AI and agentic governance',
   ];
   const ACTIVE_EXPLOITATION_AREA = 'Active exploitation response';
   const ACTIVE_EXPLOITATION_CATALOG_START = Date.parse('2026-12-09T13:00:00Z');
+  const AI_GOVERNANCE_AREA = 'AI and agentic governance';
+  const AI_GOVERNANCE_CATALOG_START = Date.parse('2026-12-23T18:00:00Z');
   const PRIORITY_LEVELS = ['High', 'Medium', 'Low'];
   const FINDING_FIELDS = [
     'Review priority',
@@ -567,14 +570,18 @@
   }
 
   function coverageControlAreas(rows, generatedAt) {
-    if (rows.some(row => row.control === ACTIVE_EXPLOITATION_AREA)) {
-      return CONTROL_AREAS;
-    }
     const parsed = generatedAt ? Date.parse(generatedAt) : Number.NaN;
-    if (!Number.isNaN(parsed) && parsed < ACTIVE_EXPLOITATION_CATALOG_START) {
-      return CONTROL_AREAS.filter(area => area !== ACTIVE_EXPLOITATION_AREA);
-    }
-    return CONTROL_AREAS;
+    const hasActiveExploitation = rows.some(row => row.control === ACTIVE_EXPLOITATION_AREA);
+    const hasAiGovernance = rows.some(row => row.control === AI_GOVERNANCE_AREA);
+    return CONTROL_AREAS.filter(area => {
+      if (area === ACTIVE_EXPLOITATION_AREA && !hasActiveExploitation) {
+        return Number.isNaN(parsed) || parsed >= ACTIVE_EXPLOITATION_CATALOG_START;
+      }
+      if (area === AI_GOVERNANCE_AREA && !hasAiGovernance) {
+        return Number.isNaN(parsed) || parsed >= AI_GOVERNANCE_CATALOG_START;
+      }
+      return true;
+    });
   }
 
   function coverageTitle(rows, stats, areas) {
