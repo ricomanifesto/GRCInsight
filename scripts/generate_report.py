@@ -44,6 +44,9 @@ from core.versioning import (  # noqa: E402
 from core.workflow import run_grc_analysis_endpoint  # noqa: E402
 from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E402
 from services.openrouter_client import (
+    FREE_LIGHTNING,
+    FREE_ULTRA,
+    GenerationMode,
     parse_openrouter_model,
     validate_extended_report_budget,
 )  # noqa: E402
@@ -78,6 +81,7 @@ class RuntimeConfig:
     current_manifest: Path | None = None
     cve_signals_url: str = ""
     extended_report_budget: bool = False
+    fallback_modes: frozenset[GenerationMode] = frozenset()
 
 
 def default_report_id(now: datetime | None = None) -> str:
@@ -182,6 +186,20 @@ def validate_runtime_config(
 
     selected_model = model if model is not None else (env_model or DEFAULT_LLM_MODEL)
     validated_model = _validate_openrouter_model(selected_model, "LLM_MODEL")
+    fallback_modes = set()
+    for name, mode in (
+        ("GRC_ANALYSIS_FALLBACK_MODEL", GenerationMode.TEXT),
+        ("GRC_REPORT_FALLBACK_MODEL", GenerationMode.REPORT_PLAN),
+    ):
+        alternate = env.get(name, "")
+        if alternate == "":
+            continue
+        if (
+            selected_model != f"openrouter/{FREE_LIGHTNING.model_id}"
+            or alternate != f"openrouter/{FREE_ULTRA.model_id}"
+        ):
+            raise ValueError(f"Invalid {name}; expected free Lightning with free Ultra fallback")
+        fallback_modes.add(mode)
 
     if (
         isinstance(max_tokens, bool)
@@ -239,6 +257,7 @@ def validate_runtime_config(
     areas = tuple(focus_areas) if focus_areas is not None else DEFAULT_FOCUS_AREAS
     return RuntimeConfig(
         model=validated_model,
+        fallback_modes=frozenset(fallback_modes),
         extended_report_budget=extended_report_budget,
         max_tokens=max_tokens,
         focus_areas=areas,
@@ -374,7 +393,9 @@ def serialize_report_data(
         metadata = result.metadata.model_dump(mode="json")
         if outcome is not None and not metadata.get("outcome"):
             metadata["outcome"] = outcome
-        metadata["route_provenance"] = _build_route_provenance(metadata)
+        metadata["route_provenance"] = result.metadata.route_provenance or _build_route_provenance(
+            metadata
+        )
         payload["metadata"] = metadata
     else:
         payload["metadata"] = {}
@@ -462,6 +483,8 @@ async def execute_generation(
             focus_areas=list(runtime_config.focus_areas),
         )
         workflow_kwargs: dict[str, Any] = {"model_deadline": model_deadline}
+        if runtime_config.fallback_modes:
+            workflow_kwargs["fallback_modes"] = runtime_config.fallback_modes
         if runtime_config.extended_report_budget is True:
             workflow_kwargs["extended_report_budget"] = True
         if runtime_config.archive_dir is not None:

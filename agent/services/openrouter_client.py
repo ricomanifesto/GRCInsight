@@ -6,19 +6,22 @@ import asyncio
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
-import json
 import re
 import time
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from loguru import logger
 from core.run_outcome import (
     RefusalCategory,
     classify_http_status_category,
-    classify_provider_error_category,
 )
-from services.model_route import RouteActivation, selected_route, validate_completion
+from services.model_route import (
+    ModelRouteError,
+    RouteActivation,
+    selected_route,
+    validate_completion,
+)
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 SERVER_MAX_OUTPUT_TOKENS = 16000
@@ -46,6 +49,7 @@ class OpenRouterModel:
 
 
 FREE_LIGHTNING = OpenRouterModel("nvidia/nemotron-3.5-lightning:free")
+FREE_ULTRA = OpenRouterModel("nvidia/nemotron-3-ultra-550b-a55b:free")
 
 
 @dataclass(frozen=True)
@@ -78,11 +82,22 @@ class OpenRouterError(RuntimeError):
         message: str,
         *,
         retryable: bool = False,
+        rejection_reason: Literal["provider_rate_limit", "provider_unavailable"] | None = None,
+        sent: bool = True,
         refusal_category: RefusalCategory = RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
     ) -> None:
         super().__init__(message)
         self.retryable = retryable
+        self.rejection_reason = rejection_reason
+        self.sent = sent
         self.refusal_category = refusal_category
+
+
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise OpenRouterError("Duplicate response field")
+    return fields
 
 
 class OpenRouterClient:
@@ -131,6 +146,8 @@ class OpenRouterClient:
         model: OpenRouterModel,
         title: str,
         mode: GenerationMode = GenerationMode.TEXT,
+        single_free_attempt: bool = False,
+        on_retry: Callable[[OpenRouterError], None] | None = None,
     ) -> OpenRouterGeneration:
         """Generate text and retain OpenRouter's resolved upstream model."""
         route = selected_route(model.model_id, model.provider_id)
@@ -148,7 +165,11 @@ class OpenRouterClient:
             raise ValueError("Unsupported generation mode")
         max_tokens = self.max_tokens
         attempt_timeout = self.timeout
-        if self.extended_report_budget is True:
+        if single_free_attempt and model not in (FREE_LIGHTNING, FREE_ULTRA):
+            raise ValueError("Unsupported free model route")
+        if single_free_attempt and model == FREE_ULTRA:
+            attempt_timeout = min(self.timeout, ANALYSIS_TIMEOUT_SECONDS)
+        elif self.extended_report_budget is True:
             validate_extended_report_budget(model, max_tokens)
             if mode is GenerationMode.REPORT_PLAN:
                 max_tokens = EXTENDED_PLAN_TOKENS
@@ -184,7 +205,7 @@ class OpenRouterClient:
             route.validate_input(payload)
         # A paid operation has one transport attempt. The free route retains
         # its established retry behavior and caller deadline.
-        attempts = 1 if route is not None else self.max_attempts
+        attempts = 1 if route is not None or single_free_attempt else self.max_attempts
         async with httpx.AsyncClient(
             base_url=self.base_url,
             timeout=self.timeout,
@@ -204,8 +225,13 @@ class OpenRouterClient:
                             json=payload,
                             timeout=remaining,
                         )
-                    self._raise_for_status(response)
                     decoded = self._decode_payload(response)
+                    if route is None:
+                        self._check_errors(decoded)
+                    if single_free_attempt:
+                        if response.status_code != 200:
+                            raise OpenRouterError("OpenRouter did not confirm a full completion")
+                        self._validate_free_completion(decoded, model, max_tokens)
                     if route is not None:
                         usage = validate_completion(decoded, model.model_id, self.max_tokens)
                         generation = self._extract_generation(decoded)
@@ -233,9 +259,12 @@ class OpenRouterClient:
                     )
                     if attempt + 1 >= attempts:
                         raise error from exc
-                except OpenRouterError as error:
-                    if not error.retryable or attempt + 1 >= attempts:
+                except OpenRouterError as failure:
+                    if not failure.retryable or attempt + 1 >= attempts:
                         raise
+                    error = failure
+                if on_retry is not None:
+                    on_retry(error)
 
         raise OpenRouterError("OpenRouter request failed")
 
@@ -256,33 +285,91 @@ class OpenRouterClient:
         if remaining <= 0:
             raise OpenRouterError(
                 "OpenRouter total request budget exceeded",
+                sent=False,
                 refusal_category=RefusalCategory.PROVIDER_DEADLINE,
             )
         return min(self.timeout, remaining)
 
-    def _raise_for_status(self, response: httpx.Response) -> None:
-        if response.is_success:
-            return
-        raise OpenRouterError(
-            f"OpenRouter chat completion failed: HTTP {response.status_code}",
-            retryable=response.status_code in {408, 429, 502, 503, 504},
-            refusal_category=classify_http_status_category(response.status_code),
-        )
-
     def _decode_payload(self, response: httpx.Response) -> dict[str, Any]:
         try:
-            payload = response.json()
-        except json.JSONDecodeError as exc:
-            raise OpenRouterError("OpenRouter returned invalid JSON", retryable=True) from exc
+            payload = response.json(object_pairs_hook=_unique_fields) if response.content else {}
+        except ValueError:
+            payload = None
+        if not response.is_success:
+            # An HTTP status alone can justify a retry on the original route.
+            # Only a bare, corroborating error object can justify switching.
+            envelope = payload if isinstance(payload, dict) else {}
+            raise self._provider_error(
+                envelope.get("error", {}),
+                response.status_code,
+                envelope=envelope,
+            )
         if not isinstance(payload, dict):
             raise OpenRouterError("OpenRouter returned invalid JSON", retryable=True)
         return payload
 
-    def _extract_generation(self, payload: dict[str, Any]) -> OpenRouterGeneration:
-        error = payload.get("error")
-        if isinstance(error, dict):
-            raise self._provider_error(error)
+    def _check_errors(self, payload: dict[str, Any]) -> None:
+        """A completion can contain conflicting errors, even with HTTP success."""
+        errors = [payload["error"]] if "error" in payload else []
+        invalid = bool(payload.get("refusal"))
+        choices = payload.get("choices", [])
+        if isinstance(choices, list):
+            for choice in choices:
+                if not isinstance(choice, dict):
+                    invalid = True
+                    continue
+                message = choice.get("message") or {}
+                if not isinstance(message, dict) or message.get("refusal") or choice.get("refusal"):
+                    invalid = True
+                elif "error" in message:
+                    errors.append(message["error"])
+                if "error" in choice or choice.get("finish_reason") == "error":
+                    errors.append(choice.get("error"))
+                if choice.get("finish_reason") == "content_filter":
+                    invalid = True
+        if errors or invalid:
+            failures = [self._provider_error(error) for error in errors]
+            for failure in failures:
+                if not failure.retryable:
+                    raise failure
+            if invalid or len(errors) != 1 or choices or "usage" in payload:
+                raise OpenRouterError("OpenRouter returned a conflicting completion")
+            raise failures[0]
 
+    def _validate_free_completion(
+        self, payload: dict, model: OpenRouterModel, max_tokens: int
+    ) -> None:
+        if payload.get("model") != model.model_id:
+            raise OpenRouterError(
+                "OpenRouter returned a different model",
+                refusal_category=RefusalCategory.PROVIDER_PROVENANCE,
+            )
+        try:
+            usage = validate_completion(payload, model.model_id, max_tokens)
+        except ModelRouteError:
+            raise OpenRouterError("OpenRouter returned an invalid completion") from None
+        # A stop on the choice cannot override a denial or truncation elsewhere.
+        choice = payload["choices"][0]
+        for part in (payload, choice, choice["message"]):
+            if (
+                part.get("finish_reason", "stop") != "stop"
+                or part.get("native_finish_reason") not in (None, "stop", "STOP", "end_turn")
+                or part.get("refusal") is not None
+                or "error" in part
+                or "content_filter" in part
+                or part.get("type")
+                not in (None, "chat.completion", "message", "text", "output_text")
+                or part.get("status") not in (None, "completed", "success", "ok", 200, "200")
+                or part.get("status_code") not in (None, 200, "200")
+            ):
+                raise OpenRouterError("OpenRouter returned conflicting completion signals")
+        if usage is not None and "cost" in usage and usage["cost"] != 0:
+            raise OpenRouterError(
+                "OpenRouter returned a nonzero cost",
+                refusal_category=RefusalCategory.PROVIDER_QUOTA,
+            )
+
+    def _extract_generation(self, payload: dict[str, Any]) -> OpenRouterGeneration:
         resolved_model = payload.get("model")
         if not isinstance(resolved_model, str):
             raise OpenRouterError(
@@ -309,9 +396,6 @@ class OpenRouterClient:
         for choice in choices:
             if not isinstance(choice, dict):
                 continue
-            choice_error = choice.get("error")
-            if isinstance(choice_error, dict) or choice.get("finish_reason") == "error":
-                raise self._provider_error(choice_error or {})
             message = choice.get("message")
             if isinstance(message, dict):
                 content = message.get("content")
@@ -331,28 +415,72 @@ class OpenRouterClient:
             retryable=True,
         )
 
-    def _provider_error(self, error: dict[str, Any]) -> OpenRouterError:
-        def token(value) -> str:
-            if type(value) is int and 0 <= value <= 999999:
-                return str(value)
-            if type(value) is str and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", value):
-                return value
-            return "unknown"
-
-        raw_code = error.get("code")
-        code = token(raw_code)
-        metadata = error.get("metadata")
-        error_type = token(metadata.get("error_type")) if isinstance(metadata, dict) else "unknown"
-        retryable_codes = {408, 429, 502, 503, 504}
-        retryable_types = {
-            "provider_overloaded",
-            "provider_unavailable",
-            "rate_limit_exceeded",
-            "timeout",
+    def _provider_error(
+        self, error: Any, status: int | None = None, *, envelope: dict[str, Any] | None = None
+    ) -> OpenRouterError:
+        """Use only known signals. A denial or unknown field defeats a retry hint."""
+        envelope = envelope or {}
+        fields: dict[str, Any] = error if isinstance(error, dict) else {}
+        metadata: dict[str, Any] = fields.get("metadata", {})
+        invalid = not isinstance(error, dict)
+        codes = [status] if status is not None else []
+        types = {
+            "authentication_error": 401,
+            "invalid_api_key": 401,
+            "insufficient_quota": 402,
+            "quota_exceeded": 402,
+            "rate_limit_exceeded": 429,
+            "provider_overloaded": 503,
+            "provider_unavailable": 503,
+            "timeout": 504,
         }
+        signal_keys = {"code", "type", "error_type", "status", "status_code"}
+        for source in (envelope, envelope.get("metadata", {}), fields, metadata):
+            if not isinstance(source, dict):
+                invalid = True
+                continue
+            if source.keys() & {"choices", "usage", "output", "refusal", "content", "completion"}:
+                invalid = True
+            for key in signal_keys.intersection(source):
+                value = source[key]
+                if key in {"type", "error_type"} and isinstance(value, str) and value in types:
+                    codes.append(types[value])
+                elif (
+                    key in {"code", "status", "status_code"}
+                    and type(value) in (int, str)
+                    and re.fullmatch(r"[1-5][0-9]{2}", str(value))
+                ):
+                    codes.append(int(value))
+                else:
+                    invalid = True
+        retryable = (
+            bool(codes) and not invalid and all(c in {408, 429, 502, 503, 504} for c in codes)
+        )
+        category_code = next((c for c in (401, 402, 403, 408, 504, 429) if c in codes), 0)
+        message = (
+            f"OpenRouter chat completion failed: HTTP {status}"
+            if status
+            else "OpenRouter generation failed: unknown"
+        )
+        # Only an explicit pre-generation rejection can authorize another model.
+        # Keep this distinct from the legacy same-model retry policy.
+        rejection_reason = None
+        if (
+            retryable
+            and status in {429, 503}
+            and envelope.keys() == {"error"}
+            and type(fields.get("code")) is int
+            and fields["code"] == status
+            and all(c == status for c in codes)
+            and fields.keys() <= signal_keys | {"metadata", "message"}
+            and metadata.keys() <= signal_keys | {"provider_name"}
+            and isinstance(fields.get("message", ""), str)
+            and isinstance(metadata.get("provider_name", ""), str)
+        ):
+            rejection_reason = "provider_rate_limit" if status == 429 else "provider_unavailable"
         return OpenRouterError(
-            f"OpenRouter generation failed: {code}",
-            retryable=(type(raw_code) is int and raw_code in retryable_codes)
-            or error_type in retryable_types,
-            refusal_category=classify_provider_error_category(raw_code, error_type),
+            message,
+            retryable=retryable,
+            rejection_reason=rejection_reason,
+            refusal_category=classify_http_status_category(category_code),
         )

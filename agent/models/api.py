@@ -139,6 +139,7 @@ class ReportMetadata(BaseModel):
     analysis_period: str = ""
     requested_model: str = ""
     resolved_model: str = ""
+    route_provenance: Optional[Dict[str, Any]] = Field(default=None, exclude=True)
     source_articles: List[Dict[str, Any]] = Field(default_factory=list)
     report_plan: Optional[Dict[str, Any]] = None
     regulations_mentioned: List[str] = Field(default_factory=list)

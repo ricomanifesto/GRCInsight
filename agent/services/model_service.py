@@ -38,11 +38,18 @@ from services.openrouter_client import (
     ANALYSIS_TIMEOUT_SECONDS,
     EXTENDED_PLAN_TIMEOUT_SECONDS,
     FREE_LIGHTNING,
+    FREE_ULTRA,
+    OpenRouterError,
     OpenRouterClient,
     OpenRouterGeneration,
     parse_openrouter_model,
     GenerationMode,
     validate_output_limit,
+)
+from services.model_route_provenance import (
+    ModelRouteAttemptObservation,
+    ModelRouteAttemptOutcome,
+    ModelRoutePurpose,
 )
 from services.model_route import ENDPOINT_BASE, OFFLINE_KEY, RouteActivation, selected_route
 from services.relevance_decisions import DecisionError, RelevanceClient, RelevanceResult
@@ -209,6 +216,8 @@ def _named_regulations(line: str) -> list[str]:
 class GRCModelService:
     """Service for model-powered GRC analysis."""
 
+    fallback_modes: frozenset[GenerationMode] = frozenset()
+
     def __init__(
         self,
         model_name: str | None = None,
@@ -216,12 +225,17 @@ class GRCModelService:
         model_deadline: float | None = None,
         *,
         extended_report_budget: bool = False,
+        fallback_modes: frozenset[GenerationMode] = frozenset(),
         activation: RouteActivation = RouteActivation.DISABLED,
         transport: httpx.AsyncBaseTransport | None = None,
     ):
         """Initialize model service."""
         configured_model = model_name or settings.llm_model
         self.model = parse_openrouter_model(configured_model)
+        if fallback_modes and self.model != FREE_LIGHTNING:
+            raise ValueError("Free model fallback requires Lightning")
+        self.fallback_modes = fallback_modes
+        self.route_attempts: list[ModelRouteAttemptObservation] = []
         route = selected_route(self.model.model_id, self.model.provider_id)
         if route is not None:
             # Settings() has already loaded the environment at module import.
@@ -248,7 +262,8 @@ class GRCModelService:
             total_timeout=total_timeout,
             extended_report_budget=extended_report_budget,
             deadline=model_deadline,
-            **({"activation": activation, "transport": transport} if route else {}),
+            **({"activation": activation} if route else {}),
+            **({"transport": transport} if transport is not None else {}),
         )
         self.relevance_mode = "off" if route else settings.grc_relevance_mode
         self.relevance_min_probability = settings.grc_relevance_min_probability
@@ -294,15 +309,64 @@ class GRCModelService:
         user_prompt: str,
         title: str,
         mode: GenerationMode = GenerationMode.TEXT,
+        correction: bool = False,
     ) -> OpenRouterGeneration:
-        """Invoke the configured model through the selected model client."""
-        return await self.client.generate(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            model=self.model,
-            title=title,
-            mode=mode,
+        """A configured alternate consumes the existing retry, never another budget."""
+        purpose = (
+            ModelRoutePurpose.REPORT
+            if mode is GenerationMode.REPORT_PLAN
+            else ModelRoutePurpose.ANALYSIS
         )
+
+        def record_failure(
+            error: OpenRouterError, *, selected: str = self.model.model_id, retryable: bool = True
+        ) -> None:
+            if self.fallback_modes and error.sent:
+                self.route_attempts.append(
+                    ModelRouteAttemptObservation(
+                        requested_model=self.model.model_id,
+                        selected_model=selected,
+                        provider=self.model.provider_id,
+                        purpose=purpose,
+                        outcome=ModelRouteAttemptOutcome.FAILED,
+                        error_code=error.rejection_reason or error.refusal_category.value,
+                        retryable=retryable,
+                    )
+                )
+
+        enabled = mode in self.fallback_modes
+        models = [self.model]
+        if enabled and self.client.max_attempts >= 2 and not correction:
+            models.append(FREE_ULTRA)
+        for model in models:
+            try:
+                result = await self.client.generate(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    model=model,
+                    title=title,
+                    mode=mode,
+                    single_free_attempt=enabled,
+                    on_retry=record_failure if self.fallback_modes else None,
+                )
+            except OpenRouterError as error:
+                switch = error.rejection_reason is not None and model != models[-1]
+                record_failure(error, selected=model.model_id, retryable=switch)
+                if not switch:
+                    raise
+                continue
+            if self.fallback_modes:
+                self.route_attempts.append(
+                    ModelRouteAttemptObservation(
+                        requested_model=self.model.model_id,
+                        selected_model=model.model_id,
+                        actual_model=result.resolved_model,
+                        provider=model.provider_id,
+                        purpose=purpose,
+                    )
+                )
+            return result
+        raise OpenRouterError("OpenRouter routes exhausted")
 
     def _wrap_analysis_result(
         self,
@@ -714,6 +778,7 @@ class GRCModelService:
                         "GRC intelligence report retry" if attempt else "GRC intelligence report"
                     ),
                     mode=GenerationMode.REPORT_PLAN,
+                    correction=bool(attempt),
                 )
                 try:
                     notes: list[str] = []
@@ -724,7 +789,10 @@ class GRCModelService:
                         logger.warning("Report plan note: {}", note)
                 except ValueError as error:
                     last_validation_error = str(error)[:240]
-                    if attempt + 1 >= attempts:
+                    if attempt + 1 >= attempts or (
+                        GenerationMode.REPORT_PLAN in self.fallback_modes
+                        and generation.resolved_model == FREE_ULTRA.model_id
+                    ):
                         raise ReportQualityError(
                             "Report quality validation failed: model did not return a valid report plan after retry; "
                             f"{last_validation_error}"

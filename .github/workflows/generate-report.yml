@@ -295,6 +295,8 @@ jobs:
         FEED_URL: ${{ steps.feed-url.outputs.FEED_URL }}
         REPORT_ID: ${{ steps.start.outputs.REPORT_ID }}
         OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        GRC_ANALYSIS_FALLBACK_MODEL: ${{ vars.GRC_ANALYSIS_FALLBACK_MODEL }}
+        GRC_REPORT_FALLBACK_MODEL: ${{ vars.GRC_REPORT_FALLBACK_MODEL }}
       run: |
         set +x
         ARCHIVE_ARGS=()

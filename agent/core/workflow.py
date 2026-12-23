@@ -28,6 +28,8 @@ from config.settings import settings
 from services.rss_service import RSSService
 from services.public_fetch import validate_public_url
 from services.model_service import ArticleAnalysisResult, GRCModelService
+from services.openrouter_client import GenerationMode
+from services.model_route_provenance import ModelRouteProvenance
 from services.regulatory_sources import enrich_regulatory_sources
 from core.article_evidence import capture_article_evidence
 from core.content_policy import contains_virtual_event
@@ -521,6 +523,7 @@ async def run_grc_analysis_endpoint(
     cve_signals_url: str | None = None,
     *,
     extended_report_budget: bool = False,
+    fallback_modes: frozenset[GenerationMode] = frozenset(),
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -647,6 +650,7 @@ async def run_grc_analysis_endpoint(
                 model_name=config.model,
                 max_tokens=config.max_tokens,
                 model_deadline=model_deadline,
+                **({"fallback_modes": fallback_modes} if fallback_modes else {}),
                 **({"extended_report_budget": True} if extended_report_budget is True else {}),
             )
         except ValueError as e:
@@ -856,6 +860,15 @@ async def run_grc_analysis_endpoint(
             analysis_period=generated_at.strftime("%B %Y"),
             requested_model=config.model,
             resolved_model=run_outcome.resolved_model,
+            route_provenance=(
+                ModelRouteProvenance.summarize(
+                    requested_models=[model_service.model.model_id],
+                    requested_providers=[model_service.model.provider_id],
+                    attempts=model_service.route_attempts,
+                ).to_dict()
+                if fallback_modes and model_service is not None
+                else None
+            ),
             report_plan=(
                 None
                 if run_outcome.kind is not GenerationOutcomeKind.MODEL_READY or report_plan is None
