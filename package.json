@@ -8,6 +8,15 @@
     "test": "node --test --test-concurrency=1 publication/test/*.test.js && npm run test:schedule",
     "test:schedule": "c8 --all --include scripts/check_schedule_preflight.mjs --check-coverage --lines 90 --branches 75 --functions 90 node --test scripts/tests/test_schedule_preflight.mjs"
   },
+  "overrides": {
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.13"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.13"
+    }
+  },
   "devDependencies": {
     "@types/node": "24",
     "@typescript-eslint/eslint-plugin": "8.67.0",

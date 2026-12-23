@@ -15,9 +15,9 @@ rss_service = RSSService()
 @router.post(
     "/rss/fetch", response_model=RSSFeedResponse, dependencies=[Depends(require_work_budget)]
 )
-async def fetch_rss_feed(feed_url: str):
+async def fetch_rss_feed(feed_url: str = Body(embed=True, max_length=4096)):
     """Fetch and parse an RSS feed."""
-    logger.info(f"Fetching RSS feed: {feed_url}")
+    logger.info("Fetching RSS feed")
 
     try:
         feed_data = await rss_service.fetch_feed(feed_url)
@@ -32,7 +32,7 @@ async def fetch_rss_feed(feed_url: str):
         )
 
     except Exception as e:
-        logger.error(f"RSS feed fetch failed: {str(e)}")
+        logger.error("RSS feed fetch failed: {}", type(e).__name__)
         return RSSFeedResponse(title="Error", entry_count=0, error="RSS feed fetch failed")
 
 

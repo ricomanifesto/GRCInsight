@@ -3,7 +3,7 @@
 
 `site/` is the exact Pages artifact. This builder copies the tracked `site/`
 tree at a pinned revision verbatim, after verifying that every file on disk
-equals its pinned Git blob, runs the pinned revision's own `make check-site`
+equals its pinned Git blob, runs the builder checkout's committed site
 gate on the copy, and promotes it as an immutable build behind an atomically
 replaced pointer. A failed or interrupted build never replaces the accepted
 artifact. Nothing is rendered, fetched or generated.
@@ -54,7 +54,7 @@ REQUIRED_FILES = (
 ARCHIVE_ENTRY = re.compile(r"^archive/([^/]+)/[^/]+$")
 ARCHIVE_ENTRY_FILES = ("evidence-manifest.json", "index.html", "report.md")
 ALLOWED_DOT_FILES: frozenset[str] = frozenset()
-# The repository's `make check-site` gate, run from the pinned revision.
+# The repository's `make check-site` gate, run from the trusted builder checkout.
 GATE_COMMANDS = (
     ("scripts/build_site.py", "--check"),
     ("scripts/check_site_report.py",),
@@ -448,14 +448,21 @@ def _stage_artifact(
     }
 
 
-def _check_staged_artifact(
-    *, git: Git, revision: str, stage: Path, commands: list[dict[str, object]]
-) -> None:
-    """Run the pinned revision's own `make check-site` gate on the staged site.
+def _gate_source(commands: list[dict[str, object]]) -> tuple[Git, str]:
+    git = Git(Path(__file__).resolve().parents[1], commands)
+    return git, git.run("rev-parse", "--verify", "HEAD").strip()
 
-    The gate code comes from the object store, so local edits to scripts/ or
-    agent/ neither block nor influence the build.
-    """
+
+def _check_staged_artifact(
+    *, stage: Path, commands: list[dict[str, object]]
+) -> str:
+    """Only the builder's committed gate may execute. Treat the site as data."""
+    git, revision = _gate_source(commands)
+    # Both the builder and the renderer check execute this module in Node.
+    renderer = "site/static/renderer.js"
+    oid = git.run("rev-parse", "--verify", f"{revision}:{renderer}").strip()
+    if (stage / "artifact/static/renderer.js").read_bytes() != git.read_blobs([oid])[0]:
+        raise StaticArtifactError("renderer.js differs from the trusted builder revision")
     entries = [
         entry
         for entry in _read_tree(git, revision)
@@ -499,6 +506,7 @@ def _check_staged_artifact(
                 )
     finally:
         shutil.rmtree(gate, ignore_errors=True)
+    return revision
 
 
 def _assert_deploy_layout(
@@ -677,9 +685,7 @@ def build_static_artifact(
             raise StaticArtifactError("staging left unexpected files in the stage")
         inventory, total_bytes, digest = _inventory_of(stage / "artifact", limits)
         _check_content_syntax(stage / "artifact", inventory)
-        _check_staged_artifact(
-            git=git, revision=revision, stage=stage, commands=commands
-        )
+        gate_revision = _check_staged_artifact(stage=stage, commands=commands)
         _write_deploy_layout(stage / "artifact", stage / "deploy")
         static_digest = _assert_deploy_layout(stage / "deploy", digest, limits)
         build_relative = f"builds/{digest}"
@@ -747,6 +753,7 @@ def build_static_artifact(
             "limits": dict(limits),
             "builder": {
                 "path": "scripts/build_static_artifact.py",
+                "gate_revision": gate_revision,
                 "sha256": _sha256(Path(__file__).read_bytes()),
                 "python": sys.version.split()[0],
             },

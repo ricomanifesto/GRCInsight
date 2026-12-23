@@ -3,7 +3,7 @@ import sqlite3
 import pytest
 
 from runtime_adapter import contract
-from runtime_adapter.store import ReportStore, fnv1a_32
+from runtime_adapter.store import LeaseExpiredError, ReportStore, fnv1a_32
 
 RUN_A = "11111111-1111-4111-8111-111111111111"
 RUN_B = "22222222-2222-4222-8222-222222222222"
@@ -68,7 +68,7 @@ def admitted(store, report_id="weekly-2026-11-01", run_id=RUN_A):
     return report_id
 
 
-def commit(store, report_id, lease_version, owner, run_id=RUN_A):
+def commit(store, report_id, lease_version, owner, run_id=RUN_A, valid=True):
     return store.commit_completed(
         report_id,
         run_id=run_id,
@@ -77,6 +77,7 @@ def commit(store, report_id, lease_version, owner, run_id=RUN_A):
         lease_owner=owner,
         report=report_payload(),
         articles=article_payloads(),
+        lease_valid=lambda: valid,
     )
 
 
@@ -266,3 +267,14 @@ def test_article_identity_is_report_scoped_and_keeps_existing_numeric_id(store):
     assert len({article["article_id"] for article in articles}) == 2
     # Published FNV-1a 32-bit vectors, matching the Lambda writeback's inline hash.
     assert (fnv1a_32(""), fnv1a_32("a"), fnv1a_32("foobar")) == (0x811C9DC5, 0xE40C292C, 0xBF9CF968)
+
+
+def test_expiry_during_write_rolls_back_report_and_articles(store):
+    report_id = admitted(store)
+    store.register_owner(report_id, run_id=RUN_A, attempt=1, lease_version=1, lease_owner="a")
+    with pytest.raises(LeaseExpiredError):
+        commit(store, report_id, 1, "a", valid=False)
+    assert store.articles(report_id) == []
+    assert store.get(report_id).terminal_outcome is None
+    store.register_owner(report_id, run_id=RUN_A, attempt=2, lease_version=2, lease_owner="b")
+    assert commit(store, report_id, 2, "b").outcome == "committed"

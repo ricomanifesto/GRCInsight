@@ -26,6 +26,7 @@ from models.api import (
 )
 from config.settings import settings
 from services.rss_service import RSSService
+from services.public_fetch import validate_public_url
 from services.model_service import ArticleAnalysisResult, GRCModelService
 from services.regulatory_sources import enrich_regulatory_sources
 from core.article_evidence import capture_article_evidence
@@ -101,6 +102,21 @@ def _canonical_public_url(value: str, field: str) -> str:
         return normalize_reporting_url(value)
     except ReportingIdentityError as error:
         raise ValueError(f"{field}: {error}") from error
+
+
+def _feed_home(feed_url: str, channel: str) -> str:
+    """Accept a same-origin home or the public home of a pinned digest snapshot."""
+    feed = validate_public_url(_canonical_public_url(feed_url, "feed URL"))
+    home = validate_public_url(_canonical_public_url(channel, "feed home URL"))
+    if re.fullmatch(
+        r"https://raw\.githubusercontent\.com/ricomanifesto/SentryDigest/[0-9a-f]{40}/(?:site/)?feed\.xml",
+        str(feed),
+    ):
+        if str(home) != "https://sentrydigest.ricomanifesto.com/":
+            raise ValueError("Unexpected snapshot home")
+    elif (feed.scheme, feed.host, feed.port) != (home.scheme, home.host, home.port):
+        raise ValueError("Feed home differs from the feed origin")
+    return str(home)
 
 
 def _sentrydigest_issue_date(feed_data: Dict[str, Any]) -> str:
@@ -509,7 +525,7 @@ async def run_grc_analysis_endpoint(
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
     """
-    logger.info(f"Starting GRC analysis workflow for feed: {feed_url}")
+    logger.info("Starting GRC analysis workflow")
 
     try:
         # Step 1: Fetch RSS feed
@@ -530,7 +546,7 @@ async def run_grc_analysis_endpoint(
         # Step 2: Convert entries to ArticleInput format
         logger.info("Step 2: Processing feed entries")
         try:
-            feed_home_url = _canonical_public_url(str(feed_data.get("link") or ""), "feed home URL")
+            feed_home_url = _feed_home(feed_url, str(feed_data.get("link") or ""))
             source_issue_date = _sentrydigest_issue_date(feed_data)
             source_issue_url = _sentrydigest_issue_url(feed_home_url, source_issue_date)
         except ValueError:
@@ -595,7 +611,7 @@ async def run_grc_analysis_endpoint(
                 )
                 articles.append(article)
             except Exception as e:
-                logger.warning(f"Skipping invalid article entry: {e}")
+                logger.warning("Skipping invalid article entry: {}", type(e).__name__)
                 continue
 
         logger.info(f"Processed {len(articles)} articles from feed")
@@ -874,7 +890,7 @@ async def run_grc_analysis_endpoint(
         )
 
     except Exception as e:
-        logger.error(f"Workflow execution failed: {str(e)}")
+        logger.error("Workflow execution failed: {}", type(e).__name__)
         failed_outcome = GenerationRunOutcome.pre_model_failed()
         return WorkflowResponse(
             status=failed_outcome.status,

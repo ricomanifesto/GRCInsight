@@ -13,6 +13,7 @@ from core.report_plan import (
     REFERENCE_CONTROLS,
     ReportQualityError,
     narrative_warnings,
+    validate_narrative_grounding,
     parse_report_plan,
     render_report_plan,
     report_finding_groups,
@@ -340,7 +341,7 @@ def headline_of(plan, index=0):
         ),
     ],
 )
-def test_ungrounded_narrative_publishes_with_a_warning_that_never_echoes_text(field, mutate):
+def test_historical_narrative_remains_readable_with_safe_diagnostics(field, mutate):
     plan = deepcopy(PLAN)
     mutate(plan)
     parsed = parse_report_plan(json.dumps(plan), SOURCES)
@@ -779,3 +780,38 @@ def test_finding_headlines_preserve_brand_and_technical_opening_tokens(token):
     assert norm_row["focus"] == token
     assert norm_row["headline"] == headline
     assert not any(".headline:" in w for w in narrative_warnings(normalized, sources))
+
+
+def test_generation_rejects_an_unsupported_figure_after_retry(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    from services.model_service import GRCModelService
+
+    plan = deepcopy(PLAN)
+    paragraph(plan)["text"] = "The incident affected 987654 accounts"
+    service = GRCModelService.__new__(GRCModelService)
+    calls = []
+
+    async def generate(**kwargs):
+        calls.append(kwargs["title"])
+        return SimpleNamespace(text=json.dumps(plan), resolved_model="fixture")
+
+    monkeypatch.setattr(service, "_invoke", generate)
+    result = asyncio.run(service.generate_grc_report({"source_evidence": SOURCES}, {}))
+    assert len(calls) == 2
+    assert result.report_plan is None
+    assert "987654" not in result.content
+    assert "figure absent" in result.failure_reason
+
+
+def test_style_advice_does_not_mask_or_block_grounding():
+    plan = deepcopy(PLAN)
+    paragraph(plan)["text"] = "Review the control evidence"
+    parsed = parse_report_plan(json.dumps(plan), SOURCES)
+    assert narrative_warnings(parsed, SOURCES)
+    validate_narrative_grounding(parsed, SOURCES)
+    for field in ("headline", "significance"):
+        changed = deepcopy(plan)
+        headline_of(changed)[field] = "Review 987654 records"
+        with pytest.raises(ReportQualityError, match="figure absent"):
+            validate_narrative_grounding(parse_report_plan(json.dumps(changed), SOURCES), SOURCES)

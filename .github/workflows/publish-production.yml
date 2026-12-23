@@ -25,7 +25,7 @@ on:
         options: [publish, resume, rollback, resolve]
         default: resume
       source_sha:
-        description: 'Full source commit to publish (publish)'
+        description: 'Full current main commit to publish (publish)'
         required: false
       release_key:
         description: 'Target release key (rollback) or the tip release key (resolve)'
@@ -80,13 +80,12 @@ jobs:
           SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
         run: |
           git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
-          if ! [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] ||
-             [ "$(git cat-file -t "$SOURCE_SHA")" != commit ] ||
-             ! git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main; then
-            echo "Publication requires a commit on main" >&2
+          trusted_main="$(git rev-parse --verify refs/remotes/origin/main)"
+          if [ "$SOURCE_SHA" != "$trusted_main" ]; then
+            echo "Publication requires the current main commit" >&2
             exit 1
           fi
-          git checkout --detach "$SOURCE_SHA"
+          git checkout --detach "$trusted_main"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6

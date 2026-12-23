@@ -122,9 +122,17 @@ class Fixture:
 
 
 @pytest.fixture
-def fixture() -> Iterator[Fixture]:
+def fixture(monkeypatch) -> Iterator[Fixture]:
     with tempfile.TemporaryDirectory(prefix="grc-artifact-") as temp_dir:
-        yield Fixture(Path(temp_dir))
+        import build_static_artifact as builder
+
+        test_site = Fixture(Path(temp_dir))
+        trusted_revision = test_site.revision
+        monkeypatch.setattr(
+            builder, "_gate_source",
+            lambda commands: (builder.Git(test_site.source, commands), trusted_revision),
+        )
+        yield test_site
 
 
 def _current_digest(fixture: Fixture) -> str:
@@ -351,7 +359,9 @@ def _child_build(fixture: Fixture, revision: str, hook: str, body: str):
             "import os, signal, sys, time",
             "from pathlib import Path",
             f"sys.path.insert(0, {str(SCRIPTS)!r})",
+            "import build_static_artifact as builder",
             "from build_static_artifact import build_static_artifact",
+            f"builder._gate_source = lambda commands: (builder.Git(Path({str(fixture.source)!r}), commands), {fixture.revision!r})",
             "def hook():",
             *(f"    {line}" for line in body.splitlines()),
             "build_static_artifact(",
@@ -557,3 +567,17 @@ def _assert_invalid_content_keeps_accepted_build(
         fixture.build(revision=revision)
     assert _snapshot(fixture.output) == before
     assert _current_digest(fixture) == committed.accepted.inventory_digest
+
+def test_candidate_cannot_supply_executable_site_checks(fixture):
+    _write(fixture.source / "scripts/build_site.py", "raise SystemExit(1)\n")
+    revision = fixture.commit("change source checks", "scripts/build_site.py")
+    built = fixture.build(revision=revision)
+    receipt = json.loads(built.receipt_path.read_text())
+    assert receipt["builder"]["gate_revision"] == fixture.revision
+    assert receipt["source_revision"] == revision
+
+    _write(fixture.source / "site/static/renderer.js", "void 1;\n")
+    revision = fixture.commit("different renderer", "site/static/renderer.js")
+    with pytest.raises(StaticArtifactError, match="renderer.js differs"):
+        fixture.build(revision=revision)
+    assert _current_digest(fixture) == built.inventory_digest

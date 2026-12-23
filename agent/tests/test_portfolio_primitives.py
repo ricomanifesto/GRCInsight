@@ -37,7 +37,7 @@ from tests.test_relevance_policy import service as relevance_service
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = json.loads(
-    (REPO_ROOT / "contracts" / "portfolio-primitives-v3.json").read_text(encoding="utf-8")
+    (REPO_ROOT / "contracts" / "portfolio-primitives-v4.json").read_text(encoding="utf-8")
 )
 
 

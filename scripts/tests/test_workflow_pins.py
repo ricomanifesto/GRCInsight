@@ -132,7 +132,7 @@ def test_git_helper_only_answers_for_this_repository(tmp_path):
             assert ("password=synthetic" in result.stdout) == allowed, target
 
 
-def test_publisher_checks_main_history_before_selecting_source(tmp_path):
+def test_publisher_requires_current_main_before_selecting_source(tmp_path):
     source = (ROOT / ".github/workflows/publish-production.yml").read_text()
     assert "ref: ${{ github.sha }}" in source
     assert source.index("Select trusted source") < source.index("Run repository gate")
@@ -161,11 +161,11 @@ def test_publisher_checks_main_history_before_selecting_source(tmp_path):
     git("commit", "--allow-empty", "-m", "unmerged")
     other = git("rev-parse", "HEAD")
     git("checkout", "main")
-    for revision in (other, "other", "main", "0" * 40, first):
+    for revision in (other, "other", "main", "0" * 40, first, trusted):
         result = subprocess.run(
             ["bash", "-e", "-c", shell],
             cwd=tmp_path,
             env={**env, "SOURCE_SHA": revision},
         )
-        assert (result.returncode == 0) == (revision == first)
-        assert git("rev-parse", "HEAD") == (first if revision == first else trusted)
+        assert (result.returncode == 0) == (revision == trusted)
+        assert git("rev-parse", "HEAD") == trusted

@@ -1,6 +1,6 @@
 """GRC analysis endpoints."""
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Body, Request
 from loguru import logger
 
 from models.api import (
@@ -151,8 +151,8 @@ async def analyze_ar(request: AnalysisRequest, http_request: Request):
         )
 
 
-@router.post("/extract/entities")
-async def extract_entities(text: str = Query(max_length=100_000)):
+@router.post("/extract/entities", dependencies=[Depends(require_work_budget)])
+async def extract_entities(text: str = Body(embed=True, max_length=100_000)):
     """Extract GRC entities from text."""
     logger.info("Extracting entities from text")
 

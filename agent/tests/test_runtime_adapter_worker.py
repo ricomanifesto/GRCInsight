@@ -319,8 +319,8 @@ def test_stale_worker_resuming_before_the_newer_commit_is_fenced_by_product_owne
     a = worker(
         env, hooks=WorkerHooks(before_commit=a_before_commit), owner="worker-a"
     ).execute_one()
-    assert a["outcome"] == "stale_superseded"
-    assert steps(a, "commit") == ["superseded"]
+    assert a["outcome"] == "stale_known_fenced"
+    assert steps(a, "commit") == []
     assert steps(a, "heartbeat") == ["lease_fenced"]
     assert env.store.get(submitted["report_id"]).terminal_outcome is None
 
@@ -352,16 +352,16 @@ def test_stale_worker_resuming_after_the_newer_commit_cannot_overwrite_it(env):
         env, hooks=WorkerHooks(before_commit=a_before_commit), owner="worker-a"
     ).execute_one()
     committed_by_b["digest"] = env.store.get(submitted["report_id"]).result_digest
-    assert a["outcome"] == "stale_after_terminal"
-    assert steps(a, "commit") == ["terminal"]
-    assert steps(a, "complete") == ["lease_fenced"]
+    assert a["outcome"] == "stale_known_fenced"
+    assert steps(a, "commit") == []
+    assert steps(a, "heartbeat") == ["lease_fenced"]
     record = env.store.get(submitted["report_id"])
     assert record.committed_lease_owner == "worker-b"
     assert env.runtime.get_run(run_id)["output_ref"]["result_digest"] == committed_by_b["digest"]
     assert len(env.store.articles(submitted["report_id"])) == 2
 
 
-def test_old_attempt_committing_in_the_registration_gap_is_reused_by_the_newer_lease(env):
+def test_new_claim_fences_old_attempt_even_before_registration(env):
     submitted = submit(env)
     run_id = submitted["run_id"]
     b_paused, release_b = threading.Event(), threading.Event()
@@ -381,20 +381,20 @@ def test_old_attempt_committing_in_the_registration_gap_is_reused_by_the_newer_l
     a = worker(
         env, hooks=WorkerHooks(before_commit=a_before_commit), owner="worker-a"
     ).execute_one()
-    assert a["outcome"] == "stale_after_commit"
-    assert steps(a, "commit") == ["committed"]
-    assert steps(a, "complete") == ["lease_fenced"]
+    assert a["outcome"] == "stale_known_fenced"
+    assert steps(a, "commit") == []
+    assert steps(a, "heartbeat") == ["lease_fenced"]
 
     release_b.set()
     state["thread"].join(10)
     b = state["result"]["receipt"]
-    assert b["outcome"] == "reused_completed"
-    assert steps(b, "register") == ["terminal"]
+    assert b["outcome"] == "completed"
+    assert steps(b, "register") == ["registered"]
     run = env.runtime.get_run(run_id)
     assert (run["state"], run["lease_version"]) == ("succeeded", 2)
-    assert run["output_ref"]["committed_lease_version"] == "1"
+    assert run["output_ref"]["committed_lease_version"] == "2"
     assert run["output_ref"] == env.store.output_ref(submitted["report_id"])
-    assert counts(env, submitted["report_id"])["model_init"] == 1
+    assert counts(env, submitted["report_id"])["model_init"] == 2
 
 
 def test_attempt_already_known_to_be_fenced_never_commits(env):
@@ -523,19 +523,37 @@ def test_orphan_run_fails_invalid_input_without_a_product_write(env):
     assert env.store.get("missing-report-0001") is None
 
 
-def test_malformed_input_ref_is_rejected_without_touching_a_named_report(env):
+@pytest.mark.parametrize(
+    "schema, code",
+    [
+        (contract.INPUT_REF_SCHEMA, "invalid_input"),
+        ("grcinsight.report-input-ref.v99", "unsupported_workflow"),
+    ],
+)
+def test_malformed_input_ref_is_rejected_without_touching_a_named_report(env, schema, code):
+    from runtime_adapter.client import RuntimeClient
+    from runtime_adapter_support import FakeRuntimeTransport
+
     prepared = submit(env, prepare_only=True)
-    env.runtime.submit(
+    submitted = env.runtime.submit(
         product=contract.PRODUCT,
         workflow_name=contract.WORKFLOW_NAME,
         workflow_version=contract.WORKFLOW_VERSION,
         idempotency_key="malformed-key-0001",
-        input_ref={"schema": contract.INPUT_REF_SCHEMA, "report_id": prepared["report_id"]},
+        input_ref={"schema": schema, "report_id": prepared["report_id"]},
         max_attempts=1,
     )
-    receipt = worker(env).execute_one()
+    server = FakeRuntimeTransport(env.runtime)
+    with httpx.MockTransport(server.handle_request) as transport:
+        with RuntimeClient("http://127.0.0.1:18999", transport=transport) as client:
+            receipt = GRCWorker(
+                env.store, client, fixture_dir=env.fixtures, settings=FAST
+            ).execute_one()
     assert receipt["outcome"] == "rejected_input_ref"
-    assert env.runtime.calls_named("fail")[-1]["error_code"] == "invalid_input"
+    assert receipt["runtime_state"] == "failed"
+    assert env.runtime.calls_named("fail") == [
+        {"run_id": submitted.run["run_id"], "lease_version": 1, "error_code": code}
+    ]
     record = env.store.get(prepared["report_id"])
     assert (record.status, record.run_id, record.terminal_outcome) == ("pending", None, None)
 
@@ -1269,3 +1287,17 @@ def test_valid_binding_keeps_runtime_unavailable_semantics(env):
     assert view["reconciliation"]["state"] == "runtime_unavailable"
     assert view["runtime"] == {"error": "ConnectError"}
     client.close()
+
+
+def test_no_product_write_when_final_renewal_is_unavailable(env, monkeypatch):
+    from runtime_adapter.client import RuntimeUnavailable
+
+    submitted = submit(env)
+
+    def unavailable(*_args, **_kwargs):
+        raise RuntimeUnavailable("heartbeat_unavailable")
+
+    monkeypatch.setattr(env.runtime, "heartbeat", unavailable)
+    assert worker(env).execute_one()["outcome"] == "lease_unconfirmed"
+    assert env.store.get(submitted["report_id"]).terminal_outcome is None
+    assert env.store.article_count(submitted["report_id"]) == 0

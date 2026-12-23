@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 
 from runtime_adapter import contract
 
@@ -441,6 +441,10 @@ class CommitResult:
     result_digest: str | None
 
 
+class LeaseExpiredError(RuntimeError):
+    """The worker lost its lease before its transaction could commit."""
+
+
 class ReportStore:
     def __init__(self, path: str | Path, *, read_only: bool = False):
         self.path = Path(path)
@@ -681,6 +685,7 @@ class ReportStore:
         lease_owner: str,
         report: dict[str, Any],
         articles: list[dict[str, Any]],
+        lease_valid: Callable[[], bool],
     ) -> CommitResult:
         """Write the complete report and article set once, as the registered owner."""
         now = utc_now()
@@ -776,6 +781,8 @@ class ReportStore:
             # Bind the digest to the rows exactly as persisted; a mismatch rolls back.
             if self._result_digest(db, report_id) != digest:
                 raise RuntimeError("persisted report does not match its result digest")
+            if not lease_valid():
+                raise LeaseExpiredError("Lease expired during the product write")
         return CommitResult("committed", digest)
 
     def commit_failed(self, report_id: str, *, run_id: str, error_code: str, reason: str) -> str:

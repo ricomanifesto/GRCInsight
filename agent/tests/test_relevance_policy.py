@@ -277,7 +277,7 @@ def test_workflow_keeps_sources_and_reconciles_local_positive_counts(monkeypatch
         AsyncMock(
             return_value={
                 "title": "Example",
-                "link": "https://digest.example/",
+                "link": "https://example.com/",
                 "last_updated": "Thu, 01 Oct 2026 01:00:00 GMT",
                 "entries": [
                     {"title": item.title, "link": item.url, "content": item.content}
@@ -728,7 +728,7 @@ def run_workflow(monkeypatch, model, inputs):
         AsyncMock(
             return_value={
                 "title": "Example",
-                "link": "https://digest.example/",
+                "link": "https://example.com/",
                 "last_updated": "Thu, 01 Oct 2026 01:00:00 GMT",
                 "entries": [
                     {

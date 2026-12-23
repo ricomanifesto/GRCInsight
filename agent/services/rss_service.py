@@ -1,9 +1,10 @@
 """RSS feed processing service."""
 
 import asyncio
+import json
+from pathlib import Path
+import sys
 import time
-
-import feedparser
 from typing import Dict, Any, List
 from loguru import logger
 
@@ -36,52 +37,40 @@ class RSSService:
     async def fetch_feed(self, feed_url: str) -> Dict[str, Any]:
         """Fetch and parse an RSS feed."""
         try:
-            logger.info(f"Fetching RSS feed from {feed_url}")
-            response_text, truncated = await fetch_public_text(
-                feed_url, max_bytes=FEED_BYTE_LIMIT, timeout=self.timeout
-            )
-            if truncated:
-                raise ValueError("RSS feed exceeded the response byte limit")
-            if not response_text.strip():
-                raise ValueError("RSS feed response was empty")
-
-            # Parse the feed
-            feed = feedparser.parse(response_text)
-            if feed.bozo and not feed.entries:
-                raise ValueError(f"RSS feed parsing failed: {feed.bozo_exception}")
-            metadata_keys = set(feed.feed.keys())
-            has_feed_metadata = any(
-                field in metadata_keys and str(feed.feed[field]).strip()
-                for field in ("title", "link", "subtitle", "updated", "id")
-            )
-            if not feed.entries and not has_feed_metadata:
-                raise ValueError("RSS payload contained no feed metadata or entries")
-
-            # Extract entries
-            entries = []
-            for entry in feed.entries[:MAX_ARTICLES]:
-                entry_data = {
-                    "title": entry.get("title", ""),
-                    "link": entry.get("link", ""),
-                    "description": entry.get("description", ""),
-                    "published": entry.get("published", ""),
-                    "source": entry.get("source", {}).get("title", "Unknown Source"),
-                    "content": self._extract_content(entry),
-                }
-                entries.append(entry_data)
-
-            return {
-                "title": feed.feed.get("title", "Unknown Feed"),
-                "description": feed.feed.get("description", ""),
-                "link": feed.feed.get("link", ""),
-                "last_updated": feed.feed.get("updated", ""),
-                "entry_count": len(entries),
-                "entries": entries,
-            }
-
-        except Exception as e:
-            logger.error(f"Error fetching RSS feed: {e}")
+            logger.info("Fetching RSS feed")
+            async with asyncio.timeout(self.timeout):
+                response_text, truncated = await fetch_public_text(
+                    feed_url, max_bytes=FEED_BYTE_LIMIT, timeout=self.timeout
+                )
+                if truncated or not response_text.strip():
+                    raise ValueError("Invalid feed size")
+                return await self._parse_feed(response_text)
+        except Exception as error:
+            logger.error("Error fetching RSS feed: {}", type(error).__name__)
             return {"error": "RSS feed fetch failed", "entries": []}
+
+    @staticmethod
+    async def _parse_feed(text: str) -> Dict[str, Any]:
+        """A slow parser can be terminated without blocking the server event loop."""
+        process = await asyncio.create_subprocess_exec(
+            sys.executable,
+            "-I",
+            str(Path(__file__).with_name("parse_feed.py")),
+            str(MAX_ARTICLES),
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.DEVNULL,
+            env={},
+        )
+        try:
+            data, _ = await process.communicate(text.encode())
+            if process.returncode != 0:
+                raise ValueError("Feed parsing failed")
+            return json.loads(data)
+        finally:
+            if process.returncode is None:
+                process.kill()
+                await process.wait()
 
     async def fetch_exploitation_signals(
         self, signals_url: str
@@ -155,18 +144,6 @@ class RSSService:
                     task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
         return articles
-
-    def _extract_content(self, entry) -> str:
-        """Extract content from a feed entry."""
-        # Try different content fields
-        if hasattr(entry, "content") and entry.content:
-            return entry.content[0].value if isinstance(entry.content, list) else str(entry.content)
-        elif hasattr(entry, "description") and entry.description:
-            return entry.description
-        elif hasattr(entry, "summary") and entry.summary:
-            return entry.summary
-        else:
-            return ""
 
     async def __aenter__(self):
         """Async context manager entry."""

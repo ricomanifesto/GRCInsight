@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the canonical site renderer without a browser."""
 
+from html.parser import HTMLParser
 import json
 import subprocess
 from pathlib import Path
@@ -11,6 +12,21 @@ RENDERER_JS = REPO_ROOT / "site" / "static" / "renderer.js"
 
 def fail(message: str) -> None:
     raise SystemExit(f"site renderer check failed: {message}")
+
+
+class EvidenceText(HTMLParser):
+    """Record the tags and literal text produced by one HTML parsing pass."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.tags: list[str] = []
+        self.text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append(tag)
+
+    def handle_data(self, data):
+        self.text.append(data)
 
 
 def main() -> None:
@@ -195,13 +211,19 @@ const withCode = renderer.renderMarkdown('Intro line.\\n\\n```\\nrow one\\nrow t
 assert(withCode.includes('<pre><code>row one\\nrow two</code></pre>'), 'multi-line code blocks must render as a single pre/code with their newlines intact');
 assert(withCode.includes('<p>Intro line.</p>') && withCode.includes('<p>After the block.</p>'), 'paragraphs around a code block must each stay wrapped');
 
-console.log('node renderer assertions passed');
+console.log(renderer.renderMarkdown('Evidence &#60;notice&#62; &#38; &#x3c;notice&#x3e;'));
 """
 
     result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
     if result.returncode != 0:
         detail = (result.stderr or result.stdout).strip()
         fail(detail or "node renderer assertions failed")
+
+    evidence = EvidenceText()
+    evidence.feed(result.stdout.strip())
+    evidence.close()
+    if evidence.tags != ["p"] or "".join(evidence.text) != "Evidence <notice> & &#x3c;notice&#x3e;":
+        fail("numeric references must remain literal evidence text")
 
     print("site renderer check passed")
 

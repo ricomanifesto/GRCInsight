@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 from runtime_adapter import contract
-from runtime_adapter.client import RunNotFound, RuntimeClientError
+from runtime_adapter.client import RunNotFound, RuntimeClientError, RuntimeUnavailable
 from runtime_adapter.publication import PublicationResult, evaluate_publication, publication_facts
 from runtime_adapter.store import ReportStore
 
@@ -100,6 +100,15 @@ def read_report(
     elif record.run_id:
         try:
             run = runtime.get_run(record.run_id)
+            if (
+                run.get("run_id") != record.run_id
+                or run.get("product") != contract.PRODUCT
+                or run.get("workflow_name") != contract.WORKFLOW_NAME
+                or run.get("workflow_version") != record.workflow_version
+                or run.get("max_attempts") != record.max_attempts
+                or run.get("input_ref") != contract.input_ref(report_id, record.input_digest)
+            ):
+                raise RuntimeUnavailable("malformed_response")
             events = runtime.list_events(record.run_id)
         except RunNotFound:
             view["runtime"] = {"error": "run_not_found"}

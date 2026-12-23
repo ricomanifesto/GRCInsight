@@ -14,3 +14,12 @@ The [CLI](../scripts/generate_report.py) and [FastAPI app](main.py) share the
 
 Run `make setup` and `make test-agent` from the repository root.
 See the [developer guide](../docs/DEVELOPER.md) for local API configuration.
+
+## Local HTTP requests
+
+Send authenticated POST requests with `X-API-Key` and a JSON body. The
+`/api/v1/extract/entities` route expects `{"text":"audit notice"}` and
+`/api/v1/rss/fetch` expects `{"feed_url":"https://example.com/feed.xml"}`.
+Query-only input is rejected. Both routes share the workflow work budget.
+The report workflow requires the channel home and feed to share an origin,
+except for pinned SentryDigest snapshots with their public channel home.

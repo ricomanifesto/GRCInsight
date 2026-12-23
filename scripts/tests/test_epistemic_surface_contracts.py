@@ -20,14 +20,14 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 import build_static_artifact  # noqa: E402
 import public_site  # noqa: E402
 
-CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v3.json"
-VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v3.py"
+CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v4.json"
+VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v4.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 EXPECTED_CONTRACT_SHA256 = (
-    "d41487de26edf54712dddf1575e03cf65fb28c267b929c9c84c888ae35ed7947"
+    "1fa7033e7beb4f9df0df53764a5905a61f41ec6b61618254b64f93139e708ecd"
 )
 EXPECTED_VERIFIER_SHA256 = (
-    "79dd8205da683d40a519032fa943cac68fa3689a5f3c6e79c2e2f9b3fe7ba805"
+    "04de2703ae13deabd7514ef48632da564c73c69c3cff087e6333b0ca10a113ff"
 )
 
 
@@ -259,7 +259,7 @@ def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(
     shutil.copytree(REPO_ROOT / "publication", temp_repo / "publication")
     (temp_repo / "contracts").mkdir(parents=True)
     shutil.copy2(
-        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v3.json"
+        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v4.json"
     )
     (temp_repo / "publication" / "README.md").write_text("tampered\n", encoding="utf-8")
 

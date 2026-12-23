@@ -27,12 +27,9 @@ Order of one attempt:
 Failures go to Runtime first. A product failure is written only after Runtime
 reports the run ``failed``; a ``retry_wait`` answer leaves the report open.
 
-Fencing is not atomic across Runtime and the product store. Between a newer
-Runtime claim and that worker's registration, the older lease is still the
-registered owner and can still commit. That commit is then the report's single
-outcome: the older worker's ``complete`` is fenced by Runtime, and the newer
-worker finds the committed outcome at registration and reuses it. No second
-effect and no overwrite can happen; which attempt's work is retained can.
+The worker renews immediately before writing and checks the local monotonic
+deadline inside the transaction. Runtime and the product store still do not
+share a transaction. Recovered commits are always verified before reuse.
 Synthetic boundaries may run more than once (at-least-once execution) whenever
 a lease expires before the commit.
 """
@@ -58,7 +55,7 @@ from runtime_adapter.client import (
     RuntimeUnavailable,
 )
 from runtime_adapter.results import InvalidResult, build_product_record
-from runtime_adapter.store import ReportRecord, ReportStore
+from runtime_adapter.store import LeaseExpiredError, ReportRecord, ReportStore
 from runtime_adapter.synthetic import FixtureError, install_boundaries, load_fixture
 
 CANCELLED_SUMMARY = "cancelled by product"
@@ -100,7 +97,13 @@ class WorkerHooks:
 
 class _Heartbeat(threading.Thread):
     def __init__(
-        self, runtime, run_id: str, lease_owner: str, lease_version: int, settings: WorkerSettings
+        self,
+        runtime,
+        run_id: str,
+        lease_owner: str,
+        lease_version: int,
+        settings: WorkerSettings,
+        claimed_at: float,
     ):
         super().__init__(name=f"heartbeat-{run_id[:8]}", daemon=True)
         self._runtime = runtime
@@ -111,6 +114,8 @@ class _Heartbeat(threading.Thread):
         )
         self._run_id = run_id
         self._interval = settings.heartbeat_interval
+        self._duration = settings.lease_seconds
+        self._expires = claimed_at + self._duration
         self._stopping = threading.Event()
         self._resume = threading.Event()
         self._resume.set()
@@ -119,15 +124,24 @@ class _Heartbeat(threading.Thread):
         self.fenced = threading.Event()
         self.results: list[str] = []
 
+    def valid(self) -> bool:
+        return not self.fenced.is_set() and time.monotonic() < self._expires
+
     def beat(self) -> str:
         with self._lock:
-            if self.fenced.is_set():
+            if not self.valid():
                 return "lease_fenced"
             if self._closed:
                 return "stopped"
             try:
+                started = time.monotonic()
                 self._runtime.heartbeat(self._run_id, **self._args)
-                result = "ok"
+                if not self.valid():
+                    self.fenced.set()
+                    result = "lease_fenced"
+                else:
+                    self._expires = started + self._duration
+                    result = "ok"
             except LeaseFenced:
                 self.fenced.set()
                 result = "lease_fenced"
@@ -345,6 +359,7 @@ class GRCWorker:
             "faults": list(self.hooks.names),
             "steps": [],
         }
+        claimed_at = time.monotonic()
         run = self.runtime.claim(
             product=contract.PRODUCT,
             workflow_name=contract.WORKFLOW_NAME,
@@ -453,6 +468,7 @@ class GRCWorker:
             self.lease_owner,
             ctx.lease_version,
             self.settings,
+            claimed_at,
         )
         ctx.heartbeat.start()
         try:
@@ -531,7 +547,7 @@ class GRCWorker:
                 run_grc_analysis_endpoint(submission["feed_url"], config, model_deadline=deadline)
             )
             while not task.done():
-                if heartbeat.fenced.is_set():
+                if not heartbeat.valid():
                     abort["reason"] = "fenced"
                 elif self.store.terminal_outcome(ctx.report) == "cancelled":
                     abort["reason"] = "cancelled"
@@ -596,18 +612,24 @@ class GRCWorker:
 
         if self.hooks.before_commit:
             self.hooks.before_commit(ctx)
-        if heartbeat.fenced.is_set():
-            # Runtime already told this attempt it lost the lease: it cannot commit.
+        renewal = heartbeat.beat()
+        self._step(ctx, "heartbeat", renewal)
+        if renewal != "ok":
+            outcome = "stale_known_fenced" if renewal == "lease_fenced" else "lease_unconfirmed"
+            return self._finish(ctx, outcome, attempt_id)
+        try:
+            committed = self.store.commit_completed(
+                ctx.report,
+                run_id=ctx.run_id,
+                attempt=ctx.attempt,
+                lease_version=ctx.lease_version,
+                lease_owner=self.lease_owner,
+                report=report,
+                articles=articles,
+                lease_valid=heartbeat.valid,
+            )
+        except LeaseExpiredError:
             return self._finish(ctx, "stale_known_fenced", attempt_id)
-        committed = self.store.commit_completed(
-            ctx.report,
-            run_id=ctx.run_id,
-            attempt=ctx.attempt,
-            lease_version=ctx.lease_version,
-            lease_owner=self.lease_owner,
-            report=report,
-            articles=articles,
-        )
         self._step(ctx, "commit", committed.outcome, result_digest=committed.result_digest)
         ctx.resume_heartbeat()
         if committed.outcome == "committed":

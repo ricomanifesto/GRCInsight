@@ -49,7 +49,7 @@ def test_workflow_skips_tagged_promotions_before_analysis(monkeypatch):
     async def fake_fetch_feed(_feed_url):
         return {
             "title": "SentryDigest",
-            "link": "https://digest.example/",
+            "link": "https://example.com/",
             "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
             "entries": [
                 {

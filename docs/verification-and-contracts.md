@@ -100,7 +100,7 @@ Retained source positions and original URL identities remain unchanged through s
 
 ### Static Artifact Builder and Acceptance
 
-`scripts/build_static_artifact.py` copies the tracked `site/` tree of one commit, byte for byte, into `builds/<sha256>/artifact/` with a prebuilt `deploy/.vercel/output/` layout whose config is only `{"version": 3}`. It refuses files that differ from that commit, symlinks, private or implementation files, incomplete archive entries, missing required files (including `llms.txt` and `current-findings.json`), and JSON or XML that does not parse. That commit's own `make check-site` gate must pass on the copy before the build is accepted. `current.json` names the accepted build. A failed, interrupted, or concurrent build leaves the accepted build in place.
+`scripts/build_static_artifact.py` copies the tracked `site/` tree of one commit, byte for byte, into `builds/<sha256>/artifact/` with a prebuilt `deploy/.vercel/output/` layout whose config is only `{"version": 3}`. It refuses files that differ from that commit, symlinks, private or implementation files, incomplete archive entries, missing required files (including `llms.txt` and `current-findings.json`), and JSON or XML that does not parse. Run the builder from a trusted checkout. Its committed site checks validate the copy, and the candidate renderer must match the builder revision because Node executes it during validation. The receipt records both revisions. `current.json` names the accepted build. A failed, interrupted, or concurrent build leaves the accepted build in place.
 
 ```bash
 make static-artifact REVISION="$(git rev-parse HEAD)" ARTIFACT_STORE=<store> ARTIFACT_RECEIPTS=<receipts-dir>

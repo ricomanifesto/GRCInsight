@@ -21,7 +21,7 @@ router = APIRouter(dependencies=[Depends(require_api_key)])
 )
 async def run_workflow(request: WorkflowRequest, http_request: Request):
     """Execute the complete GRC analysis workflow."""
-    logger.info(f"Starting workflow execution for feed: {request.feed_url}")
+    logger.info("Starting workflow execution")
 
     try:
         model_deadline = earliest_deadline(
@@ -38,7 +38,7 @@ async def run_workflow(request: WorkflowRequest, http_request: Request):
         return result
 
     except Exception as e:
-        logger.error(f"Workflow execution failed: {str(e)}")
+        logger.error("Workflow execution failed: {}", type(e).__name__)
         return WorkflowResponse(
             status="failed",
             error=APIError(code="WORKFLOW_ERROR", message="Workflow execution error"),

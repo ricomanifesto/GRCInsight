@@ -41,7 +41,7 @@ def test_run_grc_analysis_endpoint_falls_back_when_model_is_unavailable(monkeypa
     async def fake_fetch_feed(_feed_url):
         return {
             "title": "Test Feed",
-            "link": "https://digest.example/",
+            "link": "https://example.com/",
             "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
             "entries": [
                 {
@@ -111,7 +111,7 @@ def test_run_grc_analysis_endpoint_marks_model_backed_reports(monkeypatch):
     async def fake_fetch_feed(_feed_url):
         return {
             "title": "",
-            "link": "https://digest.example/",
+            "link": "https://example.com/",
             "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
             "entries": [
                 {
@@ -174,7 +174,7 @@ def test_run_grc_analysis_endpoint_marks_model_backed_reports(monkeypatch):
     assert response.metadata.source_name == "Unknown Feed"
     assert response.metadata.source_url == "https://example.com/feed.xml"
     assert response.metadata.source_issue_date == "2026-03-20"
-    assert response.metadata.source_issue_url == ("https://digest.example/archive/2026-03-20/")
+    assert response.metadata.source_issue_url == ("https://example.com/archive/2026-03-20/")
     # Each report carries its own relevance evidence for the run summary.
     assert response.metadata.relevance_diagnostics == {
         "mode": "enabled",
@@ -185,7 +185,7 @@ def test_run_grc_analysis_endpoint_marks_model_backed_reports(monkeypatch):
     assert response.metadata.requested_model == "openrouter/nvidia/nemotron-3.5-lightning:free"
     assert response.metadata.resolved_model == "google/example-model"
     digest_url = workflow_mod._sentrydigest_item_url(
-        "https://digest.example/", "2026-03-20", "https://example.com/nist"
+        "https://example.com/", "2026-03-20", "https://example.com/nist"
     )
     assert response.metadata.source_articles == [
         {
@@ -217,7 +217,7 @@ def test_run_grc_analysis_endpoint_rejects_router_alias_as_authorship(monkeypatc
     async def fake_fetch_feed(_feed_url):
         return {
             "title": "Test Feed",
-            "link": "https://digest.example/",
+            "link": "https://example.com/",
             "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
             "entries": [
                 {
@@ -277,7 +277,7 @@ def test_run_grc_analysis_endpoint_skips_entries_without_linked_evidence(monkeyp
     async def fake_fetch_feed(_feed_url):
         return {
             "title": "Test Feed",
-            "link": "https://digest.example/",
+            "link": "https://example.com/",
             "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
             "entries": [
                 {"title": "Linkless item", "link": "", "content": "Cannot cite this."},
@@ -346,7 +346,7 @@ def test_run_grc_analysis_endpoint_skips_entries_without_linked_evidence(monkeyp
             "title": "Linked item",
             "url": "https://example.com/linked",
             "digest_url": workflow_mod._sentrydigest_item_url(
-                "https://digest.example/",
+                "https://example.com/",
                 "2026-03-20",
                 "https://example.com/linked",
             ),
@@ -383,7 +383,7 @@ def test_run_grc_analysis_endpoint_passes_request_model_config(monkeypatch):
     async def fake_fetch_feed(_feed_url):
         return {
             "title": "Test Feed",
-            "link": "https://digest.example/",
+            "link": "https://example.com/",
             "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
             "entries": [
                 {

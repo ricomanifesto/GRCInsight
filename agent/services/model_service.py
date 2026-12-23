@@ -28,6 +28,7 @@ from core.report_plan import (
     ReportQualityError,
     ReportPlan,
     narrative_warnings,
+    validate_narrative_grounding,
     parse_report_plan,
     render_report_plan,
 )
@@ -717,6 +718,7 @@ class GRCModelService:
                 try:
                     notes: list[str] = []
                     plan = parse_report_plan(generation.text, sources, notes=notes)
+                    validate_narrative_grounding(plan, sources)
                     content = render_report_plan(plan, sources)
                     for note in notes + narrative_warnings(plan, sources):
                         logger.warning("Report plan note: {}", note)

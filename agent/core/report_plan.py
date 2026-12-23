@@ -179,7 +179,7 @@ def _repeats_excerpt(text: str, excerpts: list[str]) -> bool:
     return False
 
 
-def _content_problem(text: str, corpus: str) -> str | None:
+def _content_problem(text: str) -> str | None:
     """Rules that hold for every narrative word, including verified source phrases."""
     if re.search(r"\bCVE-\d{4}-\d+\b", text, re.I) or re.search(r"\bCVSS\b", text, re.I):
         return "narrative names a vulnerability identifier or severity score; keep those in the quoted evidence"
@@ -187,9 +187,6 @@ def _content_problem(text: str, corpus: str) -> str | None:
         return (
             "narrative addresses the reader; describe owners and organizations in the third person"
         )
-    for pattern in NARRATIVE_OBLIGATIONS:
-        if pattern.search(text) and not pattern.search(corpus):
-            return "narrative uses obligation or penalty language that its cited sources do not use"
     return None
 
 
@@ -204,13 +201,26 @@ def _narrative_problem(
     excerpt, is exempt only from markup and grounding checks; content rules still
     apply to it, and the text after it continues the sentence and is checked in full.
     """
-    problem = _content_problem(verified_prefix + text, corpus)
+    problem = _content_problem(verified_prefix + text)
     if problem:
         return problem
     if any(character in NARRATIVE_MARKUP for character in text) or re.search(
         r"https?:|www\.", text, re.I
     ):
         return "narrative must be plain text without markup or links"
+    problem = _grounding_problem(text, corpus, verified_prefix=verified_prefix)
+    if problem:
+        return problem
+    if _repeats_excerpt(text, excerpts):
+        return "narrative repeats quoted evidence; analysis must add interpretation, not restate the excerpt"
+    return None
+
+
+def _grounding_problem(text: str, corpus: str, *, verified_prefix: str = "") -> str | None:
+    """Check factual support independently of advisory style and formatting."""
+    for pattern in NARRATIVE_OBLIGATIONS:
+        if pattern.search(verified_prefix + text) and not pattern.search(corpus):
+            return "narrative uses obligation or penalty language that its cited sources do not use"
     for match in NARRATIVE_MAGNITUDES.finditer(text):
         if not re.search(rf"\b{re.escape(match.group(0))}\b", corpus, re.I):
             return "narrative contains a figure absent from its cited sources; list the source that states it in source_ids or remove it"
@@ -234,9 +244,33 @@ def _narrative_problem(
         if figure:
             return "narrative contains a figure absent from its cited sources; list the source that states it in source_ids or remove it"
         return "narrative names an entity absent from its cited sources; list the source that names it in source_ids or remove the name"
-    if _repeats_excerpt(text, excerpts):
-        return "narrative repeats quoted evidence; analysis must add interpretation, not restate the excerpt"
     return None
+
+
+def validate_narrative_grounding(plan: ReportPlan, sources: list[dict[str, Any]]) -> None:
+    """Fail new generation on unsupported claims, keeping archived plans readable."""
+    for index, paragraph in enumerate(_brief(plan).paragraphs):
+        corpus = _source_corpus(sources, paragraph.source_ids)
+        problem = _grounding_problem(paragraph.text, corpus)
+        if problem:
+            raise ReportQualityError(f"executive_brief.paragraphs[{index}]: {problem}")
+    for index, row in enumerate(plan.control_implications):
+        corpus = _source_corpus(sources, row.source_ids)
+        field = f"control_implications[{index}]"
+        prefix = (
+            row.focus
+            if (
+                row.headline.casefold().startswith(row.focus.casefold() + " ")
+                and _contains_complete_phrase(row.evidence_excerpt, row.focus)
+            )
+            else ""
+        )
+        problem = _grounding_problem(row.headline[len(prefix) :], corpus, verified_prefix=prefix)
+        if problem:
+            raise ReportQualityError(f"{field}.headline: {problem}")
+        problem = _grounding_problem(row.significance, corpus)
+        if problem:
+            raise ReportQualityError(f"{field}.significance: {problem}")
 
 
 def _bounded_text(value: Any, words: tuple[int, int], characters: int) -> str | None:
@@ -252,11 +286,9 @@ def _bounded_text(value: Any, words: tuple[int, int], characters: int) -> str | 
 
 
 def narrative_warnings(plan: ReportPlan, sources: list[dict[str, Any]]) -> list[str]:
-    """Report narrative grounding and style concerns without refusing publication.
+    """Return diagnostic notes, including non-blocking style advice.
 
-    These rules are advisory in contract version 6: they are logged so the checks
-    can be tightened against real output later. Each entry names the field and the
-    rule, never the untrusted text.
+    Keep historical plans readable and never echo the untrusted text.
     """
     warnings: list[str] = []
     findings = plan.control_implications

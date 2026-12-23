@@ -10,11 +10,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import ipaddress
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 from urllib.parse import urlsplit
 import uuid
 
 import httpx
+
+from runtime_adapter import contract
 
 DEFAULT_TIMEOUT_SECONDS = 5.0
 # Proxy and certificate variables from the environment are never consulted.
@@ -92,6 +94,59 @@ def _run_path(run_id: str, suffix: str = "") -> str:
     except (ValueError, TypeError, AttributeError) as error:
         raise ValueError("run_id must be a UUID") from error
     return f"/v1/runs/{canonical}{suffix}"
+
+
+def _valid_run(run: Any, *, operation: Literal["claim", "fail"] | None) -> bool:
+    """Check the wire shape before any caller uses it as a product binding."""
+    if not isinstance(run, dict) or not contract.is_run_id(run.get("run_id")):
+        return False
+    state = run.get("state")
+    if state not in ("queued", "running", "retry_wait", "failed", "succeeded"):
+        return False
+    if not all(type(run.get(k)) is int for k in ("attempt", "max_attempts", "lease_version")):
+        return False
+    if not (0 <= run["attempt"] <= run["max_attempts"] <= contract.MAX_ATTEMPTS_LIMIT):
+        return False
+    if run["max_attempts"] < 1 or run["lease_version"] < 0:
+        return False
+    if state == "running" and (
+        run["attempt"] < 1
+        or run["lease_version"] < 1
+        or not isinstance(run.get("lease_owner"), str)
+        or not run["lease_owner"]
+    ):
+        return False
+    if any(
+        not isinstance(run.get(k), str) or not run[k]
+        for k in ("product", "workflow_name", "workflow_version")
+    ):
+        return False
+    if not isinstance(run.get("input_ref"), dict):
+        return False
+    # The worker owns rejection of a leased job's product input. A failure
+    # acknowledgement may echo that invalid input only with its terminal code.
+    if operation != "claim":
+        try:
+            contract.parse_input_ref(run["input_ref"])
+        except contract.InputRefError as error:
+            if operation != "fail" or state != "failed" or run.get("error_code") != error.code:
+                return False
+    if not all(isinstance(run.get(k, ""), str) for k in ("error_code", "error_summary")):
+        return False
+    if state in ("failed", "retry_wait") and not run.get("error_code"):
+        return False
+    output = run.get("output_ref")
+    if state != "succeeded":
+        return output is None
+    return (
+        isinstance(output, dict)
+        and all(isinstance(value, str) for value in output.values())
+        and output.get("schema") == contract.OUTPUT_REF_SCHEMA
+        and output.get("run_id") == run["run_id"]
+        and output.get("report_id") == run["input_ref"]["report_id"]
+        and output.get("input_digest") == run["input_ref"]["input_digest"]
+        and bool(contract.SHA256_HEX.fullmatch(output.get("result_digest", "")))
+    )
 
 
 class _BorrowedTransport(httpx.BaseTransport):
@@ -215,9 +270,19 @@ class RuntimeClient:
         except ValueError as error:
             raise RuntimeUnavailable("malformed_response", response.status_code) from error
 
-    def _run(self, response: httpx.Response) -> dict[str, Any]:
+    def _run(
+        self,
+        response: httpx.Response,
+        *,
+        operation: Literal["claim", "fail"] | None = None,
+        **expected: Any,
+    ) -> dict[str, Any]:
         payload = self._json(response)
-        if not isinstance(payload, dict):
+        if (
+            not isinstance(payload, dict)
+            or any(payload.get(k) != v for k, v in expected.items())
+            or not _valid_run(payload, operation=operation)
+        ):
             raise RuntimeUnavailable("malformed_response", response.status_code)
         return payload
 
@@ -251,14 +316,30 @@ class RuntimeClient:
                 "max_attempts": max_attempts,
             },
         )
-        return SubmitOutcome(created=response.status_code == 201, run=self._run(response))
+        return SubmitOutcome(
+            created=response.status_code == 201,
+            run=self._run(
+                response,
+                product=product,
+                workflow_name=workflow_name,
+                workflow_version=workflow_version,
+                input_ref=input_ref,
+                max_attempts=max_attempts,
+            ),
+        )
 
     def get_run(self, run_id: str) -> dict[str, Any]:
-        return self._run(self._request("GET", _run_path(run_id)))
+        return self._run(self._request("GET", _run_path(run_id)), run_id=run_id)
 
     def list_events(self, run_id: str) -> list[dict[str, Any]]:
         payload = self._json(self._request("GET", _run_path(run_id, "/events")))
-        if not isinstance(payload, list):
+        if not isinstance(payload, list) or any(
+            not isinstance(event, dict)
+            or event.get("run_id") != run_id
+            or not isinstance(event.get("event_type"), str)
+            or not event["event_type"]
+            for event in payload
+        ):
             raise RuntimeUnavailable("malformed_response")
         return payload
 
@@ -284,7 +365,15 @@ class RuntimeClient:
         )
         if response.status_code == 204:
             return None
-        return self._run(response)
+        return self._run(
+            response,
+            operation="claim",
+            product=product,
+            workflow_name=workflow_name,
+            workflow_version=workflow_version,
+            state="running",
+            lease_owner=lease_owner,
+        )
 
     def heartbeat(
         self, run_id: str, *, lease_owner: str, lease_version: int, lease_seconds: int
@@ -298,7 +387,11 @@ class RuntimeClient:
                     "lease_version": lease_version,
                     "lease_duration_seconds": lease_seconds,
                 },
-            )
+            ),
+            run_id=run_id,
+            lease_version=lease_version,
+            state="running",
+            lease_owner=lease_owner,
         )
 
     def complete(
@@ -313,7 +406,11 @@ class RuntimeClient:
                     "lease_version": lease_version,
                     "output_ref": output_ref,
                 },
-            )
+            ),
+            run_id=run_id,
+            lease_version=lease_version,
+            state="succeeded",
+            output_ref=output_ref,
         )
 
     def fail(
@@ -325,7 +422,7 @@ class RuntimeClient:
         error_code: str,
         error_summary: str,
     ) -> dict[str, Any]:
-        return self._run(
+        run = self._run(
             self._request(
                 "POST",
                 _run_path(run_id, "/fail"),
@@ -335,5 +432,15 @@ class RuntimeClient:
                     "error_code": error_code,
                     "error_summary": error_summary,
                 },
-            )
+            ),
+            operation="fail",
+            product=contract.PRODUCT,
+            workflow_name=contract.WORKFLOW_NAME,
+            workflow_version=contract.WORKFLOW_VERSION,
+            run_id=run_id,
+            lease_version=lease_version,
+            error_code=error_code,
         )
+        if run["state"] not in ("failed", "retry_wait"):
+            raise RuntimeUnavailable("malformed_response")
+        return run

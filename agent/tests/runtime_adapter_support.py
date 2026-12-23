@@ -451,7 +451,7 @@ class FakeRuntimeTransport(httpx.BaseTransport):
 
 
 EVIDENCE_TEXT = "The synthetic advisory describes exposure in deployed edge gateways operated by regulated teams."
-FEED_URL = "https://feeds.synthetic.test/grc/feed.xml"
+FEED_URL = "https://digest.synthetic.test/grc/feed.xml"
 
 
 def model_plan_fixture() -> dict:

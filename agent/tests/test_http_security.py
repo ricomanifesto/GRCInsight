@@ -50,9 +50,9 @@ def article(**changes):
     [
         ("POST", "/api/v1/workflow/run", {"feed_url": "https://publisher.example/rss"}),
         ("POST", "/api/v1/analyze", {"articles": []}),
-        ("POST", "/api/v1/rss/fetch?feed_url=https://publisher.example/rss", None),
+        ("POST", "/api/v1/rss/fetch", {"feed_url": "https://publisher.example/rss"}),
         ("POST", "/api/v1/rss/enrich", []),
-        ("POST", "/api/v1/extract/entities?text=fictional", None),
+        ("POST", "/api/v1/extract/entities", {"text": "fictional"}),
         ("GET", "/api/v1/health?deep=true", None),
     ],
 )
@@ -414,7 +414,7 @@ def test_http_errors_hide_internal_failure_detail(monkeypatch):
     monkeypatch.setattr("api.routes.rss.rss_service.enrich_articles", fail)
     for path, body in [
         ("/api/v1/workflow/run", {"feed_url": "https://publisher.example/rss"}),
-        ("/api/v1/rss/fetch?feed_url=https://publisher.example/rss", None),
+        ("/api/v1/rss/fetch", {"feed_url": "https://publisher.example/rss"}),
         ("/api/v1/rss/enrich", []),
     ]:
         response = request(app, "POST", path, headers=AUTH, json=body)
@@ -472,3 +472,81 @@ def test_internal_workflow_failure_is_generic(monkeypatch):
     assert result.status == "failed" and result.error is not None
     assert result.error.details is None
     assert result.error.code == "WORKFLOW_EXECUTION_ERROR"
+
+
+def test_entity_text_requires_body_and_shared_budget(monkeypatch):
+    from api import security
+
+    monkeypatch.setenv("API_KEY", "synthetic-api-key")
+    path = "/api/v1/extract/entities"
+    assert request(app, "POST", path + "?text=notice", headers=AUTH).status_code == 422
+    assert request(app, "POST", path, headers=AUTH, json={"text": "a" * 100001}).status_code == 422
+    budget = security.WorkBudget(max_calls=1)
+    monkeypatch.setattr(security, "work_budget", budget)
+    for expected in (200, 429):
+        response = request(app, "POST", path, headers=AUTH, json={"text": "audit notice"})
+        assert response.status_code == expected
+        assert budget.active == 0
+
+
+def test_feed_credentials_stay_out_of_logs(monkeypatch):
+    from loguru import logger
+
+    async def fail(url, **_kwargs):
+        raise ValueError(url)
+
+    monkeypatch.setenv("API_KEY", "synthetic-api-key")
+    monkeypatch.setattr(rss_service, "fetch_public_text", fail)
+    body = {"feed_url": "https://publisher.example/rss?key=synthetic-marker"}
+    messages = []
+    sink = logger.add(messages.append)
+    try:
+        for path in ("/api/v1/rss/fetch", "/api/v1/workflow/run"):
+            response = request(app, "POST", path, headers=AUTH, json=body)
+            assert response.status_code == 200
+            assert "synthetic-marker" not in response.text
+    finally:
+        logger.remove(sink)
+    assert messages and "synthetic-marker" not in "".join(messages)
+
+
+def test_feed_parsing_times_out_and_reaps_the_worker(monkeypatch):
+    async def feed(*_args, **_kwargs):
+        return "<rss><channel><title>Notice</title></channel></rss>", False
+
+    events = []
+
+    class SlowParser:
+        returncode = None
+
+        async def communicate(self, _body):
+            await asyncio.Event().wait()
+
+        def kill(self):
+            events.append("kill")
+
+        async def wait(self):
+            events.append("wait")
+
+    async def start(*_args, **_kwargs):
+        return SlowParser()
+
+    monkeypatch.setattr(rss_service, "fetch_public_text", feed)
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", start)
+    service = rss_service.RSSService()
+    service.timeout = 0.001
+    result = asyncio.run(service.fetch_feed("https://publisher.example/rss"))
+    assert result.get("error") == "RSS feed fetch failed"
+    assert events == ["kill", "wait"]
+
+
+def test_feed_home_must_belong_to_requested_feed():
+    from core.workflow import _feed_home
+
+    home = "https://sentrydigest.ricomanifesto.com/"
+    snapshot = "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/" + "a" * 40
+    assert _feed_home(snapshot + "/site/feed.xml", home) == home
+    assert _feed_home(home + "feed.xml", home) == home
+    for link in ("https://other.example/", "https://127.0.0.1/"):
+        with pytest.raises(ValueError):
+            _feed_home(home + "feed.xml", link)

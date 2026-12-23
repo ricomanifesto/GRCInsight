@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from runtime_adapter import client as client_mod
+from runtime_adapter import client as client_mod, contract
 from runtime_adapter.client import (
     IdempotencyConflict,
     InvalidRuntimeRequest,
@@ -15,6 +15,30 @@ from runtime_adapter.client import (
 )
 
 RUN_ID = "0b6f4b0e-6f0e-4b8a-9a43-0c2a1f5d7e11"
+
+
+INPUT = contract.input_ref("weekly-2026-11-01", "a" * 64)
+OUTPUT = {
+    **INPUT,
+    "schema": contract.OUTPUT_REF_SCHEMA,
+    "result_digest": "b" * 64,
+    "run_id": RUN_ID,
+}
+
+
+def run(**changes):
+    return {
+        "run_id": RUN_ID,
+        "input_ref": INPUT,
+        "state": "queued",
+        "product": contract.PRODUCT,
+        "workflow_name": contract.WORKFLOW_NAME,
+        "workflow_version": contract.WORKFLOW_VERSION,
+        "max_attempts": 3,
+        "attempt": 0,
+        "lease_version": 0,
+        **changes,
+    }
 
 
 def runtime_with(handler):
@@ -45,16 +69,14 @@ def test_client_requires_a_numeric_loopback_runtime_url():
 
 
 def test_submit_sends_exact_contract_fields_and_reports_creation():
-    responses = iter(
-        (httpx.Response(201, json={"run_id": RUN_ID}), httpx.Response(200, json={"run_id": RUN_ID}))
-    )
+    responses = iter((httpx.Response(201, json=run()), httpx.Response(200, json=run())))
     runtime, requests = runtime_with(lambda request: next(responses))
     kwargs = dict(
         product="grcinsight",
         workflow_name="generate_report",
         workflow_version="grc-report-runtime-v1",
         idempotency_key="weekly-2026-11-01",
-        input_ref={"schema": "s", "report_id": "r", "input_digest": "d"},
+        input_ref=INPUT,
         max_attempts=3,
     )
     first = runtime.submit(**kwargs)
@@ -118,8 +140,15 @@ def test_claim_returns_none_when_nothing_is_eligible_and_sends_scope():
 
 
 def test_lease_mutations_send_only_documented_fields():
-    runtime, requests = runtime_with(lambda request: httpx.Response(200, json={"run_id": RUN_ID}))
-    runtime.complete(RUN_ID, lease_owner="w", lease_version=2, output_ref={"schema": "s"})
+    responses = iter(
+        [
+            run(attempt=2, lease_version=2, state="succeeded", output_ref=OUTPUT),
+            run(attempt=2, lease_version=2, state="failed", error_code="invalid_input"),
+            run(attempt=2, lease_version=2, state="running", lease_owner="w"),
+        ]
+    )
+    runtime, requests = runtime_with(lambda request: httpx.Response(200, json=next(responses)))
+    runtime.complete(RUN_ID, lease_owner="w", lease_version=2, output_ref=OUTPUT)
     runtime.fail(
         RUN_ID, lease_owner="w", lease_version=2, error_code="invalid_input", error_summary="x"
     )
@@ -132,7 +161,7 @@ def test_lease_mutations_send_only_documented_fields():
     assert json.loads(requests[0].content) == {
         "lease_owner": "w",
         "lease_version": 2,
-        "output_ref": {"schema": "s"},
+        "output_ref": OUTPUT,
     }
     assert json.loads(requests[1].content) == {
         "lease_owner": "w",
@@ -168,7 +197,7 @@ class ClosableTransport(httpx.BaseTransport):
         if self.closed:
             raise RuntimeError("transport used after close")
         self.requests += 1
-        return httpx.Response(200, json={"run_id": RUN_ID})
+        return httpx.Response(200, json=run())
 
     def close(self) -> None:
         self.close_calls += 1
@@ -184,7 +213,7 @@ def test_borrowed_transport_stays_caller_owned_in_either_close_order(first):
 
     closed_first.close()
     closed_first.close()
-    assert survivor.get_run(RUN_ID) == {"run_id": RUN_ID}
+    assert survivor.get_run(RUN_ID) == run()
     survivor.close()
     survivor.close()
 
@@ -207,7 +236,7 @@ def test_owned_transports_are_separate_and_closed_exactly_once(first):
 
     closed_first.close()
     closed_first.close()
-    assert survivor.get_run(RUN_ID) == {"run_id": RUN_ID}
+    assert survivor.get_run(RUN_ID) == run()
     survivor.close()
     survivor.close()
 
@@ -242,3 +271,74 @@ def test_default_owned_transports_and_clones_never_read_the_environment(monkeypa
     runtime.close()
 
     assert not keylog.exists(), "an owned transport must not honour SSLKEYLOGFILE"
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {},
+        run(run_id="invalid"),
+        run(state=[]),
+        run(attempt=True),
+        run(input_ref={}),
+        run(run_id="0b6f4b0e-6f0e-4b8a-9a43-0c2a1f5d7e12"),
+    ],
+)
+def test_malformed_success_is_classified(payload):
+    runtime, _ = runtime_with(lambda request: httpx.Response(200, json=payload))
+    with runtime, pytest.raises(RuntimeUnavailable, match="malformed_response"):
+        runtime.get_run(RUN_ID)
+
+
+def test_event_list_requires_events_from_this_run():
+    runtime, _ = runtime_with(lambda request: httpx.Response(200, json=[{"event_type": "queued"}]))
+    with runtime, pytest.raises(RuntimeUnavailable, match="malformed_response"):
+        runtime.list_events(RUN_ID)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"input_ref": None},
+        {"lease_owner": "another-worker"},
+        {"lease_version": 0},
+        {"workflow_name": "another-workflow"},
+        {"run_id": "invalid"},
+    ],
+)
+def test_invalid_product_input_never_relaxes_claim_envelope(changes):
+    payload = run(state="running", attempt=1, lease_version=1, lease_owner="w", input_ref={})
+    runtime, _ = runtime_with(lambda request: httpx.Response(200, json=payload | changes))
+    with runtime, pytest.raises(RuntimeUnavailable, match="malformed_response"):
+        runtime.claim(
+            product=contract.PRODUCT,
+            workflow_name=contract.WORKFLOW_NAME,
+            workflow_version=contract.WORKFLOW_VERSION,
+            lease_owner="w",
+            lease_seconds=10,
+        )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"state": "retry_wait"},
+        {"input_ref": {"schema": "grcinsight.report-input-ref.v99"}},
+        {"lease_version": 2},
+        {"product": "another-product"},
+        {"error_code": "unsupported_workflow"},
+    ],
+)
+def test_invalid_input_acknowledgement_must_match_terminal_failure(changes):
+    payload = run(
+        state="failed", attempt=1, lease_version=1, input_ref={}, error_code="invalid_input"
+    )
+    runtime, _ = runtime_with(lambda request: httpx.Response(200, json=payload | changes))
+    with runtime, pytest.raises(RuntimeUnavailable, match="malformed_response"):
+        runtime.fail(
+            RUN_ID,
+            lease_owner="w",
+            lease_version=1,
+            error_code="invalid_input",
+            error_summary="invalid",
+        )
