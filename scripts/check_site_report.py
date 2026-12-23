@@ -871,6 +871,7 @@ def validate_llms_txt(llms_text: str, archive_dir: Path) -> None:
         f"{emitted_origin('SentryDigest')}llms.txt",
         f"{emitted_origin('SentryInsight')}llms.txt",
         f"[Security & GRC Notes]({NEWSLETTER_URL})",
+        f"[Security & GRC Notes LLM Context Index]({NEWSLETTER_URL}llms.txt)",
     )
     for token in required_tokens:
         if token not in llms_text:

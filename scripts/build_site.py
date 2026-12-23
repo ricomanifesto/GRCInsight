@@ -514,6 +514,10 @@ def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
             f"- [Security & GRC Notes]({NEWSLETTER_URL}): Email briefings combining active "
             "exploitation, governance shifts, and security radar."
         ),
+        (
+            f"- [Security & GRC Notes LLM Context Index]({NEWSLETTER_URL}llms.txt): "
+            "Machine-readable context index for Security & GRC Notes."
+        ),
         "",
     ]
     return "\n".join(lines).replace("\u2014", "-")

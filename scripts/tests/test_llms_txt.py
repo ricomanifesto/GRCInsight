@@ -50,6 +50,11 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
         "- [Security & GRC Notes](https://newsletter.ricomanifesto.com/): "
         "Email briefings combining active exploitation, governance shifts, and security radar."
     )
+    newsletter_llms_line = (
+        "- [Security & GRC Notes LLM Context Index]"
+        "(https://newsletter.ricomanifesto.com/llms.txt): "
+        "Machine-readable context index for Security & GRC Notes."
+    )
     for expected in (
         origin,
         f"{origin}index.md",
@@ -64,9 +69,10 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
         f"{emitted_origin('SentryInsight')}llms.txt",
         f"{emitted_origin('SentryInsight')}reports/trends.json",
         newsletter_line,
+        newsletter_llms_line,
     ):
         assert expected in text, expected
-    assert f"{build_site.NEWSLETTER_URL}llms.txt" not in text
+    assert f"{newsletter_line}\n{newsletter_llms_line}" in text
 
     # Latest 10 archive issues appear newest-first; 11th and 12th do not.
     for slug, _title, _iso, _label in reports[:10]:
@@ -174,6 +180,15 @@ def test_validate_llms_txt_accepts_valid_and_rejects_defects(tmp_path):
     with pytest.raises(SystemExit, match="Security & GRC Notes"):
         check_site_report.validate_llms_txt(
             valid_text.replace(build_site.NEWSLETTER_URL, "https://example.invalid/"),
+            archive_dir,
+        )
+
+    with pytest.raises(SystemExit, match=r"newsletter\.ricomanifesto\.com/llms\.txt"):
+        check_site_report.validate_llms_txt(
+            valid_text.replace(
+                f"{build_site.NEWSLETTER_URL}llms.txt",
+                "https://example.invalid/llms.txt",
+            ),
             archive_dir,
         )
 
