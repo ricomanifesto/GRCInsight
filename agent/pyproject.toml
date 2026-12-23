@@ -19,7 +19,7 @@ dev = [
     "coverage>=7",
     "mypy>=1.16",
     "vulture>=2",
-    "pytest==8.3.3",
+    "pytest==9.0.3",
     "ruff==0.6.9",
     "ty>=0.0.1a1",
 ]
