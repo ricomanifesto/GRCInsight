@@ -211,16 +211,25 @@ def test_completion_records_publication_outcome_separately(
     ]
 
 
+LIGHTNING = "openrouter/nvidia/nemotron-3.5-lightning:free"
+
+
 @pytest.mark.parametrize(
-    "llm_model,input_readmit,expected_readmit",
+    "llm_model,analysis,report,input_readmit,expected_readmit",
     [
-        ("openrouter/nvidia/nemotron-3.5-lightning:free", "false", "true"),
-        ("openrouter/test/model", "false", "false"),
-        ("openrouter/test/model", "true", "true"),
+        (LIGHTNING, "", "", "false", "false"),
+        (LIGHTNING, "", "", "true", "true"),
+        (LIGHTNING, "off", " ", "false", "false"),
+        (LIGHTNING, "", "off", "false", "false"),
+        (LIGHTNING, "off", "off", "false", "true"),
+        (LIGHTNING, "openrouter/z-ai/glm-5.3:free", "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", "false", "true"),
+        ("openrouter/test/model:free", "", "", "false", "true"),
+        ("openrouter/test/model", "", "", "false", "false"),
+        ("openrouter/test/model", "", "", "true", "true"),
     ],
 )
 def test_admit_generation_enables_readmit_for_free_routes_only(
-    tmp_path, llm_model, input_readmit, expected_readmit
+    tmp_path, llm_model, analysis, report, input_readmit, expected_readmit
 ):
     _, shell = step("Admit generation")
     fake_bin = tmp_path / "bin"
@@ -240,6 +249,8 @@ def test_admit_generation_enables_readmit_for_free_routes_only(
             "PATH": f"{fake_bin}:{os.environ['PATH']}",
             "LLM_MODEL": llm_model,
             "READMIT": input_readmit,
+            "GRC_ANALYSIS_FALLBACK_MODEL": analysis,
+            "GRC_REPORT_FALLBACK_MODEL": report,
             "GITHUB_EVENT_NAME": "schedule",
             "GITHUB_EVENT_PATH": "/tmp/event.json",
             "GITHUB_RUN_ID": "77",

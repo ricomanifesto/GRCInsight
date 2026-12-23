@@ -39,6 +39,7 @@ from services.openrouter_client import (
     EXTENDED_PLAN_TIMEOUT_SECONDS,
     FREE_LIGHTNING,
     FREE_ALTERNATES,
+    PAID_BACKUP,
     NO_FALLBACKS,
     FallbackModels,
     OpenRouterError,
@@ -235,9 +236,9 @@ class GRCModelService:
         configured_model = model_name or settings.llm_model
         self.model = parse_openrouter_model(configured_model)
         if fallback_models and self.model != FREE_LIGHTNING:
-            raise ValueError("Free model fallback requires Lightning")
-        if any(model not in FREE_ALTERNATES for model in fallback_models.values()):
-            raise ValueError("Unsupported free model fallback")
+            raise ValueError("Model fallback requires Lightning")
+        if any(model not in (*FREE_ALTERNATES, PAID_BACKUP) for model in fallback_models.values()):
+            raise ValueError("Unsupported model fallback")
         self.fallback_models = fallback_models
         self.route_attempts: list[ModelRouteAttemptObservation] = []
         route = selected_route(self.model.model_id, self.model.provider_id)
@@ -322,14 +323,16 @@ class GRCModelService:
             else ModelRoutePurpose.ANALYSIS
         )
 
-        def record_failure(
-            error: OpenRouterError, *, selected: str = self.model.model_id, retryable: bool = True
-        ) -> None:
+        alternate = self.fallback_models.get(mode)
+        selected = self.model
+
+        def record_failure(error: OpenRouterError, *, retryable: bool = True) -> None:
+            nonlocal selected
             if self.fallback_models and error.sent:
                 self.route_attempts.append(
                     ModelRouteAttemptObservation(
                         requested_model=self.model.model_id,
-                        selected_model=selected,
+                        selected_model=selected.model_id,
                         provider=self.model.provider_id,
                         purpose=purpose,
                         outcome=ModelRouteAttemptOutcome.FAILED,
@@ -337,40 +340,34 @@ class GRCModelService:
                         retryable=retryable,
                     )
                 )
+            if retryable and alternate is not None:
+                selected = alternate
 
-        alternate = self.fallback_models.get(mode)
-        models = [self.model]
-        if alternate is not None and self.client.max_attempts >= 2 and not correction:
-            models.append(alternate)
-        for model in models:
-            try:
-                result = await self.client.generate(
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    model=model,
-                    title=title,
-                    mode=mode,
-                    single_free_attempt=alternate is not None,
-                    on_retry=record_failure if self.fallback_models else None,
+        try:
+            result = await self.client.generate(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                model=self.model,
+                title=title,
+                mode=mode,
+                single_free_attempt=alternate is not None,
+                fallback_on_rejection=None if correction else alternate,
+                on_retry=record_failure if self.fallback_models else None,
+            )
+        except OpenRouterError as error:
+            record_failure(error, retryable=False)
+            raise
+        if self.fallback_models:
+            self.route_attempts.append(
+                ModelRouteAttemptObservation(
+                    requested_model=self.model.model_id,
+                    selected_model=selected.model_id,
+                    actual_model=result.resolved_model,
+                    provider=selected.provider_id,
+                    purpose=purpose,
                 )
-            except OpenRouterError as error:
-                switch = error.rejection_reason is not None and model != models[-1]
-                record_failure(error, selected=model.model_id, retryable=switch)
-                if not switch:
-                    raise
-                continue
-            if self.fallback_models:
-                self.route_attempts.append(
-                    ModelRouteAttemptObservation(
-                        requested_model=self.model.model_id,
-                        selected_model=model.model_id,
-                        actual_model=result.resolved_model,
-                        provider=model.provider_id,
-                        purpose=purpose,
-                    )
-                )
-            return result
-        raise OpenRouterError("OpenRouter routes exhausted")
+            )
+        return result
 
     def _wrap_analysis_result(
         self,

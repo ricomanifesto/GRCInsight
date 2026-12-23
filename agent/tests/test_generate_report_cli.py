@@ -544,7 +544,7 @@ from unittest.mock import AsyncMock
 from scripts import generate_report as cli
 from models.api import ReportMetadata, WorkflowResponse
 
-attempt = {"purpose": "report", "selected_model": cli.FREE_GLM.model_id, "outcome": "succeeded"}
+attempt = {"purpose": "report", "selected_model": cli.PAID_BACKUP.model_id, "outcome": "succeeded"}
 metadata = ReportMetadata(article_count=1, grc_article_count=1, route_provenance={"attempts": [attempt]})
 cli.execute_generation = AsyncMock(return_value=WorkflowResponse(status="completed", metadata=metadata))
 sys.exit(cli.main(["--feed-url", "https://example.org/feed", "--output", sys.argv[1]], env={}))

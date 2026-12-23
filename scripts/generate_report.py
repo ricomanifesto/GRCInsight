@@ -47,7 +47,7 @@ from models.api import APIError, GRCAnalysisConfig, WorkflowResponse  # noqa: E4
 from services.openrouter_client import (  # noqa: E402
     FREE_LIGHTNING,
     FREE_ALTERNATES,
-    FREE_GLM,
+    PAID_BACKUP,
     FallbackModels,
     GenerationMode,
     parse_openrouter_model,
@@ -199,7 +199,7 @@ def validate_runtime_config(
         alternate = env.get(name, "")
         if not alternate.strip():
             if lightning:
-                fallback_models[mode] = FREE_GLM
+                fallback_models[mode] = PAID_BACKUP
         elif alternate != "off":
             if not lightning or alternate not in allowed:
                 raise ValueError(f"Invalid {name}; expected off or a free fallback for Lightning")
@@ -444,7 +444,7 @@ def _log_route_attempts(result: WorkflowResponse) -> None:
         return
 
     stages = (ModelRoutePurpose.ANALYSIS.value, ModelRoutePurpose.REPORT.value)
-    models = tuple(model.model_id for model in (FREE_LIGHTNING, *FREE_ALTERNATES))
+    models = tuple(model.model_id for model in (FREE_LIGHTNING, *FREE_ALTERNATES, PAID_BACKUP))
     outcomes = tuple(outcome.value for outcome in ModelRouteAttemptOutcome)
     errors = (*RefusalCategory, "provider_unavailable")
     for attempt in attempts:

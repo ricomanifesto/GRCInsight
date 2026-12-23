@@ -25,6 +25,8 @@ concurrency:
 
 env:
   LLM_MODEL: ${{ vars.LLM_MODEL || 'openrouter/nvidia/nemotron-3.5-lightning:free' }}
+  GRC_ANALYSIS_FALLBACK_MODEL: ${{ vars.GRC_ANALYSIS_FALLBACK_MODEL }}
+  GRC_REPORT_FALLBACK_MODEL: ${{ vars.GRC_REPORT_FALLBACK_MODEL }}
   # Production runs the relevance pilot enabled; set the repository variable to
   # off (or shadow) to roll back.
   GRC_RELEVANCE_MODE: ${{ vars.GRC_RELEVANCE_MODE || 'enabled' }}
@@ -230,6 +232,19 @@ jobs:
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
         case "$LLM_MODEL" in
+          openrouter/nvidia/nemotron-3.5-lightning:free)
+            # Unset or blank stage controls permit a paid backup. An interrupted
+            # invocation then requires explicit readmission.
+            free_stage() {
+              case "$1" in
+                off|openrouter/z-ai/glm-5.3:free|openrouter/nvidia/nemotron-3-ultra-550b-a55b:free) return 0 ;;
+                *) return 1 ;;
+              esac
+            }
+            if free_stage "$GRC_ANALYSIS_FALLBACK_MODEL" && free_stage "$GRC_REPORT_FALLBACK_MODEL"; then
+              READMIT=true
+            fi
+            ;;
           *:free) READMIT=true ;;
         esac
         node publication/cli.js admit --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH" \
@@ -295,8 +310,6 @@ jobs:
         FEED_URL: ${{ steps.feed-url.outputs.FEED_URL }}
         REPORT_ID: ${{ steps.start.outputs.REPORT_ID }}
         OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        GRC_ANALYSIS_FALLBACK_MODEL: ${{ vars.GRC_ANALYSIS_FALLBACK_MODEL }}
-        GRC_REPORT_FALLBACK_MODEL: ${{ vars.GRC_REPORT_FALLBACK_MODEL }}
       run: |
         set +x
         ARCHIVE_ARGS=()

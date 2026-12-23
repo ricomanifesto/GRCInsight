@@ -1,4 +1,4 @@
-"""Fixed Argon route, prepared offline without enabling paid execution."""
+"""Fixed chat route policies and completion validation."""
 
 from dataclasses import dataclass
 from enum import Enum
@@ -154,3 +154,110 @@ def validate_completion(payload: dict, model_id: str, max_tokens: int) -> dict |
     if result.get("completion_tokens", 0) > max_tokens:
         raise ModelRouteError("Selected model combined output exceeded its allowance")
     return result
+
+
+# Reserve the entire context as input even when some of it is needed for output.
+BACKUP_CONTEXT = 1_048_576
+BACKUP_CAP_USD = 0.17
+PROMPT_NANODOLLARS = 150
+COMPLETION_NANODOLLARS = 600
+
+
+def _backup_limit(prompt: int, completion: int) -> float:
+    return (prompt * PROMPT_NANODOLLARS + completion * COMPLETION_NANODOLLARS) / 1_000_000_000
+
+
+def backup_provider(base_url: str, messages: list[dict], max_tokens: int) -> dict:
+    """Refuse before sending if one complete text request cannot be covered."""
+    if (
+        base_url != ENDPOINT_BASE
+        or any(type(row["content"]) is not str for row in messages)
+        or len(json.dumps(messages, ensure_ascii=True)) + FRAMING_RESERVE + max_tokens
+        > BACKUP_CONTEXT
+        or not _backup_limit(BACKUP_CONTEXT, max_tokens) <= BACKUP_CAP_USD
+    ):
+        raise ModelRouteError("Backup request outside the allowed route or budget")
+    return {
+        "only": ["digitalocean"],
+        "allow_fallbacks": False,
+        "require_parameters": True,
+        "data_collection": "deny",
+        "zdr": True,
+        "max_price": {
+            "prompt": PROMPT_NANODOLLARS / 1000,
+            "completion": COMPLETION_NANODOLLARS / 1000,
+            "request": 0,
+            "image": 0,
+        },
+    }
+
+
+def validate_backup_usage(payload: dict, usage: dict | None) -> None:
+    """Require measured token billing, with no external key or tool charges."""
+    if (
+        not usage
+        or not {"prompt_tokens", "completion_tokens", "total_tokens", "cost"} <= usage.keys()
+    ):
+        raise ModelRouteError("Backup accounting is missing")
+    prompt = usage["prompt_tokens"]
+    completion = usage["completion_tokens"]
+    raw = payload["usage"]
+    if (
+        prompt <= 0
+        or completion <= 0
+        or prompt + completion != usage["total_tokens"]
+        or usage["total_tokens"] > BACKUP_CONTEXT
+        or usage["cost"] > min(BACKUP_CAP_USD, _backup_limit(prompt, completion))
+        or raw.get("is_byok") is not False
+        or payload.get("is_byok", False) is not False
+    ):
+        raise ModelRouteError("Backup usage outside the allowed budget")
+    # Provider cost details break down the same inference. Discounts can
+    # reduce the billed cost below upstream prices. No separate fees apply.
+    costs = {
+        "upstream_inference_cost": _backup_limit(prompt, completion),
+        "upstream_inference_prompt_cost": _backup_limit(prompt, 0),
+        "upstream_inference_completions_cost": _backup_limit(0, completion),
+        "server_tool_cost": 0,
+    }
+    details = raw.get("cost_details", {})
+    if not isinstance(details, dict) or any(
+        key not in costs
+        or (value is not None and (type(value) not in (float, int) or not 0 <= value <= costs[key]))
+        for key, value in details.items()
+    ):
+        raise ModelRouteError("Unexpected backup charge")
+    counters = {
+        "server_tool_use": {"web_search_requests": 0, "web_fetch_requests": 0},
+        "prompt_tokens_details": {
+            "cached_tokens": prompt,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0,
+        },
+        "completion_tokens_details": {
+            "reasoning_tokens": completion,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0,
+        },
+    }
+    if "server_tool_use" in payload or not raw.keys() <= {
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens",
+        "cost",
+        "is_byok",
+        "cost_details",
+        *counters,
+    }:
+        raise ModelRouteError("Unexpected backup accounting")
+    for name, limits in counters.items():
+        counts = raw.get(name, {})
+        if not isinstance(counts, dict) or any(
+            type(value) is not int or not 0 <= value <= limits.get(key, -1)
+            for key, value in counts.items()
+        ):
+            raise ModelRouteError("Unexpected backup token or tool usage")

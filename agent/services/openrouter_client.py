@@ -20,7 +20,9 @@ from core.run_outcome import (
 from services.model_route import (
     ModelRouteError,
     RouteActivation,
+    backup_provider,
     selected_route,
+    validate_backup_usage,
     validate_completion,
 )
 
@@ -52,6 +54,7 @@ class OpenRouterModel:
 FREE_LIGHTNING = OpenRouterModel("nvidia/nemotron-3.5-lightning:free")
 FREE_ULTRA = OpenRouterModel("nvidia/nemotron-3-ultra-550b-a55b:free")
 FREE_GLM = OpenRouterModel("z-ai/glm-5.3:free")
+PAID_BACKUP = OpenRouterModel("deepseek/deepseek-v4.1-flash-1214")
 FREE_ALTERNATES = (FREE_GLM, FREE_ULTRA)
 FallbackModels = Mapping[GenerationMode, OpenRouterModel]
 NO_FALLBACKS: FallbackModels = MappingProxyType({})
@@ -152,6 +155,7 @@ class OpenRouterClient:
         title: str,
         mode: GenerationMode = GenerationMode.TEXT,
         single_free_attempt: bool = False,
+        fallback_on_rejection: OpenRouterModel | None = None,
         on_retry: Callable[[OpenRouterError], None] | None = None,
     ) -> OpenRouterGeneration:
         """Generate text and retain OpenRouter's resolved upstream model."""
@@ -172,6 +176,12 @@ class OpenRouterClient:
         attempt_timeout = self.timeout
         if single_free_attempt and model not in (FREE_LIGHTNING, *FREE_ALTERNATES):
             raise ValueError("Unsupported free model route")
+        if fallback_on_rejection is not None and (
+            model != FREE_LIGHTNING
+            or single_free_attempt is not True
+            or fallback_on_rejection not in (*FREE_ALTERNATES, PAID_BACKUP)
+        ):
+            raise ValueError("Unsupported backup route")
         if single_free_attempt and model in FREE_ALTERNATES:
             attempt_timeout = min(self.timeout, ANALYSIS_TIMEOUT_SECONDS)
         elif self.extended_report_budget is True:
@@ -223,29 +233,60 @@ class OpenRouterClient:
                 "X-Title": title,
             },
         ) as client:
+
+            async def post(limit: float) -> httpx.Response:
+                remaining = min(limit, self._remaining_timeout())
+                async with asyncio.timeout(remaining):
+                    return await client.post("/chat/completions", json=payload, timeout=remaining)
+
             for attempt in range(attempts):
                 try:
-                    remaining = min(attempt_timeout, self._remaining_timeout())
-                    async with asyncio.timeout(remaining):
-                        response = await client.post(
-                            "/chat/completions",
-                            json=payload,
-                            timeout=remaining,
-                        )
-                    decoded = self._decode_payload(response)
+                    response = await post(attempt_timeout)
+                    # Only decoding this Lightning HTTP response can trigger one
+                    # switch. A raised transport exception carries no authority.
+                    try:
+                        decoded = self._decode_payload(response)
+                    except OpenRouterError as rejection:
+                        if (
+                            fallback_on_rejection is None
+                            or self.max_attempts < 2
+                            or response.status_code not in (429, 503)
+                            or rejection.rejection_reason is None
+                        ):
+                            raise
+                        if on_retry is not None:
+                            on_retry(rejection)
+                        model = fallback_on_rejection
+                        max_tokens = self.max_tokens
+                        validate_output_limit(max_tokens)
+                        payload.update(model=model.model_id, max_tokens=max_tokens)
+                        if model in (PAID_BACKUP, FREE_GLM):
+                            payload["reasoning"] = {"effort": "low", "exclude": True}
+                        if model == PAID_BACKUP:
+                            try:
+                                payload["provider"] = backup_provider(
+                                    str(client.base_url).rstrip("/"),
+                                    payload["messages"],
+                                    max_tokens,
+                                )
+                            except ModelRouteError:
+                                raise OpenRouterError(
+                                    "Backup request refused", sent=False
+                                ) from None
+                        response = await post(min(self.timeout, ANALYSIS_TIMEOUT_SECONDS))
+                        decoded = self._decode_payload(response)
                     if route is None:
                         self._check_errors(decoded)
                     if single_free_attempt:
                         if response.status_code != 200:
                             raise OpenRouterError("OpenRouter did not confirm a full completion")
-                        self._validate_free_completion(decoded, model, max_tokens)
-                    if route is not None:
+                        usage = self._validate_routed_completion(decoded, model, max_tokens)
+                    elif route is not None:
                         usage = validate_completion(decoded, model.model_id, self.max_tokens)
-                        generation = self._extract_generation(decoded)
-                        return OpenRouterGeneration(
-                            generation.text, generation.resolved_model, usage
-                        )
-                    return self._extract_generation(decoded)
+                    else:
+                        return self._extract_generation(decoded)
+                    generation = self._extract_generation(decoded)
+                    return OpenRouterGeneration(generation.text, generation.resolved_model, usage)
                 except TimeoutError as exc:
                     error = OpenRouterError(
                         "OpenRouter request deadline exceeded",
@@ -343,16 +384,20 @@ class OpenRouterClient:
                 raise OpenRouterError("OpenRouter returned a conflicting completion")
             raise failures[0]
 
-    def _validate_free_completion(
+    def _validate_routed_completion(
         self, payload: dict, model: OpenRouterModel, max_tokens: int
-    ) -> None:
-        if payload.get("model") != model.model_id:
+    ) -> dict | None:
+        if payload.get("model") != model.model_id or (
+            model == PAID_BACKUP and payload.get("provider") not in ("DigitalOcean", "digitalocean")
+        ):
             raise OpenRouterError(
                 "OpenRouter returned a different model",
                 refusal_category=RefusalCategory.PROVIDER_PROVENANCE,
             )
         try:
             usage = validate_completion(payload, model.model_id, max_tokens)
+            if model == PAID_BACKUP:
+                validate_backup_usage(payload, usage)
         except ModelRouteError:
             raise OpenRouterError("OpenRouter returned an invalid completion") from None
         # A stop on the choice cannot override a denial or truncation elsewhere.
@@ -364,17 +409,22 @@ class OpenRouterClient:
                 or part.get("refusal") is not None
                 or "error" in part
                 or "content_filter" in part
+                or (model == PAID_BACKUP and (part.get("tool_calls") or part.get("function_call")))
                 or part.get("type")
                 not in (None, "chat.completion", "message", "text", "output_text")
                 or part.get("status") not in (None, "completed", "success", "ok", 200, "200")
                 or part.get("status_code") not in (None, 200, "200")
             ):
                 raise OpenRouterError("OpenRouter returned conflicting completion signals")
+        if model == PAID_BACKUP:
+            return usage
         if usage is not None and "cost" in usage and usage["cost"] != 0:
             raise OpenRouterError(
                 "OpenRouter returned a nonzero cost",
                 refusal_category=RefusalCategory.PROVIDER_QUOTA,
             )
+
+        return None
 
     def _extract_generation(self, payload: dict[str, Any]) -> OpenRouterGeneration:
         resolved_model = payload.get("model")

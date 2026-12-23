@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from typing import Any
 from unittest.mock import Mock
 
 import httpx
@@ -13,6 +14,7 @@ from services.openrouter_client import FREE_ULTRA, GenerationMode, OpenRouterErr
 from test_generate_report_cli import load_cli_module
 from test_report_evidence import SOURCE, selection_plan
 
+PAID = "deepseek/deepseek-v4.1-flash-1214"
 GLM = "z-ai/glm-5.3:free"
 PRIMARY = "nvidia/nemotron-3.5-lightning:free"
 SECONDARY = "nvidia/nemotron-3-ultra-550b-a55b:free"
@@ -74,6 +76,7 @@ def generate(monkeypatch, tmp_path):
         calls = []
 
         def respond(request):
+            assert str(request.url) == "https://openrouter.ai/api/v1/chat/completions"
             calls.append(json.loads(request.content))
             result = responses[len(calls) - 1]
             if isinstance(result, Exception):
@@ -134,11 +137,8 @@ def test_extended_report_recovery_and_return_to_primary(generate):
     assert not metadata["route_provenance"]["used_fallback"]
 
 
-@pytest.mark.parametrize(
-    "options",
-    [{}, {ANALYSIS: "", REPORT: ""}, {ANALYSIS: " ", REPORT: "openrouter/" + GLM}],
-)
-def test_lightning_defaults_recover_both_stages_independently(generate, options, capfd):
+def test_explicit_free_overrides_recover_both_stages_independently(generate, capfd):
+    options = {ANALYSIS: "openrouter/" + GLM, REPORT: "openrouter/" + GLM}
     calls, metadata = generate([rejected(), analysis(GLM), rejected(503), answer(GLM)], options)
     assert [(c["model"], c["max_tokens"]) for c in calls] == [
         (PRIMARY, 16000),
@@ -173,12 +173,85 @@ def test_lightning_defaults_recover_both_stages_independently(generate, options,
     ]
 
 
+def paid_answer(*, analysis_stage=False, text=None):
+    payload = (analysis(PAID) if analysis_stage else answer(PAID, text)).json()
+    payload["provider"] = "DigitalOcean"
+    payload["usage"] = {
+        "prompt_tokens": 2000,
+        "completion_tokens": 1000,
+        "total_tokens": 3000,
+        "cost": 0.0008,
+        "is_byok": False,
+        "completion_tokens_details": {"reasoning_tokens": 100},
+        "server_tool_use": {"web_search_requests": 0},
+        "cost_details": {
+            "upstream_inference_cost": 0.0009,
+            "upstream_inference_prompt_cost": 0.0003,
+            "upstream_inference_completions_cost": 0.0006,
+            "server_tool_cost": 0,
+        },
+    }
+    return httpx.Response(200, json=payload)
+
+
+@pytest.mark.parametrize(
+    "options",
+    [{}, {ANALYSIS: "", REPORT: ""}, {ANALYSIS: " ", REPORT: " "}],
+)
+def test_lightning_defaults_recover_both_stages_independently(generate, options, capfd):
+    calls, metadata = generate(
+        [rejected(), paid_answer(analysis_stage=True), rejected(503), paid_answer()], options
+    )
+    assert [(c["model"], c["max_tokens"]) for c in calls] == [
+        (PRIMARY, 16000),
+        (PAID, 16000),
+        (PRIMARY, 32000),
+        (PAID, 16000),
+    ]
+    for primary, backup in zip(calls[::2], calls[1::2]):
+        assert set(primary["provider"]["max_price"].values()) == {0}
+        assert backup == {
+            "model": PAID,
+            "messages": primary["messages"],
+            "max_tokens": 16000,
+            "stream": False,
+            "reasoning": {"effort": "low", "exclude": True},
+            "provider": {
+                "only": ["digitalocean"],
+                "allow_fallbacks": False,
+                "require_parameters": True,
+                "zdr": True,
+                "data_collection": "deny",
+                "max_price": {"prompt": 0.15, "completion": 0.6, "request": 0, "image": 0},
+            },
+        }
+    assert metadata["report_plan"] == selection_plan()
+    assert [
+        line for line in capfd.readouterr().err.splitlines() if line.startswith("model_attempt")
+    ] == [
+        f"model_attempt stage=analysis model={PRIMARY} outcome=failed error_code=provider_rate_limit",
+        f"model_attempt stage=analysis model={PAID} outcome=succeeded",
+        f"model_attempt stage=report model={PRIMARY} outcome=failed error_code=provider_unavailable",
+        f"model_attempt stage=report model={PAID} outcome=succeeded",
+    ]
+    assert metadata["resolved_model"] == PAID
+    provenance = metadata["route_provenance"]
+    assert provenance["used_fallback"]
+    assert provenance["actual_models"] == [PAID]
+    assert [(a["purpose"], a["selected_model"]) for a in provenance["attempts"]] == [
+        ("analysis", PRIMARY),
+        ("analysis", PAID),
+        ("report", PRIMARY),
+        ("report", PAID),
+    ]
+
+
 def test_explicit_ultra_does_not_change_other_default(generate):
     calls, metadata = generate(
-        [rejected(), analysis(SECONDARY), rejected(), answer(GLM)], {ANALYSIS: ALTERNATE}
+        [rejected(), analysis(SECONDARY), rejected(), paid_answer()], {ANALYSIS: ALTERNATE}
     )
-    assert [c["model"] for c in calls] == [PRIMARY, SECONDARY, PRIMARY, GLM]
-    assert metadata["route_provenance"]["actual_models"] == [SECONDARY, GLM]
+    assert [c["model"] for c in calls] == [PRIMARY, SECONDARY, PRIMARY, PAID]
+    assert metadata["route_provenance"]["actual_models"] == [SECONDARY, PAID]
 
 
 def test_default_primary_success_with_reasoning_usage(generate):
@@ -217,7 +290,9 @@ def test_report_deadline_logs_only_sent_attempts(generate, capfd):
 def test_broken_stderr_preserves_recovered_report(generate, monkeypatch, error, capfd):
     stream = Mock(write=Mock(side_effect=error), fileno=Mock(side_effect=error)) if error else None
     monkeypatch.setattr("sys.stderr", stream)
-    calls, metadata = generate([analysis(), rejected(503), answer(GLM)], {})
+    calls, metadata = generate(
+        [analysis(), rejected(503), answer(GLM)], {REPORT: "openrouter/" + GLM}
+    )
     assert len(calls) == 3
     assert metadata["resolved_model"] == GLM
     assert metadata["report_plan"] == selection_plan()
@@ -340,16 +415,19 @@ def test_route_configuration_is_exact_before_feed_or_key_access(model, alternate
         load_cli_module().validate_runtime_config({ANALYSIS: alternate}, model=model)
 
 
-@pytest.mark.parametrize("last", [answer(GLM, "{}"), rejected(), answer(SECONDARY)])
+@pytest.mark.parametrize(
+    "last", [paid_answer(text="{}"), rejected(), answer(SECONDARY), httpx.ReadTimeout("private")]
+)
 def test_default_backup_cannot_retry_or_switch_identity(generate, last):
     calls, metadata = generate([analysis(), rejected(), last], {})
-    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY, GLM]
+    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY, PAID]
     assert metadata["outcome"] == "fallback_refused"
     assert metadata["report_plan"] is None
 
 
-def test_correction_has_no_new_route_budget(generate):
-    calls, metadata = generate([analysis(), answer(PRIMARY, "{}"), rejected()], {REPORT: ALTERNATE})
+@pytest.mark.parametrize("options", [{}, {REPORT: ALTERNATE}])
+def test_correction_has_no_new_route_budget(generate, options):
+    calls, metadata = generate([analysis(), answer(PRIMARY, "{}"), rejected()], options)
     assert [c["model"] for c in calls] == [PRIMARY] * 3
     assert metadata["refusal_category"] == "provider_rate_limit"
 
@@ -383,7 +461,9 @@ def test_same_service_starts_fresh_within_one_deadline(monkeypatch):
 
 
 @pytest.mark.parametrize("usage", [{"cost": 0.01}, {"completion_tokens": 16001}, {"cost": False}])
-@pytest.mark.parametrize("model, options", [(GLM, {}), (SECONDARY, {REPORT: ALTERNATE})])
+@pytest.mark.parametrize(
+    "model, options", [(GLM, {REPORT: "openrouter/" + GLM}), (SECONDARY, {REPORT: ALTERNATE})]
+)
 def test_secondary_must_respect_base_tokens_and_zero_price(generate, usage, model, options):
     payload = answer(model).json()
     payload["usage"] = usage
@@ -537,3 +617,259 @@ def test_partial_http_status_cannot_confirm_a_routed_completion(generate):
     )
     assert len(calls) == 2
     assert metadata["outcome"] == "fallback_refused"
+
+
+@pytest.mark.parametrize(
+    "field", ["prompt_tokens", "completion_tokens", "total_tokens", "cost", "is_byok"]
+)
+def test_paid_backup_requires_measured_usage(generate, field):
+    payload = paid_answer().json()
+    del payload["usage"][field]
+    calls, metadata = generate([analysis(), rejected(), httpx.Response(200, json=payload)], {})
+    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY, PAID]
+    assert metadata["outcome"] == "fallback_refused"
+
+
+@pytest.mark.parametrize(
+    "location, fields",
+    [
+        ("response", {"provider": "DigitalOcean/other"}),
+        ("response", {"provider": None}),
+        ("response", {"model": PAID + ":free"}),
+        ("response", {"usage": None}),
+        ("response", {"service_tier": "priority"}),
+        ("response", {"is_byok": True}),
+        ("choice", {"native_finish_reason": "length"}),
+        ("choice", {"finish_reason": "tool_calls"}),
+        ("message", {"tool_calls": [{"function": "private"}]}),
+        ("message", {"refusal": ""}),
+        ("usage", {"prompt_tokens": True}),
+        ("usage", {"prompt_tokens": 0, "total_tokens": 1000, "cost": 0}),
+        ("usage", {"prompt_tokens": 1048577, "total_tokens": 1049577}),
+        ("usage", {"completion_tokens": 16001, "total_tokens": 18001}),
+        ("usage", {"total_tokens": 2999}),
+        ("usage", {"is_byok": True}),
+        ("usage", {"tool_cost": 0.0001}),
+        ("usage", {"prompt_tokens_details": {"audio_tokens": 22}}),
+        ("usage", {"completion_tokens_details": {"image_tokens": 1}}),
+        ("usage", {"completion_tokens_details": {"reasoning_tokens": 1001}}),
+        ("response", {"server_tool_use": {"web_search_requests": 1}}),
+        ("usage", {"server_tool_use": {"web_search_requests": 1}}),
+        ("usage", {"cost_details": {"upstream_inference_cost": 1}}),
+        ("usage", {"cost_details": {"upstream_inference_prompt_cost": 0.00031}}),
+        ("usage", {"cost_details": {"server_tool_cost": 0.00001}}),
+        ("usage", {"cost": 0.000900001}),
+        ("usage", {"cost": 0.18}),
+        ("usage", {"cost": -1}),
+        ("usage", {"cost": False}),
+        ("usage", {"cost": "0"}),
+        ("usage", {"cost": float("nan")}),
+        ("usage", {"cost": float("inf")}),
+    ],
+)
+def test_paid_backup_refuses_ambiguous_or_unbudgeted_output(generate, location, fields):
+    payload = paid_answer().json()
+    choice = payload["choices"][0]
+    part = {
+        "response": payload,
+        "usage": payload["usage"],
+        "choice": choice,
+        "message": choice["message"],
+    }[location]
+    part.update(fields)
+    response = httpx.Response(200, content=json.dumps(payload).encode())
+    calls, metadata = generate([analysis(), rejected(), response], {})
+    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY, PAID]
+    assert metadata["outcome"] == "fallback_refused"
+    assert metadata["report_plan"] is None
+    assert metadata["route_provenance"]["attempts"][-1]["outcome"] == "failed"
+    assert "private" not in json.dumps(metadata)
+
+
+def test_paid_backup_cannot_be_triggered_by_model_name_alone(monkeypatch):
+    monkeypatch.setattr("services.model_service.settings.openrouter_api_key", "synthetic")
+    calls = []
+
+    def respond(request):
+        calls.append(json.loads(request.content))
+        return answer(PAID)
+
+    service = GRCModelService(
+        model_name="openrouter/" + PAID, transport=httpx.MockTransport(respond)
+    )
+    asyncio.run(service._invoke(system_prompt="a", user_prompt="b", title="test"))
+    assert set(calls[0]["provider"]["max_price"].values()) == {0}
+
+
+@pytest.mark.parametrize("limit", ["deadline", "endpoint", "context", "attachment", "price"])
+def test_paid_backup_refuses_before_second_send(monkeypatch, limit):
+    monkeypatch.setattr("services.model_service.settings.openrouter_api_key", "synthetic")
+    config = load_cli_module().validate_runtime_config({})
+    calls = []
+
+    def respond(request):
+        calls.append(json.loads(request.content)["model"])
+        return rejected()
+
+    service = GRCModelService(
+        model_name="openrouter/" + PRIMARY,
+        max_tokens=16000,
+        fallback_models=config.fallback_models,
+        transport=httpx.MockTransport(respond),
+        model_deadline=1,
+    )
+    service.client.clock = lambda: float(len(calls)) if limit == "deadline" else 0
+    if limit == "endpoint":
+        service.client.base_url = "https://invalid.example/api/v1"
+    if limit == "price":
+        monkeypatch.setattr("services.model_route.BACKUP_CAP_USD", 0.16688)
+    prompt: Any = {"context": "a" * 1048576, "attachment": [{"type": "image"}]}.get(limit, "test")
+    with pytest.raises(OpenRouterError):
+        asyncio.run(service._invoke(system_prompt="test", user_prompt=prompt, title="test"))
+    assert calls == [PRIMARY]
+    assert len(service.route_attempts) == 1
+
+
+def test_paid_backup_allows_exact_ceiling_and_slug(generate):
+    payload = paid_answer().json()
+    payload["provider"] = "digitalocean"
+    payload["usage"].update(
+        prompt_tokens=1,
+        total_tokens=1001,
+        cost=0.00060015,
+        prompt_tokens_details={"cached_tokens": 0, "audio_tokens": 0},
+        cost_details={"upstream_inference_cost": None},
+    )
+    calls, metadata = generate([analysis(), rejected(), httpx.Response(200, json=payload)], {})
+    assert len(calls) == 3
+    assert metadata["report_plan"] == selection_plan()
+
+
+@pytest.mark.parametrize(
+    "origin", ["forged", "non_lightning", "other_stage", "other_prompt", "reused"]
+)
+def test_rejection_object_cannot_authorize_another_request(monkeypatch, origin):
+    monkeypatch.setattr("services.model_service.settings.openrouter_api_key", "synthetic")
+    calls = []
+    prior = OpenRouterError("synthetic", retryable=True, rejection_reason="provider_rate_limit")
+
+    def respond(request):
+        selected = json.loads(request.content)["model"]
+        calls.append(selected)
+        if selected == PAID:
+            return paid_answer(analysis_stage=True)
+        if len(calls) == 1 and origin != "forged":
+            return rejected()
+        raise prior
+
+    config = load_cli_module().validate_runtime_config({})
+    service = GRCModelService(
+        model_name="openrouter/" + PRIMARY,
+        fallback_models=config.fallback_models,
+        transport=httpx.MockTransport(respond),
+    )
+
+    async def invoke():
+        return await service._invoke(system_prompt="test", user_prompt="first", title="test")
+
+    if origin == "reused":
+        received = []
+        original = service.client._decode_payload
+
+        def observe(response):
+            try:
+                return original(response)
+            except OpenRouterError as rejection:
+                received.append(rejection)
+                raise
+
+        monkeypatch.setattr(service.client, "_decode_payload", observe)
+        record = service.route_attempts
+        assert asyncio.run(invoke()).resolved_model == PAID
+        assert [a.selected_model for a in record] == [PRIMARY, PAID]
+        prior = received[0]
+    elif origin != "forged":
+        from services.openrouter_client import FREE_LIGHTNING
+
+        with pytest.raises(OpenRouterError) as caught:
+            asyncio.run(
+                service.client.generate(
+                    system_prompt="test",
+                    user_prompt="second" if origin == "other_prompt" else "first",
+                    model=FREE_ULTRA if origin == "non_lightning" else FREE_LIGHTNING,
+                    title="test",
+                    mode=(
+                        GenerationMode.REPORT_PLAN
+                        if origin == "other_stage"
+                        else GenerationMode.TEXT
+                    ),
+                    single_free_attempt=True,
+                )
+            )
+        prior = caught.value
+        assert prior.rejection_reason == "provider_rate_limit"
+
+    before = len(calls)
+    with pytest.raises(OpenRouterError):
+        asyncio.run(invoke())
+    assert calls[before:] == [PRIMARY]
+
+
+def test_gateway_cannot_spend_a_caller_supplied_rejection():
+    from services.openrouter_client import OpenRouterClient, PAID_BACKUP
+
+    calls = []
+
+    def respond(request):
+        calls.append(request)
+        return paid_answer()
+
+    client = OpenRouterClient(
+        api_key="synthetic", max_tokens=16000, transport=httpx.MockTransport(respond)
+    )
+    supplied: dict[str, Any] = {
+        "backup_after": OpenRouterError(
+            "synthetic", sent=True, rejection_reason="provider_rate_limit"
+        )
+    }
+    with pytest.raises(TypeError, match="backup_after"):
+        asyncio.run(
+            client.generate(
+                model=PAID_BACKUP,
+                system_prompt="test",
+                user_prompt="test",
+                title="test",
+                **supplied,
+            )
+        )
+    assert calls == []
+
+
+@pytest.mark.parametrize("case", ["non_lightning", "legacy_retry", "one_attempt"])
+def test_backup_needs_routed_lightning_with_a_spare_attempt(case):
+    from services.openrouter_client import FREE_LIGHTNING, OpenRouterClient, PAID_BACKUP
+
+    calls = []
+
+    def respond(request):
+        calls.append(json.loads(request.content)["model"])
+        return rejected()
+
+    client = OpenRouterClient(
+        api_key="synthetic",
+        max_tokens=16000,
+        max_attempts=1 if case == "one_attempt" else 2,
+        transport=httpx.MockTransport(respond),
+    )
+    with pytest.raises(OpenRouterError if case == "one_attempt" else ValueError):
+        asyncio.run(
+            client.generate(
+                model=FREE_ULTRA if case == "non_lightning" else FREE_LIGHTNING,
+                system_prompt="test",
+                user_prompt="test",
+                title="test",
+                fallback_on_rejection=PAID_BACKUP,
+                single_free_attempt=case != "legacy_retry",
+            )
+        )
+    assert calls == ([PRIMARY] if case == "one_attempt" else [])
