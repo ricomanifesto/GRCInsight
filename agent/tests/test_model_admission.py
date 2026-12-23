@@ -215,7 +215,11 @@ def test_free_policy_and_report_budget_through_workflow(monkeypatch, tmp_path, e
             else json.dumps(case["calibration_plan"])
         )
         return httpx.Response(
-            200, json={"model": payload["model"], "choices": [{"message": {"content": answer}}]}
+            200,
+            json={
+                "model": payload["model"],
+                "choices": [{"finish_reason": "stop", "message": {"content": answer}}],
+            },
         )
 
     def service(**kwargs):

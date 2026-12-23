@@ -69,14 +69,16 @@ uv run --project agent python scripts/generate_report.py \
   --output report-data.json
 ```
 
-The direct command and scheduled workflow can use a second free model for article analysis or report generation. Both options default to off. With the default Lightning model, set either environment variable (or the matching repository variable for scheduled runs) to `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`.
+The direct command and scheduled workflow start each stage on free Lightning. If Lightning explicitly rejects a request because of rate limits or temporary unavailability, the stage can use free GLM 5.3 with low reasoning effort. This gives the workflow a second model while keeping the zero-price limits and shared deadline.
 
-- `GRC_ANALYSIS_FALLBACK_MODEL` covers the article analysis call. Relevance selection keeps its own policy.
-- `GRC_REPORT_FALLBACK_MODEL` covers the initial report plan. A correction stays on Lightning.
+- `GRC_ANALYSIS_FALLBACK_MODEL` controls article analysis. Relevance selection keeps its own policy.
+- `GRC_REPORT_FALLBACK_MODEL` controls the initial report plan. A correction stays on Lightning.
 
-The alternate replaces the retry only when HTTP 429 or 503 matches the integer code in a single error object. A second field alongside the error, unrecognized error metadata, conflicting signals, usage or partial output disqualifies the response. Timeouts, ambiguous failures and invalid output cannot switch models. Both requests share the deadline and enforce zero-price limits. Only Lightning can use the extended 32,000-token allowance. Ultra uses the base limit (at most 16,000 tokens) and must return its exact model identity and pass the same evidence checks.
+Configure each setting independently in the environment or the matching GitHub repository variable. An unset or blank value selects `openrouter/z-ai/glm-5.3:free`. Set `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` to use Ultra instead, or `off` to restore the single-model retry policy. Other primary models have no automatic backup and reject explicit alternate models.
 
-With either option enabled, inspect `metadata.route_provenance.attempts` in `report-data.json` for the selected model and outcome by purpose. A confirmed rejection records `provider_rate_limit` or `provider_unavailable`. If the alternate fails, the workflow retains the last verified report. Every run starts with Lightning. Unset the variable to restore the original single-model retry policy.
+The alternate replaces the retry only when HTTP 429 or 503 matches the integer code in a single error object. A second field alongside the error, unrecognized error metadata, conflicting signals, usage or partial output disqualifies the response. Timeouts and ambiguous failures stop the stage without a retry. Only Lightning can use the extended 32,000-token report allowance. Both alternates use the base limit (at most 16,000 tokens), must return their exact model identity and must pass the same evidence checks.
+
+Inspect `metadata.route_provenance.attempts` in `report-data.json` for the selected model and outcome by purpose. A confirmed rejection records `provider_rate_limit` or `provider_unavailable`. If the alternate fails, the workflow retains the last verified report.
 
 Or start the local Python FastAPI service:
 

@@ -11,6 +11,7 @@ This guide summarizes local environment setup, direct report generation, FastAPI
 
 - `OPENROUTER_API_KEY`: required for model-backed analysis and report generation.
 - `LLM_MODEL`: server-owned OpenRouter model route (default `openrouter/nvidia/nemotron-3.5-lightning:free`).
+- `GRC_ANALYSIS_FALLBACK_MODEL` and `GRC_REPORT_FALLBACK_MODEL` control the direct CLI and scheduled workflow independently per stage. With Lightning, each defaults to `openrouter/z-ai/glm-5.3:free` when unset or blank. Select `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` or use `off` for primary-only retries.
 - `GRC_RELEVANCE_MODE`: optional article-relevance pilot (`off`, `shadow`, or `enabled`; application default `off`).
 - `GRC_RELEVANCE_MIN_PROBABILITY`: finite float in `[0.5, 1.0]` (default `0.95`).
 - `GRC_RELEVANCE_TIMEOUT_SECONDS`: finite float in `(0, 10.0]` (default `4`).

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from enum import Enum
 import re
 import time
+from types import MappingProxyType
 from typing import Any, Literal
 
 import httpx
@@ -50,6 +51,10 @@ class OpenRouterModel:
 
 FREE_LIGHTNING = OpenRouterModel("nvidia/nemotron-3.5-lightning:free")
 FREE_ULTRA = OpenRouterModel("nvidia/nemotron-3-ultra-550b-a55b:free")
+FREE_GLM = OpenRouterModel("z-ai/glm-5.3:free")
+FREE_ALTERNATES = (FREE_GLM, FREE_ULTRA)
+FallbackModels = Mapping[GenerationMode, OpenRouterModel]
+NO_FALLBACKS: FallbackModels = MappingProxyType({})
 
 
 @dataclass(frozen=True)
@@ -165,9 +170,9 @@ class OpenRouterClient:
             raise ValueError("Unsupported generation mode")
         max_tokens = self.max_tokens
         attempt_timeout = self.timeout
-        if single_free_attempt and model not in (FREE_LIGHTNING, FREE_ULTRA):
+        if single_free_attempt and model not in (FREE_LIGHTNING, *FREE_ALTERNATES):
             raise ValueError("Unsupported free model route")
-        if single_free_attempt and model == FREE_ULTRA:
+        if single_free_attempt and model in FREE_ALTERNATES:
             attempt_timeout = min(self.timeout, ANALYSIS_TIMEOUT_SECONDS)
         elif self.extended_report_budget is True:
             validate_extended_report_budget(model, max_tokens)
@@ -192,6 +197,8 @@ class OpenRouterClient:
                 "allow_fallbacks": False,
                 "max_price": {"prompt": 0, "completion": 0, "request": 0, "image": 0},
             }
+        if single_free_attempt and model == FREE_GLM:
+            payload["reasoning"] = {"effort": "low", "exclude": True}
         if route is not None:
             payload.update(
                 provider=route.provider_payload(),

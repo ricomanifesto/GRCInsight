@@ -135,6 +135,8 @@ def test_report_generation_payload_uses_provider_model_runtime_config():
     workflow = REPORT_WORKFLOW.read_text()
     global_env = workflow.split("jobs:", 1)[0]
 
+    assert "GRC_ANALYSIS_FALLBACK_MODEL: ${{ vars.GRC_ANALYSIS_FALLBACK_MODEL }}" in workflow
+    assert "GRC_REPORT_FALLBACK_MODEL: ${{ vars.GRC_REPORT_FALLBACK_MODEL }}" in workflow
     assert "LLM_MODEL: ${{ vars.LLM_MODEL" in workflow
     assert f"vars.LLM_MODEL || '{DEFAULT_LLM_MODEL}'" in workflow
     assert "GRC_RELEVANCE_MODE: ${{ vars.GRC_RELEVANCE_MODE || 'enabled' }}" in workflow

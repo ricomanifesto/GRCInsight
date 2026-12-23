@@ -8,10 +8,11 @@ import pytest
 
 from core import workflow
 from services.model_service import GRCModelService
-from services.openrouter_client import GenerationMode, OpenRouterError
+from services.openrouter_client import FREE_ULTRA, GenerationMode, OpenRouterError
 from test_generate_report_cli import load_cli_module
 from test_report_evidence import SOURCE, selection_plan
 
+GLM = "z-ai/glm-5.3:free"
 PRIMARY = "nvidia/nemotron-3.5-lightning:free"
 SECONDARY = "nvidia/nemotron-3-ultra-550b-a55b:free"
 ALTERNATE = "openrouter/" + SECONDARY
@@ -132,8 +133,69 @@ def test_extended_report_recovery_and_return_to_primary(generate):
     assert not metadata["route_provenance"]["used_fallback"]
 
 
-def test_default_retry_stays_on_primary(generate):
-    calls, metadata = generate([analysis(), httpx.Response(503), answer(PRIMARY)], {})
+@pytest.mark.parametrize(
+    "options",
+    [{}, {ANALYSIS: "", REPORT: ""}, {ANALYSIS: " ", REPORT: "openrouter/" + GLM}],
+)
+def test_lightning_defaults_recover_both_stages_independently(generate, options):
+    calls, metadata = generate([rejected(), analysis(GLM), rejected(503), answer(GLM)], options)
+    assert [(c["model"], c["max_tokens"]) for c in calls] == [
+        (PRIMARY, 16000),
+        (GLM, 16000),
+        (PRIMARY, 32000),
+        (GLM, 16000),
+    ]
+    for call in calls:
+        assert call["provider"]["allow_fallbacks"] is False
+        assert set(call["provider"]["max_price"].values()) == {0}
+        if call["model"] == GLM:
+            assert call["reasoning"] == {"effort": "low", "exclude": True}
+        else:
+            assert "reasoning" not in call
+    assert metadata["resolved_model"] == GLM
+    provenance = metadata["route_provenance"]
+    assert provenance["used_fallback"]
+    assert provenance["actual_models"] == [GLM]
+    assert [(a["purpose"], a["selected_model"]) for a in provenance["attempts"]] == [
+        ("analysis", PRIMARY),
+        ("analysis", GLM),
+        ("report", PRIMARY),
+        ("report", GLM),
+    ]
+
+
+def test_explicit_ultra_does_not_change_other_default(generate):
+    calls, metadata = generate(
+        [rejected(), analysis(SECONDARY), rejected(), answer(GLM)], {ANALYSIS: ALTERNATE}
+    )
+    assert [c["model"] for c in calls] == [PRIMARY, SECONDARY, PRIMARY, GLM]
+    assert metadata["route_provenance"]["actual_models"] == [SECONDARY, GLM]
+
+
+def test_default_primary_success_with_reasoning_usage(generate):
+    payload = answer(PRIMARY).json()
+    payload["usage"].update(
+        prompt_tokens=21000,
+        completion_tokens=20000,
+        total_tokens=41000,
+        completion_tokens_details={"reasoning_tokens": 8000},
+    )
+    calls, metadata = generate([analysis(), httpx.Response(200, json=payload)], {})
+    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY]
+    assert metadata["resolved_model"] == PRIMARY
+    assert not metadata["route_provenance"]["used_fallback"]
+
+
+@pytest.mark.parametrize("options", [{}, {ANALYSIS: "", REPORT: "off"}])
+def test_custom_primary_gets_no_implicit_fallback(options):
+    config = load_cli_module().validate_runtime_config(options, model=ALTERNATE)
+    assert not config.fallback_models
+
+
+def test_disabled_retry_stays_on_primary(generate):
+    calls, metadata = generate(
+        [analysis(), httpx.Response(503), answer(PRIMARY)], {REPORT: "off", ANALYSIS: "off"}
+    )
     assert [c["model"] for c in calls] == [PRIMARY] * 3
     assert metadata["resolved_model"] == PRIMARY
 
@@ -199,8 +261,9 @@ def test_analysis_fallback_does_not_switch_report(generate, rejection):
         answer("other/model:free"),
     ],
 )
-def test_ambiguous_denied_invalid_or_conflicting_failure_stops(generate, rejection):
-    calls, metadata = generate([analysis(), rejection], {REPORT: ALTERNATE})
+@pytest.mark.parametrize("options", [{}, {REPORT: ALTERNATE}])
+def test_ambiguous_denied_invalid_or_conflicting_failure_stops(generate, rejection, options):
+    calls, metadata = generate([analysis(), rejection], options)
     assert len(calls) == 2
     assert metadata["outcome"] == "fallback_refused"
     assert metadata["resolved_model"] == ""
@@ -230,6 +293,9 @@ def test_alternate_cannot_bypass_exhaustion_identity_or_grounding(generate, last
         ("openrouter/" + PRIMARY, "openrouter/google/gemini-4-argon"),
         ("openrouter/" + PRIMARY, "openrouter/openrouter/free"),
         ("openrouter/" + PRIMARY, ALTERNATE + ":online"),
+        ("openrouter/" + PRIMARY, "openrouter/" + GLM + ":online"),
+        ("openrouter/" + PRIMARY, "OFF"),
+        (ALTERNATE, "openrouter/" + GLM),
         ("openrouter/" + PRIMARY, "openrouter/" + PRIMARY),
         (ALTERNATE, ALTERNATE),
         ("openrouter/google/gemini-4-argon", ALTERNATE),
@@ -238,6 +304,14 @@ def test_alternate_cannot_bypass_exhaustion_identity_or_grounding(generate, last
 def test_route_configuration_is_exact_before_feed_or_key_access(model, alternate):
     with pytest.raises(ValueError):
         load_cli_module().validate_runtime_config({ANALYSIS: alternate}, model=model)
+
+
+@pytest.mark.parametrize("last", [answer(GLM, "{}"), rejected(), answer(SECONDARY)])
+def test_default_backup_cannot_retry_or_switch_identity(generate, last):
+    calls, metadata = generate([analysis(), rejected(), last], {})
+    assert [c["model"] for c in calls] == [PRIMARY, PRIMARY, GLM]
+    assert metadata["outcome"] == "fallback_refused"
+    assert metadata["report_plan"] is None
 
 
 def test_correction_has_no_new_route_budget(generate):
@@ -251,7 +325,7 @@ def test_same_service_starts_fresh_within_one_deadline(monkeypatch):
     service = GRCModelService(
         model_name="openrouter/" + PRIMARY,
         max_tokens=16000,
-        fallback_modes=frozenset({GenerationMode.TEXT}),
+        fallback_models={GenerationMode.TEXT: FREE_ULTRA},
         model_deadline=5,
     )
     calls = []
@@ -275,12 +349,11 @@ def test_same_service_starts_fresh_within_one_deadline(monkeypatch):
 
 
 @pytest.mark.parametrize("usage", [{"cost": 0.01}, {"completion_tokens": 16001}, {"cost": False}])
-def test_secondary_must_respect_base_tokens_and_zero_price(generate, usage):
-    payload = answer(SECONDARY).json()
+@pytest.mark.parametrize("model, options", [(GLM, {}), (SECONDARY, {REPORT: ALTERNATE})])
+def test_secondary_must_respect_base_tokens_and_zero_price(generate, usage, model, options):
+    payload = answer(model).json()
     payload["usage"] = usage
-    calls, metadata = generate(
-        [analysis(), rejected(), httpx.Response(200, json=payload)], {REPORT: ALTERNATE}
-    )
+    calls, metadata = generate([analysis(), rejected(), httpx.Response(200, json=payload)], options)
     assert len(calls) == 3
     assert metadata["outcome"] == "fallback_refused"
     assert not metadata["resolved_model"]
@@ -294,7 +367,7 @@ def test_secondary_must_respect_base_tokens_and_zero_price(generate, usage):
     ],
 )
 def test_scalar_or_decorated_http_failure_allows_only_legacy_retry(generate, response):
-    calls, metadata = generate([analysis(), response, answer(PRIMARY)], {})
+    calls, metadata = generate([analysis(), response, answer(PRIMARY)], {REPORT: "off"})
     assert [c["model"] for c in calls] == [PRIMARY] * 3
     assert metadata["resolved_model"] == PRIMARY
     calls, metadata = generate([analysis(), response], {REPORT: ALTERNATE})
@@ -318,7 +391,7 @@ def test_each_primary_send_is_recorded_when_only_other_purpose_has_fallback(
     responses = [analysis(), answer(PRIMARY)]
     index = 0 if enabled == REPORT else 1
     responses.insert(index, failure)
-    calls, metadata = generate(responses, {enabled: ALTERNATE})
+    calls, metadata = generate(responses, {ANALYSIS if enabled == REPORT else REPORT: "off"})
     attempts = metadata["route_provenance"]["attempts"]
     assert [a["selected_model"] for a in attempts] == [c["model"] for c in calls] == [PRIMARY] * 3
     expected = [("analysis", "succeeded"), ("report", "succeeded")]
