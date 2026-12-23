@@ -1354,6 +1354,15 @@
       "release_key": "b21dff8897a8fa4414ad707236212020582303e1869f6d50f13ea882f38f2e46",
       "run_id": "51367004734",
       "stage": "completed"
+    },
+    {
+      "admission_key": "run:51389362800",
+      "at": "2026-12-23T17:04:14.011Z",
+      "binding": "none",
+      "event": "workflow_dispatch",
+      "run_attempt": "1",
+      "run_id": "51389362800",
+      "stage": "admitted"
     }
   ],
   "schema_version": 2,
