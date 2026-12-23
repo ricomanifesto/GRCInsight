@@ -230,6 +230,7 @@ class GRCModelService:
         *,
         extended_report_budget: bool = False,
         fallback_models: FallbackModels = NO_FALLBACKS,
+        stage_routing: bool = False,
         activation: RouteActivation = RouteActivation.DISABLED,
         transport: httpx.AsyncBaseTransport | None = None,
     ):
@@ -241,6 +242,8 @@ class GRCModelService:
         if any(model not in (*FREE_ALTERNATES, PAID_BACKUP) for model in fallback_models.values()):
             raise ValueError("Unsupported model fallback")
         self.fallback_models = fallback_models
+        self.stage_routing = stage_routing
+        self._started_stages: set[GenerationMode] = set()
         self.route_attempts: list[ModelRouteAttemptObservation] = []
         route = selected_route(self.model.model_id, self.model.provider_id)
         if route is not None:
@@ -325,7 +328,14 @@ class GRCModelService:
         )
 
         alternate = self.fallback_models.get(mode)
-        selected = self.model
+        requested = self.model
+        if self.stage_routing and alternate == PAID_BACKUP:
+            if correction or mode in self._started_stages:
+                raise OpenRouterError("Stage already attempted", sent=False)
+            self._started_stages.add(mode)
+            if mode is GenerationMode.REPORT_PLAN:
+                requested = PAID_BACKUP
+        selected = requested
         observation = model_failure.get()
         if observation:
             observation.reset()
@@ -335,7 +345,7 @@ class GRCModelService:
             if self.fallback_models and error.sent:
                 self.route_attempts.append(
                     ModelRouteAttemptObservation(
-                        requested_model=self.model.model_id,
+                        requested_model=requested.model_id,
                         selected_model=selected.model_id,
                         provider=self.model.provider_id,
                         purpose=purpose,
@@ -355,18 +365,23 @@ class GRCModelService:
                 title=title,
                 mode=mode,
                 single_free_attempt=alternate is not None,
+                start_on_backup=requested == PAID_BACKUP and alternate == PAID_BACKUP,
                 fallback_on_rejection=None if correction else alternate,
                 on_retry=record_failure if self.fallback_models else None,
             )
         except OpenRouterError as error:
             record_failure(error, retryable=False)
             if observation:
-                observation.finish(mode, correction=correction, configured=alternate is not None)
+                observation.finish(
+                    mode,
+                    correction=correction,
+                    configured=alternate is not None and requested != PAID_BACKUP,
+                )
             raise
         if self.fallback_models:
             self.route_attempts.append(
                 ModelRouteAttemptObservation(
-                    requested_model=self.model.model_id,
+                    requested_model=requested.model_id,
                     selected_model=selected.model_id,
                     actual_model=result.resolved_model,
                     provider=selected.provider_id,

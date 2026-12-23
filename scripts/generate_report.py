@@ -82,6 +82,7 @@ class RuntimeConfig:
     relevance_min_probability: float
     relevance_timeout_seconds: float
     fallback_models: FallbackModels
+    stage_routing: bool = False
     deadline_seconds: float | None = None
     archive_dir: Path | None = None
     current_manifest: Path | None = None
@@ -207,6 +208,13 @@ def validate_runtime_config(
                 raise ValueError(f"Invalid {name}; expected off or a free fallback for Lightning")
             fallback_models[mode] = allowed[alternate]
 
+    routing = env.get("GRC_STAGE_ROUTING", "off")
+    if routing not in ("on", "off"):
+        raise ValueError("Invalid GRC_STAGE_ROUTING")
+    stage_routing = routing == "on" and PAID_BACKUP in fallback_models.values()
+    if stage_routing and extended_report_budget is not True:
+        raise ValueError("Stage routing requires the extended budget and 16000 base tokens")
+
     if (
         isinstance(max_tokens, bool)
         or not isinstance(max_tokens, int)
@@ -264,6 +272,7 @@ def validate_runtime_config(
     return RuntimeConfig(
         model=validated_model,
         fallback_models=MappingProxyType(fallback_models),
+        stage_routing=stage_routing,
         extended_report_budget=extended_report_budget,
         max_tokens=max_tokens,
         focus_areas=areas,
@@ -523,6 +532,8 @@ async def execute_generation(
             focus_areas=list(runtime_config.focus_areas),
         )
         workflow_kwargs: dict[str, Any] = {"model_deadline": model_deadline}
+        if runtime_config.stage_routing:
+            workflow_kwargs["stage_routing"] = True
         if runtime_config.fallback_models:
             workflow_kwargs["fallback_models"] = runtime_config.fallback_models
         if runtime_config.extended_report_budget is True:

@@ -1023,3 +1023,90 @@ def test_diagnostics_leave_requests_and_metadata_unchanged(generate, monkeypatch
     monkeypatch.setattr("services.openrouter_client.model_failure", disabled)
     assert run() == observed
     assert failure_lines(capfd) == []
+
+
+ROUTING = "GRC_STAGE_ROUTING"
+
+
+def test_workflow_requests_paid_report_first_with_existing_caps(generate):
+    calls, metadata = generate([analysis(), paid_answer()], {ROUTING: "on"})
+    assert [c["model"] for c in calls] == [PRIMARY, PAID]
+    _, baseline = calls
+    fallback, _ = generate([analysis(), rejected(), paid_answer()], {ROUTING: "off"})
+    assert baseline == fallback[-1]
+    assert metadata["report_plan"] == selection_plan()
+    assert metadata["requested_model"] == "openrouter/" + PRIMARY
+    assert metadata["resolved_model"] == PAID
+    provenance = metadata["route_provenance"]
+    assert provenance["requested_models"] == [PRIMARY, PAID]
+    assert not provenance["used_fallback"]
+    assert [
+        (a["purpose"], a["requested_model"], a["selected_model"], a["actual_model"])
+        for a in provenance["attempts"]
+    ] == [("analysis", PRIMARY, PRIMARY, PRIMARY), ("report", PAID, PAID, PAID)]
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_proactive_does_not_spend_analysis_backup_on_report(generate, status):
+    calls, metadata = generate(
+        [rejected(status), paid_answer(analysis_stage=True), paid_answer()], {ROUTING: "on"}
+    )
+    assert [c["model"] for c in calls] == [PRIMARY, PAID, PAID]
+    assert metadata["route_provenance"]["used_fallback"]
+    assert metadata["resolved_model"] == PAID
+
+
+@pytest.mark.parametrize("option", ["off", ALTERNATE])
+def test_proactive_honors_explicit_report_override(generate, option):
+    calls, metadata = generate(
+        [analysis(), rejected(), answer(PRIMARY if option == "off" else SECONDARY)],
+        {ROUTING: "on", REPORT: option},
+    )
+    assert [c["model"] for c in calls] == [
+        PRIMARY,
+        PRIMARY,
+        PRIMARY if option == "off" else SECONDARY,
+    ]
+    assert metadata["analysis_mode"] == "model"
+
+
+@pytest.mark.parametrize(
+    "fault",
+    ["model", "provider", "usage", "price", "tools", "partial", "quality", "timeout", "rejected"],
+)
+def test_proactive_paid_failure_retains_without_replay(generate, fault):
+    body = paid_answer().json()
+    if fault == "model":
+        body["model"] = PRIMARY
+    elif fault == "provider":
+        body["provider"] = "Other"
+    elif fault == "usage":
+        del body["usage"]
+    elif fault == "price":
+        body["usage"]["cost"] = 0.18
+    elif fault == "tools":
+        body["choices"][0]["message"]["tool_calls"] = [{"name": "unused"}]
+    elif fault == "partial":
+        body["choices"][0]["finish_reason"] = "length"
+    elif fault == "quality":
+        body["choices"][0]["message"]["content"] = "{}"
+    result = {"timeout": httpx.ReadTimeout("unknown"), "rejected": rejected()}.get(
+        fault, httpx.Response(200, json=body)
+    )
+    calls, metadata = generate([analysis(), result], {ROUTING: "on"})
+    assert [c["model"] for c in calls] == [PRIMARY, PAID]
+    assert metadata["analysis_mode"] == "fallback"
+    assert not metadata["resolved_model"]
+    attempts = metadata["route_provenance"]["attempts"]
+    assert len(attempts) == 2 and attempts[-1]["requested_model"] == PAID
+
+
+def test_stage_policy_configuration_is_explicit():
+    cli = load_cli_module()
+    with pytest.raises(ValueError, match=ROUTING):
+        cli.validate_runtime_config({ROUTING: "yes"})
+    with pytest.raises(ValueError, match="16000"):
+        cli.validate_runtime_config({ROUTING: "on"})
+    assert not cli.validate_runtime_config({}).stage_routing
+    assert not cli.validate_runtime_config({ROUTING: "off"}).stage_routing
+    assert not cli.validate_runtime_config({ROUTING: "on"}, model=ALTERNATE).stage_routing

@@ -524,6 +524,7 @@ async def run_grc_analysis_endpoint(
     *,
     extended_report_budget: bool = False,
     fallback_models: FallbackModels = NO_FALLBACKS,
+    stage_routing: bool = False,
 ) -> WorkflowResponse:
     """
     Main workflow endpoint that orchestrates the complete GRC analysis.
@@ -650,6 +651,7 @@ async def run_grc_analysis_endpoint(
                 model_name=config.model,
                 max_tokens=config.max_tokens,
                 model_deadline=model_deadline,
+                **({"stage_routing": True} if stage_routing else {}),
                 **({"fallback_models": fallback_models} if fallback_models else {}),
                 **({"extended_report_budget": True} if extended_report_budget is True else {}),
             )
@@ -862,7 +864,7 @@ async def run_grc_analysis_endpoint(
             resolved_model=run_outcome.resolved_model,
             route_provenance=(
                 ModelRouteProvenance.summarize(
-                    requested_models=[model_service.model.model_id],
+                    requested_models=[] if stage_routing else [model_service.model.model_id],
                     requested_providers=[model_service.model.provider_id],
                     attempts=model_service.route_attempts,
                 ).to_dict()

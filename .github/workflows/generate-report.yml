@@ -25,6 +25,7 @@ concurrency:
 
 env:
   LLM_MODEL: ${{ vars.LLM_MODEL || 'openrouter/nvidia/nemotron-3.5-lightning:free' }}
+  GRC_STAGE_ROUTING: ${{ vars.GRC_STAGE_ROUTING || 'on' }}
   GRC_ANALYSIS_FALLBACK_MODEL: ${{ vars.GRC_ANALYSIS_FALLBACK_MODEL }}
   GRC_REPORT_FALLBACK_MODEL: ${{ vars.GRC_REPORT_FALLBACK_MODEL }}
   # Production runs the relevance pilot enabled; set the repository variable to

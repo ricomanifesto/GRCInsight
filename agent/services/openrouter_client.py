@@ -246,6 +246,25 @@ class OpenRouterClient:
         self.activation = activation
         self.extended_report_budget = extended_report_budget
 
+    def _prepare_alternate(
+        self, client: httpx.AsyncClient, payload: dict[str, Any], model: OpenRouterModel
+    ) -> int:
+        max_tokens = self.max_tokens
+        validate_output_limit(max_tokens)
+        payload.update(model=model.model_id, max_tokens=max_tokens)
+        if model in (PAID_BACKUP, FREE_GLM):
+            payload["reasoning"] = {"effort": "low", "exclude": True}
+        if model == PAID_BACKUP:
+            try:
+                payload["provider"] = backup_provider(
+                    str(client.base_url).rstrip("/"),
+                    payload["messages"],
+                    max_tokens,
+                )
+            except ModelRouteError:
+                raise OpenRouterError("Backup request refused", sent=False) from None
+        return max_tokens
+
     async def generate(
         self,
         *,
@@ -255,6 +274,7 @@ class OpenRouterClient:
         title: str,
         mode: GenerationMode = GenerationMode.TEXT,
         single_free_attempt: bool = False,
+        start_on_backup: bool = False,
         fallback_on_rejection: OpenRouterModel | None = None,
         on_retry: Callable[[OpenRouterError], None] | None = None,
     ) -> OpenRouterGeneration:
@@ -282,6 +302,12 @@ class OpenRouterClient:
             or fallback_on_rejection not in (*FREE_ALTERNATES, PAID_BACKUP)
         ):
             raise ValueError("Unsupported backup route")
+        if start_on_backup and (
+            start_on_backup is not True
+            or fallback_on_rejection != PAID_BACKUP
+            or self.extended_report_budget is not True
+        ):
+            raise ValueError("Unsupported initial route")
         if single_free_attempt and model in FREE_ALTERNATES:
             attempt_timeout = min(self.timeout, ANALYSIS_TIMEOUT_SECONDS)
         elif self.extended_report_budget is True:
@@ -334,6 +360,14 @@ class OpenRouterClient:
             },
         ) as client:
 
+            if start_on_backup:
+                if observation := model_failure.get():
+                    observation.state = "preflight"
+                model = PAID_BACKUP
+                max_tokens = self._prepare_alternate(client, payload, model)
+                attempt_timeout = min(self.timeout, ANALYSIS_TIMEOUT_SECONDS)
+                fallback_on_rejection = None
+
             async def post(limit: float) -> httpx.Response:
                 remaining = min(limit, self._remaining_timeout())
                 async with asyncio.timeout(remaining):
@@ -359,22 +393,7 @@ class OpenRouterClient:
                         if observation := model_failure.get():
                             observation.reset(alternate=True)
                         model = fallback_on_rejection
-                        max_tokens = self.max_tokens
-                        validate_output_limit(max_tokens)
-                        payload.update(model=model.model_id, max_tokens=max_tokens)
-                        if model in (PAID_BACKUP, FREE_GLM):
-                            payload["reasoning"] = {"effort": "low", "exclude": True}
-                        if model == PAID_BACKUP:
-                            try:
-                                payload["provider"] = backup_provider(
-                                    str(client.base_url).rstrip("/"),
-                                    payload["messages"],
-                                    max_tokens,
-                                )
-                            except ModelRouteError:
-                                raise OpenRouterError(
-                                    "Backup request refused", sent=False
-                                ) from None
+                        max_tokens = self._prepare_alternate(client, payload, model)
                         response = await post(min(self.timeout, ANALYSIS_TIMEOUT_SECONDS))
                         decoded = self._decode_payload(response)
                     if route is None:
