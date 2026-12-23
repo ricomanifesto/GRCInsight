@@ -10,65 +10,97 @@
         "source_ids": [
           1
         ],
-        "focus": "vulnerability management",
+        "focus": "ServiceNow AI Platform",
         "evidence_origin": "content",
-        "evidence_excerpt": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements",
-        "headline": "Vulnerability management, exposes, federal enterprise risks",
-        "significance": "This finding matters for control assurance because the CISA KEV catalog addition indicates active exploitation of vulnerabilities, necessitating updated risk assessments. Vulnerability and asset owners should confirm deployed products and configurations meet the reported exposure conditions with installed versions, remediation status and an exception owner."
+        "evidence_excerpt": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
+        "headline": "ServiceNow AI Platform adds to KEV Catalog based on active exploitation",
+        "significance": "KEV Catalog additions based on active exploitation evidence indicate urgent vulnerability management requirements for federal enterprise. Vulnerability and asset owners should confirm affected-asset inventory, installed versions, remediation status and an exception owner for ServiceNow AI Platform and Apple iOS and iPadOS systems."
       },
       {
-        "control_id": "access_management",
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          2
+          3
         ],
         "focus": "Mirth Connect",
         "evidence_origin": "content",
-        "evidence_excerpt": "On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected.",
-        "headline": "Mirth Connect, exposes, healthcare integration servers",
-        "significance": "This finding matters for control assurance because the critical Mirth Connect vulnerability was exploited less than 13 hours after public disclosure, exposing healthcare integration servers to unauthorized command execution. Access management owners should confirm default administrator credentials are disabled, account policies enforce strong authentication and session revocation controls for integration server deployments."
+        "evidence_excerpt": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers.",
+        "headline": "Mirth Connect exploits default administrator credentials",
+        "significance": "Default administrator credential exploitation on healthcare integration servers enables threat reconnaissance and credential discovery. Mirth Connect owners should confirm credential changes, version updates and access controls for integration servers."
       },
       {
         "control_id": "data_protection",
-        "priority": "high",
+        "priority": "medium",
         "source_ids": [
-          6
+          8
         ],
-        "focus": "27.57 million customer data records",
+        "focus": "Sompo Japan Insurance",
         "evidence_origin": "content",
         "evidence_excerpt": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records…",
-        "headline": "27.57 million customer data records, exposes, Sompo Japan Insurance",
-        "significance": "This finding matters for control assurance because the Sompo Japan Insurance breach potentially exposed 27.57 million customer data records, representing a significant personal information exposure event. Data and privacy owners should confirm data inventory classifications, access restrictions, audit logs and a documented exposure assessment for affected customer records."
+        "headline": "Sompo Japan Insurance exposes customer data records",
+        "significance": "Breach exposing customer data records raises data protection accountability concerns requiring immediate assessment. Data and privacy owners should confirm data inventory, access restrictions, audit logs and documented exposure assessment for personal information held by Sompo Japan Insurance."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "high",
+        "priority": "medium",
         "source_ids": [
-          8
+          10
         ],
         "focus": "Microsoft Cloud Solution Provider",
         "evidence_origin": "content",
         "evidence_excerpt": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies…",
-        "headline": "Microsoft Cloud Solution Provider, breaches, Dicker Data tenancies",
-        "significance": "This finding matters for control assurance because the Dicker Data Microsoft Cloud Solution Provider environments were breached, allowing access to multiple customer tenancies. Supplier risk owners should confirm CSP management environment access controls, tenancy isolation measures and supplier assurance evidence with Dicker Data."
+        "headline": "Microsoft Cloud Solution Provider breaches at Dicker Data",
+        "significance": "Microsoft CSP management environment breach at Dicker Data exposes tenancy security implications for distributor supply chain. Supplier risk owner should review supplier access scope, control responsibilities and evidence of remediation assurance with Dicker Data."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "Ivanti-linked app secrets",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes.",
+        "headline": "Ivanti-linked app secrets sign in to Microsoft Entra tenants",
+        "significance": "Ivanti-linked app secrets abused to access Microsoft Entra tenants enables mailbox reconnaissance and potential data exfiltration. Supplier risk owner should verify app secret management, credential rotation and supplier access controls for Ivanti-linked integrations."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          2
+        ],
+        "focus": "Node.js",
+        "evidence_origin": "content",
+        "evidence_excerpt": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps.",
+        "headline": "Node.js faces unauthenticated code execution risk",
+        "significance": "Node.js JSON.parse vulnerability allows unauthenticated attackers to crash apps and execute code under specific conditions posing application integrity risk. Vulnerability and asset owners should identify affected Node.js deployments verify remediation status and confirm installed versions with patch availability."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "The CISA Known Exploited Vulnerabilities catalog expansion based on active exploitation evidence, combined with critical Mirth Connect exploitation targeting healthcare integration servers via default credentials and a large-scale Sompo Japan Insurance breach exposing 27.57 million customer records, demonstrates elevated risk across vulnerability management, access controls and data protection. These developments require updated asset inventories, remediation verification and supplier assurance reviews.",
+          "text": "CISA added two vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of active exploitation, including ServiceNow AI Platform and Apple iOS iPadOS risks, reinforcing Binding Operational Directive 26-04 requirements for federal agencies. Simultaneously, critical Mirth Connect exploitation via default administrator credentials less than 13 hours after public disclosure targets healthcare integration servers, demanding immediate credential remediation and version updates. These active exploitation signals require urgent vulnerability management review and asset inventory verification across affected platforms.",
           "source_ids": [
             1,
+            3
+          ]
+        },
+        {
+          "text": "Additional findings include a critical Node.js JSON.parse vulnerability allowing unauthenticated attackers to crash applications and execute code under specific conditions, a Sompo Japan Insurance breach exposing 27.57 million customer data records, and hackers breaching Microsoft Cloud Solution Provider management environments at Dicker Data accessing multiple tenancies. Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. These developments require corresponding control assessments for vulnerability management, data protection and third-party risk oversight.",
+          "source_ids": [
             2,
-            6
+            5,
+            8,
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-23T03:29:15.120314Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/d0d34da2fb7b56061c909710f41b6724255fb3ea/site/feed.xml",
+  "generated_at": "2026-12-23T09:30:27.643057Z",
+  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-23",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/",
@@ -96,6 +128,30 @@
           "extraction_version": 1,
           "raw_text": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
           "text": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-91b1498e9375",
+      "cves": [
+        "CVE-2026-143945"
+      ],
+      "snippet": "Defending against a critical JSON.parse vulnerability in Node.js CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog. CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+          "text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+          "text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog."
         }
       ],
       "effective_date_evidence": null
@@ -135,6 +191,28 @@
       ],
       "snippet": "CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs Overview While performing continuous red-teaming exercises through Vector Command, Rapid7 Intelligence discovered three vulnerabilities in the ScanWorkX software: an unauthenticated deserialization leading to RCE, an unauthenticated arbitrary file write, and an unauthenticated directory read. Product description ScanWorkX is a barcode-driven warehouse solution to help facilitate production picking operations. Impact The main deserialization vulnerability allows for an unauthenticated attacker to submit a crafted packet to the ScanWorkX service running on port 20001 to trigger code execution in the ",
       "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-929ffc98f1f0",
+      "cves": [],
+      "snippet": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security Blog. Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconna",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security Blog.",
+          "text": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security Blog.",
+          "text": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security Blog."
+        }
+      ],
       "effective_date_evidence": null
     },
     {
@@ -287,50 +365,6 @@
           "extraction_version": 1,
           "raw_text": "A researcher chained a path traversal flaw with a number of issues in Google Messages to achieve remote code execution without any user interaction.",
           "text": "A researcher chained a path traversal flaw with a number of issues in Google Messages to achieve remote code execution without any user interaction."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "German police investigate teen behind AI-built Prime Market drug platform",
-      "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-93602a7abf7a",
-      "cves": [],
-      "snippet": "German police investigate teen behind AI-built Prime Market drug platform German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents… German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents…",
-          "text": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents…",
-          "text": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-103d800d193f",
-      "cves": [],
-      "snippet": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or… The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwor",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or…",
-          "text": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or…",
-          "text": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or…"
         }
       ],
       "effective_date_evidence": null
