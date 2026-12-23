@@ -1099,6 +1099,8 @@ def test_proactive_paid_failure_retains_without_replay(generate, fault):
     assert not metadata["resolved_model"]
     attempts = metadata["route_provenance"]["attempts"]
     assert len(attempts) == 2 and attempts[-1]["requested_model"] == PAID
+    if fault == "quality":
+        assert "after retry" not in metadata["fallback_reason"]
 
 
 def test_stage_policy_configuration_is_explicit():

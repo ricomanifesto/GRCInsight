@@ -835,8 +835,8 @@ class GRCModelService:
                         )
                     ):
                         raise ReportQualityError(
-                            "Report quality validation failed: model did not return a valid report plan after retry; "
-                            f"{last_validation_error}"
+                            "Report quality validation failed: model did not return a valid report plan"
+                            f"{' after retry' if attempt else ''}; {last_validation_error}"
                         ) from error
                     logger.warning("Retrying invalid report selection: {}", error)
                     continue
