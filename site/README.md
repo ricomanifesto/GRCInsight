@@ -15,7 +15,8 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 | `llms.txt` | Concise machine-context index describing GRCInsight's control scope, `report_plan` v6 grounding boundaries, machine endpoints, latest 10 archived Markdown issues, and sibling portfolio `/llms.txt` endpoints. |
 | `evidence-manifest.json` | Source titles and URLs, CVE coverage, model identity, and the dated SentryDigest issue for the current report. |
 | `current-findings.json` | Machine-readable schema v1 summary of the current report's UTC date, active control areas, finding count, and canonical `reporting-identity-v1` fragments for cited sources. |
-| `archive/` | Dated Markdown, evidence manifests, pre-rendered report pages, and an index with sources by control for the last 30 days. |
+| `control-trends.json` | Machine-readable schema v1 30-day control-area source velocity, prior-window comparison, and UTC coverage disclosure across comparable v5/v6 reports. |
+| `archive/` | Dated Markdown, evidence manifests, pre-rendered report pages, and an index with 30-day control-area activity and sources by control. |
 | `publication-state.json` | Latest publish or retention outcome. |
 | `publication-history.json` | Newest-first journal of up to 30 terminal outcomes. |
 | `publication-history/` | Human-readable version of that journal. |
@@ -27,9 +28,9 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 
 `scripts/compose_site_report.py` accepts a completed stored report and creates `index.md` plus `evidence-manifest.json`. It refuses fallback reports, mismatched source or model records, and citations that were not in the analyzed article set.
 
-`scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, `llms.txt`, `current-findings.json`, archive, publication history, and related navigation. `scripts/check_site_report.py` validates `llms.txt`, `current-findings.json`, and the separately maintained sitemap.
+`scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, `llms.txt`, `current-findings.json`, `control-trends.json`, archive, publication history, and related navigation. `scripts/check_site_report.py` validates `llms.txt`, `current-findings.json`, `control-trends.json`, and the separately maintained sitemap.
 
-The build also derives the optional earlier-coverage block and the archive's sources-by-control section (`scripts/source_history.py`) from archived reports whose contract v5 or v6 plan reproduces their published text. Sources are compared by stored URL and first citation; older reports are not compared. On any error in that projection both surfaces are omitted and the build continues. Archived Markdown and manifests are never rewritten.
+The build also derives the earlier-coverage block, the archive's 30-day control-area activity and sources-by-control section, and `control-trends.json` (`scripts/source_history.py`) from archived reports whose contract v5 or v6 plan reproduces their published text. Sources are deduplicated by canonical URL with first-citation provenance across comparable history; older reports are not compared. If the optional HTML view projection fails during a build those HTML blocks are omitted, while `scripts/check_site_report.py` enforces `control-trends.json` schema and archive consistency on the published site. Archived Markdown and manifests are never rewritten.
 
 `static/renderer.js` is used by both the build and the browser. The controller in `static/app.js` does not contain a second Markdown implementation.
 
@@ -47,8 +48,8 @@ make check-site
 
 This runs three checks:
 
-- `scripts/build_site.py --check` fails when committed HTML, `llms.txt`, or `current-findings.json` differs from its Markdown and JSON inputs.
-- `scripts/check_site_report.py` checks model and source provenance, `llms.txt` machine-context rules, `current-findings.json` schema and consistency, citations, archives, publication state, pre-rendering, prose rules, public identity, and interactions.
+- `scripts/build_site.py --check` fails when committed HTML, `llms.txt`, `current-findings.json`, or `control-trends.json` differs from its Markdown and JSON inputs.
+- `scripts/check_site_report.py` checks model and source provenance, `llms.txt` machine-context rules, `current-findings.json` and `control-trends.json` schema and consistency, citations, archives, publication state, pre-rendering, prose rules, public identity, and interactions.
 - `scripts/check_site_renderer.py` runs the shared renderer under Node and checks URL sanitization, report sections, provenance, and Markdown edge cases.
 
 The legacy GitHub Pages workflow that ran this gate and deployed `site/` is disabled; production publication is described in [`../publication/README.md`](../publication/README.md).

@@ -15,6 +15,7 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 
 - [Latest Report (Markdown)](https://grcinsight.ricomanifesto.com/index.md): Current published GRC intelligence report in Markdown.
 - [Current Findings (JSON)](https://grcinsight.ricomanifesto.com/current-findings.json): Schema v1 summary of active control areas, finding count, and canonical reporting-identity-v1 fragments.
+- [30-Day Control-Area Trends (JSON)](https://grcinsight.ricomanifesto.com/control-trends.json): Schema v1 deterministic 30-day control-area source velocity, prior-window comparison, and UTC coverage gaps across comparable v5/v6 reports.
 - [Evidence Manifest (JSON)](https://grcinsight.ricomanifesto.com/evidence-manifest.json): Retained source titles, URLs, CVEs, report_plan, model provenance, and dated SentryDigest issue handoff.
 - [Publication State (JSON)](https://grcinsight.ricomanifesto.com/publication-state.json): Latest publish or retention outcome bound to the current evidence manifest digest.
 - [Publication History (JSON)](https://grcinsight.ricomanifesto.com/publication-history.json): Bounded newest-first journal of up to 30 terminal publication outcomes.
@@ -37,4 +38,5 @@ GRCInsight publishes model-backed GRC briefings for compliance, risk, audit, and
 - [Rico Manifesto](https://ricomanifesto.com/llms.txt): Portfolio overview and project index.
 - [SentryDigest](https://sentrydigest.ricomanifesto.com/llms.txt): Upstream curated security news feed and dated reporting archive.
 - [SentryInsight](https://sentryinsight.ricomanifesto.com/llms.txt): Technical vulnerability and threat intelligence briefings.
+- [SentryInsight Threat Trends (JSON)](https://sentryinsight.ricomanifesto.com/reports/trends.json): 30-day vulnerability and exploitation trend metrics from SentryInsight.
 - [Security & GRC Notes](https://newsletter.ricomanifesto.com/): Email briefings combining active exploitation, governance shifts, and security radar.

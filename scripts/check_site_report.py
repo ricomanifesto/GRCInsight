@@ -7,7 +7,7 @@ import re
 import struct
 import xml.etree.ElementTree as ET
 import zlib
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 
@@ -58,6 +58,7 @@ LLMS_TXT = SITE_DIR / "llms.txt"
 LLMS_ARCHIVE_LIMIT = 10
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
 CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
+CONTROL_TRENDS = SITE_DIR / "control-trends.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
 PUBLICATION_HISTORY = SITE_DIR / "publication-history.json"
 PUBLICATION_HISTORY_INDEX = SITE_DIR / "publication-history" / "index.html"
@@ -126,6 +127,45 @@ CURRENT_FINDINGS_KEYS = frozenset(
         "reporting_fragments",
     }
 )
+CONTROL_TRENDS_KEYS = frozenset(
+    {
+        "schema_version",
+        "generated_at",
+        "window_days",
+        "window_start",
+        "window_end",
+        "epistemic_disclosure",
+        "coverage",
+        "controls",
+    }
+)
+CONTROL_TRENDS_COVERAGE_KEYS = frozenset(
+    {
+        "comparable_reports_in_window",
+        "comparable_reports_in_prior_window",
+        "older_comparable_reports",
+        "excluded_counts",
+        "missing_utc_dates_in_window",
+        "missing_utc_dates_in_prior_window",
+        "prior_window_comparable",
+    }
+)
+CONTROL_TRENDS_EXCLUDED_KEYS = frozenset(
+    {"no_plan", "older_version", "not_reproduced", "manifest_unavailable"}
+)
+CONTROL_TRENDS_CONTROL_KEYS = frozenset(
+    {
+        "control_id",
+        "control_label",
+        "distinct_sources_30d",
+        "findings_30d",
+        "prior_distinct_sources_30d",
+        "distinct_sources_delta",
+        "comparison_state",
+        "unmeasured_reason",
+    }
+)
+CONTROL_TRENDS_STATES = frozenset({"measured", "partial_date_coverage", "unmeasured"})
 REPORTING_FRAGMENT_PATTERN = re.compile(r"^reporting-[0-9a-f]{12}$")
 ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 REQUIRED_PUBLIC_METADATA = {
@@ -488,6 +528,243 @@ def validate_current_findings(
     return payload
 
 
+def _parse_utc_z_timestamp(value: object, label: str) -> datetime:
+    if not isinstance(value, str) or not value.endswith("Z"):
+        fail(f"{label} must be a UTC ISO-8601 string ending in Z")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as error:
+        fail(f"{label} is invalid: {error}")
+    if parsed.tzinfo is None:
+        fail(f"{label} must include UTC timezone")
+    return parsed.astimezone(timezone.utc)
+
+
+def _validate_iso_date_list(value: object, label: str) -> list[str]:
+    if not isinstance(value, list) or not all(
+        isinstance(item, str) and ISO_DATE_PATTERN.fullmatch(item) for item in value
+    ):
+        fail(f"{label} must be a list of YYYY-MM-DD strings")
+    for item in value:
+        try:
+            datetime.strptime(item, "%Y-%m-%d")
+        except ValueError as error:
+            fail(f"{label} contains invalid date {item}: {error}")
+    if value != sorted(set(value)):
+        fail(f"{label} must be sorted and unique")
+    return value
+
+
+def _validate_control_trends_coverage(
+    coverage: object,
+) -> tuple[bool, list[str], list[str]]:
+    if not isinstance(coverage, dict) or set(coverage.keys()) != CONTROL_TRENDS_COVERAGE_KEYS:
+        fail("control-trends.json coverage must contain the exact schema keys")
+    for count_key in (
+        "comparable_reports_in_window",
+        "comparable_reports_in_prior_window",
+        "older_comparable_reports",
+    ):
+        val = coverage[count_key]
+        if type(val) is not int or val < 0:
+            fail(f"control-trends.json coverage.{count_key} must be a non-negative integer")
+    excluded_counts = coverage["excluded_counts"]
+    if (
+        not isinstance(excluded_counts, dict)
+        or set(excluded_counts.keys()) != CONTROL_TRENDS_EXCLUDED_KEYS
+        or not all(type(v) is int and v >= 0 for v in excluded_counts.values())
+    ):
+        fail("control-trends.json coverage.excluded_counts must map the 4 reasons to non-negative ints")
+    missing_window = _validate_iso_date_list(
+        coverage["missing_utc_dates_in_window"],
+        "control-trends.json coverage.missing_utc_dates_in_window",
+    )
+    missing_prior = _validate_iso_date_list(
+        coverage["missing_utc_dates_in_prior_window"],
+        "control-trends.json coverage.missing_utc_dates_in_prior_window",
+    )
+    prior_comparable = coverage["prior_window_comparable"]
+    if type(prior_comparable) is not bool:
+        fail("control-trends.json coverage.prior_window_comparable must be a boolean")
+    if prior_comparable and coverage["comparable_reports_in_prior_window"] == 0:
+        fail("control-trends.json prior_window_comparable cannot be true with zero prior reports")
+    return prior_comparable, missing_window, missing_prior
+
+
+def _validate_control_trends_row(
+    row: object,
+    expected_id: str,
+    *,
+    prior_comparable: bool,
+    has_missing_dates: bool,
+) -> dict:
+    if not isinstance(row, dict) or set(row.keys()) != CONTROL_TRENDS_CONTROL_KEYS:
+        fail(f"control-trends.json control entry for {expected_id} has invalid keys")
+    if row["control_id"] != expected_id or row["control_label"] != CONTROLS[expected_id][0]:
+        fail(f"control-trends.json control ordering or label mismatch for {expected_id}")
+    distinct_30d = row["distinct_sources_30d"]
+    findings_30d = row["findings_30d"]
+    prior_30d = row["prior_distinct_sources_30d"]
+    delta = row["distinct_sources_delta"]
+    state = row["comparison_state"]
+    reason = row["unmeasured_reason"]
+    if type(distinct_30d) is not int or distinct_30d < 0:
+        fail(f"control-trends.json {expected_id} distinct_sources_30d must be a non-negative int")
+    if type(findings_30d) is not int or findings_30d < 0:
+        fail(f"control-trends.json {expected_id} findings_30d must be a non-negative int")
+    if state not in CONTROL_TRENDS_STATES:
+        fail(f"control-trends.json {expected_id} has invalid comparison_state: {state}")
+    if state == "unmeasured":
+        if prior_30d is not None or delta is not None:
+            fail(f"control-trends.json {expected_id} unmeasured control must use null prior/delta")
+        if not isinstance(reason, str) or not reason.strip():
+            fail(f"control-trends.json {expected_id} unmeasured control requires unmeasured_reason")
+        return row
+    if not prior_comparable:
+        fail(
+            f"control-trends.json {expected_id} cannot be {state} when prior_window_comparable is false"
+        )
+    if type(prior_30d) is not int or prior_30d < 0:
+        fail(f"control-trends.json {expected_id} prior_distinct_sources_30d must be a non-negative int")
+    if type(delta) is not int or delta != distinct_30d - prior_30d:
+        fail(f"control-trends.json {expected_id} distinct_sources_delta is inconsistent")
+    if reason is not None:
+        fail(f"control-trends.json {expected_id} measured control must have null unmeasured_reason")
+    if state == "measured" and has_missing_dates:
+        fail(f"control-trends.json {expected_id} cannot report measured state with missing UTC dates")
+    if state == "partial_date_coverage" and not has_missing_dates:
+        fail(
+            f"control-trends.json {expected_id} cannot report partial_date_coverage without missing UTC dates"
+        )
+    return row
+
+
+def _validate_control_trends_rows(
+    controls: object,
+    *,
+    prior_comparable: bool,
+    missing_window: list[str],
+    missing_prior: list[str],
+) -> list[dict]:
+    expected_ids = list(CONTROLS.keys())
+    if not isinstance(controls, list) or len(controls) != len(expected_ids):
+        fail("control-trends.json controls must list all canonical controls")
+    has_missing_dates = bool(missing_window or missing_prior)
+    return [
+        _validate_control_trends_row(
+            row,
+            expected_id,
+            prior_comparable=prior_comparable,
+            has_missing_dates=has_missing_dates,
+        )
+        for row, expected_id in zip(controls, expected_ids)
+    ]
+
+
+def _validate_control_trends_archive_html(
+    archive_html: str,
+    controls: list[dict],
+) -> None:
+    alt_link = (
+        '<link rel="alternate" type="application/json" '
+        'href="/control-trends.json" title="30-Day Control-Area Trends (JSON)">'
+    )
+    if alt_link not in archive_html:
+        fail("archive/index.html missing control-trends.json alternate link")
+    if 'id="control-activity-title"' not in archive_html:
+        fail("archive/index.html missing control-area activity summary table")
+    if 'href="/control-trends.json"' not in archive_html:
+        fail("archive/index.html missing link to /control-trends.json")
+    if 'id="sources-by-control"' not in archive_html:
+        return
+    section = archive_html.split('id="sources-by-control"', 1)[1].split("</section>", 1)[0]
+    shown = {
+        label: int(count)
+        for label, count in re.findall(
+            r"<summary>([^<]+?) · (\d+) sources?</summary>", section
+        )
+    }
+    expected_active = {
+        row["control_label"]: row["distinct_sources_30d"]
+        for row in controls
+        if row["distinct_sources_30d"] > 0
+    }
+    if shown != expected_active:
+        fail("control-trends.json active source counts do not match archive/index.html")
+
+
+def validate_control_trends(
+    control_trends_text: str,
+    metadata: dict[str, str],
+    archive_html: str | None = None,
+) -> dict:
+    try:
+        payload = json.loads(control_trends_text)
+    except json.JSONDecodeError as error:
+        fail(f"control-trends.json is invalid JSON: {error}")
+    if not isinstance(payload, dict):
+        fail("control-trends.json must be an object")
+    if set(payload.keys()) != CONTROL_TRENDS_KEYS:
+        fail("control-trends.json must contain the exact schema keys")
+
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1:
+        fail("control-trends.json schema_version must be integer 1")
+    if type(payload["window_days"]) is not int or payload["window_days"] != 30:
+        fail("control-trends.json window_days must be 30")
+
+    generated_at = _parse_utc_z_timestamp(
+        payload["generated_at"], "control-trends.json generated_at"
+    )
+    window_start = _parse_utc_z_timestamp(
+        payload["window_start"], "control-trends.json window_start"
+    )
+    window_end = _parse_utc_z_timestamp(
+        payload["window_end"], "control-trends.json window_end"
+    )
+    if window_end != generated_at or window_end - window_start != timedelta(days=30):
+        fail("control-trends.json window bounds do not match 30 days ending at generated_at")
+
+    try:
+        expected_generated = datetime.fromisoformat(
+            metadata["generated"].replace("Z", "+00:00")
+        )
+        if expected_generated.tzinfo is None:
+            expected_generated = expected_generated.replace(tzinfo=timezone.utc)
+        expected_generated = expected_generated.astimezone(timezone.utc)
+    except (KeyError, ValueError) as error:
+        fail(f"control-trends.json report provenance timestamp is invalid: {error}")
+    if payload["generated_at"] != expected_generated.isoformat().replace("+00:00", "Z"):
+        fail("control-trends.json generated_at does not match report provenance")
+
+    disclosure = payload["epistemic_disclosure"]
+    if not isinstance(disclosure, str) or not disclosure.strip() or "\u2014" in disclosure:
+        fail("control-trends.json epistemic_disclosure must be plain text without em-dashes")
+    disclosure_lower = disclosure.lower()
+    for phrase in (
+        "canonical source urls",
+        "within each 30-day window",
+        "v5/v6",
+        "both windows",
+        "review topics",
+        "missing utc dates",
+    ):
+        if phrase not in disclosure_lower:
+            fail(f"control-trends.json epistemic_disclosure missing phrase: {phrase}")
+
+    prior_comparable, missing_window, missing_prior = _validate_control_trends_coverage(
+        payload["coverage"]
+    )
+    controls = _validate_control_trends_rows(
+        payload["controls"],
+        prior_comparable=prior_comparable,
+        missing_window=missing_window,
+        missing_prior=missing_prior,
+    )
+    if archive_html is not None:
+        _validate_control_trends_archive_html(archive_html, controls)
+    return payload
+
+
 def validate_publication_surface(
     html: str,
     manifest_bytes: bytes,
@@ -585,6 +862,7 @@ def validate_llms_txt(llms_text: str, archive_dir: Path) -> None:
         PUBLIC_SITE_URL,
         f"{PUBLIC_SITE_URL}index.md",
         f"{PUBLIC_SITE_URL}current-findings.json",
+        f"{PUBLIC_SITE_URL}control-trends.json",
         f"{PUBLIC_SITE_URL}evidence-manifest.json",
         f"{PUBLIC_SITE_URL}publication-history.json",
         f"{PUBLIC_SITE_URL}publication-state.json",
@@ -1051,6 +1329,7 @@ def main() -> None:
     archive_html = read_text(ARCHIVE_INDEX)
     evidence_manifest_text = read_text(EVIDENCE_MANIFEST)
     current_findings_text = read_text(CURRENT_FINDINGS)
+    control_trends_text = read_text(CONTROL_TRENDS)
     publication_state_text = read_text(PUBLICATION_STATE)
     publication_history_text = read_text(PUBLICATION_HISTORY)
     publication_history_html = read_text(PUBLICATION_HISTORY_INDEX)
@@ -1131,6 +1410,11 @@ def main() -> None:
         markdown,
         metadata,
         validated_manifest,
+    )
+    validate_control_trends(
+        control_trends_text,
+        metadata,
+        archive_html,
     )
     validate_publication_surface(
         html,

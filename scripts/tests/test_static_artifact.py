@@ -41,6 +41,7 @@ SITE_FILES = {
     ),
     "index.md": "# GRC Intelligence Report\n",
     "llms.txt": "# GRCInsight\n",
+    "control-trends.json": '{"schema_version": 1}\n',
     "current-findings.json": '{"schema_version": 1}\n',
     "evidence-manifest.json": '{"schema_version": 1}\n',
     "publication-state.json": '{"outcome": "retained"}\n',
@@ -274,6 +275,16 @@ def test_revision_without_current_findings_fails(fixture):
 
     with pytest.raises(
         StaticArtifactError, match=r"current-findings\.json.*required"
+    ):
+        fixture.build(revision=revision)
+
+
+def test_revision_without_control_trends_fails(fixture):
+    _git(fixture.source, "rm", "--quiet", "site/control-trends.json")
+    revision = fixture.commit("drop control trends", ".")
+
+    with pytest.raises(
+        StaticArtifactError, match=r"control-trends\.json.*required"
     ):
         fixture.build(revision=revision)
 
@@ -522,6 +533,11 @@ def test_committed_content_passes_the_check_site_gate_before_promotion(committed
 @pytest.mark.parametrize(
     ("relative_path", "change", "expected"),
     [
+        (
+            "site/control-trends.json",
+            lambda text: text[:-8],
+            r"control-trends\.json is not valid JSON",
+        ),
         (
             "site/current-findings.json",
             lambda text: text[:-8],

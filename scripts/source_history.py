@@ -30,6 +30,17 @@ from core.reporting_connections import (
 
 WINDOW = timedelta(days=30)
 UTC = timezone.utc
+CONTROL_CATALOG_START: dict[str, datetime] = {
+    "active_exploitation_response": datetime(2026, 12, 9, 19, 29, 43, tzinfo=UTC),
+}
+CONTROL_TRENDS_SCHEMA_VERSION = 1
+CONTROL_TRENDS_EPISTEMIC_DISCLOSURE = (
+    "Counts reflect distinct canonical source URLs cited under each control area "
+    "within each 30-day window across archived reports whose structured v5/v6 plan "
+    "reproduces their published text. A source cited in both windows is counted in "
+    "each; controls are review topics rather than single incidents, and missing UTC "
+    "dates leave those intervals unknown rather than zero."
+)
 
 EXCLUSION_TEXT = {
     "no_plan": ("report predates the structured plan", "reports predate the structured plan"),
@@ -244,18 +255,23 @@ def _ordered(reports: Iterable[Report]) -> list[Report]:
     return sorted(reports, key=lambda report: (report.generated, report.key))
 
 
+def _canonical_source_url(url: str) -> str:
+    return safe_canonical_url(url) or url
+
+
 def first_citations(
     reports: Iterable[Report],
 ) -> tuple[dict[str, Citation], dict[tuple[str, str], Citation]]:
-    """Earliest citation of each URL, and of each (control, URL), by Generated time."""
+    """Earliest citation of each canonical URL, and of each (control, canonical URL), by Generated time."""
     by_url: dict[str, Citation] = {}
     by_control: dict[tuple[str, str], Citation] = {}
     for report in _ordered(reports):
         for finding in report.findings:
             for source in finding.sources:
+                canonical = _canonical_source_url(source.url)
                 citation = Citation(report=report, finding=finding, title=source.title)
-                by_url.setdefault(source.url, citation)
-                by_control.setdefault((finding.control_id, source.url), citation)
+                by_url.setdefault(canonical, citation)
+                by_control.setdefault((finding.control_id, canonical), citation)
     return by_url, by_control
 
 
@@ -449,7 +465,10 @@ def current_coverage(current: Report, reports: Iterable[Report]) -> CurrentCover
         FindingCoverage(
             finding=finding,
             sources=tuple(
-                SourceStatus(source=source, earlier=by_url.get(source.url))
+                SourceStatus(
+                    source=source,
+                    earlier=by_url.get(_canonical_source_url(source.url)),
+                )
                 for source in finding.sources
             ),
             related=related_by_finding.get(finding.number, ()),
@@ -498,7 +517,8 @@ def window_view(
     for report in inside:
         for finding in report.findings:
             for source in finding.sources:
-                key = (finding.control_id, source.url)
+                canonical = _canonical_source_url(source.url)
+                key = (finding.control_id, canonical)
                 if key not in members:
                     first = by_control[key]
                     members[key] = WindowEntry(
@@ -535,6 +555,170 @@ def window_view(
     )
 
 
+def _missing_utc_dates(
+    range_start: datetime,
+    range_end: datetime,
+    reports: Sequence[Report],
+    *,
+    inclusive_end: bool,
+) -> list[str]:
+    """UTC calendar dates overlapped by the range that carry no comparable report."""
+    times = sorted(report.generated.astimezone(UTC) for report in reports)
+    missing: list[str] = []
+    day = range_start.date()
+    while day <= range_end.date():
+        day_start = datetime.combine(day, time(0), tzinfo=UTC)
+        day_end = day_start + timedelta(days=1)
+        seg_start, seg_end = max(day_start, range_start), min(day_end, range_end)
+        if seg_start < seg_end or (inclusive_end and seg_start == seg_end == range_end):
+            covered = any(
+                (seg_start <= t < seg_end)
+                or (inclusive_end and t == range_end and seg_end == range_end)
+                for t in times
+            )
+            if not covered:
+                missing.append(day.isoformat())
+        day += timedelta(days=1)
+    return missing
+
+
+def control_trends_payload(
+    anchor: datetime,
+    reports: Iterable[Report],
+    excluded: Iterable[Excluded],
+) -> dict[str, Any]:
+    """Deterministic schema v1 30-day control-area velocity and prior-window comparison."""
+    end = anchor.astimezone(UTC)
+    start = end - WINDOW
+    prior_start = start - WINDOW
+
+    all_reports = _ordered(reports)
+    in_window = [
+        report for report in all_reports if start <= report.generated.astimezone(UTC) <= end
+    ]
+    in_prior = [
+        report for report in all_reports if prior_start <= report.generated.astimezone(UTC) < start
+    ]
+    older_comparable = [
+        report for report in all_reports if report.generated.astimezone(UTC) < prior_start
+    ]
+    earliest_comparable = all_reports[0].generated.astimezone(UTC) if all_reports else None
+
+    excluded_list = list(excluded)
+    excluded_in_prior = [
+        item for item in excluded_list if prior_start <= item.generated.astimezone(UTC) < start
+    ]
+    excluded_counts = {key: 0 for key in EXCLUSION_TEXT}
+    for item in excluded_list:
+        if item.reason in excluded_counts:
+            excluded_counts[item.reason] += 1
+
+    missing_window = _missing_utc_dates(start, end, in_window, inclusive_end=True)
+    missing_prior = _missing_utc_dates(prior_start, start, in_prior, inclusive_end=False)
+
+    prior_window_comparable = (
+        len(in_prior) > 0
+        and earliest_comparable is not None
+        and earliest_comparable <= prior_start
+        and len(excluded_in_prior) == 0
+    )
+
+    if len(in_window) == 0:
+        global_unmeasured_reason: str | None = (
+            "No comparable v5/v6 reports fall in the current 30-day window."
+        )
+    elif len(in_prior) == 0 or earliest_comparable is None:
+        global_unmeasured_reason = (
+            "No comparable v5/v6 reports fall in the prior 30-day window."
+        )
+    elif earliest_comparable > prior_start:
+        global_unmeasured_reason = (
+            f"Comparable v5/v6 report history begins at {_iso(earliest_comparable)}, "
+            f"after the prior 30-day window start ({_iso(prior_start)})."
+        )
+    elif excluded_in_prior:
+        global_unmeasured_reason = (
+            f"{_plural(len(excluded_in_prior), 'archived report in the prior 30-day window is', 'archived reports in the prior 30-day window are')} "
+            "not comparable under the v5/v6 plan contract."
+        )
+    else:
+        global_unmeasured_reason = None
+
+    current_urls: dict[str, set[str]] = {control_id: set() for control_id in CONTROLS}
+    current_findings: dict[str, int] = {control_id: 0 for control_id in CONTROLS}
+    for report in in_window:
+        for finding in report.findings:
+            if finding.control_id not in current_urls:
+                continue
+            current_findings[finding.control_id] += 1
+            for source in finding.sources:
+                current_urls[finding.control_id].add(_canonical_source_url(source.url))
+
+    prior_urls: dict[str, set[str]] = {control_id: set() for control_id in CONTROLS}
+    for report in in_prior:
+        for finding in report.findings:
+            if finding.control_id not in prior_urls:
+                continue
+            for source in finding.sources:
+                prior_urls[finding.control_id].add(_canonical_source_url(source.url))
+
+    has_partial_date_coverage = bool(missing_window or missing_prior)
+    controls_rows: list[dict[str, Any]] = []
+    for control_id in CONTROLS:
+        distinct_30d = len(current_urls[control_id])
+        findings_30d = current_findings[control_id]
+        catalog_start = CONTROL_CATALOG_START.get(control_id)
+        if global_unmeasured_reason is not None:
+            prior_count: int | None = None
+            delta: int | None = None
+            state = "unmeasured"
+            reason: str | None = global_unmeasured_reason
+        elif catalog_start is not None and prior_start < catalog_start:
+            prior_count = None
+            delta = None
+            state = "unmeasured"
+            reason = (
+                f"Control area was added to the catalog on {_iso(catalog_start)} "
+                "and was not measured across the full prior 30-day window."
+            )
+        else:
+            prior_count = len(prior_urls[control_id])
+            delta = distinct_30d - prior_count
+            state = "partial_date_coverage" if has_partial_date_coverage else "measured"
+            reason = None
+        controls_rows.append(
+            {
+                "control_id": control_id,
+                "control_label": _control(control_id),
+                "distinct_sources_30d": distinct_30d,
+                "findings_30d": findings_30d,
+                "prior_distinct_sources_30d": prior_count,
+                "distinct_sources_delta": delta,
+                "comparison_state": state,
+                "unmeasured_reason": reason,
+            }
+        )
+
+    return {
+        "schema_version": CONTROL_TRENDS_SCHEMA_VERSION,
+        "generated_at": _iso(end),
+        "window_days": WINDOW.days,
+        "window_start": _iso(start),
+        "window_end": _iso(end),
+        "epistemic_disclosure": CONTROL_TRENDS_EPISTEMIC_DISCLOSURE,
+        "coverage": {
+            "comparable_reports_in_window": len(in_window),
+            "comparable_reports_in_prior_window": len(in_prior),
+            "older_comparable_reports": len(older_comparable),
+            "excluded_counts": excluded_counts,
+            "missing_utc_dates_in_window": missing_window,
+            "missing_utc_dates_in_prior_window": missing_prior,
+            "prior_window_comparable": prior_window_comparable,
+        },
+        "controls": controls_rows,
+    }
+
+
 def build_views(
     current: Report | None,
     anchor: datetime,
@@ -543,7 +727,10 @@ def build_views(
 ) -> tuple[str, str]:
     """Both history surfaces as HTML: (current-report block, archive section)."""
     current_html = earlier_coverage_html(current, reports) if current is not None else ""
-    return current_html, sources_by_control_html(window_view(anchor, reports, excluded))
+    trends = control_trends_payload(anchor, reports, excluded)
+    return current_html, sources_by_control_html(
+        window_view(anchor, reports, excluded), trends=trends
+    )
 
 
 # ----- Rendering -----
@@ -735,7 +922,122 @@ def _gap_text(gap: Gap) -> str:
     return f"{day} until {gap.end.strftime('%H:%M')} UTC"
 
 
-def sources_by_control_html(view: WindowView) -> str:
+def _format_delta(delta: int) -> str:
+    if delta > 0:
+        return f"+{delta}"
+    return str(delta)
+
+
+def _control_activity_note(coverage: dict[str, Any]) -> str:
+    in_window = coverage["comparable_reports_in_window"]
+    in_prior = coverage["comparable_reports_in_prior_window"]
+    missing_win = coverage["missing_utc_dates_in_window"]
+    missing_prior = coverage["missing_utc_dates_in_prior_window"]
+    if in_window == 0:
+        return (
+            "No comparable v5/v6 reports fall in this 30-day window; "
+            "prior-window comparisons are unmeasured."
+        )
+    if not coverage["prior_window_comparable"]:
+        base = (
+            "Prior 30-day comparison is unmeasured because comparable v5/v6 history "
+            "does not span the full prior 30-day window."
+        )
+        if missing_win:
+            return (
+                f"{base} Missing UTC dates in the current window "
+                f"({', '.join(missing_win)}) remain unknown rather than zero."
+            )
+        return base
+    parts = [
+        f"Compared against the prior 30-day window ({_plural(in_prior, 'comparable report', 'comparable reports')})."
+    ]
+    gap_parts = []
+    if missing_win:
+        gap_parts.append(f"current window ({', '.join(missing_win)})")
+    if missing_prior:
+        gap_parts.append(f"prior window ({', '.join(missing_prior)})")
+    if gap_parts:
+        parts.append(
+            "Missing UTC dates leave those intervals unknown rather than zero: "
+            + "; ".join(gap_parts)
+            + "."
+        )
+    else:
+        parts.append("Both 30-day windows have complete UTC date coverage.")
+    return " ".join(parts)
+
+
+def control_activity_html(trends: dict[str, Any]) -> str:
+    """Compact scannable 30-day control-area velocity overview for /archive/."""
+    coverage = trends["coverage"]
+    note = _control_activity_note(coverage)
+    rows_html: list[str] = []
+    for row in trends["controls"]:
+        control_id = str(row["control_id"])
+        label = str(row["control_label"])
+        sources_30d = int(row["distinct_sources_30d"])
+        findings_30d = int(row["findings_30d"])
+        prior = row["prior_distinct_sources_30d"]
+        delta = row["distinct_sources_delta"]
+        state = str(row["comparison_state"])
+        reason = row["unmeasured_reason"]
+
+        if state == "unmeasured":
+            prior_cell = '<span class="control-activity-unmeasured">Unmeasured</span>'
+            catalog_start = CONTROL_CATALOG_START.get(control_id)
+            if catalog_start is not None and isinstance(reason, str) and "added to the catalog" in reason:
+                short_note = f"Added {_date(catalog_start)}"
+            else:
+                short_note = "Unmeasured"
+            title_attr = f' title="{escape(str(reason), quote=True)}"' if reason else ""
+            change_cell = f'<span class="control-activity-state"{title_attr}>{escape(short_note)}</span>'
+        else:
+            assert isinstance(prior, int) and isinstance(delta, int)
+            prior_cell = str(prior)
+            delta_text = escape(_format_delta(delta))
+            if state == "partial_date_coverage":
+                change_cell = (
+                    f'{delta_text} <span class="control-activity-state">(partial coverage)</span>'
+                )
+            else:
+                change_cell = delta_text
+
+        row_classes = "control-activity-row is-quiet" if sources_30d == 0 else "control-activity-row"
+        rows_html.append(
+            f'<tr class="{row_classes}" data-control-id="{escape(control_id, quote=True)}" '
+            f'data-comparison-state="{escape(state, quote=True)}">'
+            f'<th scope="row">{escape(label)}</th>'
+            f"<td>{sources_30d}</td>"
+            f"<td>{findings_30d}</td>"
+            f"<td>{prior_cell}</td>"
+            f"<td>{change_cell}</td>"
+            "</tr>"
+        )
+    return (
+        '<div class="control-activity" aria-labelledby="control-activity-title">'
+        '<div class="control-activity-header">'
+        '<h3 id="control-activity-title">Control-area activity (30d)</h3>'
+        '<a class="control-activity-json" href="/control-trends.json">Control trends (JSON)</a>'
+        "</div>"
+        f'<p class="control-activity-note">{escape(note)}</p>'
+        '<div class="control-activity-wrap">'
+        '<table class="control-activity-table">'
+        "<thead><tr>"
+        '<th scope="col">Control area</th>'
+        '<th scope="col">30d sources</th>'
+        '<th scope="col">30d findings</th>'
+        '<th scope="col">Prior 30d</th>'
+        '<th scope="col">Change</th>'
+        "</tr></thead>"
+        f'<tbody>{"".join(rows_html)}</tbody>'
+        "</table>"
+        "</div>"
+        "</div>"
+    )
+
+
+def sources_by_control_html(view: WindowView, trends: dict[str, Any] | None = None) -> str:
     window = f"{_time(view.start, _second(view.start))} to {_time(view.end, _second(view.end))}"
     sentences = [
         f"Sources cited by the {_plural(view.reports_in_window, 'report', 'reports')} published from "
@@ -793,9 +1095,10 @@ def sources_by_control_html(view: WindowView) -> str:
         )
     else:
         body = "<p>No comparable report falls in this window.</p>"
+    activity = f"\n        {control_activity_html(trends)}" if trends is not None else ""
     return f"""      <section class="history-shell" id="sources-by-control" aria-labelledby="sources-by-control-title">
         <h2 id="sources-by-control-title">Sources by control, last 30 days</h2>
-        <p class="history-scope">{" ".join(sentences)}</p>
+        <p class="history-scope">{" ".join(sentences)}</p>{activity}
         {body}
       </section>
 """

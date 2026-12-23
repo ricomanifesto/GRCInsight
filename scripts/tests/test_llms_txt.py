@@ -54,6 +54,7 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
         origin,
         f"{origin}index.md",
         f"{origin}current-findings.json",
+        f"{origin}control-trends.json",
         f"{origin}evidence-manifest.json",
         f"{origin}publication-history.json",
         f"{origin}publication-state.json",
@@ -61,9 +62,11 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
         "https://ricomanifesto.com/llms.txt",
         f"{emitted_origin('SentryDigest')}llms.txt",
         f"{emitted_origin('SentryInsight')}llms.txt",
+        f"{emitted_origin('SentryInsight')}reports/trends.json",
         newsletter_line,
     ):
         assert expected in text, expected
+    assert f"{build_site.NEWSLETTER_URL}llms.txt" not in text
 
     # Latest 10 archive issues appear newest-first; 11th and 12th do not.
     for slug, _title, _iso, _label in reports[:10]:
@@ -156,6 +159,11 @@ def test_validate_llms_txt_accepts_valid_and_rejects_defects(tmp_path):
     with pytest.raises(SystemExit, match="current-findings.json"):
         check_site_report.validate_llms_txt(
             valid_text.replace("current-findings.json", "other.json"), archive_dir
+        )
+
+    with pytest.raises(SystemExit, match="control-trends.json"):
+        check_site_report.validate_llms_txt(
+            valid_text.replace("control-trends.json", "other.json"), archive_dir
         )
 
     with pytest.raises(SystemExit, match="archive"):

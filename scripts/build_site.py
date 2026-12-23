@@ -56,8 +56,10 @@ SITE_DIR = REPO_ROOT / "site"
 INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
 LLMS_TXT = SITE_DIR / "llms.txt"
+CONTROL_TRENDS = SITE_DIR / "control-trends.json"
 _DEFAULT_SITE_DIR = SITE_DIR
 _DEFAULT_LLMS_TXT = LLMS_TXT
+_DEFAULT_CONTROL_TRENDS = CONTROL_TRENDS
 LLMS_ARCHIVE_LIMIT = 10
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
 CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
@@ -491,6 +493,7 @@ def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
         "",
         f"- [Latest Report (Markdown)]({origin}index.md): Current published GRC intelligence report in Markdown.",
         f"- [Current Findings (JSON)]({origin}current-findings.json): Schema v1 summary of active control areas, finding count, and canonical reporting-identity-v1 fragments.",
+        f"- [30-Day Control-Area Trends (JSON)]({origin}control-trends.json): Schema v1 deterministic 30-day control-area source velocity, prior-window comparison, and UTC coverage gaps across comparable v5/v6 reports.",
         f"- [Evidence Manifest (JSON)]({origin}evidence-manifest.json): Retained source titles, URLs, CVEs, report_plan, model provenance, and dated SentryDigest issue handoff.",
         f"- [Publication State (JSON)]({origin}publication-state.json): Latest publish or retention outcome bound to the current evidence manifest digest.",
         f"- [Publication History (JSON)]({origin}publication-history.json): Bounded newest-first journal of up to 30 terminal publication outcomes.",
@@ -504,6 +507,7 @@ def llms_txt(reports: list[tuple[str, str, str, str]]) -> str:
         "- [Rico Manifesto](https://ricomanifesto.com/llms.txt): Portfolio overview and project index.",
         f"- [SentryDigest]({digest_origin}llms.txt): Upstream curated security news feed and dated reporting archive.",
         f"- [SentryInsight]({insight_origin}llms.txt): Technical vulnerability and threat intelligence briefings.",
+        f"- [SentryInsight Threat Trends (JSON)]({insight_origin}reports/trends.json): 30-day vulnerability and exploitation trend metrics from SentryInsight.",
         (
             f"- [Security & GRC Notes]({NEWSLETTER_URL}): Email briefings combining active "
             "exploitation, governance shifts, and security radar."
@@ -791,6 +795,7 @@ def _secondary_page_html(
     main_class: str,
     main_body: str,
     footer_label: str,
+    extra_head_html: str = "",
 ) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -800,7 +805,7 @@ def _secondary_page_html(
     <title>{page_title}</title>
     <meta name="description" content="{description}">
     <link rel="canonical" href="{PUBLIC_SITE_URL}{canonical_path}">
-    <link rel="icon" href="../static/favicon.ico" sizes="48x48">
+{extra_head_html}    <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
     <link rel="stylesheet" href="../static/style.css">
@@ -908,6 +913,7 @@ def archive_index_html(
         main_class="archive-shell",
         main_body=main_body,
         footer_label="GRCInsight report archive",
+        extra_head_html='    <link rel="alternate" type="application/json" href="/control-trends.json" title="30-Day Control-Area Trends (JSON)">\n',
     )
 
 
@@ -1343,6 +1349,15 @@ def current_findings_json(
     return json.dumps(current_findings_payload(markdown, manifest, plan), indent=2) + "\n"
 
 
+def control_trends_json(
+    anchor: datetime,
+    reports: Sequence[source_history.Report],
+    excluded: Sequence[source_history.Excluded],
+) -> str:
+    payload = source_history.control_trends_payload(anchor, reports, excluded)
+    return json.dumps(payload, indent=2) + "\n"
+
+
 def expected_outputs(
     markdown: str,
     template: str,
@@ -1538,6 +1553,18 @@ def expected_outputs(
             )
         )
     outputs[ARCHIVE_DIR / "index.html"] = archive_index_html(archive_entries, archive_history)
+    control_trends_path = (
+        SITE_DIR / "control-trends.json"
+        if CONTROL_TRENDS == _DEFAULT_CONTROL_TRENDS and SITE_DIR != _DEFAULT_SITE_DIR
+        else CONTROL_TRENDS
+    )
+    if corpus is not None:
+        outputs[control_trends_path] = control_trends_json(
+            corpus.anchor, corpus.reports, corpus.excluded
+        )
+    else:
+        anchor = parse_generated(report_fields(markdown).get("generated", ""))
+        outputs[control_trends_path] = control_trends_json(anchor, (), ())
     llms_path = (
         SITE_DIR / "llms.txt"
         if LLMS_TXT == _DEFAULT_LLMS_TXT and SITE_DIR != _DEFAULT_SITE_DIR
