@@ -8,6 +8,12 @@
   },
   "events": [
     {
+      "event_at": "2026-12-24T12:26:20.265801Z",
+      "outcome": "published",
+      "report_generated_at": "2026-12-24T12:26:19.935307Z",
+      "evidence_manifest_sha256": "9640568a2b410b3f8d0f1887fe68165fac926bbadfa5446ce136543c5dcdb4f0"
+    },
+    {
       "event_at": "2026-12-24T09:25:43.771438Z",
       "outcome": "published",
       "report_generated_at": "2026-12-24T09:25:43.541003Z",
@@ -194,13 +200,6 @@
     },
     {
       "event_at": "2026-12-20T18:18:11Z",
-      "outcome": "retained",
-      "report_generated_at": "2026-12-19T09:20:12.834548Z",
-      "evidence_manifest_sha256": "501b368cd180665f60b7acfc23d7ec2b7a57086f23839b77d4d2a7679a22a054",
-      "refusal_category": "unclassified_provider_failure"
-    },
-    {
-      "event_at": "2026-12-19T21:17:45Z",
       "outcome": "retained",
       "report_generated_at": "2026-12-19T09:20:12.834548Z",
       "evidence_manifest_sha256": "501b368cd180665f60b7acfc23d7ec2b7a57086f23839b77d4d2a7679a22a054",
