@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T18:23:22.289712Z",
+  "generated_at": "2026-12-24T21:22:52.401872Z",
   "window_days": 30,
-  "window_start": "2026-11-24T18:23:22.289712Z",
-  "window_end": "2026-12-24T18:23:22.289712Z",
+  "window_start": "2026-11-24T21:22:52.401872Z",
+  "window_end": "2026-12-24T21:22:52.401872Z",
   "epistemic_disclosure": "Counts reflect distinct canonical source URLs cited under each control area within each 30-day window across archived reports whose structured v5/v6/v7 plan reproduces their published text. A source cited in both windows is counted in each; controls are review topics rather than single incidents, and missing UTC dates leave those intervals unknown rather than zero.",
   "coverage": {
     "comparable_reports_in_window": 147,
-    "comparable_reports_in_prior_window": 141,
+    "comparable_reports_in_prior_window": 142,
     "older_comparable_reports": 52,
     "excluded_counts": {
       "no_plan": 244,
@@ -16,6 +16,7 @@
       "manifest_unavailable": 0
     },
     "missing_utc_dates_in_window": [
+      "2026-11-24",
       "2026-12-20"
     ],
     "missing_utc_dates_in_prior_window": [
@@ -34,9 +35,9 @@
       "control_id": "access_management",
       "control_label": "Access management",
       "distinct_sources_30d": 39,
-      "findings_30d": 88,
-      "prior_distinct_sources_30d": 57,
-      "distinct_sources_delta": -18,
+      "findings_30d": 87,
+      "prior_distinct_sources_30d": 58,
+      "distinct_sources_delta": -19,
       "comparison_state": "partial_date_coverage",
       "unmeasured_reason": null
     },
@@ -44,7 +45,7 @@
       "control_id": "vulnerability_management",
       "control_label": "Vulnerability management",
       "distinct_sources_30d": 77,
-      "findings_30d": 221,
+      "findings_30d": 219,
       "prior_distinct_sources_30d": 85,
       "distinct_sources_delta": -8,
       "comparison_state": "partial_date_coverage",
@@ -93,10 +94,10 @@
     {
       "control_id": "monitoring",
       "control_label": "Monitoring and detection",
-      "distinct_sources_30d": 38,
+      "distinct_sources_30d": 39,
       "findings_30d": 58,
       "prior_distinct_sources_30d": 41,
-      "distinct_sources_delta": -3,
+      "distinct_sources_delta": -2,
       "comparison_state": "partial_date_coverage",
       "unmeasured_reason": null
     },
@@ -114,7 +115,7 @@
       "control_id": "active_exploitation_response",
       "control_label": "Active exploitation response",
       "distinct_sources_30d": 57,
-      "findings_30d": 170,
+      "findings_30d": 171,
       "prior_distinct_sources_30d": null,
       "distinct_sources_delta": null,
       "comparison_state": "unmeasured",
