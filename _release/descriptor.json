@@ -1,22 +1,22 @@
 {
   "content_identity": {
-    "publication_state_digest": "6baf3b0a2bcf268f57c766a9ccc856c14773a465c713ea2a47e09189c8aebc8e",
-    "report_generated_at": "2026-12-24T15:22:21.195634Z"
+    "publication_state_digest": "908b35e08f90898bf257a788bd048877fa24c9df9c705bada2c1d3e38a185097",
+    "report_generated_at": "2026-12-24T18:23:22.289712Z"
   },
   "descriptor_path": "_release/descriptor.json",
   "expected_origin": "https://grcinsight.ricomanifesto.com/",
   "expected_repository": "ricomanifesto/GRCInsight",
   "kind": "release",
-  "payload_byte_total": 41704231,
-  "payload_digest": "c83a3ef738ad6e26d3f063a3e0ab36c1ad5a10822a1d41ebda612f234f99033a",
-  "payload_file_count": 1786,
+  "payload_byte_total": 41806048,
+  "payload_digest": "1d9087140e1deb2784999b261c0b2295d39c727da637e5f63061e98c006b3b43",
+  "payload_file_count": 1789,
   "publication_mode": {
     "mode": "active",
     "proof": "on"
   },
-  "release_key": "3586ae2ba84d0e2616d29aa9d90e70f2f1457cc8e858575041598ac3e2a2cb07",
+  "release_key": "cc1cba7872809afcbf5ca77b1097459a341ac25833b2e83832b2e6fe25aae538",
   "schema_version": 1,
   "site": "GRCInsight",
-  "source_committed_at": "2026-12-24T15:23:21.000Z",
-  "source_revision": "0ff2296e118613f701e6078fa08c688db4593be1"
+  "source_committed_at": "2026-12-24T18:24:10.000Z",
+  "source_revision": "a9f0448eba3e555d02bc269fefd4e87b25681c2d"
 }
