@@ -8,13 +8,13 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          4
+          6
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "internet-facing PaperCut NG and MF servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited flaws",
-        "significance": "Evidence of active exploitation for products described as posing significant risks to the federal enterprise puts remediation assurance ahead of routine patch cadence. The accountable owner should confirm exposed-asset scope, applied mitigations or compensating controls, and post-change verification evidence."
+        "evidence_excerpt": "On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
+        "headline": "Internet-facing PaperCut NG and MF servers remain vulnerable pending security updates",
+        "significance": "Vendor guidance to block internet access until security updates are released means version currency alone does not evidence remediation during active exploitation. The accountable owner should confirm exposed-asset scope, whether internet access has been blocked or mitigated, and compromise checks for affected servers."
       },
       {
         "control_id": "access_management",
@@ -25,82 +25,82 @@
         "focus": "MongoDB Ops Manager",
         "evidence_origin": "summary",
         "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager exposes privileged account reset without authentication",
-        "significance": "Installations where new users can register themselves, described as the default, place a privileged console account behind a path an unauthenticated attacker can reach, weakening assumptions about account and privilege boundaries. The accountable owner should confirm that registration setting, privileged account monitoring and evidence of the fix or a compensating control."
+        "headline": "MongoDB Ops Manager lets unauthenticated attackers set the Global Owner password",
+        "significance": "Because the flaw affects installations that let new users register themselves, a setting the company calls the default, registration configuration carries assurance weight for privileged account protection. The accountable owner should confirm the configured setting on deployed management consoles and that privileged account changes are reviewed."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "third-party cloud-based data analytics service",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users",
+        "headline": "Third-party cloud-based data analytics service exposes personal information of KFC app users",
+        "significance": "The disclosed exposure followed a breach of a supplier-operated cloud analytics service, so supplier assurance evidence rather than internal configuration alone determines what the company can rely on. The accountable owner should confirm the supplier access scope, assurance evidence held and escalation contacts."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          12
+          3
         ],
-        "focus": "internet-facing NG and MF servers",
+        "focus": "MobileBackup zero-day",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
-        "headline": "Internet-facing NG and MF servers face exploitation using AI tools",
-        "significance": "Reported use of AI tools against internet-facing servers challenges the assumption that patch cadence alone limits chained exploitation, affecting asset visibility and remediation assurance. The accountable owner should confirm the exposed-asset inventory, installed versions and compensating controls for these printing servers."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          9
-        ],
-        "focus": "third-party cloud-based data analytics service",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
-        "headline": "Third-party cloud-based data analytics service exposes personal information of KFC app users",
-        "significance": "Data held by a supplier carries the same assurance weight as internally controlled data, so the reported exposure of personal information for app users raises supplier assurance questions. The accountable owner should confirm supplier access scope, the personal data categories involved and evidence of remediation assurance."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "low",
-        "source_ids": [
-          11
-        ],
-        "focus": "WhatsApp",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027.",
-        "headline": "WhatsApp begins hybrid post-quantum protection with one-to-one messages",
-        "significance": "Encryption coverage that varies by service and message type means provider cryptography claims need scope clarity before they support assurance statements. The accountable owner should confirm which services and messages carry the protection and what evidence supports the planned mitigations."
+        "evidence_excerpt": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21",
+        "headline": "MobileBackup zero-day leaves unpatched iPhones and iPads exposed to targeted attacks",
+        "significance": "With the fix shipped in specific iOS and iPadOS versions, assurance rests on evidence that managed devices actually run those versions rather than on the availability of a patch. The accountable owner should confirm device coverage against those versions and how targeted exposure was assessed."
       },
       {
         "control_id": "monitoring",
         "priority": "medium",
         "source_ids": [
-          7
+          9
         ],
-        "focus": "payment pages",
+        "focus": "more than 300 payment pages in eight countries",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…",
-        "headline": "Payment pages host single card stealer deployment across eight countries",
-        "significance": "A single deployment reaching payment pages in eight countries shows that checkout content integrity depends on monitoring able to distinguish injected activity from expected use. The accountable owner should confirm detection coverage for payment pages, alert routing and investigation ownership."
+        "evidence_excerpt": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries.",
+        "headline": "More than 300 payment pages in eight countries share a single card stealer deployment",
+        "significance": "One deployment reaching checkout pages across many countries means site-by-site assurance reviews can miss a common cause, so detection coverage across payment pages is the material question. The accountable owner should confirm monitoring and integrity checks for payment pages and how resulting alerts are routed for investigation."
+      },
+      {
+        "control_id": "governance",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "Artificial intelligence",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate.",
+        "headline": "Artificial intelligence drives up reported vulnerabilities while breach risk stays debated",
+        "significance": "A higher volume of reported vulnerabilities changes the capacity assumption behind remediation planning, while the link to more breaches remains unsettled. The accountable owner should confirm which assumptions the vulnerability programme rests on and that risk acceptance decisions are recorded."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation evidence leads this period's assurance agenda. CISA added four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, MongoDB Ops Manager lets an attacker without a login set another local user's password including the Global Owner under a setting the company calls the default, and PaperCut reports hackers using AI tools to exploit complex chains in internet-facing NG and MF servers. Control owners should confirm exposed-asset scope, applied mitigations and registration settings for these products.",
+          "text": "Active exploitation warnings in this period centre on internet-facing services and privileged access, changing what owners can treat as evidence of protection. PaperCut warned of active exploitation against servers running recently updated versions, with blocking internet access recommended until security updates are released, so version currency alone does not evidence remediation. MongoDB Ops Manager installations that let new users register themselves are affected, reaching the Global Owner, the management console's most privileged account. Apple's MobileBackup fix follows exploitation in a targeted attack. Owners should confirm exposed-asset scope, mitigation status and configuration assumptions.",
           "source_ids": [
-            4,
+            6,
             5,
-            12
+            3
           ]
         },
         {
-          "text": "Supplier and data-path dependencies account for the rest of the review order. KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service, exposing personal information belonging to KFC app users, WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption beginning with one-to-one messages, and a single card stealer deployment spans more than 300 payment pages in eight countries. Owners should confirm supplier access scope and data inventories, the scope of provider cryptography claims, and monitoring coverage for payment pages they operate or depend on.",
+          "text": "Two developments put assurance weight on dependencies outside an organization's own controls. KFC Japan disclosed exposure of personal information belonging to KFC app users through a breach of a third-party cloud-based data analytics service, which makes supplier assurance and access scope the relevant evidence. A single card stealer deployment spanning more than 300 payment pages in eight countries shows how one operation reaches many checkout pages. Whether the rise in reported vulnerabilities driven by artificial intelligence will lead to more breaches is up for debate, which bears on risk acceptance. Owners should confirm supplier assurance, payment-page detection coverage and the recorded basis for vulnerability risk decisions.",
           "source_ids": [
-            9,
             11,
-            7
+            9,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-24T15:22:21.195634Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/70f1976f553701754922a2c2dac45a9c75d6b759/site/feed.xml",
+  "generated_at": "2026-12-24T18:23:22.289712Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8e5c0bdd59ef12d7f860f0552aebf5b82009e1e3/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-24",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
@@ -231,6 +231,50 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
+      "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-f1e82fac8663",
+      "cves": [],
+      "snippet": "Active exploitation of zero-day vulnerabilities in NG/MF servers At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise. At a glance",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
+          "text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
+          "text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-d99f24c7d7d1",
+      "cves": [],
+      "snippet": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been made aware of \"complex AI-generated multi-step attacks\" that are being developed and used against NG/MF servers as part of \"targeted exploitation\" efforts, citing information… PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been m",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been made aware of \"complex AI-generated multi-step attacks\" that are being developed and used against NG/MF servers as part of \"targeted exploitation\" efforts, citing information…",
+          "text": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been made aware of \"complex AI-generated multi-step attacks\" that are being developed and used against NG/MF servers as part of \"targeted exploitation\" efforts, citing information…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been made aware of \"complex AI-generated multi-step attacks\" that are being developed and used against NG/MF servers as part of \"targeted exploitation\" efforts, citing information…",
+          "text": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been made aware of \"complex AI-generated multi-step attacks\" that are being developed and used against NG/MF servers as part of \"targeted exploitation\" efforts, citing information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
       "url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-df67dc72eeb4",
@@ -336,50 +380,6 @@
           "extraction_version": 1,
           "raw_text": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate.",
           "text": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "WhatsApp Post-Quantum Encryption Reaches One-to-One Chats",
-      "url": "https://socradar.io/blog/whatsapp-post-quantum-encryption-one-to-one-chats/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-ef4111b3d41e",
-      "cves": [],
-      "snippet": "WhatsApp Post-Quantum Encryption Reaches One-to-One Chats WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of… WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…",
-          "text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…",
-          "text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-af18d1c017e4",
-      "cves": [],
-      "snippet": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers… Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
-          "text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
-          "text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…"
         }
       ],
       "effective_date_evidence": null
