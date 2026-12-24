@@ -8,61 +8,49 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          3
+          4
         ],
-        "focus": "Quantum CatDV Server",
-        "evidence_origin": "content",
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "summary",
         "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Quantum CatDV Server enters the Known Exploited Vulnerabilities Catalog",
-        "significance": "Listing on the Known Exploited Vulnerabilities Catalog moves these products from routine patch planning into emergency remediation evidence, and the presence of exposed servers cannot be assumed away. The accountable owner should confirm affected-asset scope, emergency mitigation or patch status, and verification that service restarts completed."
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four vulnerabilities based on active exploitation evidence",
+        "significance": "Active exploitation evidence changes the assurance basis for vulnerability management, because review priority now rests on observed exploitation rather than on exposure alone. The accountable owner should confirm whether the affected products are present and whether remediation or compensating controls are verified."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Trellix HX appliances",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+        "headline": "Trellix HX appliances face active exploitation of critical-severity security flaws",
+        "significance": "Active exploitation of appliance flaws changes the review priority for emergency mitigation and exposure checks, because assurance cannot rest on patch status alone. The accountable owner should confirm appliance inventory, mitigation status and whether pre-exposure access to protected information has been assessed."
       },
       {
         "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          6
-        ],
-        "focus": "Mirth Connect",
-        "evidence_origin": "content",
-        "evidence_excerpt": "On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers.",
-        "headline": "Mirth Connect falls to exploitation of default administrator credentials",
-        "significance": "Exploitation through default administrator credentials means access controls, not only patching, determine whether healthcare integration servers hold, and the short interval between disclosure and exploitation leaves little room for scheduled change windows. The accountable owner should confirm default credential removal, exposed-asset scope and credential rotation evidence."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "medium",
-        "source_ids": [
-          4
+          5
         ],
         "focus": "MongoDB Ops Manager",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager grants unauthenticated password reset of the Global Owner",
-        "significance": "A default self-registration setting that lets an attacker without a login take over the most privileged local account removes an authentication boundary that assurance over administrative access commonly assumes. The accountable owner should confirm whether self-registration is enabled, which accounts hold the Global Owner role, and how privileged access is reviewed."
+        "headline": "MongoDB Ops Manager exposes Global Owner password to attacker without a login",
+        "significance": "The exposure weakens account and privilege boundary assurance for a management console, because the most privileged account is reachable without a login. The accountable owner should confirm whether account and privilege review evidence covers this access path and whether local user registration settings have been assessed."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          7
-        ],
-        "focus": "SMB signing",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
-        "headline": "SMB signing flaw leaves Windows file-sharing traffic unpatched and forgeable",
-        "significance": "An unpatched flaw in SMB signing weakens a protection that file-share owners rely on for integrity in transit, so the assurance available rests on compensating measures and monitoring. The accountable owner should confirm the Windows 11 and Windows Server estate in scope, interim mitigations and detection coverage for forged session traffic."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
           10
         ],
-        "focus": "Yotpo",
+        "focus": "SMB signing",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
-        "headline": "Yotpo breach exposes Casio customer information held by a third party",
-        "significance": "A breach at a service provider shows that assurance over customer information depends on supplier controls the accountable owner does not operate directly. The accountable owner should confirm supplier access scope, assurance evidence for remediation, and escalation contacts for the affected customer records."
+        "evidence_excerpt": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
+        "headline": "SMB signing leaves Windows 11 and Windows Server sessions open to traffic forgery",
+        "significance": "An unpatched flaw in a protection intended to stop file-sharing traffic from being tampered with changes assurance over file integrity and access boundaries. The accountable owner should confirm whether interim protection is recorded for Windows 11 and Windows Server and whether file-share exposure has been reviewed."
       },
       {
         "control_id": "ai_and_agentic_governance",
@@ -70,28 +58,27 @@
         "source_ids": [
           9
         ],
-        "focus": "AI-powered attacks",
+        "focus": "Hugging Face repositories",
         "evidence_origin": "summary",
-        "evidence_excerpt": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
-        "headline": "AI-powered attacks appear cheaper but not always according to plan",
-        "significance": "Recovered conversations between attackers and their AI agents indicate AI-powered attacks are getting cheaper, which changes the assumptions behind detection coverage and risk decisions. The accountable owner should confirm how agent tool permissions and handling of untrusted input are evaluated before deployment."
+        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects",
+        "headline": "Hugging Face repositories carry malicious payloads aimed at AI model infrastructure",
+        "significance": "Provenance assurance for AI model artifacts is affected because repositories can carry malicious payloads and crafted model files aimed at model infrastructure. The accountable owner should confirm whether provenance and evaluation evidence cover artifacts drawn from such repositories."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Evidence of active exploitation puts emergency remediation ahead of routine patching for control owners in this period. CISA added four vulnerabilities to its Known Exploited Vulnerabilities Catalog, including Quantum CatDV Server, while Mirth Connect, BridgeLink and Open Integration Engine were reported exploited through default administrator credentials shortly after public disclosure. A critical MongoDB Ops Manager flaw also lets an attacker without a login set the password of the Global Owner where new users may register themselves. Owners should confirm exposed-asset scope, emergency mitigation or patch status, service-restart verification and credential rotation.",
+          "text": "Active exploitation evidence and exposed privileged access set this period's review priority for control owners. The Known Exploited Vulnerabilities (KEV) Catalog additions and warnings about Trellix HX appliances both rest on observed exploitation, so patch status alone does not close assurance questions; MongoDB Ops Manager adds a separate path to the most privileged account without a login. The accountable owners should confirm exposed-asset scope, emergency mitigation status, pre-exposure checks and privilege review evidence for the affected access paths.",
           "source_ids": [
-            3,
-            6,
-            4
+            4,
+            1,
+            5
           ]
         },
         {
-          "text": "Residual exposure sits where no fix is yet available or where control rests with others. Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, leaving compensating measures and monitoring as the evidence owners can hold. A breach at third-party service provider Yotpo exposed customer information that Casio confirmed, and recovered conversations between attackers and their AI agents point to AI-powered attacks getting cheaper. Owners should confirm supplier assurance, agent tool permissions and detection coverage.",
+          "text": "Two further findings keep assurance open around unpatched protocol protection and AI model supply chains. An unpatched flaw in SMB signing leaves Windows 11 and Windows Server without the protection intended to stop file-sharing traffic from being tampered with in transit, while Hugging Face repositories were used in a coordinated campaign to target AI model infrastructure. The accountable owners should confirm interim protection, file-share exposure and artifact provenance evidence before treating these findings as closed.",
           "source_ids": [
-            7,
             10,
             9
           ]
@@ -99,14 +86,38 @@
       ]
     }
   },
-  "generated_at": "2026-12-24T09:25:43.541003Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/1b91b4dd366b743df78616b46d622fde3c10fdb4/site/feed.xml",
+  "generated_at": "2026-12-24T12:26:19.935307Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c2e6d3e09321c0065af45ad41816ca0686bac748/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-24",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
+    {
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-ce0a01345b9e",
+      "cves": [
+        "CVE-2026-107101"
+      ],
+      "snippet": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information. Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+          "text": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+          "text": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information."
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
@@ -231,25 +242,67 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Critical Mirth Connect vulnerability exploited",
-      "url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-e1c6a0a38ef9",
-      "cves": [
-        "CVE-2026-128050"
-      ],
-      "snippet": "Critical Mirth Connect vulnerability exploited At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and e",
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-149133e2d413",
+      "cves": [],
+      "snippet": "Microsoft shares mitigations for unpatched Windows SMB flaw Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials… Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on unchanged default credentials and network access to the management interface.",
-          "text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on"
+          "raw_text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…",
+          "text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on unchanged default credentials and network access to the management interface.",
-          "text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on"
+          "raw_text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…",
+          "text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "MongoDB warns of critical flaw enabling admin password resets",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-1b7ae7f77963",
+      "cves": [],
+      "snippet": "MongoDB warns of critical flaw enabling admin password resets MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges… MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…",
+          "text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…",
+          "text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-512773064f91",
+      "cves": [],
+      "snippet": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for… Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to J",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…",
+          "text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…",
+          "text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…"
         }
       ],
       "effective_date_evidence": null
@@ -316,72 +369,6 @@
           "extraction_version": 1,
           "raw_text": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog.",
           "text": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-8d6fb431b677",
-      "cves": [],
-      "snippet": "Casio says Yotpo breach exposed 1.35 million customer records Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers… Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
-          "text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
-          "text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Australian agencies pause online services over holidays to thwart hackers",
-      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-fbf40d3e5166",
-      "cves": [],
-      "snippet": "Australian agencies pause online services over holidays to thwart hackers Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution… Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
-          "text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
-          "text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-9fad54396b72",
-      "cves": [],
-      "snippet": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come. The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
-          "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
-          "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
         }
       ],
       "effective_date_evidence": null
