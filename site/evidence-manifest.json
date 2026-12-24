@@ -13,20 +13,8 @@
         "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
         "evidence_origin": "summary",
         "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four vulnerabilities based on active exploitation evidence",
-        "significance": "Active exploitation evidence changes the assurance basis for vulnerability management, because review priority now rests on observed exploitation rather than on exposure alone. The accountable owner should confirm whether the affected products are present and whether remediation or compensating controls are verified."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          1
-        ],
-        "focus": "Trellix HX appliances",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
-        "headline": "Trellix HX appliances face active exploitation of critical-severity security flaws",
-        "significance": "Active exploitation of appliance flaws changes the review priority for emergency mitigation and exposure checks, because assurance cannot rest on patch status alone. The accountable owner should confirm appliance inventory, mitigation status and whether pre-exposure access to protected information has been assessed."
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited flaws",
+        "significance": "Evidence of active exploitation for products described as posing significant risks to the federal enterprise puts remediation assurance ahead of routine patch cadence. The accountable owner should confirm exposed-asset scope, applied mitigations or compensating controls, and post-change verification evidence."
       },
       {
         "control_id": "access_management",
@@ -37,57 +25,82 @@
         "focus": "MongoDB Ops Manager",
         "evidence_origin": "summary",
         "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager exposes Global Owner password to attacker without a login",
-        "significance": "The exposure weakens account and privilege boundary assurance for a management console, because the most privileged account is reachable without a login. The accountable owner should confirm whether account and privilege review evidence covers this access path and whether local user registration settings have been assessed."
+        "headline": "MongoDB Ops Manager exposes privileged account reset without authentication",
+        "significance": "Installations where new users can register themselves, described as the default, place a privileged console account behind a path an unauthenticated attacker can reach, weakening assumptions about account and privilege boundaries. The accountable owner should confirm that registration setting, privileged account monitoring and evidence of the fix or a compensating control."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          10
+          12
         ],
-        "focus": "SMB signing",
+        "focus": "internet-facing NG and MF servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
-        "headline": "SMB signing leaves Windows 11 and Windows Server sessions open to traffic forgery",
-        "significance": "An unpatched flaw in a protection intended to stop file-sharing traffic from being tampered with changes assurance over file integrity and access boundaries. The accountable owner should confirm whether interim protection is recorded for Windows 11 and Windows Server and whether file-share exposure has been reviewed."
+        "evidence_excerpt": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
+        "headline": "Internet-facing NG and MF servers face exploitation using AI tools",
+        "significance": "Reported use of AI tools against internet-facing servers challenges the assumption that patch cadence alone limits chained exploitation, affecting asset visibility and remediation assurance. The accountable owner should confirm the exposed-asset inventory, installed versions and compensating controls for these printing servers."
       },
       {
-        "control_id": "ai_and_agentic_governance",
-        "priority": "medium",
+        "control_id": "third_party_risk",
+        "priority": "high",
         "source_ids": [
           9
         ],
-        "focus": "Hugging Face repositories",
+        "focus": "third-party cloud-based data analytics service",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects",
-        "headline": "Hugging Face repositories carry malicious payloads aimed at AI model infrastructure",
-        "significance": "Provenance assurance for AI model artifacts is affected because repositories can carry malicious payloads and crafted model files aimed at model infrastructure. The accountable owner should confirm whether provenance and evaluation evidence cover artifacts drawn from such repositories."
+        "evidence_excerpt": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
+        "headline": "Third-party cloud-based data analytics service exposes personal information of KFC app users",
+        "significance": "Data held by a supplier carries the same assurance weight as internally controlled data, so the reported exposure of personal information for app users raises supplier assurance questions. The accountable owner should confirm supplier access scope, the personal data categories involved and evidence of remediation assurance."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "low",
+        "source_ids": [
+          11
+        ],
+        "focus": "WhatsApp",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027.",
+        "headline": "WhatsApp begins hybrid post-quantum protection with one-to-one messages",
+        "significance": "Encryption coverage that varies by service and message type means provider cryptography claims need scope clarity before they support assurance statements. The accountable owner should confirm which services and messages carry the protection and what evidence supports the planned mitigations."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "payment pages",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…",
+        "headline": "Payment pages host single card stealer deployment across eight countries",
+        "significance": "A single deployment reaching payment pages in eight countries shows that checkout content integrity depends on monitoring able to distinguish injected activity from expected use. The accountable owner should confirm detection coverage for payment pages, alert routing and investigation ownership."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation evidence and exposed privileged access set this period's review priority for control owners. The Known Exploited Vulnerabilities (KEV) Catalog additions and warnings about Trellix HX appliances both rest on observed exploitation, so patch status alone does not close assurance questions; MongoDB Ops Manager adds a separate path to the most privileged account without a login. The accountable owners should confirm exposed-asset scope, emergency mitigation status, pre-exposure checks and privilege review evidence for the affected access paths.",
+          "text": "Active exploitation evidence leads this period's assurance agenda. CISA added four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, MongoDB Ops Manager lets an attacker without a login set another local user's password including the Global Owner under a setting the company calls the default, and PaperCut reports hackers using AI tools to exploit complex chains in internet-facing NG and MF servers. Control owners should confirm exposed-asset scope, applied mitigations and registration settings for these products.",
           "source_ids": [
             4,
-            1,
-            5
+            5,
+            12
           ]
         },
         {
-          "text": "Two further findings keep assurance open around unpatched protocol protection and AI model supply chains. An unpatched flaw in SMB signing leaves Windows 11 and Windows Server without the protection intended to stop file-sharing traffic from being tampered with in transit, while Hugging Face repositories were used in a coordinated campaign to target AI model infrastructure. The accountable owners should confirm interim protection, file-share exposure and artifact provenance evidence before treating these findings as closed.",
+          "text": "Supplier and data-path dependencies account for the rest of the review order. KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service, exposing personal information belonging to KFC app users, WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption beginning with one-to-one messages, and a single card stealer deployment spans more than 300 payment pages in eight countries. Owners should confirm supplier access scope and data inventories, the scope of provider cryptography claims, and monitoring coverage for payment pages they operate or depend on.",
           "source_ids": [
-            10,
-            9
+            9,
+            11,
+            7
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-24T12:26:19.935307Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c2e6d3e09321c0065af45ad41816ca0686bac748/site/feed.xml",
+  "generated_at": "2026-12-24T15:22:21.195634Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/70f1976f553701754922a2c2dac45a9c75d6b759/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-24",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
@@ -218,157 +231,155 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-91b1498e9375",
-      "cves": [
-        "CVE-2026-143945"
-      ],
-      "snippet": "Defending against a critical JSON.parse vulnerability in Node.js CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog. CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+      "title": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
+      "url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-df67dc72eeb4",
+      "cves": [],
+      "snippet": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting Security culture works best when the dull, essential routines become the easiest thing for people to do. Security culture works best when the dull, essential routines become the easiest thing for people to do.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
-          "text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog."
+          "raw_text": "Security culture works best when the dull, essential routines become the easiest thing for people to do.",
+          "text": "Security culture works best when the dull, essential routines become the easiest thing for people to do."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
-          "text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog."
+          "raw_text": "Security culture works best when the dull, essential routines become the easiest thing for people to do.",
+          "text": "Security culture works best when the dull, essential routines become the easiest thing for people to do."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-149133e2d413",
+      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-355e25057fd5",
       "cves": [],
-      "snippet": "Microsoft shares mitigations for unpatched Windows SMB flaw Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials… Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…",
+      "snippet": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility… The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payme",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…",
-          "text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…"
+          "raw_text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…",
+          "text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…",
-          "text": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials…"
+          "raw_text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…",
+          "text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "MongoDB warns of critical flaw enabling admin password resets",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-1b7ae7f77963",
+      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-08ed2dd594a4",
       "cves": [],
-      "snippet": "MongoDB warns of critical flaw enabling admin password resets MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges… MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…",
+      "snippet": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the… A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regu",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…",
-          "text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…"
+          "raw_text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…",
+          "text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…",
-          "text": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges…"
+          "raw_text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…",
+          "text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
-      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-512773064f91",
+      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-a71864a51890",
       "cves": [],
-      "snippet": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for… Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to J",
+      "snippet": "KFC Japan warns of data breach affecting up to 17.45 million customers KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users… KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…",
-          "text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…"
+          "raw_text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
+          "text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…",
-          "text": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for…"
+          "raw_text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
+          "text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-1d81e82624ab",
+      "title": "As AI Finds More Flaws, Insurers Debate the Breach Risk",
+      "url": "https://www.darkreading.com/cyber-risk/ai-finds-flaws-insurers-debate-breach-risk",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-a24d5f3584f0",
       "cves": [],
-      "snippet": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server. Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can inter",
+      "snippet": "As AI Finds More Flaws, Insurers Debate the Breach Risk The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate. The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
-          "text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server."
+          "raw_text": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate.",
+          "text": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
-          "text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server."
+          "raw_text": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate.",
+          "text": "The consensus is in: Artificial intelligence has driven up the number of reported vulnerabilities. But whether that will lead to more breaches is up for debate."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "2026 Wrapped: Unit 42 Insights Edition",
-      "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-244cc95ac6cd",
+      "title": "WhatsApp Post-Quantum Encryption Reaches One-to-One Chats",
+      "url": "https://socradar.io/blog/whatsapp-post-quantum-encryption-one-to-one-chats/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-ef4111b3d41e",
       "cves": [],
-      "snippet": "2026 Wrapped: Unit 42 Insights Edition Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42. Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+      "snippet": "WhatsApp Post-Quantum Encryption Reaches One-to-One Chats WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of… WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
-          "text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42."
+          "raw_text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…",
+          "text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
-          "text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42."
+          "raw_text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…",
+          "text": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption, beginning with one-to-one messages on mobile and web. Meta disclosed the rollout on December 21, 2026, in an engineering update that also speeds up its company-wide post-quantum cryptography (PQC) migration, with planned mitigations due by the end of 2027. The rollout follows weeks of…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-2ad783523726",
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-af18d1c017e4",
       "cves": [],
-      "snippet": "Behind the prompts: What agentic attackers’ own conversations reveal AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog. AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog.",
+      "snippet": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers… Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog.",
-          "text": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog."
+          "raw_text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
+          "text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog.",
-          "text": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog."
+          "raw_text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…",
+          "text": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers…"
         }
       ],
       "effective_date_evidence": null
