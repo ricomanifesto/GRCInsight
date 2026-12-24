@@ -27,11 +27,16 @@ from build_site import (  # noqa: E402
     ARCHIVE_CONTEXT_START,
     DATED_DIGEST_HANDOFF_BOUNDARY,
     NEWSLETTER_URL,
+    SITEMAP_NAMESPACE,
+    SITEMAP_WINDOW_DAYS,
     archive_detail_description,
     archive_detail_title,
     current_findings_payload,
+    discover_archive_editions,
+    parse_archive_slug,
     parse_generated,
     report_fields,
+    select_daily_sitemap_editions,
 )
 from public_site import emitted_origin  # noqa: E402
 from publication_state import (  # noqa: E402
@@ -245,7 +250,146 @@ def _parse_json_ld(html: str, page_name: str) -> dict:
     return identity
 
 
-def validate_site_identity(html: str, sitemap_xml: str) -> None:
+def validate_sitemap_xml(
+    sitemap_xml: str,
+    archive_dir: Path | None = None,
+) -> None:
+    resolved_archive_dir = ARCHIVE_DIR if archive_dir is None else archive_dir
+    try:
+        sitemap = ET.fromstring(sitemap_xml)
+    except ET.ParseError as error:
+        fail(f"sitemap.xml is invalid XML: {error}")
+
+    ns_prefix = f"{{{SITEMAP_NAMESPACE}}}"
+    if sitemap.tag != f"{ns_prefix}urlset":
+        fail("sitemap.xml root element must be Sitemaps 0.9 <urlset>")
+
+    url_elements = list(sitemap)
+    if not url_elements or any(child.tag != f"{ns_prefix}url" for child in url_elements):
+        fail("sitemap.xml must contain only Sitemaps 0.9 <url> entries")
+
+    allowed_tags = {
+        f"{ns_prefix}loc",
+        f"{ns_prefix}lastmod",
+        f"{ns_prefix}changefreq",
+        f"{ns_prefix}priority",
+    }
+    entries: list[tuple[str, str | None]] = []
+    for url_element in url_elements:
+        children = list(url_element)
+        if any(child.tag not in allowed_tags for child in children):
+            fail("sitemap.xml <url> contains unsupported child elements")
+        loc_elements = [c for c in children if c.tag == f"{ns_prefix}loc"]
+        lastmod_elements = [c for c in children if c.tag == f"{ns_prefix}lastmod"]
+        if len(loc_elements) != 1 or not (loc_elements[0].text or "").strip():
+            fail("sitemap.xml <url> must contain exactly one non-empty <loc>")
+        loc_text = loc_elements[0].text or ""
+        if loc_text != loc_text.strip():
+            fail("sitemap.xml <loc> must not contain surrounding whitespace")
+        if len(lastmod_elements) > 1:
+            fail("sitemap.xml <url> must contain at most one <lastmod>")
+        lastmod_text: str | None = None
+        if lastmod_elements:
+            lastmod_text = lastmod_elements[0].text or ""
+            if not ISO_DATE_PATTERN.fullmatch(lastmod_text):
+                fail(f"sitemap.xml <lastmod> must use YYYY-MM-DD format: {lastmod_text!r}")
+            try:
+                datetime.strptime(lastmod_text, "%Y-%m-%d")
+            except ValueError as error:
+                fail(f"sitemap.xml <lastmod> is not a valid calendar date: {error}")
+        entries.append((loc_text, lastmod_text))
+
+    canonical_roots = [
+        PUBLIC_SITE_URL,
+        f"{PUBLIC_SITE_URL}archive/",
+        f"{PUBLIC_SITE_URL}publication-history/",
+    ]
+    if len(entries) < 3 or [loc for loc, _ in entries[:3]] != canonical_roots:
+        fail("sitemap.xml does not match the canonical GRCInsight public routes")
+
+    locations = [loc for loc, _ in entries]
+    if len(locations) != len(set(locations)):
+        fail("sitemap.xml contains duplicate <loc> entries")
+
+    archive_entries = entries[3:]
+    if len(archive_entries) > SITEMAP_WINDOW_DAYS or len(entries) > 3 + SITEMAP_WINDOW_DAYS:
+        fail(
+            f"sitemap.xml exceeds rolling {SITEMAP_WINDOW_DAYS}-day archive URL bound"
+        )
+
+    expected_daily = select_daily_sitemap_editions(
+        discover_archive_editions(resolved_archive_dir),
+        window_days=SITEMAP_WINDOW_DAYS,
+    )
+    expected_latest_date = expected_daily[0][1] if expected_daily else None
+    for root_loc, root_lastmod in entries[:3]:
+        if expected_latest_date is None:
+            if root_lastmod is not None:
+                fail(
+                    f"sitemap.xml root entry {root_loc} must omit <lastmod> when archive is empty"
+                )
+        elif root_lastmod != expected_latest_date:
+            fail(
+                f"sitemap.xml root entry {root_loc} <lastmod> does not match latest archive UTC date"
+            )
+
+    archive_prefix = f"{PUBLIC_SITE_URL}archive/"
+    seen_dates: set[str] = set()
+    previous_date: str | None = None
+    actual_archive_pairs: list[tuple[str, str]] = []
+    min_expected_date = (
+        datetime.strptime(expected_latest_date, "%Y-%m-%d").date()
+        - timedelta(days=SITEMAP_WINDOW_DAYS - 1)
+        if expected_latest_date is not None
+        else None
+    )
+    max_expected_date = (
+        datetime.strptime(expected_latest_date, "%Y-%m-%d").date()
+        if expected_latest_date is not None
+        else None
+    )
+
+    for loc, lastmod in archive_entries:
+        if not loc.startswith(archive_prefix) or not loc.endswith("/"):
+            fail(f"sitemap.xml contains unexpected non-archive URL: {loc}")
+        slug = loc[len(archive_prefix) : -1]
+        parsed = parse_archive_slug(slug)
+        if parsed is None:
+            fail(f"sitemap.xml contains invalid archive slug: {slug}")
+        utc_date = parsed.strftime("%Y-%m-%d")
+        if lastmod != utc_date:
+            fail(
+                f"sitemap.xml archive entry {slug} <lastmod> must equal its UTC date {utc_date}"
+            )
+        if utc_date in seen_dates:
+            fail(f"sitemap.xml lists multiple archive editions for UTC date {utc_date}")
+        if previous_date is not None and utc_date >= previous_date:
+            fail("sitemap.xml archive editions must be sorted newest UTC date first")
+        if not (resolved_archive_dir / slug / "index.html").is_file():
+            fail(f"sitemap.xml references missing archive edition: {slug}")
+        if (
+            min_expected_date is not None
+            and max_expected_date is not None
+            and not (min_expected_date <= parsed.date() <= max_expected_date)
+        ):
+            fail(
+                f"sitemap.xml contains archive edition outside the rolling {SITEMAP_WINDOW_DAYS}-day UTC window: {slug}"
+            )
+        seen_dates.add(utc_date)
+        previous_date = utc_date
+        actual_archive_pairs.append((slug, utc_date))
+
+    if actual_archive_pairs != expected_daily:
+        fail(
+            f"sitemap.xml archive editions do not match the expected rolling {SITEMAP_WINDOW_DAYS}-day daily representatives"
+        )
+
+
+def validate_site_identity(
+    html: str,
+    sitemap_xml: str,
+    archive_dir: Path | None = None,
+) -> None:
     expected_html = (
         f'<meta name="description" content="{PUBLIC_DESCRIPTION}">',
         f'<link rel="canonical" href="{PUBLIC_SITE_URL}">',
@@ -281,18 +425,7 @@ def validate_site_identity(html: str, sitemap_xml: str) -> None:
             "index.html JSON-LD does not match the public GRCInsight identity contract"
         )
 
-    try:
-        sitemap = ET.fromstring(sitemap_xml)
-    except ET.ParseError as error:
-        fail(f"sitemap.xml is invalid XML: {error}")
-    namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    locations = [element.text for element in sitemap.findall("s:url/s:loc", namespace)]
-    if locations != [
-        PUBLIC_SITE_URL,
-        f"{PUBLIC_SITE_URL}archive/",
-        f"{PUBLIC_SITE_URL}publication-history/",
-    ]:
-        fail("sitemap.xml does not match the canonical GRCInsight public routes")
+    validate_sitemap_xml(sitemap_xml, archive_dir=archive_dir)
 
 
 def validate_secondary_page_identity(
@@ -1445,7 +1578,7 @@ def main() -> None:
     publication_history_text = read_text(PUBLICATION_HISTORY)
     publication_history_html = read_text(PUBLICATION_HISTORY_INDEX)
 
-    validate_site_identity(html, sitemap_xml)
+    validate_site_identity(html, sitemap_xml, archive_dir=ARCHIVE_DIR)
     validate_secondary_page_identity(archive_html, publication_history_html)
     validate_social_preview(SOCIAL_PREVIEW_PNG)
     validate_brand_assets()

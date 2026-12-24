@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 from html import escape
 import json
@@ -16,6 +16,7 @@ import subprocess
 import sys
 from typing import NamedTuple
 from urllib.parse import urlsplit
+from xml.sax.saxutils import escape as xml_escape
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -57,10 +58,15 @@ INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
 LLMS_TXT = SITE_DIR / "llms.txt"
 CONTROL_TRENDS = SITE_DIR / "control-trends.json"
+SITEMAP_XML = SITE_DIR / "sitemap.xml"
 _DEFAULT_SITE_DIR = SITE_DIR
 _DEFAULT_LLMS_TXT = LLMS_TXT
 _DEFAULT_CONTROL_TRENDS = CONTROL_TRENDS
+_DEFAULT_SITEMAP_XML = SITEMAP_XML
 LLMS_ARCHIVE_LIMIT = 10
+SITEMAP_WINDOW_DAYS = 30
+SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
+ARCHIVE_SLUG_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z$")
 EVIDENCE_MANIFEST = SITE_DIR / "evidence-manifest.json"
 CURRENT_FINDINGS = SITE_DIR / "current-findings.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
@@ -218,6 +224,109 @@ def load_publication_artifacts(
 
 def archive_slug(value: datetime) -> str:
     return value.strftime("%Y-%m-%dT%H-%M-%SZ")
+
+
+def parse_archive_slug(slug: str) -> datetime | None:
+    if not ARCHIVE_SLUG_PATTERN.fullmatch(slug):
+        return None
+    try:
+        return datetime.strptime(slug, "%Y-%m-%dT%H-%M-%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def discover_archive_editions(archive_dir: Path) -> list[tuple[str, datetime]]:
+    """Discover valid archived editions (<slug>/index.html) with UTC timestamps."""
+    if not archive_dir.is_dir():
+        return []
+    editions: list[tuple[str, datetime]] = []
+    for child in sorted(archive_dir.iterdir()):
+        if not child.is_dir() or not (child / "index.html").is_file():
+            continue
+        parsed = parse_archive_slug(child.name)
+        if parsed is None:
+            continue
+        editions.append((child.name, parsed))
+    return editions
+
+
+def select_daily_sitemap_editions(
+    editions: Sequence[tuple[str, datetime]],
+    *,
+    window_days: int = SITEMAP_WINDOW_DAYS,
+) -> list[tuple[str, str]]:
+    """Select at most one latest-UTC edition per UTC calendar day across a rolling window.
+
+    Returns (slug, YYYY-MM-DD) pairs sorted newest UTC date first.
+    Anchored deterministically to the newest valid edition's UTC date.
+    """
+    if window_days < 1 or not editions:
+        return []
+    normalized = [
+        (
+            slug,
+            (
+                generated.replace(tzinfo=timezone.utc)
+                if generated.tzinfo is None
+                else generated.astimezone(timezone.utc)
+            ),
+        )
+        for slug, generated in editions
+    ]
+    max_utc_date = max(ts.date() for _slug, ts in normalized)
+    min_utc_date = max_utc_date - timedelta(days=window_days - 1)
+
+    latest_by_day: dict[date, tuple[datetime, str]] = {}
+    for slug, ts in normalized:
+        day = ts.date()
+        if not (min_utc_date <= day <= max_utc_date):
+            continue
+        candidate = (ts, slug)
+        current = latest_by_day.get(day)
+        if current is None or candidate > current:
+            latest_by_day[day] = candidate
+
+    return [
+        (slug, day.isoformat())
+        for day, (_ts, slug) in sorted(latest_by_day.items(), reverse=True)
+    ]
+
+
+def sitemap_xml(
+    editions: Sequence[tuple[str, datetime]],
+    *,
+    window_days: int = SITEMAP_WINDOW_DAYS,
+) -> str:
+    """Build deterministic Sitemaps 0.9 XML for root routes and rolling daily archive editions."""
+    origin = PUBLIC_SITE_URL
+    daily_editions = select_daily_sitemap_editions(editions, window_days=window_days)
+    latest_date = daily_editions[0][1] if daily_editions else None
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<urlset xmlns="{SITEMAP_NAMESPACE}">',
+    ]
+    for url in (
+        origin,
+        f"{origin}archive/",
+        f"{origin}publication-history/",
+    ):
+        lines.append("  <url>")
+        lines.append(f"    <loc>{xml_escape(url)}</loc>")
+        if latest_date is not None:
+            lines.append(f"    <lastmod>{xml_escape(latest_date)}</lastmod>")
+        lines.append("    <changefreq>daily</changefreq>")
+        lines.append("  </url>")
+
+    for slug, utc_date in daily_editions:
+        archive_url = f"{origin}archive/{slug}/"
+        lines.append("  <url>")
+        lines.append(f"    <loc>{xml_escape(archive_url)}</loc>")
+        lines.append(f"    <lastmod>{xml_escape(utc_date)}</lastmod>")
+        lines.append("  </url>")
+
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
 
 
 def eligible_plan(markdown: str, manifest: object):
@@ -1651,6 +1760,14 @@ def expected_outputs(
         else LLMS_TXT
     )
     outputs[llms_path] = llms_txt(reports)
+    sitemap_path = (
+        SITE_DIR / "sitemap.xml"
+        if SITEMAP_XML == _DEFAULT_SITEMAP_XML and SITE_DIR != _DEFAULT_SITE_DIR
+        else SITEMAP_XML
+    )
+    outputs[sitemap_path] = sitemap_xml(
+        [(report_md.parent.name, generated) for report_md, _, _, _, _, generated, _ in archived]
+    )
     return outputs
 
 

@@ -170,7 +170,9 @@ def test_every_file_is_served_with_its_bytes_and_type(current, address):
         assert headers["Content-Type"] == "text/html; charset=utf-8", route
 
 
-def test_json_parses_and_sitemap_lists_only_resolvable_root_pages(current, address):
+def test_json_parses_and_sitemap_lists_resolvable_canonical_and_daily_archive_pages(
+    current, address
+):
     for path in current.artifact_dir.rglob("*.json"):
         json.loads(path.read_text())
     state = json.loads((current.artifact_dir / "publication-state.json").read_text())
@@ -182,12 +184,25 @@ def test_json_parses_and_sitemap_lists_only_resolvable_root_pages(current, addre
             "sm:url/sm:loc", namespace
         )
     ]
-    assert locations == [
+    assert locations[:3] == [
         PUBLIC_ROOT,
         f"{PUBLIC_ROOT}archive/",
         f"{PUBLIC_ROOT}publication-history/",
     ]
+    assert 3 <= len(locations) <= 33
+    assert len(locations) == len(set(locations))
+    archive_pattern = re.compile(
+        rf"^{re.escape(PUBLIC_ROOT)}archive/(\d{{4}}-\d{{2}}-\d{{2}})T\d{{2}}-\d{{2}}-\d{{2}}Z/$"
+    )
+    archive_dates: list[str] = []
+    for location in locations[3:]:
+        match = archive_pattern.fullmatch(location)
+        assert match is not None, location
+        archive_dates.append(match.group(1))
+    assert len(archive_dates) == len(set(archive_dates))
+    assert archive_dates == sorted(archive_dates, reverse=True)
     for location in locations:
+        assert location.startswith(PUBLIC_ROOT), location
         status, _, _ = _get(address, f"/{location[len(PUBLIC_ROOT):]}")
         assert status == 200, location
 
