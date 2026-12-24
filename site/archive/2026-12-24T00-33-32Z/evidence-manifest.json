@@ -1,0 +1,388 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 7,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Mirth Connect",
+        "evidence_origin": "content",
+        "evidence_excerpt": "On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected.",
+        "headline": "Mirth Connect faces reported exploitation less than 13 hours after public disclosure",
+        "significance": "The reported exploitation affects healthcare integration servers and involves default administrator credentials, which makes emergency remediation and pre-patch compromise review a control priority. The accountable owner should confirm exposed-asset scope, emergency patch or mitigation status and service-restart verification."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "content",
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four vulnerabilities on active exploitation evidence",
+        "significance": "The catalog addition gives control owners a named basis for reviewing emergency remediation and asset exposure, and the source describes the vulnerability types as a frequent attack vector and significant risks to the federal enterprise. The accountable owner should confirm affected-asset inventory, remediation status and exception ownership for the listed products."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "MongoDB Ops Manager",
+        "evidence_origin": "content",
+        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
+        "headline": "MongoDB Ops Manager lets attackers without a login set privileged account passwords",
+        "significance": "The flaw affects installations that let new users register themselves, a setting the company calls the default, and it can reach the Global Owner account. The accountable owner should confirm whether installations let new users register themselves, review privileged account password reset evidence and assess account revocation coverage."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          7
+        ],
+        "focus": "third-party service provider Yotpo",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+        "headline": "Third-party service provider Yotpo exposes customer information in data breach",
+        "significance": "The breach sits with a third-party service provider and involves customer information, so supplier assurance and data handling evidence are the immediate control questions. The accountable owner should confirm the supplier's access scope, control responsibilities and evidence of remediation assurance."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "third-party scripts",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
+        "headline": "Third-party scripts expose payment card data on DigiCert checkout page",
+        "significance": "Malicious code in third-party scripts stole payment card data from a checkout page, which puts data protection and supplier script assurance in scope. The accountable owner should confirm script inventory, data access restrictions and audit log coverage for customer payment pages."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "Node.js",
+        "evidence_origin": "content",
+        "evidence_excerpt": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps.",
+        "headline": "Node.js flaw lets unauthenticated attackers crash apps and run code under specific conditions",
+        "significance": "The flaw lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code, which makes patch validation and asset visibility the relevant control questions. The accountable owner should confirm affected-asset inventory, installed versions and remediation status for applications that use Node.js."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation dominates the review order for control owners this period. Exploitation of a critical Mirth Connect vulnerability affecting Mirth Connect, BridgeLink and Open Integration Engine was reported less than 13 hours after public disclosure, with default administrator credentials used to execute commands on healthcare integration servers. Separately, CISA added four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, describing them as a frequent attack vector and posing significant risks to the federal enterprise. Accountable owners should verify emergency remediation, service restart checks and pre-patch exposure review for the named products.",
+          "source_ids": [
+            5,
+            2
+          ]
+        },
+        {
+          "text": "Identity and supplier dependencies also shifted this period. A critical MongoDB Ops Manager flaw lets an attacker without a login set the password of another local user account, including the Global Owner, in installations that let new users register themselves, which the company calls the default. Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers, and third-party scripts used by companies including DigiCert and Barnes & Noble were compromised to steal payment card data from DigiCert's checkout page. A critical Node.js flaw lets unauthenticated attackers crash applications and, under specific conditions, run code. Owners should confirm access scope, supplier assurance evidence and patch validation for the affected products.",
+          "source_ids": [
+            3,
+            7,
+            12,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-24T00:33:32.012256Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/02142e1304042f111ac53aeff4e5a87f96885aa4/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-24",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
+  "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
+  "sources": [
+    {
+      "title": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited",
+      "url": "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-416e796516aa",
+      "cves": [
+        "CVE-2026-145459"
+      ],
+      "snippet": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21… Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones an",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…",
+          "text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…",
+          "text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-c231f62fa340",
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "snippet": "CISA Adds Four Known Exploited Vulnerabilities to Catalog CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. B",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-a4d4fba3af4d",
+      "cves": [
+        "CVE-2026-155101"
+      ],
+      "snippet": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is… A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed th",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
+          "text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
+          "text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-91b1498e9375",
+      "cves": [
+        "CVE-2026-143945"
+      ],
+      "snippet": "Defending against a critical JSON.parse vulnerability in Node.js CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog. CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+          "text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
+          "text": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Critical Mirth Connect vulnerability exploited",
+      "url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-e1c6a0a38ef9",
+      "cves": [
+        "CVE-2026-128050"
+      ],
+      "snippet": "Critical Mirth Connect vulnerability exploited At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and e",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on unchanged default credentials and network access to the management interface.",
+          "text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on unchanged default credentials and network access to the management interface.",
+          "text": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected. Exploitation depends on"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "2026 Wrapped: Unit 42 Insights Edition",
+      "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-244cc95ac6cd",
+      "cves": [],
+      "snippet": "2026 Wrapped: Unit 42 Insights Edition Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42. Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+          "text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+          "text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-8d6fb431b677",
+      "cves": [],
+      "snippet": "Casio says Yotpo breach exposed 1.35 million customer records Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers… Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+          "text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+          "text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Australian agencies pause online services over holidays to thwart hackers",
+      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-fbf40d3e5166",
+      "cves": [],
+      "snippet": "Australian agencies pause online services over holidays to thwart hackers Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution… Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
+          "text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
+          "text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-9fad54396b72",
+      "cves": [],
+      "snippet": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come. The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
+          "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
+          "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-97dd3880847a",
+      "cves": [],
+      "snippet": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all… Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
+          "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
+          "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-fd56b5cbea44",
+      "cves": [],
+      "snippet": "W3C resets all account passwords after hackers breach its systems The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code… The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
+          "text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
+          "text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-789d5377403f",
+      "cves": [],
+      "snippet": "DigiCert, Barnes & Noble sites compromised to steal credit cards Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page… Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
+          "text": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
+          "text": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
