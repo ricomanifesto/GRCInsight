@@ -8,25 +8,25 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
+          3
+        ],
+        "focus": "Quantum CatDV Server",
+        "evidence_origin": "content",
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
+        "headline": "Quantum CatDV Server enters the Known Exploited Vulnerabilities Catalog",
+        "significance": "Listing on the Known Exploited Vulnerabilities Catalog moves these products from routine patch planning into emergency remediation evidence, and the presence of exposed servers cannot be assumed away. The accountable owner should confirm affected-asset scope, emergency mitigation or patch status, and verification that service restarts completed."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
           6
         ],
         "focus": "Mirth Connect",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure.",
-        "headline": "Mirth Connect exposes healthcare integration servers to active exploitation",
-        "significance": "Exploitation of default administrator credentials on integration servers shifts assurance from patch status to credential hygiene and exposure scope. The accountable owner should confirm which deployed versions remain affected, whether default credentials were changed and how observed reconnaissance or credential discovery would be detected."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          3
-        ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog expands with four actively exploited flaws",
-        "significance": "A catalog listing based on evidence of active exploitation moves affected products from routine patch cadence to prioritized response decisions. The accountable owner should confirm whether Six Apart Movable Type or Quantum CatDV Server are deployed, which versions are installed and what remediation decision is recorded."
+        "evidence_origin": "content",
+        "evidence_excerpt": "On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers.",
+        "headline": "Mirth Connect falls to exploitation of default administrator credentials",
+        "significance": "Exploitation through default administrator credentials means access controls, not only patching, determine whether healthcare integration servers hold, and the short interval between disclosure and exploitation leaves little room for scheduled change windows. The accountable owner should confirm default credential removal, exposed-asset scope and credential rotation evidence."
       },
       {
         "control_id": "access_management",
@@ -35,72 +35,72 @@
           4
         ],
         "focus": "MongoDB Ops Manager",
-        "evidence_origin": "summary",
+        "evidence_origin": "content",
         "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager exposes privileged accounts where new users can register themselves",
-        "significance": "An unauthenticated path that sets the password of another local user account, including the Global Owner, undermines the assumption that privileged access depends on verified identity. The accountable owner should confirm whether installations let new users register themselves and whether privileged account changes are reviewed."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
-          9
-        ],
-        "focus": "Yotpo",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
-        "headline": "Yotpo exposes customer information in third-party service provider breach",
-        "significance": "A customer data breach at a third-party service provider shows that data protection assurance depends on supplier controls and on the visibility owners receive from them. The accountable owner should confirm the supplier's access to customer information, the assurance evidence held and the escalation contact for supplier incidents."
+        "headline": "MongoDB Ops Manager grants unauthenticated password reset of the Global Owner",
+        "significance": "A default self-registration setting that lets an attacker without a login take over the most privileged local account removes an authentication boundary that assurance over administrative access commonly assumes. The accountable owner should confirm whether self-registration is enabled, which accounts hold the Global Owner role, and how privileged access is reviewed."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          12
+          7
         ],
-        "focus": "OSS Scanner",
+        "focus": "SMB signing",
         "evidence_origin": "content",
-        "evidence_excerpt": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026.",
-        "headline": "OSS Scanner surfaces open-source vulnerability volume for dependency owners",
-        "significance": "The volume of scanner reports and maintainer fixes shows that open-source dependency flaws are remediated upstream at a pace that consuming organizations may not observe. The accountable owner should confirm how reported dependency flaws enter the asset inventory and whether remediation status is evidenced for deployed open-source components."
+        "evidence_excerpt": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
+        "headline": "SMB signing flaw leaves Windows file-sharing traffic unpatched and forgeable",
+        "significance": "An unpatched flaw in SMB signing weakens a protection that file-share owners rely on for integrity in transit, so the assurance available rests on compensating measures and monitoring. The accountable owner should confirm the Windows 11 and Windows Server estate in scope, interim mitigations and detection coverage for forged session traffic."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "Yotpo",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+        "headline": "Yotpo breach exposes Casio customer information held by a third party",
+        "significance": "A breach at a service provider shows that assurance over customer information depends on supplier controls the accountable owner does not operate directly. The accountable owner should confirm supplier access scope, assurance evidence for remediation, and escalation contacts for the affected customer records."
       },
       {
         "control_id": "ai_and_agentic_governance",
-        "priority": "low",
+        "priority": "medium",
         "source_ids": [
-          8
+          9
         ],
         "focus": "AI-powered attacks",
         "evidence_origin": "summary",
         "evidence_excerpt": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
-        "headline": "AI-powered attacks grow cheaper while recovered conversations reveal what happens behind the scenes",
-        "significance": "Recovered attacker conversations indicate that cheaper AI tooling does not guarantee reliable execution, which affects assumptions about how AI-enabled activity is governed and detected. The accountable owner should confirm whether AI agents in use are covered by documented governance decisions and oversight."
+        "headline": "AI-powered attacks appear cheaper but not always according to plan",
+        "significance": "Recovered conversations between attackers and their AI agents indicate AI-powered attacks are getting cheaper, which changes the assumptions behind detection coverage and risk decisions. The accountable owner should confirm how agent tool permissions and handling of untrusted input are evaluated before deployment."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation sets the review priority for the period. Reported exploitation of a critical Mirth Connect vulnerability began less than 13 hours after public disclosure and relied on default administrator credentials on healthcare integration servers, while the Known Exploited Vulnerabilities (KEV) Catalog added four flaws in Six Apart Movable Type and Quantum CatDV Server based on evidence of active exploitation. Control owners should treat these as exposure-scope questions rather than patch-calendar items, confirming installed versions, changed default credentials and a recorded remediation decision for affected deployments.",
+          "text": "Evidence of active exploitation puts emergency remediation ahead of routine patching for control owners in this period. CISA added four vulnerabilities to its Known Exploited Vulnerabilities Catalog, including Quantum CatDV Server, while Mirth Connect, BridgeLink and Open Integration Engine were reported exploited through default administrator credentials shortly after public disclosure. A critical MongoDB Ops Manager flaw also lets an attacker without a login set the password of the Global Owner where new users may register themselves. Owners should confirm exposed-asset scope, emergency mitigation or patch status, service-restart verification and credential rotation.",
           "source_ids": [
+            3,
             6,
-            3
+            4
           ]
         },
         {
-          "text": "Other developments change assumptions about default access settings, supplier assurance and dependency visibility. A critical MongoDB Ops Manager flaw allows an attacker without a login to set another local user's password, including the Global Owner, where installations let new users register themselves. A breach at third-party service provider Yotpo exposed Casio customer information, an updated OSS Scanner reports that open-source maintainers fixed 21,337 vulnerabilities reported by the tool, and recovered conversations between attackers and their AI agents show AI-powered attacks getting cheaper. Owners should confirm registration defaults, supplier assurance evidence, dependency reporting coverage and governance of deployed AI agents.",
+          "text": "Residual exposure sits where no fix is yet available or where control rests with others. Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, leaving compensating measures and monitoring as the evidence owners can hold. A breach at third-party service provider Yotpo exposed customer information that Casio confirmed, and recovered conversations between attackers and their AI agents point to AI-powered attacks getting cheaper. Owners should confirm supplier assurance, agent tool permissions and detection coverage.",
           "source_ids": [
-            4,
-            9,
-            12,
-            8
+            7,
+            10,
+            9
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-24T06:34:32.115422Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2a999dac106997ce754023707dae7eb4b0c923b4/site/feed.xml",
+  "generated_at": "2026-12-24T09:25:43.541003Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/1b91b4dd366b743df78616b46d622fde3c10fdb4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-24",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
@@ -255,6 +255,28 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-1d81e82624ab",
+      "cves": [],
+      "snippet": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server. Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can inter",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
+          "text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
+          "text": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "2026 Wrapped: Unit 42 Insights Edition",
       "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-244cc95ac6cd",
@@ -360,28 +382,6 @@
           "extraction_version": 1,
           "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
           "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-97dd3880847a",
-      "cves": [],
-      "snippet": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all… Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
-          "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
-          "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
         }
       ],
       "effective_date_evidence": null
