@@ -1640,6 +1640,12 @@
       "run_id": "51642443859",
       "source_revision": "c8e697b15b8c94f4be2713fd1f42760922e82f1f",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:c8e697b15b8c94f4be2713fd1f42760922e82f1f",
+      "at": "2026-12-24T18:19:26.759Z",
+      "run_id": "51642443859",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
