@@ -8,105 +8,129 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          5
+          6
         ],
         "focus": "Mirth Connect",
         "evidence_origin": "summary",
         "evidence_excerpt": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure.",
-        "headline": "Mirth Connect faces exploitation using default administrator credentials",
-        "significance": "Exploitation of default administrator credentials on healthcare integration servers means patch status alone does not demonstrate that access was closed. Accountable owners should confirm exposed-service scope, emergency remediation status and whether the reported reconnaissance and credential discovery were reviewed."
+        "headline": "Mirth Connect exposes healthcare integration servers to active exploitation",
+        "significance": "Exploitation of default administrator credentials on integration servers shifts assurance from patch status to credential hygiene and exposure scope. The accountable owner should confirm which deployed versions remain affected, whether default credentials were changed and how observed reconnaissance or credential discovery would be detected."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          2
+          3
         ],
         "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
         "evidence_origin": "summary",
         "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited flaws",
-        "significance": "A catalog listing based on evidence of active exploitation changes the review priority for the named products, which the source describes as a frequent attack vector and a significant risk to the federal enterprise. Owners should confirm whether Six Apart Movable Type or Quantum CatDV Server are deployed and record a decision on remediation or mitigating controls."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "medium",
-        "source_ids": [
-          1
-        ],
-        "focus": "MobileBackup",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…",
-        "headline": "MobileBackup flaw exposes targeted-individual exploitation risk",
-        "significance": "The vendor reports a patched flaw that may have been exploited in a targeted attack, so conformance evidence should cover the devices themselves rather than a general platform claim. Owners should confirm which iPhones and iPads carry the patched iOS and iPadOS releases and how unpatched devices are approved and tracked."
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog expands with four actively exploited flaws",
+        "significance": "A catalog listing based on evidence of active exploitation moves affected products from routine patch cadence to prioritized response decisions. The accountable owner should confirm whether Six Apart Movable Type or Quantum CatDV Server are deployed, which versions are installed and what remediation decision is recorded."
       },
       {
         "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          3
-        ],
-        "focus": "MongoDB Ops Manager",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
-        "headline": "MongoDB Ops Manager flaw lets attackers set account passwords without a login",
-        "significance": "Access assurance for the management console is weakened when a flaw reachable without a login can set another account's password, including the most privileged account. Owners should confirm which installations let new users register themselves and review privileged account recovery and session revocation evidence."
-      },
-      {
-        "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
           4
         ],
-        "focus": "Node.js",
+        "focus": "MongoDB Ops Manager",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog.",
-        "headline": "Node.js flaw crashes applications and can allow code execution",
-        "significance": "Remediation cannot be scoped by network position alone, because the reported exposure covers unauthenticated crashes and, under specific conditions, code execution. Owners should confirm which applications embed the affected runtime, their patch status and any approved exception."
+        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
+        "headline": "MongoDB Ops Manager exposes privileged accounts where new users can register themselves",
+        "significance": "An unauthenticated path that sets the password of another local user account, including the Global Owner, undermines the assumption that privileged access depends on verified identity. The accountable owner should confirm whether installations let new users register themselves and whether privileged account changes are reviewed."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          8
+          9
         ],
         "focus": "Yotpo",
         "evidence_origin": "summary",
         "evidence_excerpt": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
-        "headline": "Yotpo breach exposes customer data held by third-party provider",
-        "significance": "The disclosure places exposure with a third-party service provider, so assurance for customer data depends on supplier notification and control evidence rather than the customer's own safeguards. The supplier risk owner should confirm the provider's access scope, notification history and remediation assurance."
+        "headline": "Yotpo exposes customer information in third-party service provider breach",
+        "significance": "A customer data breach at a third-party service provider shows that data protection assurance depends on supplier controls and on the visibility owners receive from them. The accountable owner should confirm the supplier's access to customer information, the assurance evidence held and the escalation contact for supplier incidents."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "OSS Scanner",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026.",
+        "headline": "OSS Scanner surfaces open-source vulnerability volume for dependency owners",
+        "significance": "The volume of scanner reports and maintainer fixes shows that open-source dependency flaws are remediated upstream at a pace that consuming organizations may not observe. The accountable owner should confirm how reported dependency flaws enter the asset inventory and whether remediation status is evidenced for deployed open-source components."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "low",
+        "source_ids": [
+          8
+        ],
+        "focus": "AI-powered attacks",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
+        "headline": "AI-powered attacks grow cheaper while recovered conversations reveal what happens behind the scenes",
+        "significance": "Recovered attacker conversations indicate that cheaper AI tooling does not guarantee reliable execution, which affects assumptions about how AI-enabled activity is governed and detected. The accountable owner should confirm whether AI agents in use are covered by documented governance decisions and oversight."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation dominates this period's review priorities. Reported exploitation of default administrator credentials on healthcare integration servers, CISA's addition of four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, and the vendor's patched MobileBackup flaw all point to the same assurance gap: configuration and version evidence at the moment of disclosure. Owners should confirm exposure scope, emergency remediation coverage and whether pre-patch activity was reviewed, starting with production services that hold privileged accounts or accept untrusted input. Where exploitation occurs soon after disclosure, assurance depends on remediation evidence rather than disclosure timing.",
+          "text": "Active exploitation sets the review priority for the period. Reported exploitation of a critical Mirth Connect vulnerability began less than 13 hours after public disclosure and relied on default administrator credentials on healthcare integration servers, while the Known Exploited Vulnerabilities (KEV) Catalog added four flaws in Six Apart Movable Type and Quantum CatDV Server based on evidence of active exploitation. Control owners should treat these as exposure-scope questions rather than patch-calendar items, confirming installed versions, changed default credentials and a recorded remediation decision for affected deployments.",
           "source_ids": [
-            5,
-            2,
-            1
+            6,
+            3
           ]
         },
         {
-          "text": "Three findings shift the question from perimeter position to routine control design. A MongoDB Ops Manager flaw reachable without a login can set another account's password, including the most privileged account, so access reviews should be tested against installations that let new users register themselves. A Node.js flaw reported to crash applications and, under specific conditions, run code tests dependency inventory rather than network exposure. Casio's confirmation that a Yotpo breach exposed customer information shows why customer data assurance rests on supplier notification and control evidence. Owners should confirm inventory, exception approval and supplier assurance evidence.",
+          "text": "Other developments change assumptions about default access settings, supplier assurance and dependency visibility. A critical MongoDB Ops Manager flaw allows an attacker without a login to set another local user's password, including the Global Owner, where installations let new users register themselves. A breach at third-party service provider Yotpo exposed Casio customer information, an updated OSS Scanner reports that open-source maintainers fixed 21,337 vulnerabilities reported by the tool, and recovered conversations between attackers and their AI agents show AI-powered attacks getting cheaper. Owners should confirm registration defaults, supplier assurance evidence, dependency reporting coverage and governance of deployed AI agents.",
           "source_ids": [
-            3,
             4,
+            9,
+            12,
             8
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-24T03:23:47.951906Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/45081144d638e1bcb620a1b65cbf85b26c3f2e4f/site/feed.xml",
+  "generated_at": "2026-12-24T06:34:32.115422Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2a999dac106997ce754023707dae7eb4b0c923b4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-24",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
+    {
+      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-345cdcb168dd",
+      "cves": [
+        "CVE-2026-156441"
+      ],
+      "snippet": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited",
       "url": "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
@@ -358,28 +382,6 @@
           "extraction_version": 1,
           "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
           "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-fd56b5cbea44",
-      "cves": [],
-      "snippet": "W3C resets all account passwords after hackers breach its systems The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code… The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
-          "text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
-          "text": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…"
         }
       ],
       "effective_date_evidence": null
