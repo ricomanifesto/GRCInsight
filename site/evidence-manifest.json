@@ -11,34 +11,22 @@
           5
         ],
         "focus": "Mirth Connect",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure.",
-        "headline": "Mirth Connect exposes healthcare integration servers through default administrator credentials",
-        "significance": "Exploitation reported within hours of public disclosure leaves a narrow window for emergency remediation, so assurance depends on whether affected integration servers were patched, isolated or checked for prior compromise. The accountable owner should confirm which exposed servers remain unpatched and whether earlier activity has been investigated."
+        "evidence_origin": "content",
+        "evidence_excerpt": "On December 22, 2026, reported exploitation of CVE-2026-128050, a critical vulnerability affecting Mirth Connect, BridgeLink, and Open Integration Engine. The first observed exploitation occurred less than 13 hours after public disclosure. Threat actors are exploiting default administrator credentials to execute commands on vulnerable healthcare integration servers. Observed activity includes system reconnaissance, credential discovery, and attempted connections to cryptocurrency mining infrastructure. Mirth Connect versions earlier than 4.7.0, BridgeLink versions earlier than 26.3.1, and Open Integration Engine versions 4.6.0 and earlier are affected.",
+        "headline": "Mirth Connect faces reported exploitation less than 13 hours after public disclosure",
+        "significance": "The reported exploitation affects healthcare integration servers and involves default administrator credentials, which makes emergency remediation and pre-patch compromise review a control priority. The accountable owner should confirm exposed-asset scope, emergency patch or mitigation status and service-restart verification."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          11
-        ],
-        "focus": "Trellix HX appliances",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: On December 22, 2026, the Canadian Centre for Cyber Security issued an advisory on vulnerabilities in Trellix HX appliances, citing exploitation in the wild. Trellix disclosed the three critical vulnerabilities on December 14, following confirmed zero-day exploitation on December 5. The vulnerabilities allow unauthenticated remote threat actors to execute commands, upload arbitrary files, or access protected information. Internet-facing HX appliances face the greatest exposure. Trellix began releasing patches on December 7 and automated updates on December 12. Organizations using HX Primary and HX-DMZ appliances need to verify patch installation",
-        "headline": "Trellix HX appliances remain exposed after confirmed zero-day exploitation",
-        "significance": "An advisory citing exploitation in the wild, following confirmed zero-day exploitation, makes patch verification the deciding assurance question for internet-facing appliances. The accountable owner should confirm that affected HX Primary and HX-DMZ appliances have current patches and that earlier exposure has been investigated."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
           2
         ],
         "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
-        "evidence_origin": "summary",
+        "evidence_origin": "content",
         "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog expands with four flaws under active exploitation",
-        "significance": "A catalog addition based on evidence of active exploitation changes the review order for owners of the named products, because the entry no longer depends on disclosure alone. The accountable owner should confirm whether affected products are deployed and whether remediation or a documented exception is recorded."
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four vulnerabilities on active exploitation evidence",
+        "significance": "The catalog addition gives control owners a named basis for reviewing emergency remediation and asset exposure, and the source describes the vulnerability types as a frequent attack vector and significant risks to the federal enterprise. The accountable owner should confirm affected-asset inventory, remediation status and exception ownership for the listed products."
       },
       {
         "control_id": "access_management",
@@ -47,70 +35,82 @@
           3
         ],
         "focus": "MongoDB Ops Manager",
-        "evidence_origin": "summary",
+        "evidence_origin": "content",
         "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager allows unauthenticated attackers to reset privileged account passwords",
-        "significance": "A default registration setting that permits an unauthenticated reset of the most privileged console account undermines the assumption that administrative access is protected by login controls. The accountable owner should confirm which installations allow self-registration and whether authentication coverage for administrative accounts has been reviewed."
+        "headline": "MongoDB Ops Manager lets attackers without a login set privileged account passwords",
+        "significance": "The flaw affects installations that let new users register themselves, a setting the company calls the default, and it can reach the Global Owner account. The accountable owner should confirm whether installations let new users register themselves, review privileged account password reset evidence and assess account revocation coverage."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          8
+          7
         ],
-        "focus": "DigiCert",
+        "focus": "third-party service provider Yotpo",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
-        "headline": "DigiCert exposes payment card data through compromised third-party scripts",
-        "significance": "Compromise of supplier-provided scripts on a checkout page shows that payment card data protection depends on assurance over third-party code running in the transaction path. The accountable owner should confirm which supplier scripts run on checkout pages and what assurance evidence supports their integrity."
+        "evidence_excerpt": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+        "headline": "Third-party service provider Yotpo exposes customer information in data breach",
+        "significance": "The breach sits with a third-party service provider and involves customer information, so supplier assurance and data handling evidence are the immediate control questions. The accountable owner should confirm the supplier's access scope, control responsibilities and evidence of remediation assurance."
       },
       {
-        "control_id": "access_management",
+        "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
           12
         ],
-        "focus": "Grafana",
+        "focus": "third-party scripts",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an advisory yesterday. The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them",
-        "headline": "Grafana permits code execution by users with the Viewer role",
-        "significance": "A flaw reachable by users who can only view dashboards challenges the assumption that viewing roles carry no server-level risk, which affects how viewing permissions on monitoring platforms are assigned. The accountable owner should confirm which accounts hold the Viewer role and whether the patched version is deployed."
+        "evidence_excerpt": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
+        "headline": "Third-party scripts expose payment card data on DigiCert checkout page",
+        "significance": "Malicious code in third-party scripts stole payment card data from a checkout page, which puts data protection and supplier script assurance in scope. The accountable owner should confirm script inventory, data access restrictions and audit log coverage for customer payment pages."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "Node.js",
+        "evidence_origin": "content",
+        "evidence_excerpt": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps.",
+        "headline": "Node.js flaw lets unauthenticated attackers crash apps and run code under specific conditions",
+        "significance": "The flaw lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code, which makes patch validation and asset visibility the relevant control questions. The accountable owner should confirm affected-asset inventory, installed versions and remediation status for applications that use Node.js."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation reported within hours of public disclosure, and advisories citing exploitation in the wild, set the review order for owners of internet-facing integration and security appliances this period. A catalog addition based on evidence of active exploitation extends that expectation to the named products, while default administrator credentials and default registration settings leave privileged access dependent on configuration choices. Accountable owners should confirm which affected systems remain unpatched and whether earlier exposure was investigated.",
+          "text": "Active exploitation dominates the review order for control owners this period. Exploitation of a critical Mirth Connect vulnerability affecting Mirth Connect, BridgeLink and Open Integration Engine was reported less than 13 hours after public disclosure, with default administrator credentials used to execute commands on healthcare integration servers. Separately, CISA added four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, describing them as a frequent attack vector and posing significant risks to the federal enterprise. Accountable owners should verify emergency remediation, service restart checks and pre-patch exposure review for the named products.",
           "source_ids": [
             5,
-            11,
-            2,
-            3
+            2
           ]
         },
         {
-          "text": "Two further exposures sit outside patch urgency. Compromised third-party scripts on a checkout page show payment card data can be reached through supplier code running in the transaction path, and a flaw reachable by users who view dashboards but cannot edit them shows monitoring platforms are not insulated by limited permissions. Accountable owners should confirm the integrity assurance held for supplier scripts and the role assignments and patch state on monitoring platforms.",
+          "text": "Identity and supplier dependencies also shifted this period. A critical MongoDB Ops Manager flaw lets an attacker without a login set the password of another local user account, including the Global Owner, in installations that let new users register themselves, which the company calls the default. Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers, and third-party scripts used by companies including DigiCert and Barnes & Noble were compromised to steal payment card data from DigiCert's checkout page. A critical Node.js flaw lets unauthenticated attackers crash applications and, under specific conditions, run code. Owners should confirm access scope, supplier assurance evidence and patch validation for the affected products.",
           "source_ids": [
-            8,
-            12
+            3,
+            7,
+            12,
+            4
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-23T19:33:40.137926Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/57c131a4de0da3e1114dd40c12dc2c5e2877d52f/site/feed.xml",
+  "generated_at": "2026-12-24T00:33:32.012256Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/02142e1304042f111ac53aeff4e5a87f96885aa4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-23",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/",
+  "digest_issue_date": "2026-12-24",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
     {
       "title": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited",
       "url": "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-416e796516aa",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-416e796516aa",
       "cves": [
         "CVE-2026-145459"
       ],
@@ -134,7 +134,7 @@
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-c231f62fa340",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-c231f62fa340",
       "cves": [
         "CVE-2026-125615",
         "CVE-2026-144980",
@@ -161,7 +161,7 @@
     {
       "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
       "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-a4d4fba3af4d",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-a4d4fba3af4d",
       "cves": [
         "CVE-2026-155101"
       ],
@@ -185,7 +185,7 @@
     {
       "title": "Defending against a critical JSON.parse vulnerability in Node.js",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-91b1498e9375",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-91b1498e9375",
       "cves": [
         "CVE-2026-143945"
       ],
@@ -209,7 +209,7 @@
     {
       "title": "Critical Mirth Connect vulnerability exploited",
       "url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-e1c6a0a38ef9",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-e1c6a0a38ef9",
       "cves": [
         "CVE-2026-128050"
       ],
@@ -231,22 +231,119 @@
       "effective_date_evidence": null
     },
     {
-      "title": "CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs",
-      "url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-e075e7e39ca8",
-      "cves": [
-        "CVE-2026-113805",
-        "CVE-2026-113806",
-        "CVE-2026-113807"
+      "title": "2026 Wrapped: Unit 42 Insights Edition",
+      "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-244cc95ac6cd",
+      "cves": [],
+      "snippet": "2026 Wrapped: Unit 42 Insights Edition Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42. Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+          "text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42.",
+          "text": "Unit 42 recaps its five most popular Insights blogs and offers strategies for security teams planning for 2027. The post 2026 Wrapped: Unit 42 Insights Edition appeared first on Unit 42."
+        }
       ],
-      "snippet": "CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs Overview While performing continuous red-teaming exercises through Vector Command, Rapid7 Intelligence discovered three vulnerabilities in the ScanWorkX software: an unauthenticated deserialization leading to RCE, an unauthenticated arbitrary file write, and an unauthenticated directory read. Product description ScanWorkX is a barcode-driven warehouse solution to help facilitate production picking operations. Impact The main deserialization vulnerability allows for an unauthenticated attacker to submit a crafted packet to the ScanWorkX service running on port 20001 to trigger code execution in the ",
-      "article_evidence": [],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-8d6fb431b677",
+      "cves": [],
+      "snippet": "Casio says Yotpo breach exposed 1.35 million customer records Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers… Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+          "text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…",
+          "text": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Australian agencies pause online services over holidays to thwart hackers",
+      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-fbf40d3e5166",
+      "cves": [],
+      "snippet": "Australian agencies pause online services over holidays to thwart hackers Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution… Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
+          "text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…",
+          "text": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-9fad54396b72",
+      "cves": [],
+      "snippet": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come. The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
+          "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.",
+          "text": "The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-97dd3880847a",
+      "cves": [],
+      "snippet": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all… Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
+          "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…",
+          "text": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all…"
+        }
+      ],
       "effective_date_evidence": null
     },
     {
       "title": "W3C resets all account passwords after hackers breach its systems",
       "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-fd56b5cbea44",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-fd56b5cbea44",
       "cves": [],
       "snippet": "W3C resets all account passwords after hackers breach its systems The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code… The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code…",
       "article_evidence": [
@@ -268,7 +365,7 @@
     {
       "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
       "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-789d5377403f",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-789d5377403f",
       "cves": [],
       "snippet": "DigiCert, Barnes & Noble sites compromised to steal credit cards Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page… Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
       "article_evidence": [
@@ -283,94 +380,6 @@
           "extraction_version": 1,
           "raw_text": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…",
           "text": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
-      "url": "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-f23dc8a2ef45",
-      "cves": [],
-      "snippet": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers. A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers.",
-          "text": "A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers.",
-          "text": "A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-b3c8df720cee",
-      "cves": [],
-      "snippet": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted agent, a single or small group of threat actors are taking over corporate WhatsApp accounts, sending fake invoices to customers and stealing further email, cloud and bank account… Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted age",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted agent, a single or small group of threat actors are taking over corporate WhatsApp accounts, sending fake invoices to customers and stealing further email, cloud and bank account…",
-          "text": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted agent, a single or small group of threat actors are taking over corporate WhatsApp accounts, sending fake invoices to customers and stealing further email, cloud and bank account…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted agent, a single or small group of threat actors are taking over corporate WhatsApp accounts, sending fake invoices to customers and stealing further email, cloud and bank account…",
-          "text": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted agent, a single or small group of threat actors are taking over corporate WhatsApp accounts, sending fake invoices to customers and stealing further email, cloud and bank account…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Trellix HX zero-day exploitation",
-      "url": "https://fieldeffect.com/blog/trellix-hx-zero-day-exploitation",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-97e96ab0f76b",
-      "cves": [],
-      "snippet": "Trellix HX zero-day exploitation At a glance: On December 22, 2026, the Canadian Centre for Cyber Security issued an advisory on vulnerabilities in Trellix HX appliances, citing exploitation in the wild. Trellix disclosed the three critical vulnerabilities on December 14, following confirmed zero-day exploitation on December 5. The vulnerabilities allow unauthenticated remote threat actors to execute commands, upload arbitrary files, or access protected information. Internet-facing HX appliances face the greatest exposure. Trellix began releasing patches on December 7 and automated updates on December 12. Organizations using HX Primary and HX-DMZ appliances need to verify patch installation ",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "At a glance: On December 22, 2026, the Canadian Centre for Cyber Security issued an advisory on vulnerabilities in Trellix HX appliances, citing exploitation in the wild. Trellix disclosed the three critical vulnerabilities on December 14, following confirmed zero-day exploitation on December 5. The vulnerabilities allow unauthenticated remote threat actors to execute commands, upload arbitrary files, or access protected information. Internet-facing HX appliances face the greatest exposure. Trellix began releasing patches on December 7 and automated updates on December 12. Organizations using HX Primary and HX-DMZ appliances need to verify patch installation and investigate potential compromise before updates were applied.",
-          "text": "At a glance: On December 22, 2026, the Canadian Centre for Cyber Security issued an advisory on vulnerabilities in Trellix HX appliances, citing exploitation in the wild. Trellix disclosed the three critical vulnerabilities on December 14, following confirmed zero-day exploitation on December 5. The vulnerabilities allow unauthenticated remote threat actors to execute commands, upload arbitrary files, or access protected information. Internet-facing HX appliances face the greatest exposure. Trellix began releasing patches on December 7 and automated updates on December 12. Organizations using HX Primary and HX-DMZ appliances need to verify patch installation and investigate potential"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "At a glance: On December 22, 2026, the Canadian Centre for Cyber Security issued an advisory on vulnerabilities in Trellix HX appliances, citing exploitation in the wild. Trellix disclosed the three critical vulnerabilities on December 14, following confirmed zero-day exploitation on December 5. The vulnerabilities allow unauthenticated remote threat actors to execute commands, upload arbitrary files, or access protected information. Internet-facing HX appliances face the greatest exposure. Trellix began releasing patches on December 7 and automated updates on December 12. Organizations using HX Primary and HX-DMZ appliances need to verify patch installation and investigate potential compromise before updates were applied.",
-          "text": "At a glance: On December 22, 2026, the Canadian Centre for Cyber Security issued an advisory on vulnerabilities in Trellix HX appliances, citing exploitation in the wild. Trellix disclosed the three critical vulnerabilities on December 14, following confirmed zero-day exploitation on December 5. The vulnerabilities allow unauthenticated remote threat actors to execute commands, upload arbitrary files, or access protected information. Internet-facing HX appliances face the greatest exposure. Trellix began releasing patches on December 7 and automated updates on December 12. Organizations using HX Primary and HX-DMZ appliances need to verify patch installation and investigate potential"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
-      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-23/#reporting-4664bbacdfcd",
-      "cves": [],
-      "snippet": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an advisory yesterday. The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts on… Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an a",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an advisory yesterday. The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts on…",
-          "text": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an advisory yesterday. The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts on…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an advisory yesterday. The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts on…",
-          "text": "Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and \"could be used to execute arbitrary code as the Grafana process,\" the company said in an advisory yesterday. The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts on…"
         }
       ],
       "effective_date_evidence": null
