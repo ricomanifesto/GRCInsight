@@ -8,99 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          8
+          9
         ],
         "focus": "internet-facing PaperCut NG/MF print management servers",
         "evidence_origin": "summary",
         "evidence_excerpt": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.",
-        "headline": "Internet-facing PaperCut NG/MF print management servers face attacks with the fix days away",
-        "significance": "Assurance depends here on temporary mitigation rather than a fix, since the exposure cannot be closed by patching while the fix is still days away. The platform and incident response owner should confirm which print management servers are internet-facing and what compensating mitigation is in place."
+        "headline": "Internet-facing PaperCut NG/MF print management servers face exploitation in targeted attacks",
+        "significance": "PaperCut reports that the fix is still days away, so emergency mitigation and containment evidence become the primary assurance for exposed print management services. The accountable owner should confirm exposed-asset scope, interim compensating controls and detection coverage for the reported attacks."
       },
       {
-        "control_id": "third_party_risk",
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Trellix HX appliances",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+        "headline": "Trellix HX appliances face active exploitation warnings",
+        "significance": "European cybersecurity agencies have warned that multiple critical-severity flaws in these appliances are under active exploitation, which makes emergency remediation and pre-patch exposure checks central to assurance. The accountable owner should confirm appliance inventory, mitigation status and any evidence of compromise before relying on routine patch cycles."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "MongoDB Ops Manager",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
+        "headline": "MongoDB Ops Manager flaw exposes privileged account reset path",
+        "significance": "An unauthenticated path to reset a local account, including the most privileged account, weakens assurance over administrative access and account recovery. The accountable owner should confirm whether self-registration is enabled, review privileged account recovery controls and check for unexpected password changes."
+      },
+      {
+        "control_id": "change_management",
         "priority": "high",
         "source_ids": [
           7
         ],
-        "focus": "Debian's Anacron packages",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root",
-        "headline": "Debian's Anacron packages conceal a planted backdoor that elevates privileges to root",
-        "significance": "A backdoor surviving a year inside distributed packages weakens confidence that upstream integrity checks and deployment provenance evidence would surface such a change. The supplier risk owner should confirm what assurance exists over the packages relied on and whether any Linux systems show signs of elevated privileges from that source."
-      },
-      {
-        "control_id": "change_management",
-        "priority": "medium",
-        "source_ids": [
-          6
-        ],
-        "focus": "the official Docker image",
+        "focus": "official Docker image",
         "evidence_origin": "summary",
         "evidence_excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.",
-        "headline": "The official Docker image remains affected as it ships despite the release",
-        "significance": "A fix that does not reach the shipped artefact lets change records look complete while the deployed instance stays exposed, weakening evidence that remediation took effect. The change and service owner should confirm whether deployment uses that image and how post-change validation confirms the effective version."
+        "headline": "Official Docker image ships vulnerable after Adminer fix",
+        "significance": "A fix for a critical flaw is not complete assurance when the official Docker image is affected as it ships, so deployment coverage and supplier artifact validation become key evidence. The accountable owner should confirm which images and versions are deployed, validate rollout coverage and record an exception for any remaining exposure."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          8
+        ],
+        "focus": "Debian's Anacron packages",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
+        "headline": "Debian's Anacron packages carry a backdoor enabling privilege escalation",
+        "significance": "A backdoor in distribution packages undermines supplier and software integrity assurance for Linux systems. The accountable owner should confirm package provenance checks, affected system inventory and evidence of integrity verification for installed packages."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          12
+          3
         ],
-        "focus": "client certificate authentication in wolfSSL",
+        "focus": "certificate flaw in iOS",
         "evidence_origin": "summary",
-        "evidence_excerpt": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL",
-        "headline": "Client certificate authentication in wolfSSL admits a retried certificate after rejection",
-        "significance": "Where a failed attempt changes which authorities a server trusts, authentication testing that covers only clean rejections understates the exposure, and the library sits in servers and embedded devices that asset inventories can miss. The vulnerability and asset owner should confirm whether wolfSSL is present in those assets and whether the patched version is verified there."
-      },
-      {
-        "control_id": "ai_and_agentic_governance",
-        "priority": "medium",
-        "source_ids": [
-          11
-        ],
-        "focus": "AI agents",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most.",
-        "headline": "AI agents query systems for alert verdicts while analysts keep control of actions",
-        "significance": "Agents that read alerts, decide what to check next and query systems raise an accountability question about which actions remain with analysts and what evidence supports each verdict. The AI systems and security governance owner should confirm the permission scope granted to any agent in use and how analyst control over the actions that matter most is recorded."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "low",
-        "source_ids": [
-          5
-        ],
-        "focus": "Coinbase's deposit processing",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.",
-        "headline": "Coinbase's deposit processing exposes corporate cash to an exploited bug",
-        "significance": "Detection here rested on the company noticing a processing bug rather than on a visibly failing security control, and the assurance described is limited to its own statement that systems and accounts were not accessed. The detection and monitoring owner should confirm whether anomalies in payment handling are monitored and who owns investigation of them."
+        "evidence_excerpt": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1.",
+        "headline": "Certificate flaw in iOS undermines AirDrop contact-only controls",
+        "significance": "The flaw allowed a nearby attacker to impersonate an owner and push a file without a tap, even where reception was limited to contacts, which challenges assurance over mobile file-sharing controls. The accountable owner should confirm mobile operating system update coverage, AirDrop settings and evidence that the fixed version is deployed."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Two developments carry the highest review priority this period. Attackers are exploiting internet-facing PaperCut NG/MF print management servers while the fix remains days away, so owners cannot close the exposure through patching alone. Separately, Google security researchers found a backdoor planted a year ago in Debian's Anacron packages that could let threat actors elevate privileges to root, which challenges the assumption that distributed packages are trustworthy by default and that upstream assurance evidence stays current.",
+          "text": "Active exploitation of internet-facing PaperCut NG/MF print management servers and Trellix HX appliances, together with a critical MongoDB Ops Manager flaw that lets an attacker without a login set another local account password, makes emergency mitigation and privileged access assurance the leading review priorities for control owners. The PaperCut fix is still days away, while European cybersecurity agencies have warned that the Trellix HX flaws are under active exploitation. Owners should confirm exposed-asset scope, interim mitigations and privileged account recovery evidence.",
           "source_ids": [
-            8,
-            7
+            9,
+            1,
+            4
           ]
         },
         {
-          "text": "The rest of the period points at remediation reach and assurance evidence rather than at a single failed control. The official Docker image for Adminer remains affected as it ships, three ways to get past client certificate authentication in wolfSSL were patched, AI agents are presented as reading alerts and querying systems while analysts keep control of the actions that matter most, and Coinbase reported an exploited deposit processing bug that it detected and patched. Owners should confirm that deployed instances reflect the fix, that agent permissions are scoped, and that business monitoring would surface an exploited processing bug.",
+          "text": "Remediation completeness and supplier integrity are the next theme. Adminer's fix is qualified because the official Docker image is affected as it ships, a backdoor in Debian's Anacron packages can elevate privileges to root, and a certificate flaw in iOS let a nearby attacker push a file via AirDrop even on phones set to receive only from contacts. Owners should confirm deployment coverage, package provenance and mobile update evidence.",
           "source_ids": [
-            6,
-            12,
-            11,
-            5
+            7,
+            8,
+            3
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-25T18:24:31.381562Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5bce44a9125806cbe571fc054e0781b9a8127047/site/feed.xml",
+  "generated_at": "2026-12-25T21:20:48.954513Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2ab72b334cfc53875498d3bd559f61273377b197/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-25",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/",
@@ -199,6 +199,28 @@
           "extraction_version": 1,
           "raw_text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
           "text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b06e0d093626",
+      "cves": [],
+      "snippet": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and… Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress we",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…",
+          "text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…",
+          "text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…"
         }
       ],
       "effective_date_evidence": null
@@ -353,28 +375,6 @@
           "extraction_version": 1,
           "raw_text": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…",
           "text": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
-      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b53c2986a4bf",
-      "cves": [],
-      "snippet": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices… An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed t",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…",
-          "text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…",
-          "text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…"
         }
       ],
       "effective_date_evidence": null
