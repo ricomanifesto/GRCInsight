@@ -8,99 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          6
+          8
         ],
         "focus": "internet-facing PaperCut NG/MF print management servers",
         "evidence_origin": "summary",
         "evidence_excerpt": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.",
-        "headline": "Internet-facing PaperCut NG/MF print management servers face exploitation with fix days away",
-        "significance": "The source reports the fix is still days away, so emergency mitigation and exposure checks carry the assurance weight while remediation is unavailable. The accountable owner should confirm exposed-asset scope, compensating controls and evidence of pre-patch verification."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          2
-        ],
-        "focus": "Quantum CatDV Server",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
-        "headline": "Quantum CatDV Server enters CISA KEV catalog citing exploitation evidence",
-        "significance": "The listing cites evidence of active exploitation, so emergency remediation and pre-patch exposure checks are central to assurance over exposed servers. The accountable owner should confirm asset scope, patch or mitigation status and evidence of compromise review."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          1
-        ],
-        "focus": "Trellix HX appliances",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.",
-        "headline": "Trellix HX appliances face active exploitation after European cybersecurity agencies warn",
-        "significance": "A warning from European cybersecurity agencies places active exploitation of these appliances in scope for emergency remediation and exposure review. The accountable owner should confirm affected appliance inventory, applied mitigations and evidence that protected information remains protected."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          5
-        ],
-        "focus": "MongoDB Ops Manager",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager exposes privileged password reset without authentication",
-        "significance": "The reported flaw allows an unauthenticated password reset for another local account, including the most privileged one, which undermines assurance over privileged account control. The accountable owner should confirm affected installations, the new-user registration setting and evidence that privileged resets are controlled."
+        "headline": "Internet-facing PaperCut NG/MF print management servers face attacks with the fix days away",
+        "significance": "Assurance depends here on temporary mitigation rather than a fix, since the exposure cannot be closed by patching while the fix is still days away. The platform and incident response owner should confirm which print management servers are internet-facing and what compensating mitigation is in place."
       },
       {
         "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          7
+        ],
+        "focus": "Debian's Anacron packages",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root",
+        "headline": "Debian's Anacron packages conceal a planted backdoor that elevates privileges to root",
+        "significance": "A backdoor surviving a year inside distributed packages weakens confidence that upstream integrity checks and deployment provenance evidence would surface such a change. The supplier risk owner should confirm what assurance exists over the packages relied on and whether any Linux systems show signs of elevated privileges from that source."
+      },
+      {
+        "control_id": "change_management",
+        "priority": "medium",
+        "source_ids": [
+          6
+        ],
+        "focus": "the official Docker image",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.",
+        "headline": "The official Docker image remains affected as it ships despite the release",
+        "significance": "A fix that does not reach the shipped artefact lets change records look complete while the deployed instance stays exposed, weakening evidence that remediation took effect. The change and service owner should confirm whether deployment uses that image and how post-change validation confirms the effective version."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "client certificate authentication in wolfSSL",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL",
+        "headline": "Client certificate authentication in wolfSSL admits a retried certificate after rejection",
+        "significance": "Where a failed attempt changes which authorities a server trusts, authentication testing that covers only clean rejections understates the exposure, and the library sits in servers and embedded devices that asset inventories can miss. The vulnerability and asset owner should confirm whether wolfSSL is present in those assets and whether the patched version is verified there."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
           11
         ],
-        "focus": "Eclipse Adoptium",
+        "focus": "AI agents",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key",
-        "headline": "Eclipse Adoptium exposes altered marketplace download link carrying verifying signatures",
-        "significance": "The altered listing carried signatures that verify against the project's signing key, which weakens assurance over supplier-controlled software distribution and download integrity. The accountable owner should confirm supplier notification, exposure assessment and evidence that downstream artifacts are verified."
+        "evidence_excerpt": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most.",
+        "headline": "AI agents query systems for alert verdicts while analysts keep control of actions",
+        "significance": "Agents that read alerts, decide what to check next and query systems raise an accountability question about which actions remain with analysts and what evidence supports each verdict. The AI systems and security governance owner should confirm the permission scope granted to any agent in use and how analyst control over the actions that matter most is recorded."
       },
       {
-        "control_id": "access_management",
-        "priority": "medium",
+        "control_id": "monitoring",
+        "priority": "low",
         "source_ids": [
-          10
+          5
         ],
-        "focus": "wolfSSL",
+        "focus": "Coinbase's deposit processing",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL",
-        "headline": "wolfSSL client certificate bypasses weaken authentication assurance",
-        "significance": "The disclosure identifies three ways past client certificate authentication in a TLS library used by servers and embedded devices, which weakens assurance that certificate-based access boundaries hold. The accountable owner should confirm where wolfSSL is deployed and what evidence shows the authentication path has been reviewed."
+        "evidence_excerpt": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.",
+        "headline": "Coinbase's deposit processing exposes corporate cash to an exploited bug",
+        "significance": "Detection here rested on the company noticing a processing bug rather than on a visibly failing security control, and the assurance described is limited to its own statement that systems and accounts were not accessed. The detection and monitoring owner should confirm whether anomalies in payment handling are monitored and who owns investigation of them."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of internet-facing products sets the review order for control owners this period. PaperCut NG/MF print management servers are reported under targeted attacks while the fix is still days away, and Quantum CatDV Server has been added to the CISA KEV catalog citing evidence of active exploitation. Trellix HX appliances are also reported under active exploitation following a warning from European cybersecurity agencies. These developments put emergency remediation, compensating controls and pre-patch exposure checks at the centre of assurance over exposed services.",
+          "text": "Two developments carry the highest review priority this period. Attackers are exploiting internet-facing PaperCut NG/MF print management servers while the fix remains days away, so owners cannot close the exposure through patching alone. Separately, Google security researchers found a backdoor planted a year ago in Debian's Anacron packages that could let threat actors elevate privileges to root, which challenges the assumption that distributed packages are trustworthy by default and that upstream assurance evidence stays current.",
           "source_ids": [
-            6,
-            2,
-            1
+            8,
+            7
           ]
         },
         {
-          "text": "Identity, certificate and supplier assurance also warrant review. A critical flaw in MongoDB Ops Manager is reported to let an attacker without a login set another local user's password, including the Global Owner, in installations that allow new users to register by default. Eclipse Adoptium saw an altered marketplace download link carry signatures that verify against the project's marketplace signing key, and wolfSSL client certificate bypasses are reported in a TLS library used by servers and embedded devices. Accountable owners should confirm affected deployments, supplier assurance evidence and whether authentication and distribution controls remain effective.",
+          "text": "The rest of the period points at remediation reach and assurance evidence rather than at a single failed control. The official Docker image for Adminer remains affected as it ships, three ways to get past client certificate authentication in wolfSSL were patched, AI agents are presented as reading alerts and querying systems while analysts keep control of the actions that matter most, and Coinbase reported an exploited deposit processing bug that it detected and patched. Owners should confirm that deployed instances reflect the fix, that agent permissions are scoped, and that business monitoring would surface an exploited processing bug.",
           "source_ids": [
-            5,
+            6,
+            12,
             11,
-            10
+            5
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-25T12:23:14.098893Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/92baf852788b5244c9fbc595276ab3c2be5be5a4/site/feed.xml",
+  "generated_at": "2026-12-25T18:24:31.381562Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5bce44a9125806cbe571fc054e0781b9a8127047/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-25",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/",
@@ -156,30 +156,6 @@
       "effective_date_evidence": null
     },
     {
-      "title": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited",
-      "url": "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-416e796516aa",
-      "cves": [
-        "CVE-2026-145459"
-      ],
-      "snippet": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21… Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones an",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…",
-          "text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…",
-          "text": "Apple has patched a MobileBackup zero-day that it says may have been exploited in an “extremely sophisticated attack against specific targeted individuals.” Tracked as CVE-2026-145459, the flaw may let a maliciously crafted SQLite database lead to arbitrary code execution on iPhones and iPads. The fix shipped in iOS 27.3.1 and iPadOS 27.3.1 on December 21…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
       "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
       "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-959925edd58a",
@@ -223,6 +199,72 @@
           "extraction_version": 1,
           "raw_text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
           "text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-29356c40f4d4",
+      "cves": [],
+      "snippet": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited… Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that the",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…",
+          "text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…",
+          "text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-6db379bbc81e",
+      "cves": [],
+      "snippet": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual… Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management too",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual…",
+          "text": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual…",
+          "text": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-e20a35b45bf7",
+      "cves": [],
+      "snippet": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root… Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
+          "text": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
+          "text": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…"
         }
       ],
       "effective_date_evidence": null
@@ -333,50 +375,6 @@
           "extraction_version": 1,
           "raw_text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…",
           "text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-7817774d5d0a",
-      "cves": [],
-      "snippet": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI… A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over fou",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…",
-          "text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…",
-          "text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b9ca2ca4fb5a",
-      "cves": [],
-      "snippet": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job… Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred ",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…",
-          "text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…",
-          "text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…"
         }
       ],
       "effective_date_evidence": null
