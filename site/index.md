@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-25
-**Generated:** 2026-12-25T09:23:39.784647Z
+**Generated:** 2026-12-25T12:23:14.098893Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/338c55bdc045a3a0f137443dd84f1f24dd54c934/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/92baf852788b5244c9fbc595276ab3c2be5be5a4/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-25](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 43
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation of internet-facing PaperCut NG and MF servers dominates the review order, because recently updated versions remain vulnerable and the vendor's interim advice is to block internet access and check for compromise. Alongside it, a critical flaw in MongoDB Ops Manager allows an attacker without a login to set the password of the most privileged console account in the default configuration. Both developments put emergency mitigation evidence and privileged account integrity ahead of routine remediation reporting. Accountable owners should confirm exposed-asset scope, interim mitigations, and evidence that privileged accounts were reviewed. [Active exploitation of zero-day vulnerabilities in NG/MF servers](https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers); [Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords](https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html)
+Active exploitation of internet-facing products sets the review order for control owners this period. PaperCut NG/MF print management servers are reported under targeted attacks while the fix is still days away, and Quantum CatDV Server has been added to the CISA KEV catalog citing evidence of active exploitation. Trellix HX appliances are also reported under active exploitation following a warning from European cybersecurity agencies. These developments put emergency remediation, compensating controls and pre-patch exposure checks at the centre of assurance over exposed services. [PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks](https://socradar.io/blog/papercut-ng-mf-ai-generated-attacks-zero-day/); [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html); [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html)
 
-Assurance beyond project attestation recurs this period: an altered Eclipse Temurin 17 marketplace download link carried fresh signatures that verify against the project's signing key, and a backdoor was disclosed in Debian's anacron that is capable of running a payload with root privileges. NHG Health also disclosed a data breach affecting approximately 1.1 million people, which puts sensitive-data access and retention records at the centre of the evidence request. These findings shift attention from installation and purchase records to integrity checks and data-handling evidence held by accountable owners. [Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL](https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html); [Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian](https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html); [Singapore healthcare data breach impacts 1.1 million people](https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/)
+Identity, certificate and supplier assurance also warrant review. A critical flaw in MongoDB Ops Manager is reported to let an attacker without a login set another local user's password, including the Global Owner, in installations that allow new users to register by default. Eclipse Adoptium saw an altered marketplace download link carry signatures that verify against the project's marketplace signing key, and wolfSSL client certificate bypasses are reported in a TLS library used by servers and embedded devices. Accountable owners should confirm affected deployments, supplier assurance evidence and whether authentication and distribution controls remain effective. [Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords](https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html); [Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL](https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html); [Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track](https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### PaperCut NG and MF servers remain vulnerable to active exploitation
+### Internet-facing PaperCut NG/MF print management servers face exploitation with fix days away
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** With exploitation reported before a fix was available, emergency mitigation and compromise checks carry the assurance burden for exposed print services, and routine patching evidence no longer reflects the exposure. The accountable owner should confirm the scope of internet-facing instances, the interim blocking of internet access, and evidence that signs of compromise were checked.
+**Why it matters:** The source reports the fix is still days away, so emergency mitigation and exposure checks carry the assurance weight while remediation is unavailable. The accountable owner should confirm exposed-asset scope, compensating controls and evidence of pre-patch verification.
 
-**Source evidence:** “On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence &#40;AI&#41;-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time &#40;UTC&#41;. Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.” [Active exploitation of zero-day vulnerabilities in NG/MF servers](https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers)
+**Source evidence:** “PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.” [PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks](https://socradar.io/blog/papercut-ng-mf-ai-generated-attacks-zero-day/)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,11 +40,39 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### MongoDB Ops Manager exposes privileged account passwords to unauthenticated attackers
+### Quantum CatDV Server enters CISA KEV catalog citing exploitation evidence
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** The listing cites evidence of active exploitation, so emergency remediation and pre-patch exposure checks are central to assurance over exposed servers. The accountable owner should confirm asset scope, patch or mitigation status and evidence of compromise review.
+
+**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### Trellix HX appliances face active exploitation after European cybersecurity agencies warn
+
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+
+**Why it matters:** A warning from European cybersecurity agencies places active exploitation of these appliances in scope for emergency remediation and exposure review. The accountable owner should confirm affected appliance inventory, applied mitigations and evidence that protected information remains protected.
+
+**Source evidence:** “Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.” [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html)
+
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
+
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
+
+### MongoDB Ops Manager exposes privileged password reset without authentication
 
 **Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** A path to the most privileged console account without authentication weakens the assumption that console access depends on valid credentials, making privileged account integrity the first control question. The accountable owner should confirm whether the installation permits new users to register themselves and provide evidence of privileged account and session review.
+**Why it matters:** The reported flaw allows an unauthenticated password reset for another local account, including the most privileged one, which undermines assurance over privileged account control. The accountable owner should confirm affected installations, the new-user registration setting and evidence that privileged resets are controlled.
 
 **Source evidence:** “A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.” [Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords](https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html)
 
@@ -54,13 +82,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
-### Eclipse Temurin 17 listing carries signatures that verify against the project key
+### Eclipse Adoptium exposes altered marketplace download link carrying verifying signatures
 
 **Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Fresh signatures that verify against the project's signing key remove the download verification that signatures are meant to supply, so the control question shifts to how the supplier detected and reported the change. The accountable owner should confirm the supplier's detection and notification evidence and the reliance placed on that download path.
+**Why it matters:** The altered listing carried signatures that verify against the project's signing key, which weakens assurance over supplier-controlled software distribution and download integrity. The accountable owner should confirm supplier notification, exposure assessment and evidence that downstream artifacts are verified.
 
-**Source evidence:** “A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found” [Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL](https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html)
+**Source evidence:** “A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key” [Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL](https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html)
 
 **Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
@@ -68,59 +96,31 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Debian's anacron contains a backdoor able to run payloads with root privileges
+### wolfSSL client certificate bypasses weaken authentication assurance
 
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
+**Review priority:** Medium · Access management · Owner: Identity and access owner
 
-**Why it matters:** A backdoor with root privileges inside a distribution package undermines the assumption that installed system packages are trustworthy, so assurance rests on package integrity checks rather than installation records alone. The accountable owner should confirm which deployed systems carry the affected package versions and the remediation status recorded for them.
+**Why it matters:** The disclosure identifies three ways past client certificate authentication in a TLS library used by servers and embedded devices, which weakens assurance that certificate-based access boundaries hold. The accountable owner should confirm where wolfSSL is deployed and what evidence shows the authentication path has been reviewed.
 
-**Source evidence:** “Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list.” [Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian](https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html)
+**Source evidence:** “The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL” [Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track](https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html)
 
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### NHG Health discloses breach affecting approximately 1.1 million people
-
-**Review priority:** Medium · Data protection · Owner: Data and privacy owners
-
-**Why it matters:** A breach affecting approximately 1.1 million people makes records of sensitive-data access and retention the primary assurance evidence for the exposed population. The accountable owner should confirm the data inventory for affected systems, the access restrictions in place, and the documented exposure assessment.
-
-**Source evidence:** “Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack” [Singapore healthcare data breach impacts 1.1 million people](https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/)
-
-**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
-
-**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
-
-### AirDrop certificate flaw permits impersonation of an iPhone owner without a tap
-
-**Review priority:** Low · Governance and accountability · Owner: Risk and control owners
-
-**Why it matters:** Where an advisory understates the impact of a patched flaw, risk decisions taken from advisory text alone can understate exposure, so assurance depends on how vendor descriptions are validated. The accountable owner should confirm the assumption recorded against this advisory and the decision taken to act on or accept the residual risk.
-
-**Source evidence:** “A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.” [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html)
-
-**Evidence to request:** The affected assumption, accountable owner and a recorded decision to act or accept risk.
-
-**Decision trigger:** If an assumption no longer holds, record an accountable decision to change the control or accept the resulting uncertainty.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
 ## Source Highlights
 
 - [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-ce0a01345b9e)
 - [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-345cdcb168dd)
 - [CVE-2026-145459: Apple MobileBackup Zero-Day Exploited](https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-416e796516aa)
-- [CISA Adds Four Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-c231f62fa340)
 - [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-959925edd58a)
 - [Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords](https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-a4d4fba3af4d)
+- [PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks](https://socradar.io/blog/papercut-ng-mf-ai-generated-attacks-zero-day/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-197b9bbae26d)
+- [Wireshark's Distribution Feature, \(Fri, Dec 25th\)](https://isc.sans.edu/diary/rss/33654) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-4405d05f7496)
+- [Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords](https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-1a034c3c76a4)
+- [Top 10 AI Agents for Cybersecurity Operations](https://socradar.io/blog/top-ai-agents-cybersecurity-operations/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-002d0363d548)
+- [Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track](https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b53c2986a4bf)
 - [Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL](https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-7817774d5d0a)
 - [Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian](https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b9ca2ca4fb5a)
-- [Singapore healthcare data breach impacts 1.1 million people](https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-58f4d3493225)
-- [Active exploitation of zero-day vulnerabilities in NG/MF servers](https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-f1e82fac8663)
-- [PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers](https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-d99f24c7d7d1)
-- [The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting](https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-df67dc72eeb4)
