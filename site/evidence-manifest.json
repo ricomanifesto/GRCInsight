@@ -8,98 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          10
+          6
         ],
-        "focus": "PaperCut NG and MF servers",
+        "focus": "internet-facing PaperCut NG/MF print management servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
-        "headline": "PaperCut NG and MF servers remain vulnerable to active exploitation",
-        "significance": "With exploitation reported before a fix was available, emergency mitigation and compromise checks carry the assurance burden for exposed print services, and routine patching evidence no longer reflects the exposure. The accountable owner should confirm the scope of internet-facing instances, the interim blocking of internet access, and evidence that signs of compromise were checked."
+        "evidence_excerpt": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.",
+        "headline": "Internet-facing PaperCut NG/MF print management servers face exploitation with fix days away",
+        "significance": "The source reports the fix is still days away, so emergency mitigation and exposure checks carry the assurance weight while remediation is unavailable. The accountable owner should confirm exposed-asset scope, compensating controls and evidence of pre-patch verification."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Quantum CatDV Server",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "headline": "Quantum CatDV Server enters CISA KEV catalog citing exploitation evidence",
+        "significance": "The listing cites evidence of active exploitation, so emergency remediation and pre-patch exposure checks are central to assurance over exposed servers. The accountable owner should confirm asset scope, patch or mitigation status and evidence of compromise review."
+      },
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Trellix HX appliances",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.",
+        "headline": "Trellix HX appliances face active exploitation after European cybersecurity agencies warn",
+        "significance": "A warning from European cybersecurity agencies places active exploitation of these appliances in scope for emergency remediation and exposure review. The accountable owner should confirm affected appliance inventory, applied mitigations and evidence that protected information remains protected."
       },
       {
         "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          6
+          5
         ],
         "focus": "MongoDB Ops Manager",
         "evidence_origin": "summary",
         "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager exposes privileged account passwords to unauthenticated attackers",
-        "significance": "A path to the most privileged console account without authentication weakens the assumption that console access depends on valid credentials, making privileged account integrity the first control question. The accountable owner should confirm whether the installation permits new users to register themselves and provide evidence of privileged account and session review."
+        "headline": "MongoDB Ops Manager exposes privileged password reset without authentication",
+        "significance": "The reported flaw allows an unauthenticated password reset for another local account, including the most privileged one, which undermines assurance over privileged account control. The accountable owner should confirm affected installations, the new-user registration setting and evidence that privileged resets are controlled."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          7
+          11
         ],
-        "focus": "Eclipse Temurin 17",
+        "focus": "Eclipse Adoptium",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found",
-        "headline": "Eclipse Temurin 17 listing carries signatures that verify against the project key",
-        "significance": "Fresh signatures that verify against the project's signing key remove the download verification that signatures are meant to supply, so the control question shifts to how the supplier detected and reported the change. The accountable owner should confirm the supplier's detection and notification evidence and the reliance placed on that download path."
+        "evidence_excerpt": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key",
+        "headline": "Eclipse Adoptium exposes altered marketplace download link carrying verifying signatures",
+        "significance": "The altered listing carried signatures that verify against the project's signing key, which weakens assurance over supplier-controlled software distribution and download integrity. The accountable owner should confirm supplier notification, exposure assessment and evidence that downstream artifacts are verified."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
-          8
+          10
         ],
-        "focus": "Debian's anacron",
+        "focus": "wolfSSL",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list.",
-        "headline": "Debian's anacron contains a backdoor able to run payloads with root privileges",
-        "significance": "A backdoor with root privileges inside a distribution package undermines the assumption that installed system packages are trustworthy, so assurance rests on package integrity checks rather than installation records alone. The accountable owner should confirm which deployed systems carry the affected package versions and the remediation status recorded for them."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "medium",
-        "source_ids": [
-          9
-        ],
-        "focus": "NHG Health",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack",
-        "headline": "NHG Health discloses breach affecting approximately 1.1 million people",
-        "significance": "A breach affecting approximately 1.1 million people makes records of sensitive-data access and retention the primary assurance evidence for the exposed population. The accountable owner should confirm the data inventory for affected systems, the access restrictions in place, and the documented exposure assessment."
-      },
-      {
-        "control_id": "governance",
-        "priority": "low",
-        "source_ids": [
-          5
-        ],
-        "focus": "AirDrop",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.",
-        "headline": "AirDrop certificate flaw permits impersonation of an iPhone owner without a tap",
-        "significance": "Where an advisory understates the impact of a patched flaw, risk decisions taken from advisory text alone can understate exposure, so assurance depends on how vendor descriptions are validated. The accountable owner should confirm the assumption recorded against this advisory and the decision taken to act on or accept the residual risk."
+        "evidence_excerpt": "The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL",
+        "headline": "wolfSSL client certificate bypasses weaken authentication assurance",
+        "significance": "The disclosure identifies three ways past client certificate authentication in a TLS library used by servers and embedded devices, which weakens assurance that certificate-based access boundaries hold. The accountable owner should confirm where wolfSSL is deployed and what evidence shows the authentication path has been reviewed."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of internet-facing PaperCut NG and MF servers dominates the review order, because recently updated versions remain vulnerable and the vendor's interim advice is to block internet access and check for compromise. Alongside it, a critical flaw in MongoDB Ops Manager allows an attacker without a login to set the password of the most privileged console account in the default configuration. Both developments put emergency mitigation evidence and privileged account integrity ahead of routine remediation reporting. Accountable owners should confirm exposed-asset scope, interim mitigations, and evidence that privileged accounts were reviewed.",
+          "text": "Active exploitation of internet-facing products sets the review order for control owners this period. PaperCut NG/MF print management servers are reported under targeted attacks while the fix is still days away, and Quantum CatDV Server has been added to the CISA KEV catalog citing evidence of active exploitation. Trellix HX appliances are also reported under active exploitation following a warning from European cybersecurity agencies. These developments put emergency remediation, compensating controls and pre-patch exposure checks at the centre of assurance over exposed services.",
           "source_ids": [
-            10,
-            6
+            6,
+            2,
+            1
           ]
         },
         {
-          "text": "Assurance beyond project attestation recurs this period: an altered Eclipse Temurin 17 marketplace download link carried fresh signatures that verify against the project's signing key, and a backdoor was disclosed in Debian's anacron that is capable of running a payload with root privileges. NHG Health also disclosed a data breach affecting approximately 1.1 million people, which puts sensitive-data access and retention records at the centre of the evidence request. These findings shift attention from installation and purchase records to integrity checks and data-handling evidence held by accountable owners.",
+          "text": "Identity, certificate and supplier assurance also warrant review. A critical flaw in MongoDB Ops Manager is reported to let an attacker without a login set another local user's password, including the Global Owner, in installations that allow new users to register by default. Eclipse Adoptium saw an altered marketplace download link carry signatures that verify against the project's marketplace signing key, and wolfSSL client certificate bypasses are reported in a TLS library used by servers and embedded devices. Accountable owners should confirm affected deployments, supplier assurance evidence and whether authentication and distribution controls remain effective.",
           "source_ids": [
-            7,
-            8,
-            9
+            5,
+            11,
+            10
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-25T09:23:39.784647Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/338c55bdc045a3a0f137443dd84f1f24dd54c934/site/feed.xml",
+  "generated_at": "2026-12-25T12:23:14.098893Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/92baf852788b5244c9fbc595276ab3c2be5be5a4/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-25",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/",
@@ -179,33 +180,6 @@
       "effective_date_evidence": null
     },
     {
-      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-c231f62fa340",
-      "cves": [
-        "CVE-2026-125615",
-        "CVE-2026-144980",
-        "CVE-2026-156441",
-        "CVE-2026-156442"
-      ],
-      "snippet": "CISA Adds Four Known Exploited Vulnerabilities to Catalog CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. B",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
-          "text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
-          "text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability CVE-2026-156442 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
       "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
       "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-959925edd58a",
@@ -254,6 +228,116 @@
       "effective_date_evidence": null
     },
     {
+      "title": "PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks",
+      "url": "https://socradar.io/blog/papercut-ng-mf-ai-generated-attacks-zero-day/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-197b9bbae26d",
+      "cves": [],
+      "snippet": "PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed… PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “com",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…",
+          "text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…",
+          "text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
+      "url": "https://isc.sans.edu/diary/rss/33654",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-4405d05f7496",
+      "cves": [],
+      "snippet": "Wireshark's Distribution Feature, (Fri, Dec 25th) Wireshark has a new, nifty feature: distribution statistics. Wireshark has a new, nifty feature: distribution statistics.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Wireshark has a new, nifty feature: distribution statistics.",
+          "text": "Wireshark has a new, nifty feature: distribution statistics."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Wireshark has a new, nifty feature: distribution statistics.",
+          "text": "Wireshark has a new, nifty feature: distribution statistics."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-1a034c3c76a4",
+      "cves": [],
+      "snippet": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA… Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA…",
+          "text": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA…",
+          "text": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Top 10 AI Agents for Cybersecurity Operations",
+      "url": "https://socradar.io/blog/top-ai-agents-cybersecurity-operations/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-002d0363d548",
+      "cves": [],
+      "snippet": "Top 10 AI Agents for Cybersecurity Operations Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take… Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…",
+          "text": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…",
+          "text": "Security teams have no shortage of tools that create alerts. AI agents are built to work through them. They read an alert, decide what to check next, query the right systems, and return a verdict with evidence, while analysts keep control of the actions that matter most. This guide covers ten AI agents that take…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b53c2986a4bf",
+      "cves": [],
+      "snippet": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices… An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed t",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…",
+          "text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…",
+          "text": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
       "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-7817774d5d0a",
@@ -293,94 +377,6 @@
           "extraction_version": 1,
           "raw_text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…",
           "text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-58f4d3493225",
-      "cves": [],
-      "snippet": "Singapore healthcare data breach impacts 1.1 million people Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack… Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack…",
-          "text": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack…",
-          "text": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
-      "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-f1e82fac8663",
-      "cves": [],
-      "snippet": "Active exploitation of zero-day vulnerabilities in NG/MF servers At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise. At a glance",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
-          "text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
-          "text": "At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-d99f24c7d7d1",
-      "cves": [],
-      "snippet": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about… PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificia",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about…",
-          "text": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about…",
-          "text": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
-      "url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-df67dc72eeb4",
-      "cves": [],
-      "snippet": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting Security culture works best when the dull, essential routines become the easiest thing for people to do. Security culture works best when the dull, essential routines become the easiest thing for people to do.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Security culture works best when the dull, essential routines become the easiest thing for people to do.",
-          "text": "Security culture works best when the dull, essential routines become the easiest thing for people to do."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Security culture works best when the dull, essential routines become the easiest thing for people to do.",
-          "text": "Security culture works best when the dull, essential routines become the easiest thing for people to do."
         }
       ],
       "effective_date_evidence": null
