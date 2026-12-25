@@ -8,83 +8,108 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          7
+          10
         ],
         "focus": "PaperCut NG and MF servers",
         "evidence_origin": "summary",
         "evidence_excerpt": "On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise.",
-        "headline": "PaperCut NG and MF servers face active exploitation with security updates still pending",
-        "significance": "Organizations running internet-facing print servers have no patched version available, so assurance rests on isolation and compromise checks rather than remediation evidence. The accountable owner should confirm which deployments are exposed, that internet access has been blocked, and that checks for signs of compromise are recorded."
+        "headline": "PaperCut NG and MF servers remain vulnerable to active exploitation",
+        "significance": "With exploitation reported before a fix was available, emergency mitigation and compromise checks carry the assurance burden for exposed print services, and routine patching evidence no longer reflects the exposure. The accountable owner should confirm the scope of internet-facing instances, the interim blocking of internet access, and evidence that signs of compromise were checked."
       },
       {
-        "control_id": "monitoring",
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "MongoDB Ops Manager",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
+        "headline": "MongoDB Ops Manager exposes privileged account passwords to unauthenticated attackers",
+        "significance": "A path to the most privileged console account without authentication weakens the assumption that console access depends on valid credentials, making privileged account integrity the first control question. The accountable owner should confirm whether the installation permits new users to register themselves and provide evidence of privileged account and session review."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "Eclipse Temurin 17",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found",
+        "headline": "Eclipse Temurin 17 listing carries signatures that verify against the project key",
+        "significance": "Fresh signatures that verify against the project's signing key remove the download verification that signatures are meant to supply, so the control question shifts to how the supplier detected and reported the change. The accountable owner should confirm the supplier's detection and notification evidence and the reliance placed on that download path."
+      },
+      {
+        "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
           8
         ],
-        "focus": "NG/MF print management software",
+        "focus": "Debian's anacron",
         "evidence_origin": "summary",
-        "evidence_excerpt": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.",
-        "headline": "NG/MF print management software faces AI-generated multi-step attacks",
-        "significance": "Multi-step activity may not be distinguishable from ordinary use without deliberate detection coverage and clear alert ownership. The accountable owner should confirm telemetry, a detection test and investigation ownership for internet-facing deployments of this software."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          12
-        ],
-        "focus": "KFC Japan",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users",
-        "headline": "KFC Japan discloses breach of third-party cloud-based data analytics service",
-        "significance": "The disclosure places the exposure in a supplier-operated analytics dependency rather than in the organization's own systems, so assurance rests on supplier control evidence and escalation routes. The accountable owner should confirm the supplier's access scope and the assurance available for the personal information involved."
+        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list.",
+        "headline": "Debian's anacron contains a backdoor able to run payloads with root privileges",
+        "significance": "A backdoor with root privileges inside a distribution package undermines the assumption that installed system packages are trustworthy, so assurance rests on package integrity checks rather than installation records alone. The accountable owner should confirm which deployed systems carry the affected package versions and the remediation status recorded for them."
       },
       {
         "control_id": "data_protection",
-        "priority": "high",
+        "priority": "medium",
         "source_ids": [
-          6
+          9
         ],
         "focus": "NHG Health",
         "evidence_origin": "summary",
         "evidence_excerpt": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack",
         "headline": "NHG Health discloses breach affecting approximately 1.1 million people",
-        "significance": "A breach affecting approximately 1.1 million people in a health context makes data inventory, access restrictions and audit logging the central assurance questions, and the health minister's indication that threat actors may have used AI tools adds uncertainty about how the activity was detected. The accountable owner should confirm the data inventory for the affected population and a documented exposure assessment."
+        "significance": "A breach affecting approximately 1.1 million people makes records of sensitive-data access and retention the primary assurance evidence for the exposed population. The accountable owner should confirm the data inventory for affected systems, the access restrictions in place, and the documented exposure assessment."
+      },
+      {
+        "control_id": "governance",
+        "priority": "low",
+        "source_ids": [
+          5
+        ],
+        "focus": "AirDrop",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.",
+        "headline": "AirDrop certificate flaw permits impersonation of an iPhone owner without a tap",
+        "significance": "Where an advisory understates the impact of a patched flaw, risk decisions taken from advisory text alone can understate exposure, so assurance depends on how vendor descriptions are validated. The accountable owner should confirm the assumption recorded against this advisory and the decision taken to act on or accept the residual risk."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of internet-facing PaperCut NG and MF servers is the leading review priority this period. The vendor warned of active exploitation through artificial intelligence (AI)-assisted, multi-stage attacks, with recently updated versions still vulnerable and security updates not yet released, so the interim assurance position rests on blocking internet access and checking for signs of compromise. Because the activity is described as AI-generated and multi-step, whether monitoring and alert ownership can recognize that pattern is a separate question for detection owners.",
+          "text": "Active exploitation of internet-facing PaperCut NG and MF servers dominates the review order, because recently updated versions remain vulnerable and the vendor's interim advice is to block internet access and check for compromise. Alongside it, a critical flaw in MongoDB Ops Manager allows an attacker without a login to set the password of the most privileged console account in the default configuration. Both developments put emergency mitigation evidence and privileged account integrity ahead of routine remediation reporting. Accountable owners should confirm exposed-asset scope, interim mitigations, and evidence that privileged accounts were reviewed.",
           "source_ids": [
-            7,
-            8
+            10,
+            6
           ]
         },
         {
-          "text": "Two personal data disclosures shift attention to supplier and data assurance. KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, and NHG Health disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. Both events make data inventories, supplier access scope and documented exposure assessments the evidence owners should confirm first.",
+          "text": "Assurance beyond project attestation recurs this period: an altered Eclipse Temurin 17 marketplace download link carried fresh signatures that verify against the project's signing key, and a backdoor was disclosed in Debian's anacron that is capable of running a payload with root privileges. NHG Health also disclosed a data breach affecting approximately 1.1 million people, which puts sensitive-data access and retention records at the centre of the evidence request. These findings shift attention from installation and purchase records to integrity checks and data-handling evidence held by accountable owners.",
           "source_ids": [
-            12,
-            6
+            7,
+            8,
+            9
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-24T21:22:52.401872Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/234270b437aac2dfd502f06d2cea1d36eac462ea/site/feed.xml",
+  "generated_at": "2026-12-25T09:23:39.784647Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/338c55bdc045a3a0f137443dd84f1f24dd54c934/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-24",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/",
+  "digest_issue_date": "2026-12-25",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
     {
       "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
       "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-ce0a01345b9e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-ce0a01345b9e",
       "cves": [
         "CVE-2026-107101"
       ],
@@ -108,7 +133,7 @@
     {
       "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-345cdcb168dd",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-345cdcb168dd",
       "cves": [
         "CVE-2026-156441"
       ],
@@ -132,7 +157,7 @@
     {
       "title": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited",
       "url": "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-416e796516aa",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-416e796516aa",
       "cves": [
         "CVE-2026-145459"
       ],
@@ -156,7 +181,7 @@
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-c231f62fa340",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-c231f62fa340",
       "cves": [
         "CVE-2026-125615",
         "CVE-2026-144980",
@@ -181,9 +206,33 @@
       "effective_date_evidence": null
     },
     {
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-959925edd58a",
+      "cves": [
+        "CVE-2026-114015"
+      ],
+      "snippet": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the… A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…",
+          "text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…",
+          "text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
       "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-a4d4fba3af4d",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-a4d4fba3af4d",
       "cves": [
         "CVE-2026-155101"
       ],
@@ -205,9 +254,53 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-7817774d5d0a",
+      "cves": [],
+      "snippet": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI… A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over fou",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…",
+          "text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…",
+          "text": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-b9ca2ca4fb5a",
+      "cves": [],
+      "snippet": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job… Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…",
+          "text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…",
+          "text": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Singapore healthcare data breach impacts 1.1 million people",
       "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-58f4d3493225",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-58f4d3493225",
       "cves": [],
       "snippet": "Singapore healthcare data breach impacts 1.1 million people Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack… Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack…",
       "article_evidence": [
@@ -229,7 +322,7 @@
     {
       "title": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
       "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-f1e82fac8663",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-f1e82fac8663",
       "cves": [],
       "snippet": "Active exploitation of zero-day vulnerabilities in NG/MF servers At a glance: On December 24, 2026, PaperCut warned of active exploitation of vulnerabilities in internet-facing PaperCut NG and MF servers through artificial intelligence (AI)-assisted, multi-stage attacks. Threat actors are exploiting chains of vulnerabilities identified by external security researchers. Even the recently updated versions 26.0.7 and 25.0.14 remain vulnerable. PaperCut plans to release security updates 26.0.8 and 25.0.15 on December 28, 2026, at 23:00 Coordinated Universal Time (UTC). Until then, the vendor recommends blocking internet access to affected servers and checking for signs of compromise. At a glance",
       "article_evidence": [
@@ -251,7 +344,7 @@
     {
       "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
       "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-d99f24c7d7d1",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-d99f24c7d7d1",
       "cves": [],
       "snippet": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about… PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificia",
       "article_evidence": [
@@ -273,7 +366,7 @@
     {
       "title": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
       "url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-df67dc72eeb4",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-25/#reporting-df67dc72eeb4",
       "cves": [],
       "snippet": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting Security culture works best when the dull, essential routines become the easiest thing for people to do. Security culture works best when the dull, essential routines become the easiest thing for people to do.",
       "article_evidence": [
@@ -288,72 +381,6 @@
           "extraction_version": 1,
           "raw_text": "Security culture works best when the dull, essential routines become the easiest thing for people to do.",
           "text": "Security culture works best when the dull, essential routines become the easiest thing for people to do."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-355e25057fd5",
-      "cves": [],
-      "snippet": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility… The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payme",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…",
-          "text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…",
-          "text": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries. Guardio Labs, which shared its findings with The Hacker News ahead of publication, said the payment pages are associated with portals for parking fines, utility…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-08ed2dd594a4",
-      "cves": [],
-      "snippet": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the… A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regu",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…",
-          "text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…",
-          "text": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping track of when they replied. That leaves the…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-24/#reporting-a71864a51890",
-      "cves": [],
-      "snippet": "KFC Japan warns of data breach affecting up to 17.45 million customers KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users… KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
-          "text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…",
-          "text": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users…"
         }
       ],
       "effective_date_evidence": null
