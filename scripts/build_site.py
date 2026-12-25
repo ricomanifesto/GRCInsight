@@ -813,17 +813,109 @@ def with_archive_detail_chrome(html: str, generated: datetime) -> str:
     return html.replace(main_node, f"{context_node}\n    {main_node}", 1)
 
 
+def _site_identity_fields() -> dict[str, object]:
+    return {
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "GRCInsight",
+            "url": PUBLIC_SITE_URL,
+        },
+        "author": CANONICAL_AUTHOR,
+        "publisher": {
+            "@type": "Organization",
+            "name": "Rico Manifesto",
+            "url": "https://ricomanifesto.com/",
+        },
+        "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+    }
+
+
+def _social_meta_tags_html(
+    *,
+    og_type: str,
+    title: str,
+    description: str,
+    canonical_url: str,
+    image_url: str | None = None,
+) -> str:
+    resolved_image_url = (
+        f"{PUBLIC_SITE_URL}static/social-preview.png" if image_url is None else image_url
+    )
+    escaped_title = escape(title, quote=True)
+    escaped_description = escape(description, quote=True)
+    escaped_url = escape(canonical_url, quote=True)
+    escaped_image = escape(resolved_image_url, quote=True)
+    return (
+        f'    <meta property="og:type" content="{escape(og_type, quote=True)}">\n'
+        '    <meta property="og:site_name" content="GRCInsight">\n'
+        f'    <meta property="og:title" content="{escaped_title}">\n'
+        f'    <meta property="og:description" content="{escaped_description}">\n'
+        f'    <meta property="og:url" content="{escaped_url}">\n'
+        f'    <meta property="og:image" content="{escaped_image}">\n'
+        '    <meta name="twitter:card" content="summary_large_image">\n'
+        f'    <meta name="twitter:title" content="{escaped_title}">\n'
+        f'    <meta name="twitter:description" content="{escaped_description}">\n'
+        f'    <meta name="twitter:image" content="{escaped_image}">\n'
+    )
+
+
+def _archive_detail_json_ld(
+    *,
+    page_title: str,
+    description: str,
+    canonical_url: str,
+    generated: datetime,
+) -> str:
+    date_published = (
+        generated.astimezone(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+    payload: dict[str, object] = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": page_title,
+        "name": page_title,
+        "description": description,
+        "url": canonical_url,
+        "datePublished": date_published,
+        **_site_identity_fields(),
+    }
+    return _serialize_json_ld(payload)
+
+
 def archive_detail_html(
-    markdown: str, manifest: object = None, report_html: str | None = None
+    markdown: str,
+    manifest: object = None,
+    report_html: str | None = None,
+    *,
+    report_key: str | None = None,
 ) -> str:
     fields = report_fields(markdown)
     title = fields.get("title", "GRC Intelligence Report")
     generated_raw = fields.get("generated", "")
     generated = parse_generated(generated_raw)
+    slug = report_key if report_key is not None else archive_slug(generated)
+    if parse_archive_slug(slug) is None:
+        fail(f"invalid archive slug: {slug}")
     if report_html is None:
         report_html = render_report(markdown, manifest)
     page_title = archive_detail_title(title, generated)
     page_description = archive_detail_description(generated)
+    canonical_url = f"{PUBLIC_SITE_URL}archive/{slug}/"
+    social_meta_html = _social_meta_tags_html(
+        og_type="article",
+        title=page_title,
+        description=page_description,
+        canonical_url=canonical_url,
+    )
+    json_ld = _archive_detail_json_ld(
+        page_title=page_title,
+        description=page_description,
+        canonical_url=canonical_url,
+        generated=generated,
+    )
     html = f"""<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -831,6 +923,10 @@ def archive_detail_html(
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{escape(page_title)}</title>
     <meta name="description" content="{escape(page_description, quote=True)}">
+    <link rel="canonical" href="{escape(canonical_url, quote=True)}">
+    <link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">
+{social_meta_html}    <script type="application/ld+json">{json_ld}</script>
     <link rel="stylesheet" href="../../static/style.css">
   </head>
   <body>
@@ -1007,18 +1103,7 @@ def _secondary_page_json_ld(
         "name": name,
         "description": description,
         "url": canonical_url,
-        "isPartOf": {
-            "@type": "WebSite",
-            "name": "GRCInsight",
-            "url": PUBLIC_SITE_URL,
-        },
-        "author": CANONICAL_AUTHOR,
-        "publisher": {
-            "@type": "Organization",
-            "name": "Rico Manifesto",
-            "url": "https://ricomanifesto.com/",
-        },
-        "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+        **_site_identity_fields(),
     }
     return _serialize_json_ld(payload)
 
@@ -1038,6 +1123,12 @@ def _secondary_page_html(
     extra_head_html: str = "",
 ) -> str:
     canonical_url = f"{PUBLIC_SITE_URL}{canonical_path}"
+    social_meta_html = _social_meta_tags_html(
+        og_type="website",
+        title=page_title,
+        description=description,
+        canonical_url=canonical_url,
+    )
     json_ld = _secondary_page_json_ld(
         schema_type=schema_type,
         name=page_title,
@@ -1049,10 +1140,10 @@ def _secondary_page_html(
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{page_title}</title>
-    <meta name="description" content="{description}">
-    <link rel="canonical" href="{canonical_url}">
-{extra_head_html}    <script type="application/ld+json">{json_ld}</script>
+    <title>{escape(page_title)}</title>
+    <meta name="description" content="{escape(description, quote=True)}">
+    <link rel="canonical" href="{escape(canonical_url, quote=True)}">
+{extra_head_html}{social_meta_html}    <script type="application/ld+json">{json_ld}</script>
     <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
@@ -1774,10 +1865,12 @@ def expected_outputs(
     ) in enumerate(zip(archived, archived_entries), start=1):
         # Markdown and manifests retain publication-era evidence; HTML is a
         # deterministic reader projection shared with the current report.
-        outputs[report_md.parent / "index.html"] = archive_detail_html(
-            archived_markdown, report_html=entry.report_html
-        )
         report_key = report_md.parent.name
+        outputs[report_md.parent / "index.html"] = archive_detail_html(
+            archived_markdown,
+            report_html=entry.report_html,
+            report_key=report_key,
+        )
         title = fields.get("title", "GRC Intelligence Report")
         generated_at = generated.isoformat().replace("+00:00", "Z")
         label = display_timestamp(generated)

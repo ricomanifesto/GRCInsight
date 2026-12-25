@@ -103,7 +103,7 @@ def test_llms_txt_strips_em_dashes_and_filters_virtual_events():
     assert "2026-12-05T20-00-00Z/report.md" not in text
 
 
-def test_root_index_html_includes_alternate_links_and_archive_detail_does_not():
+def test_root_index_and_archive_detail_emit_expected_alternate_links():
     template = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     markdown = (
         "# GRC Intelligence Report - 2026-12-05\n"
@@ -127,6 +127,9 @@ def test_root_index_html_includes_alternate_links_and_archive_detail_does_not():
         report_html='<section class="card"><h2>Executive Summary</h2></section>',
     )
     alt_md = '<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown Twin">'
+    alt_archive_md = (
+        '<link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">'
+    )
     alt_llms = '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">'
     assert rendered_root.count(alt_md) == 1
     assert rendered_root.count(alt_llms) == 1
@@ -141,7 +144,8 @@ def test_root_index_html_includes_alternate_links_and_archive_detail_does_not():
         report_html='<section class="card"><h2>Executive Summary</h2></section>',
     )
     assert alt_md not in archived_html
-    assert alt_llms not in archived_html
+    assert archived_html.count(alt_archive_md) == 1
+    assert archived_html.count(alt_llms) == 1
     assert build_site.NEWSLETTER_URL not in archived_html
 
 

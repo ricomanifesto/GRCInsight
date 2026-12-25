@@ -502,20 +502,72 @@ def validate_site_identity(
     validate_sitemap_xml(sitemap_xml, archive_dir=archive_dir)
 
 
+def _expected_page_identity_common() -> dict[str, object]:
+    return {
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "GRCInsight",
+            "url": PUBLIC_SITE_URL,
+        },
+        "author": CANONICAL_AUTHOR,
+        "publisher": {
+            "@type": "Organization",
+            "name": "Rico Manifesto",
+            "url": "https://ricomanifesto.com/",
+        },
+        "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+    }
+
+
+def _validate_social_meta_tags(
+    page_html: str,
+    page_name: str,
+    *,
+    og_type: str,
+    title: str,
+    description: str,
+    canonical_url: str,
+) -> None:
+    social_image_url = f"{PUBLIC_SITE_URL}static/social-preview.png"
+    expected_tags = (
+        ("og:type", f'<meta property="og:type" content="{escape(og_type, quote=True)}">'),
+        ("og:site_name", '<meta property="og:site_name" content="GRCInsight">'),
+        ("og:title", f'<meta property="og:title" content="{escape(title, quote=True)}">'),
+        (
+            "og:description",
+            f'<meta property="og:description" content="{escape(description, quote=True)}">',
+        ),
+        (
+            "og:url",
+            f'<meta property="og:url" content="{escape(canonical_url, quote=True)}">',
+        ),
+        (
+            "og:image",
+            f'<meta property="og:image" content="{escape(social_image_url, quote=True)}">',
+        ),
+        ("twitter:card", '<meta name="twitter:card" content="summary_large_image">'),
+        (
+            "twitter:title",
+            f'<meta name="twitter:title" content="{escape(title, quote=True)}">',
+        ),
+        (
+            "twitter:description",
+            f'<meta name="twitter:description" content="{escape(description, quote=True)}">',
+        ),
+        (
+            "twitter:image",
+            f'<meta name="twitter:image" content="{escape(social_image_url, quote=True)}">',
+        ),
+    )
+    for label, expected_tag in expected_tags:
+        if expected_tag not in page_html:
+            fail(f"{page_name} missing required {label} metadata")
+
+
 def validate_secondary_page_identity(
     archive_html: str, publication_history_html: str
 ) -> None:
-    expected_author = CANONICAL_AUTHOR
-    expected_publisher = {
-        "@type": "Organization",
-        "name": "Rico Manifesto",
-        "url": "https://ricomanifesto.com/",
-    }
-    expected_site = {
-        "@type": "WebSite",
-        "name": "GRCInsight",
-        "url": PUBLIC_SITE_URL,
-    }
+    common_identity = _expected_page_identity_common()
     pages = (
         (
             "archive/index.html",
@@ -537,6 +589,16 @@ def validate_secondary_page_identity(
     for page_name, page_html, schema_type, name, description, url in pages:
         if 'href="https://ricomanifesto.com/">Michael Rico</a>' not in page_html:
             fail(f"{page_name} missing visible Michael Rico authorship link")
+        if f'<link rel="canonical" href="{escape(url, quote=True)}">' not in page_html:
+            fail(f"{page_name} missing canonical URL link")
+        _validate_social_meta_tags(
+            page_html,
+            page_name,
+            og_type="website",
+            title=name,
+            description=description,
+            canonical_url=url,
+        )
         identity = _parse_json_ld(page_html, page_name)
         expected_identity = {
             "@context": "https://schema.org",
@@ -544,10 +606,7 @@ def validate_secondary_page_identity(
             "name": name,
             "description": description,
             "url": url,
-            "isPartOf": expected_site,
-            "author": expected_author,
-            "publisher": expected_publisher,
-            "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+            **common_identity,
         }
         if identity != expected_identity:
             fail(f"{page_name} JSON-LD does not match the public identity contract")
@@ -557,6 +616,7 @@ def validate_archive_metadata_uniqueness(archive_dir: Path) -> None:
     snapshots = sorted(path for path in archive_dir.iterdir() if path.is_dir())
     if not snapshots:
         fail("archive contains no timestamped report snapshots")
+    common_identity = _expected_page_identity_common()
     seen_titles: dict[str, str] = {}
     seen_descriptions: dict[str, str] = {}
     for snapshot in snapshots:
@@ -568,6 +628,8 @@ def validate_archive_metadata_uniqueness(archive_dir: Path) -> None:
             fields.get("title", "GRC Intelligence Report"), generated
         )
         expected_description = archive_detail_description(generated)
+        canonical_url = f"{PUBLIC_SITE_URL}archive/{snapshot.name}/"
+        page_name = f"archive {snapshot.name}"
 
         title_match = re.search(r"<title>(.*?)</title>", page, re.DOTALL)
         if title_match is None or title_match.group(1) != escape(expected_title):
@@ -595,6 +657,55 @@ def validate_archive_metadata_uniqueness(archive_dir: Path) -> None:
             )
         seen_titles[title_value] = snapshot.name
         seen_descriptions[desc_value] = snapshot.name
+
+        required_links = (
+            ("canonical URL", f'<link rel="canonical" href="{escape(canonical_url, quote=True)}">'),
+            (
+                "Markdown alternate",
+                '<link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">',
+            ),
+            (
+                "llms.txt alternate",
+                '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">',
+            ),
+            ("favicon.ico", '<link rel="icon" href="../../static/favicon.ico" sizes="48x48">'),
+            ("icon.svg", '<link rel="icon" type="image/svg+xml" href="../../static/icon.svg">'),
+            ("apple-touch-icon", '<link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">'),
+        )
+        for label, expected_link in required_links:
+            if expected_link not in page:
+                fail(f"{page_name} missing required {label} link")
+
+        _validate_social_meta_tags(
+            page,
+            page_name,
+            og_type="article",
+            title=expected_title,
+            description=expected_description,
+            canonical_url=canonical_url,
+        )
+
+        expected_date_published = (
+            generated.astimezone(timezone.utc)
+            .replace(microsecond=0)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+        expected_identity = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": expected_title,
+            "name": expected_title,
+            "description": expected_description,
+            "url": canonical_url,
+            "datePublished": expected_date_published,
+            **common_identity,
+        }
+        identity = _parse_json_ld(page, page_name)
+        if identity != expected_identity:
+            fail(
+                f"{page_name} JSON-LD does not match the public Article identity contract"
+            )
 
 
 def validate_required_report_sections(markdown: str, artifact: str) -> None:

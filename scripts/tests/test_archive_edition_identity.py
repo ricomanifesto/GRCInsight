@@ -229,6 +229,35 @@ def test_secondary_pages_emit_footer_authorship_and_deterministic_json_ld():
 
     check_site_report.validate_secondary_page_identity(archive_html, history_html)
 
+    social_image = f"{origin}static/social-preview.png"
+    for page_html, expected_title, expected_desc, expected_url in (
+        (
+            archive_html,
+            "Report Archive | GRCInsight",
+            "Dated, model-backed GRCInsight intelligence reports.",
+            f"{origin}archive/",
+        ),
+        (
+            history_html,
+            "Publication History | GRCInsight",
+            "Recent GRCInsight report publication and retention outcomes.",
+            f"{origin}publication-history/",
+        ),
+    ):
+        for expected_tag in (
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="GRCInsight">',
+            f'<meta property="og:title" content="{expected_title}">',
+            f'<meta property="og:description" content="{expected_desc}">',
+            f'<meta property="og:url" content="{expected_url}">',
+            f'<meta property="og:image" content="{social_image}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{expected_title}">',
+            f'<meta name="twitter:description" content="{expected_desc}">',
+            f'<meta name="twitter:image" content="{social_image}">',
+        ):
+            assert expected_tag in page_html
+
     with pytest.raises(SystemExit, match="Michael Rico"):
         check_site_report.validate_secondary_page_identity(
             archive_html.replace("Michael Rico", "Anonymous"),
@@ -239,6 +268,51 @@ def test_secondary_pages_emit_footer_authorship_and_deterministic_json_ld():
             archive_html,
             history_html.replace('"WebPage"', '"Thing"'),
         )
+    with pytest.raises(SystemExit, match="og:image"):
+        check_site_report.validate_secondary_page_identity(
+            archive_html.replace(
+                f'<meta property="og:image" content="{social_image}">', ""
+            ),
+            history_html,
+        )
+    with pytest.raises(SystemExit, match="twitter:card"):
+        check_site_report.validate_secondary_page_identity(
+            archive_html,
+            history_html.replace("summary_large_image", "summary"),
+        )
+
+
+def test_secondary_page_html_escapes_hostile_characters_in_head_attributes():
+    raw_title = 'Archive <"Risk"> & Controls'
+    raw_description = 'Summary with "quotes" & <tag>'
+    page = build_site._secondary_page_html(
+        page_title=raw_title,
+        description=raw_description,
+        canonical_path="archive/",
+        schema_type="CollectionPage",
+        heading="Report Archive",
+        subtitle="Subtitle",
+        nav_links_html="",
+        main_class="archive-shell",
+        main_body="",
+        footer_label="GRCInsight",
+    )
+    assert "<title>Archive &lt;&quot;Risk&quot;&gt; &amp; Controls</title>" in page
+    assert (
+        '<meta name="description" content="Summary with &quot;quotes&quot; &amp; &lt;tag&gt;">'
+        in page
+    )
+    assert (
+        '<meta property="og:title" content="Archive &lt;&quot;Risk&quot;&gt; &amp; Controls">'
+        in page
+    )
+    assert (
+        '<meta name="twitter:description" content="Summary with &quot;quotes&quot; &amp; &lt;tag&gt;">'
+        in page
+    )
+    decoded = _extract_json_ld(page)
+    assert decoded["name"] == raw_title
+    assert decoded["description"] == raw_description
 
 
 def test_secondary_page_json_ld_escapes_html_script_data_and_line_separators():
@@ -259,7 +333,122 @@ def test_secondary_page_json_ld_escapes_html_script_data_and_line_separators():
     assert decoded["description"] == raw_description
 
 
-def test_validate_archive_metadata_uniqueness_rejects_missing_time_and_duplicates(
+def test_archive_detail_emits_canonical_alternates_social_cards_favicons_and_article_json_ld():
+    origin = emitted_origin("GRCInsight")
+    ts = "2026-12-23T19:33:40.987654Z"
+    slug = "2026-12-23T19-33-40Z"
+    canonical_url = f"{origin}archive/{slug}/"
+    social_image = f"{origin}static/social-preview.png"
+    body = '<section class="card"><p>Preserved body.</p></section>'
+
+    page_default = build_site.archive_detail_html(_archive_markdown(ts), report_html=body)
+    page_explicit = build_site.archive_detail_html(
+        _archive_markdown(ts), report_html=body, report_key=slug
+    )
+    assert page_default == page_explicit
+
+    expected_title = "GRC Intelligence Report - 2026-12-23 19:33:40 UTC | GRCInsight Archive"
+    expected_desc = (
+        "Archived GRCInsight intelligence report generated December 23, 2026 at 19:33:40 UTC."
+    )
+    for expected in (
+        f"<title>{expected_title}</title>",
+        f'<meta name="description" content="{expected_desc}">',
+        f'<link rel="canonical" href="{canonical_url}">',
+        '<link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">',
+        '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">',
+        '<meta property="og:type" content="article">',
+        '<meta property="og:site_name" content="GRCInsight">',
+        f'<meta property="og:title" content="{expected_title}">',
+        f'<meta property="og:description" content="{expected_desc}">',
+        f'<meta property="og:url" content="{canonical_url}">',
+        f'<meta property="og:image" content="{social_image}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{expected_title}">',
+        f'<meta name="twitter:description" content="{expected_desc}">',
+        f'<meta name="twitter:image" content="{social_image}">',
+        '<link rel="icon" href="../../static/favicon.ico" sizes="48x48">',
+        '<link rel="icon" type="image/svg+xml" href="../../static/icon.svg">',
+        '<link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">',
+    ):
+        assert expected in page_default
+
+    article_ld = _extract_json_ld(page_default)
+    assert article_ld == {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": expected_title,
+        "name": expected_title,
+        "description": expected_desc,
+        "url": canonical_url,
+        "datePublished": "2026-12-23T19:33:40Z",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "GRCInsight",
+            "url": origin,
+        },
+        "author": build_site.CANONICAL_AUTHOR,
+        "publisher": {
+            "@type": "Organization",
+            "name": "Rico Manifesto",
+            "url": "https://ricomanifesto.com/",
+        },
+        "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
+    }
+
+    with pytest.raises(SystemExit, match="invalid archive slug"):
+        build_site.archive_detail_html(
+            _archive_markdown(ts), report_html=body, report_key="not-a-valid-slug"
+        )
+
+
+def test_archive_detail_escapes_hostile_characters_in_meta_and_json_ld():
+    hostile_title = 'Alert <!-- <script>"A & B"</script>'
+    ts = "2026-12-23T19:33:40Z"
+    body = '<section class="card"><p>Safe.</p></section>'
+    page = build_site.archive_detail_html(
+        _archive_markdown(ts, title=hostile_title), report_html=body
+    )
+
+    expected_title = f"{hostile_title} - 2026-12-23 19:33:40 UTC | GRCInsight Archive"
+    assert (
+        '<meta property="og:title" content="Alert &lt;!-- &lt;script&gt;&quot;A &amp; B&quot;&lt;/script&gt; - 2026-12-23 19:33:40 UTC | GRCInsight Archive">'
+        in page
+    )
+    assert (
+        '<meta name="twitter:title" content="Alert &lt;!-- &lt;script&gt;&quot;A &amp; B&quot;&lt;/script&gt; - 2026-12-23 19:33:40 UTC | GRCInsight Archive">'
+        in page
+    )
+
+    raw_json_ld_match = re.search(
+        r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL
+    )
+    assert raw_json_ld_match is not None
+    raw_json_ld = raw_json_ld_match.group(1)
+    for forbidden in ("<", ">", "&", "<!--", "<script", "</script>", "\u2028", "\u2029"):
+        assert forbidden not in raw_json_ld, f"unescaped {forbidden!r} in archive JSON-LD"
+
+    decoded = json.loads(raw_json_ld)
+    assert decoded["headline"] == expected_title
+    assert decoded["name"] == expected_title
+
+    raw_sep_title = 'Title <!-- <script>"A & B"</script> \u2028\u2029'
+    raw_sep_desc = "Line\u2028Sep\u2029End </script>"
+    serialized = build_site._archive_detail_json_ld(
+        page_title=raw_sep_title,
+        description=raw_sep_desc,
+        canonical_url="https://grcinsight.ricomanifesto.com/archive/2026-12-23T19-33-40Z/",
+        generated=datetime(2026, 12, 23, 19, 33, 40, tzinfo=timezone.utc),
+    )
+    for forbidden in ("<", ">", "&", "<!--", "<script", "</script>", "\u2028", "\u2029"):
+        assert forbidden not in serialized, f"unescaped {forbidden!r} in serialized JSON-LD"
+    sep_decoded = json.loads(serialized)
+    assert sep_decoded["headline"] == raw_sep_title
+    assert sep_decoded["name"] == raw_sep_title
+    assert sep_decoded["description"] == raw_sep_desc
+
+
+def test_validate_archive_metadata_uniqueness_rejects_missing_time_duplicates_and_identity_drift(
     tmp_path: Path,
 ):
     archive_dir = tmp_path / "archive"
@@ -273,7 +462,7 @@ def test_validate_archive_metadata_uniqueness_rejects_missing_time_and_duplicate
         md = _archive_markdown(ts)
         (snap / "report.md").write_text(md, encoding="utf-8")
         (snap / "index.html").write_text(
-            build_site.archive_detail_html(md, report_html=body),
+            build_site.archive_detail_html(md, report_html=body, report_key=slug),
             encoding="utf-8",
         )
 
@@ -281,16 +470,65 @@ def test_validate_archive_metadata_uniqueness_rejects_missing_time_and_duplicate
 
     second_page = archive_dir / "2026-12-23T19-33-40Z" / "index.html"
     original = second_page.read_text(encoding="utf-8")
-    second_page.write_text(
-        original.replace("19:33:40 UTC", "17:09:42 UTC", 1),
-        encoding="utf-8",
+
+    mutations = (
+        (original.replace("19:33:40 UTC", "17:09:42 UTC", 1), "page title"),
+        (
+            original.replace(
+                '<link rel="canonical" href="https://grcinsight.ricomanifesto.com/archive/2026-12-23T19-33-40Z/">',
+                "",
+            ),
+            "canonical URL",
+        ),
+        (
+            original.replace(
+                '<link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">',
+                "",
+            ),
+            "Markdown alternate",
+        ),
+        (
+            original.replace(
+                '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">',
+                "",
+            ),
+            "llms.txt alternate",
+        ),
+        (
+            original.replace(
+                '<meta property="og:type" content="article">',
+                '<meta property="og:type" content="website">',
+            ),
+            "og:type",
+        ),
+        (
+            original.replace("static/social-preview.png", "static/other.png", 1),
+            "og:image",
+        ),
+        (
+            original.replace('"Article"', '"WebPage"'),
+            "Article identity contract",
+        ),
+        (
+            original.replace(
+                "https://ricomanifesto.com/#michael-rico",
+                "https://ricomanifesto.com/#other",
+            ),
+            "Article identity contract",
+        ),
+        (
+            original.replace("2026-12-23T19:33:40Z", "2026-12-23T19:33:41Z"),
+            "Article identity contract",
+        ),
     )
-    with pytest.raises(SystemExit, match="page title"):
-        check_site_report.validate_archive_metadata_uniqueness(archive_dir)
+    for mutated, expected_error in mutations:
+        second_page.write_text(mutated, encoding="utf-8")
+        with pytest.raises(SystemExit, match=expected_error):
+            check_site_report.validate_archive_metadata_uniqueness(archive_dir)
     second_page.write_text(original, encoding="utf-8")
 
 
-def test_committed_archive_editions_have_unique_titles_and_descriptions():
+def test_committed_archive_editions_have_unique_titles_descriptions_and_identity():
     archive_dir = ROOT / "site" / "archive"
     snapshots = sorted(path for path in archive_dir.iterdir() if path.is_dir())
     assert len(snapshots) >= 583
@@ -303,3 +541,4 @@ def test_committed_archive_editions_have_unique_titles_and_descriptions():
     ]
     assert len(set(titles)) == len(snapshots)
     assert len(set(descriptions)) == len(snapshots)
+    check_site_report.validate_archive_metadata_uniqueness(archive_dir)
