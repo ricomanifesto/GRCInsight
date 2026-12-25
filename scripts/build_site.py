@@ -58,10 +58,12 @@ INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
 LLMS_TXT = SITE_DIR / "llms.txt"
 CONTROL_TRENDS = SITE_DIR / "control-trends.json"
+ROBOTS_TXT = SITE_DIR / "robots.txt"
 SITEMAP_XML = SITE_DIR / "sitemap.xml"
 _DEFAULT_SITE_DIR = SITE_DIR
 _DEFAULT_LLMS_TXT = LLMS_TXT
 _DEFAULT_CONTROL_TRENDS = CONTROL_TRENDS
+_DEFAULT_ROBOTS_TXT = ROBOTS_TXT
 _DEFAULT_SITEMAP_XML = SITEMAP_XML
 LLMS_ARCHIVE_LIMIT = 10
 SITEMAP_WINDOW_DAYS = 30
@@ -92,6 +94,22 @@ PROVENANCE_BOUNDARY = '<section class="card report-provenance"><h2>About this re
 ARCHIVE_CONTEXT_START = "<!-- ARCHIVE_CONTEXT_START -->"
 ARCHIVE_CONTEXT_END = "<!-- ARCHIVE_CONTEXT_END -->"
 PUBLIC_SITE_URL = emitted_origin("GRCInsight")
+PUBLIC_DESCRIPTION = (
+    "GRCInsight turns security news into audit-ready GRC intelligence, with "
+    "control-area findings, framework references, and concise action-oriented "
+    "reports."
+)
+CANONICAL_AUTHOR: dict[str, object] = {
+    "@type": "Person",
+    "@id": "https://ricomanifesto.com/#michael-rico",
+    "name": "Michael Rico",
+    "url": "https://ricomanifesto.com/",
+    "sameAs": [
+        "https://github.com/ricomanifesto",
+        "https://www.linkedin.com/in/ricomanifesto",
+        "https://x.com/ricomanifesto",
+    ],
+}
 NEWSLETTER_URL = "https://newsletter.ricomanifesto.com/"
 DATED_DIGEST_HANDOFF_BOUNDARY = datetime(
     2026, 8, 14, 4, 49, 12, 35_399, tzinfo=timezone.utc
@@ -329,6 +347,16 @@ def sitemap_xml(
     return "\n".join(lines) + "\n"
 
 
+def robots_txt() -> str:
+    """Build deterministic robots.txt advertising the canonical sitemap URL."""
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {PUBLIC_SITE_URL}sitemap.xml\n"
+    )
+
+
 def eligible_plan(markdown: str, manifest: object):
     """The review-map gate: a v5, v6 or v7 plan that exactly reproduces this report's body."""
     if not isinstance(manifest, dict) or manifest.get("report_contract_version") not in {5, 6, 7}:
@@ -496,7 +524,49 @@ def current_index_html(
         f"          {PUBLICATION_NOTICE_END}"
     )
     built = notice_region.sub(lambda _match: notice_node, built)
-    return with_root_footer_links(with_root_alternate_links(built))
+    return with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
+
+
+def _serialize_json_ld(payload: dict[str, object]) -> str:
+    return (
+        json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+
+
+def _root_json_ld() -> str:
+    payload: dict[str, object] = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "GRCInsight",
+        "url": PUBLIC_SITE_URL,
+        "description": PUBLIC_DESCRIPTION,
+        "author": CANONICAL_AUTHOR,
+        "publisher": {
+            "@type": "Organization",
+            "name": "Rico Manifesto",
+            "url": "https://ricomanifesto.com/",
+        },
+        "sameAs": "https://github.com/ricomanifesto/GRCInsight",
+    }
+    return _serialize_json_ld(payload)
+
+
+def with_root_json_ld(html: str) -> str:
+    """Ensure root index.html exposes the canonical JSON-LD identity payload."""
+    pattern = re.compile(
+        r'(<script type="application/ld\+json">)(.*?)(</script>)',
+        re.DOTALL,
+    )
+    if pattern.search(html):
+        return pattern.sub(
+            lambda m: f"{m.group(1)}{_root_json_ld()}{m.group(3)}",
+            html,
+            count=1,
+        )
+    return html
 
 
 def with_root_alternate_links(html: str) -> str:
@@ -931,7 +1001,7 @@ def _secondary_page_json_ld(
     description: str,
     canonical_url: str,
 ) -> str:
-    payload = {
+    payload: dict[str, object] = {
         "@context": "https://schema.org",
         "@type": schema_type,
         "name": name,
@@ -942,11 +1012,7 @@ def _secondary_page_json_ld(
             "name": "GRCInsight",
             "url": PUBLIC_SITE_URL,
         },
-        "author": {
-            "@type": "Person",
-            "name": "Michael Rico",
-            "url": "https://ricomanifesto.com/",
-        },
+        "author": CANONICAL_AUTHOR,
         "publisher": {
             "@type": "Organization",
             "name": "Rico Manifesto",
@@ -954,12 +1020,7 @@ def _secondary_page_json_ld(
         },
         "sameAs": ["https://github.com/ricomanifesto/GRCInsight"],
     }
-    return (
-        json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
-        .replace("<", "\\u003c")
-        .replace(">", "\\u003e")
-        .replace("&", "\\u0026")
-    )
+    return _serialize_json_ld(payload)
 
 
 def _secondary_page_html(
@@ -1760,6 +1821,12 @@ def expected_outputs(
         else LLMS_TXT
     )
     outputs[llms_path] = llms_txt(reports)
+    robots_path = (
+        SITE_DIR / "robots.txt"
+        if ROBOTS_TXT == _DEFAULT_ROBOTS_TXT and SITE_DIR != _DEFAULT_SITE_DIR
+        else ROBOTS_TXT
+    )
+    outputs[robots_path] = robots_txt()
     sitemap_path = (
         SITE_DIR / "sitemap.xml"
         if SITEMAP_XML == _DEFAULT_SITEMAP_XML and SITE_DIR != _DEFAULT_SITE_DIR

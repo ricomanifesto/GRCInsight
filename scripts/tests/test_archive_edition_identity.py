@@ -179,8 +179,14 @@ def test_secondary_pages_emit_footer_authorship_and_deterministic_json_ld():
         },
         "author": {
             "@type": "Person",
+            "@id": "https://ricomanifesto.com/#michael-rico",
             "name": "Michael Rico",
             "url": "https://ricomanifesto.com/",
+            "sameAs": [
+                "https://github.com/ricomanifesto",
+                "https://www.linkedin.com/in/ricomanifesto",
+                "https://x.com/ricomanifesto",
+            ],
         },
         "publisher": {
             "@type": "Organization",
@@ -204,8 +210,14 @@ def test_secondary_pages_emit_footer_authorship_and_deterministic_json_ld():
         },
         "author": {
             "@type": "Person",
+            "@id": "https://ricomanifesto.com/#michael-rico",
             "name": "Michael Rico",
             "url": "https://ricomanifesto.com/",
+            "sameAs": [
+                "https://github.com/ricomanifesto",
+                "https://www.linkedin.com/in/ricomanifesto",
+                "https://x.com/ricomanifesto",
+            ],
         },
         "publisher": {
             "@type": "Organization",

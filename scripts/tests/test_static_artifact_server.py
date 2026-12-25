@@ -23,6 +23,10 @@ FILES = {
     "static/social-preview.png": "png",
     "static/style.css": "body{}\n",
     "static/app.js": "void 0;\n",
+    "robots.txt": (
+        "User-agent: *\nAllow: /\n\n"
+        "Sitemap: https://grcinsight.ricomanifesto.com/sitemap.xml\n"
+    ),
     "sitemap.xml": "<urlset></urlset>\n",
     "README.md": "# Static site\n",
 }
@@ -93,6 +97,7 @@ def test_serves_files_with_explicit_types_and_identity(server_address):
             "text/javascript; charset=utf-8",
             FILES["static/app.js"],
         ),
+        "/robots.txt": ("text/plain; charset=utf-8", FILES["robots.txt"]),
         "/sitemap.xml": ("application/xml; charset=utf-8", FILES["sitemap.xml"]),
     }
     for route, (content_type, body) in expectations.items():

@@ -20,6 +20,7 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 | `publication-state.json` | Latest publish or retention outcome. |
 | `publication-history.json` | Newest-first journal of up to 30 terminal outcomes. |
 | `publication-history/` | Human-readable version of that journal. |
+| `robots.txt` | Crawler discovery rules allowing indexing and advertising the canonical `sitemap.xml` URL. |
 | `sitemap.xml` | Sitemaps 0.9 index listing the canonical root routes and up to 30 rolling daily-representative archive editions (newest UTC timestamp per day). |
 | `static/renderer.js` | Shared Markdown-to-report-card renderer and URL sanitizer. |
 | `static/app.js` | Optional navigation, date, and theme enhancements. |
@@ -29,7 +30,7 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 
 `scripts/compose_site_report.py` accepts a completed stored report and creates `index.md` plus `evidence-manifest.json`. It refuses fallback reports, mismatched source or model records, and citations that were not in the analyzed article set.
 
-`scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, `llms.txt`, `sitemap.xml`, `current-findings.json`, `control-trends.json`, archive, publication history, and related navigation. `scripts/check_site_report.py` validates `llms.txt`, `sitemap.xml`, `current-findings.json`, and `control-trends.json`.
+`scripts/build_site.py --archive-current` snapshots the current Markdown and evidence manifest, then rebuilds the current page, `llms.txt`, `robots.txt`, `sitemap.xml`, `current-findings.json`, `control-trends.json`, archive, publication history, and related navigation. `scripts/check_site_report.py` validates `llms.txt`, `robots.txt`, `sitemap.xml`, `current-findings.json`, and `control-trends.json`.
 
 The build also derives the earlier-coverage block, the archive's 30-day control-area activity and sources-by-control section, and `control-trends.json` (`scripts/source_history.py`) from archived reports whose contract v5, v6, or v7 plan reproduces their published text. Sources are deduplicated by canonical URL with first-citation provenance across comparable history; older reports are not compared. If the optional HTML view projection fails during a build those HTML blocks are omitted, while `scripts/check_site_report.py` enforces `control-trends.json` schema and archive consistency on the published site. Archived Markdown and manifests are never rewritten.
 
@@ -49,8 +50,8 @@ make check-site
 
 This runs three checks:
 
-- `scripts/build_site.py --check` fails when committed HTML, `llms.txt`, `sitemap.xml`, `current-findings.json`, or `control-trends.json` differs from its Markdown and JSON inputs.
-- `scripts/check_site_report.py` checks model and source provenance, `llms.txt` machine-context rules, `current-findings.json` and `control-trends.json` schema and consistency, citations, archives, publication state, pre-rendering, prose rules, public identity, and interactions.
+- `scripts/build_site.py --check` fails when committed HTML, `llms.txt`, `robots.txt`, `sitemap.xml`, `current-findings.json`, or `control-trends.json` differs from its Markdown and JSON inputs.
+- `scripts/check_site_report.py` checks model and source provenance, `llms.txt` machine-context rules, `robots.txt` and `sitemap.xml` discovery rules, `current-findings.json` and `control-trends.json` schema and consistency, citations, archives, publication state, pre-rendering, prose rules, public identity, and interactions.
 - `scripts/check_site_renderer.py` runs the shared renderer under Node and checks URL sanitization, report sections, provenance, and Markdown edge cases.
 
 The legacy GitHub Pages workflow that ran this gate and deployed `site/` is disabled; production publication is described in [`../publication/README.md`](../publication/README.md).

@@ -47,6 +47,7 @@ REQUIRED_FILES = (
     "publication-history.json",
     "publication-history/index.html",
     "publication-state.json",
+    "robots.txt",
     "sitemap.xml",
     "static/app.js",
     "static/renderer.js",

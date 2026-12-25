@@ -366,6 +366,10 @@ def test_commit_and_push_writes_and_preserves_admission_trailers(
         ("site/current-findings.json", '{"schema_version":1}\n'),
         ("site/control-trends.json", '{"schema_version":1}\n'),
         ("site/llms.txt", "# GRCInsight\n"),
+        (
+            "site/robots.txt",
+            "User-agent: *\nAllow: /\n\nSitemap: https://grcinsight.ricomanifesto.com/sitemap.xml\n",
+        ),
         ("site/sitemap.xml", "<urlset></urlset>\n"),
     ):
         path = repo / rel

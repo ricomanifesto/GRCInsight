@@ -207,6 +207,27 @@ def test_json_parses_and_sitemap_lists_resolvable_canonical_and_daily_archive_pa
         assert status == 200, location
 
 
+def test_robots_txt_is_served_with_canonical_sitemap_directive(current, address):
+    status, headers, body = _get(address, "/robots.txt")
+    assert status == 200
+    assert headers["Content-Type"] == "text/plain; charset=utf-8"
+    assert headers["X-Static-Artifact"] == f"GRCInsight {current.inventory_digest}"
+    text = body.decode("utf-8")
+    assert text == (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {PUBLIC_ROOT}sitemap.xml\n"
+    )
+    lines = [line.strip() for line in text.splitlines()]
+    assert "User-agent: *" in lines
+    assert "Allow: /" in lines
+    assert f"Sitemap: {PUBLIC_ROOT}sitemap.xml" in lines
+    assert not any(
+        re.match(r"(?i)^disallow\s*:\s*/(?:\s*(?:#.*)?)?$", line) for line in lines
+    )
+
+
 def test_current_report_keeps_review_map_anchors_and_retained_notice(current, address):
     status, _, body = _get(address, "/")
     served = body.decode()

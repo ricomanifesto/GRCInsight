@@ -47,6 +47,10 @@ SITE_FILES = {
     "publication-state.json": '{"outcome": "retained"}\n',
     "publication-history.json": '{"events": []}\n',
     "publication-history/index.html": "<!doctype html><title>History</title>\n",
+    "robots.txt": (
+        "User-agent: *\nAllow: /\n\n"
+        "Sitemap: https://grcinsight.ricomanifesto.com/sitemap.xml\n"
+    ),
     "sitemap.xml": "<urlset></urlset>\n",
     "static/app.js": "void 0;\n",
     "static/renderer.js": "void 0;\n",
@@ -294,6 +298,14 @@ def test_revision_without_llms_txt_fails(fixture):
     revision = fixture.commit("drop llms.txt", ".")
 
     with pytest.raises(StaticArtifactError, match=r"llms\.txt.*required"):
+        fixture.build(revision=revision)
+
+
+def test_revision_without_robots_txt_fails(fixture):
+    _git(fixture.source, "rm", "--quiet", "site/robots.txt")
+    revision = fixture.commit("drop robots.txt", ".")
+
+    with pytest.raises(StaticArtifactError, match=r"robots\.txt.*required"):
         fixture.build(revision=revision)
 
 

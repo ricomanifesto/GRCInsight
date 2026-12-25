@@ -25,6 +25,7 @@ from core.report_plan import CONTROLS  # noqa: E402
 from build_site import (  # noqa: E402
     ARCHIVE_CONTEXT_END,
     ARCHIVE_CONTEXT_START,
+    CANONICAL_AUTHOR,
     DATED_DIGEST_HANDOFF_BOUNDARY,
     NEWSLETTER_URL,
     SITEMAP_NAMESPACE,
@@ -72,6 +73,7 @@ CONTROL_TRENDS = SITE_DIR / "control-trends.json"
 PUBLICATION_STATE = SITE_DIR / "publication-state.json"
 PUBLICATION_HISTORY = SITE_DIR / "publication-history.json"
 PUBLICATION_HISTORY_INDEX = SITE_DIR / "publication-history" / "index.html"
+ROBOTS_TXT = SITE_DIR / "robots.txt"
 SITEMAP_XML = SITE_DIR / "sitemap.xml"
 APP_JS = SITE_DIR / "static" / "app.js"
 RENDERER_JS = SITE_DIR / "static" / "renderer.js"
@@ -250,6 +252,82 @@ def _parse_json_ld(html: str, page_name: str) -> dict:
     return identity
 
 
+def validate_robots_txt(robots: str | bytes) -> None:
+    if isinstance(robots, bytes):
+        try:
+            robots_text = robots.decode("utf-8")
+        except UnicodeDecodeError as error:
+            fail(f"robots.txt is not valid UTF-8: {error}")
+    else:
+        robots_text = robots
+    if not robots_text.strip():
+        fail("robots.txt is empty")
+
+    groups: list[tuple[list[str], list[tuple[str, str]]]] = []
+    current_group: tuple[list[str], list[tuple[str, str]]] | None = None
+    seen_rule_in_group = False
+    sitemaps: list[str] = []
+
+    for raw_line in robots_text.splitlines():
+        if not raw_line.strip():
+            current_group = None
+            seen_rule_in_group = False
+            continue
+        stripped = raw_line.split("#", 1)[0].strip()
+        if not stripped:
+            continue
+        field, sep, value = stripped.partition(":")
+        if not sep:
+            fail(f"robots.txt contains malformed directive: {stripped}")
+        key = field.strip().lower()
+        val = value.strip()
+
+        if key == "user-agent":
+            if not val:
+                fail("robots.txt contains empty User-agent directive")
+            if current_group is None or seen_rule_in_group:
+                current_group = ([val], [])
+                groups.append(current_group)
+                seen_rule_in_group = False
+            else:
+                current_group[0].append(val)
+        elif key == "disallow":
+            if current_group is None:
+                fail("robots.txt contains Disallow directive before User-agent")
+            if val:
+                fail(f"robots.txt must not disallow public routes: Disallow: {val}")
+            current_group[1].append(("disallow", val))
+            seen_rule_in_group = True
+        elif key == "allow":
+            if current_group is None:
+                fail("robots.txt contains Allow directive before User-agent")
+            if not val:
+                fail("robots.txt contains empty Allow directive")
+            current_group[1].append(("allow", val))
+            seen_rule_in_group = True
+        elif key == "sitemap":
+            if not val:
+                fail("robots.txt contains empty Sitemap directive")
+            sitemaps.append(val)
+        else:
+            fail(f"robots.txt contains unsupported directive: {field.strip()}")
+
+    wildcard_groups = [rules for agents, rules in groups if "*" in agents]
+    if not wildcard_groups:
+        fail("robots.txt missing required directive: User-agent: *")
+    if not any(("allow", "/") in rules for rules in wildcard_groups):
+        fail("robots.txt User-agent: * group missing required directive: Allow: /")
+
+    expected_sitemap_url = f"{PUBLIC_SITE_URL}sitemap.xml"
+    if not sitemaps:
+        fail(f"robots.txt missing required directive: Sitemap: {expected_sitemap_url}")
+    if len(sitemaps) != 1 or sitemaps[0] != expected_sitemap_url:
+        fail(
+            f"robots.txt must contain exactly one canonical Sitemap directive: "
+            f"Sitemap: {expected_sitemap_url}"
+        )
+
+
 def validate_sitemap_xml(
     sitemap_xml: str,
     archive_dir: Path | None = None,
@@ -407,11 +485,7 @@ def validate_site_identity(
             fail(f"index.html missing public identity contract: {expected}")
 
     identity = _parse_json_ld(html, "index.html")
-    expected_author = {
-        "@type": "Person",
-        "name": "Michael Rico",
-        "url": "https://ricomanifesto.com/",
-    }
+    expected_author = CANONICAL_AUTHOR
     if (
         identity.get("@context") != "https://schema.org"
         or identity.get("@type") != "WebSite"
@@ -431,11 +505,7 @@ def validate_site_identity(
 def validate_secondary_page_identity(
     archive_html: str, publication_history_html: str
 ) -> None:
-    expected_author = {
-        "@type": "Person",
-        "name": "Michael Rico",
-        "url": "https://ricomanifesto.com/",
-    }
+    expected_author = CANONICAL_AUTHOR
     expected_publisher = {
         "@type": "Organization",
         "name": "Rico Manifesto",
@@ -1566,6 +1636,9 @@ def main() -> None:
     html = read_text(INDEX_HTML)
     markdown = read_text(INDEX_MD)
     llms_txt_text = read_text(LLMS_TXT)
+    if not ROBOTS_TXT.is_file():
+        fail(f"missing {ROBOTS_TXT.relative_to(REPO_ROOT)}")
+    robots_txt_bytes = ROBOTS_TXT.read_bytes()
     sitemap_xml = read_text(SITEMAP_XML)
     app_js = read_text(APP_JS)
     renderer_js = read_text(RENDERER_JS)
@@ -1579,6 +1652,7 @@ def main() -> None:
     publication_history_html = read_text(PUBLICATION_HISTORY_INDEX)
 
     validate_site_identity(html, sitemap_xml, archive_dir=ARCHIVE_DIR)
+    validate_robots_txt(robots_txt_bytes)
     validate_secondary_page_identity(archive_html, publication_history_html)
     validate_social_preview(SOCIAL_PREVIEW_PNG)
     validate_brand_assets()
