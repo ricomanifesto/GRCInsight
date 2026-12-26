@@ -1956,6 +1956,16 @@
       "at": "2026-12-26T18:18:49.977Z",
       "run_id": "51988654750",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "digest:f430b859e86bd3a6bf036c9604cc6371817455d8",
+      "at": "2026-12-26T18:24:23.460Z",
+      "binding": "feed-bytes",
+      "digest_content_digest": "804ef2bcab578abc0c236563060190f4e70aca4ca8c4d775bd3215867e45290e",
+      "outcome": "retained",
+      "release_key": "18f2399d30587f4722e3e9488fe4691e68839cb6a2a91b3d15ec3fab584a5916",
+      "run_id": "51988654750",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
