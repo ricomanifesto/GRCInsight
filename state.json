@@ -1950,6 +1950,12 @@
       "run_id": "51988654750",
       "source_revision": "f430b859e86bd3a6bf036c9604cc6371817455d8",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:f430b859e86bd3a6bf036c9604cc6371817455d8",
+      "at": "2026-12-26T18:18:49.977Z",
+      "run_id": "51988654750",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
