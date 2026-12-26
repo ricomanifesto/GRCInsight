@@ -8,99 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          11
-        ],
-        "focus": "PaperCut NG/MF print management servers",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.",
-        "headline": "PaperCut NG/MF print management servers face active exploitation",
-        "significance": "The notice leaves affected owners with active attacks and a fix still days away, so emergency mitigation and post-exposure verification determine whether service exposure is contained. The accountable owner should confirm that internet-facing instances are identified, mitigating controls are applied, and any pre-patch compromise is assessed."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
           1
         ],
         "focus": "Trellix HX appliances",
         "evidence_origin": "summary",
         "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
-        "headline": "Trellix HX appliances face active exploitation, agencies warn",
-        "significance": "European cybersecurity agencies have warned of active exploitation across critical-severity flaws, which tests whether emergency remediation and compensating controls are operating for deployed appliances. The accountable owner should confirm whether deployed appliances are affected and whether remediation or mitigation has been validated."
+        "headline": "Trellix HX appliances draw active exploitation warnings from European cybersecurity agencies",
+        "significance": "Active exploitation of an appliance class where attackers can reach protected information leaves little room for staged remediation and tests whether exposure was identified before the advisory. The vulnerability and platform owner should confirm exposed-asset scope, emergency mitigation status and evidence that pre-patch compromise has been checked."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          2
+          12
         ],
-        "focus": "Quantum CatDV Server",
+        "focus": "internet-facing PaperCut NG/MF print management servers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function…",
-        "headline": "Quantum CatDV Server enters CISA KEV catalog amid exploitation",
-        "significance": "The catalog listing records evidence of active exploitation and makes exposure containment the immediate assurance question. The accountable owner should confirm whether affected deployments have emergency remediation and whether prior compromise has been assessed."
+        "evidence_excerpt": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.",
+        "headline": "Internet-facing PaperCut NG/MF print management servers face active exploitation while fix remains days away",
+        "significance": "With the fix still days away and briefings describing complex AI generated multi-step attacks, temporary mitigation becomes the only near-term lever for exposed print servers. The platform and incident response owners should confirm exposed-asset scope, mitigation status and evidence that exposure predating the fix has been checked for compromise."
       },
       {
         "control_id": "change_management",
         "priority": "medium",
         "source_ids": [
-          9
-        ],
-        "focus": "Adminer",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.",
-        "headline": "Adminer fix leaves official Docker image vulnerable",
-        "significance": "A fix that leaves the official Docker image vulnerable means change validation and distribution assurance can fail even when a patched release exists. The accountable owner should confirm whether deployments source the official image and whether post-change validation covers the shipped version."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
           10
         ],
-        "focus": "Debian's Anacron packages",
+        "focus": "official Docker image",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
-        "headline": "Debian's Anacron packages conceal year-old privilege backdoor",
-        "significance": "A backdoor planted a year ago in Debian's Anacron packages tests supplier assurance and package integrity, because detection and verification can miss long-lived tampering. The accountable owner should confirm whether affected packages are covered by dependency inventory and whether package provenance evidence is available."
+        "evidence_excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.",
+        "headline": "Official Docker image remains affected as Adminer ships a critical flaw fix",
+        "significance": "A released fix that leaves a distributed artifact affected weakens confidence that remediation reaches every deployment path, including image-based builds. The change owner should confirm rollout coverage for packaged and image-based deployments, post-change validation evidence and rollback ownership."
       },
       {
-        "control_id": "access_management",
+        "control_id": "data_protection",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "Italian payments group Nexi",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details.",
+        "headline": "Italian payments group Nexi discloses unauthorized access to payment transaction data",
+        "significance": "Exposure of payment transaction data including card details puts the handling and audit trail of payment data under scrutiny for any organization in the same processing path. The data and privacy owner should confirm the data inventory, access restrictions, audit logs and a documented exposure assessment covering payment data."
+      },
+      {
+        "control_id": "monitoring",
         "priority": "medium",
         "source_ids": [
-          4
+          6
         ],
-        "focus": "MongoDB Ops Manager",
+        "focus": "Australian fashion retailer Supré",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.",
-        "headline": "MongoDB Ops Manager exposes privileged account reset",
-        "significance": "An unauthenticated password reset path into the most privileged account weakens access boundaries, and the default setting that lets new users register themselves extends the exposure. The accountable owner should confirm whether deployed installations use that registration setting and whether privileged account activity is monitored."
+        "evidence_excerpt": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026.",
+        "headline": "Australian fashion retailer Supré discloses checkout page skimmer affecting customer card data",
+        "significance": "A skimmer present on a checkout page from November 10 until December 24 indicates detection coverage did not surface the activity in time for containment. The detection and monitoring owner should confirm log coverage for checkout assets, a detection test and alert routing with investigation ownership."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          8
+        ],
+        "focus": "Indonesian university network",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…",
+        "headline": "Indonesian university network supplies attack infrastructure for WordPress campaign",
+        "significance": "Use of a firewall belonging to a university network as attack infrastructure raises questions about whether internet-facing appliances are inventoried and their exposure conditions verified. The vulnerability and asset owner should confirm the affected-asset inventory, installed versions, remediation status and an exception owner for such devices."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Emergency remediation and exposure verification dominate this period, as PaperCut NG/MF print management servers face active exploitation while the fix is still days away. Trellix HX appliances also face active exploitation, and Quantum CatDV Server has been added to the CISA KEV catalog with evidence of active exploitation. These developments place emergency mitigation and pre-patch compromise checks at the center of control assurance for the affected owners.",
+          "text": "Active exploitation sets review priority for this period. European cybersecurity agencies have warned that multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, and PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers, with the fix still days away and briefings describing complex AI generated multi-step attacks against them. Adminer shows a related assurance gap: its fix is released, yet the official Docker image is affected as it ships. Owners should confirm emergency mitigation coverage, pre-patch compromise checks and rollout validation before treating these exposures as closed.",
           "source_ids": [
-            11,
             1,
-            2
+            12,
+            10
           ]
         },
         {
-          "text": "Remediation gaps and supplier dependencies remain material. Adminer's fix leaves the official Docker image affected as it ships, Debian's Anacron packages carry a backdoor planted a year ago, and MongoDB Ops Manager exposes privileged account reset through a default self-registration setting. These findings test change validation, package integrity, and access boundaries, so accountable owners should confirm whether affected deployments are covered and whether assurance evidence reflects the shipped or installed state.",
+          "text": "Customer data exposure and abuse of exposed infrastructure also shaped the period. Nexi has disclosed unauthorized access allowing attackers to harvest sensitive payment transaction data from a limited number of customers, including card details, and Supré has disclosed that more than 32,000 customers may have had credit card information stolen by a skimmer on its checkout page from November 10 until December 24, 2026. Researchers separately described a large-scale campaign using a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. Owners should confirm exposure assessments, checkout and perimeter detection coverage and asset inventory for internet-facing devices.",
           "source_ids": [
-            9,
-            10,
-            4
+            5,
+            6,
+            8
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-26T09:24:19.255130Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8e019cb0ae7a9c7a726441a43220b86245833d55/site/feed.xml",
+  "generated_at": "2026-12-26T12:24:13.259503Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/95e03c3bc421b702780a3095af0993f87c87db0f/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-26",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-26/",
@@ -199,6 +199,28 @@
           "extraction_version": 1,
           "raw_text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
           "text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-26/#reporting-e2f7fc1710f0",
+      "cves": [],
+      "snippet": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led… Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, whic",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led…",
+          "text": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led…",
+          "text": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led…"
         }
       ],
       "effective_date_evidence": null
@@ -353,28 +375,6 @@
           "extraction_version": 1,
           "raw_text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…",
           "text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-      "url": "https://isc.sans.edu/diary/rss/33654",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-26/#reporting-4405d05f7496",
-      "cves": [],
-      "snippet": "Wireshark's Distribution Feature, (Fri, Dec 25th) Wireshark has a new, nifty feature: distribution statistics. Wireshark has a new, nifty feature: distribution statistics.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Wireshark has a new, nifty feature: distribution statistics.",
-          "text": "Wireshark has a new, nifty feature: distribution statistics."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Wireshark has a new, nifty feature: distribution statistics.",
-          "text": "Wireshark has a new, nifty feature: distribution statistics."
         }
       ],
       "effective_date_evidence": null
