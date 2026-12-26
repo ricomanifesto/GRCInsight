@@ -1919,6 +1919,12 @@
       "run_id": "51966906011",
       "source_revision": "06ac8d44922352b8a6b0509d4ecdc9035baa1974",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:06ac8d44922352b8a6b0509d4ecdc9035baa1974",
+      "at": "2026-12-26T15:17:57.684Z",
+      "run_id": "51966906011",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
