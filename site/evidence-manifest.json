@@ -13,94 +13,94 @@
         "focus": "Trellix HX appliances",
         "evidence_origin": "summary",
         "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
-        "headline": "Trellix HX appliances draw active exploitation warnings from European cybersecurity agencies",
-        "significance": "Active exploitation of an appliance class where attackers can reach protected information leaves little room for staged remediation and tests whether exposure was identified before the advisory. The vulnerability and platform owner should confirm exposed-asset scope, emergency mitigation status and evidence that pre-patch compromise has been checked."
+        "headline": "Trellix HX appliances face active exploitation of critical flaws",
+        "significance": "Active exploitation turns the assurance question from patch availability to whether exposed appliances were identified and pre-patch exposure was checked. Vulnerability, platform and incident response owners should confirm exposed-asset scope, mitigation status and service-restart verification."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          12
+          2
         ],
-        "focus": "internet-facing PaperCut NG/MF print management servers",
+        "focus": "Quantum CatDV Server",
         "evidence_origin": "summary",
-        "evidence_excerpt": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF.",
-        "headline": "Internet-facing PaperCut NG/MF print management servers face active exploitation while fix remains days away",
-        "significance": "With the fix still days away and briefings describing complex AI generated multi-step attacks, temporary mitigation becomes the only near-term lever for exposed print servers. The platform and incident response owners should confirm exposed-asset scope, mitigation status and evidence that exposure predating the fix has been checked for compromise."
+        "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "headline": "Quantum CatDV Server enters Known Exploited Vulnerabilities catalog over active exploitation",
+        "significance": "A catalog entry citing evidence of active exploitation moves the review question from whether a fix exists to whether affected deployments were located. Vulnerability and asset owners should confirm affected-asset inventory, installed versions and remediation status for the listed products."
       },
       {
         "control_id": "change_management",
         "priority": "medium",
         "source_ids": [
-          10
+          11
         ],
-        "focus": "official Docker image",
+        "focus": "Adminer",
         "evidence_origin": "summary",
         "evidence_excerpt": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.",
-        "headline": "Official Docker image remains affected as Adminer ships a critical flaw fix",
-        "significance": "A released fix that leaves a distributed artifact affected weakens confidence that remediation reaches every deployment path, including image-based builds. The change owner should confirm rollout coverage for packaged and image-based deployments, post-change validation evidence and rollback ownership."
+        "headline": "Adminer update leaves the official Docker image vulnerable as it ships",
+        "significance": "Remediation that stops at a new release does not cover deployments built from images that still carry the flaw, so change records can show a fix while exposure remains. Change and service owners should confirm change approval, rollout coverage, post-change validation and rollback ownership for images in use."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "Debian's Anacron packages",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
+        "headline": "Debian's Anacron packages conceal a backdoor planted a year ago",
+        "significance": "A backdoor that persisted for a year in distribution packages shows package and build integrity cannot be assumed from a trusted source name. Supplier risk owners should confirm supplier access scope, control responsibilities and evidence of remediation assurance for the packages in use."
       },
       {
         "control_id": "data_protection",
         "priority": "high",
         "source_ids": [
-          5
-        ],
-        "focus": "Italian payments group Nexi",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details.",
-        "headline": "Italian payments group Nexi discloses unauthorized access to payment transaction data",
-        "significance": "Exposure of payment transaction data including card details puts the handling and audit trail of payment data under scrutiny for any organization in the same processing path. The data and privacy owner should confirm the data inventory, access restrictions, audit logs and a documented exposure assessment covering payment data."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "medium",
-        "source_ids": [
-          6
+          7
         ],
         "focus": "Australian fashion retailer Supré",
         "evidence_origin": "summary",
         "evidence_excerpt": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026.",
-        "headline": "Australian fashion retailer Supré discloses checkout page skimmer affecting customer card data",
-        "significance": "A skimmer present on a checkout page from November 10 until December 24 indicates detection coverage did not surface the activity in time for containment. The detection and monitoring owner should confirm log coverage for checkout assets, a detection test and alert routing with investigation ownership."
+        "headline": "Australian fashion retailer Supré discloses potential card data exposure for 32,000 customers",
+        "significance": "A skimmer present on a checkout page from November 10 until December 24, 2026 shows payment data protection depends on monitoring web-facing code, not only controls inside payment systems. Data and privacy owners should confirm the data inventory, access restrictions and audit logs for checkout components and the documented exposure assessment."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "governance",
         "priority": "medium",
         "source_ids": [
-          8
+          3
         ],
-        "focus": "Indonesian university network",
+        "focus": "A certificate flaw in iOS",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…",
-        "headline": "Indonesian university network supplies attack infrastructure for WordPress campaign",
-        "significance": "Use of a firewall belonging to a university network as attack infrastructure raises questions about whether internet-facing appliances are inventoried and their exposure conditions verified. The vulnerability and asset owner should confirm the affected-asset inventory, installed versions, remediation status and an exception owner for such devices."
+        "evidence_excerpt": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.",
+        "headline": "A certificate flaw in iOS weakens reliance on advisory descriptions of risk",
+        "significance": "When an advisory describes a narrower risk than the reported behavior, prioritization based on advisory descriptions can leave the larger exposure unaddressed. Risk and control owners should confirm the affected assumption, accountable owner and a recorded decision to act or accept risk."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation sets review priority for this period. European cybersecurity agencies have warned that multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, and PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers, with the fix still days away and briefings describing complex AI generated multi-step attacks against them. Adminer shows a related assurance gap: its fix is released, yet the official Docker image is affected as it ships. Owners should confirm emergency mitigation coverage, pre-patch compromise checks and rollout validation before treating these exposures as closed.",
+          "text": "Active exploitation and incomplete remediation coverage set this period's review priority. Multiple vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned, and CISA added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. The official Adminer Docker image also still ships a version its maintainer identifies as affected. Vulnerability, platform and incident response owners should confirm exposed-asset scope, mitigation status and evidence that remediation reached deployed artifacts rather than releases alone.",
           "source_ids": [
             1,
-            12,
-            10
+            2,
+            11
           ]
         },
         {
-          "text": "Customer data exposure and abuse of exposed infrastructure also shaped the period. Nexi has disclosed unauthorized access allowing attackers to harvest sensitive payment transaction data from a limited number of customers, including card details, and Supré has disclosed that more than 32,000 customers may have had credit card information stolen by a skimmer on its checkout page from November 10 until December 24, 2026. Researchers separately described a large-scale campaign using a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. Owners should confirm exposure assessments, checkout and perimeter detection coverage and asset inventory for internet-facing devices.",
+          "text": "Third-party and data assurance evidence is the second theme. Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages, and an Australian fashion retailer disclosed that more than 32,000 customers may have had their credit card information stolen through a skimmer on its checkout page. An iOS certificate flaw fixed by Apple showed a gap between reported behavior and the advisory that accompanied the fix, which described only a risk of traffic interception. Supplier, data and risk owners should confirm remediation assurance from suppliers and the exposure assessments recorded for the data involved.",
           "source_ids": [
-            5,
-            6,
-            8
+            12,
+            7,
+            3
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-26T12:24:13.259503Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/95e03c3bc421b702780a3095af0993f87c87db0f/site/feed.xml",
+  "generated_at": "2026-12-26T15:20:25.473474Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/f238c706612c08d85129d30544f6b2843f4cee94/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-26",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-26/",
@@ -199,6 +199,28 @@
           "extraction_version": 1,
           "raw_text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…",
           "text": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-26/#reporting-d2c15a6e4daa",
+      "cves": [],
+      "snippet": "Kali Linux 2026.4 released with 5 new tools, GNOME 51 Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches… Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…",
+          "text": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…",
+          "text": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches…"
         }
       ],
       "effective_date_evidence": null
@@ -353,28 +375,6 @@
           "extraction_version": 1,
           "raw_text": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…",
           "text": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks",
-      "url": "https://socradar.io/blog/papercut-ng-mf-ai-generated-attacks-zero-day/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-26/#reporting-197b9bbae26d",
-      "cves": [],
-      "snippet": "PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed… PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “com",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…",
-          "text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…",
-          "text": "PaperCut is warning that attackers are exploiting internet-facing PaperCut NG/MF print management servers in targeted attacks, and the fix is still days away. In an advance notice published on December 24, 2026, the company said it had received confidential briefings that “complex AI generated multi-step attacks” are being developed and used against NG/MF. The fixed…"
         }
       ],
       "effective_date_evidence": null
