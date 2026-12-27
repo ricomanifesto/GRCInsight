@@ -7,6 +7,10 @@ import sys
 
 import feedparser
 
+EXIT_INVALID_FEED = 10
+EXIT_MISSING_METADATA = 11
+EXIT_OUTPUT_LIMIT = 12
+
 
 def parse_feed(raw: bytes, max_entries: int) -> dict:
     # Passing a stream prevents the parser from treating text as a URL or file.
@@ -46,7 +50,16 @@ if __name__ == "__main__":
     if sys.platform.startswith("linux"):
         limit = 256 * 1024 * 1024
         resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
-    encoded = json.dumps(parse_feed(sys.stdin.buffer.read(), int(sys.argv[1])), ensure_ascii=False)
+    try:
+        parsed = parse_feed(sys.stdin.buffer.read(), int(sys.argv[1]))
+    except ValueError as error:
+        message = str(error)
+        if message == "Invalid feed":
+            raise SystemExit(EXIT_INVALID_FEED) from None
+        if message == "Missing feed metadata":
+            raise SystemExit(EXIT_MISSING_METADATA) from None
+        raise
+    encoded = json.dumps(parsed, ensure_ascii=False)
     if len(encoded.encode()) > 8 * 1024 * 1024:
-        raise ValueError("Parsed feed exceeds output limit")
+        raise SystemExit(EXIT_OUTPUT_LIMIT)
     print(encoded)
