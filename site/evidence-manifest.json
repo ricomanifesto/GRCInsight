@@ -8,99 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          1
-        ],
-        "focus": "Trellix HX appliances",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
-        "headline": "Trellix HX appliances face active exploitation flagged by European cybersecurity agencies",
-        "significance": "Active exploitation of security appliances moves the question from scheduled patching to whether exposure was bounded and whether protected information was at risk before mitigation. The accountable owner should confirm exposed asset scope, emergency mitigation status, and whether a pre-patch compromise review has been completed."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
           2
         ],
         "focus": "Quantum CatDV Server",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
-        "headline": "Quantum CatDV Server enters the KEV catalog on evidence of active exploitation",
-        "significance": "A Known Exploited Vulnerabilities listing gives vulnerability and asset owners a documented basis for reviewing remediation ahead of other backlog items, but only if the affected products are located in the estate. The accountable owner should confirm installed versions, emergency mitigation status, and whether an exception owner is recorded for any remaining exposure."
+        "headline": "Quantum CatDV Server joins CISA KEV catalog on active exploitation evidence",
+        "significance": "A KEV listing resting on evidence of active exploitation shortens the assurance window for owners that rely on the product for critical functions. Vulnerability and asset owners should confirm whether affected deployments exist, what emergency remediation or mitigation is in place, and whether pre-patch compromise review has been recorded."
       },
       {
-        "control_id": "data_protection",
-        "priority": "medium",
+        "control_id": "active_exploitation_response",
+        "priority": "high",
         "source_ids": [
-          8
+          1
         ],
-        "focus": "Italian payments group Nexi",
+        "focus": "Trellix HX appliances",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details.",
-        "headline": "Italian payments group Nexi reports unauthorized access to payment transaction data",
-        "significance": "Unauthorized access to payment transaction data, including card details, shows that data protection assurance depends on detecting access to transaction systems rather than assuming boundary controls hold. The accountable owner should confirm the data inventory for transaction records, access restrictions, audit logging, and a documented exposure assessment covering affected customers."
+        "evidence_excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+        "headline": "Trellix HX appliances face active exploitation of critical flaws",
+        "significance": "Warnings from European cybersecurity agencies about active exploitation mean affected appliances cannot be treated as routine patch-pending inventory. Vulnerability and platform owners should confirm exposed asset scope, emergency remediation status and verification that any service restart or mitigation took effect."
       },
       {
         "control_id": "monitoring",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
           9
         ],
-        "focus": "Australian fashion retailer Supré",
+        "focus": "Coinbase",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026.",
-        "headline": "Australian fashion retailer Supré reports a checkout page skimmer affecting 32,000 customers",
-        "significance": "A skimmer that stayed on a checkout page across an extended period shows that payment page integrity depends on detection coverage rather than periodic review alone. The accountable owner should confirm the telemetry that would reveal unexpected checkout page changes, alert routing, and the investigation record for the affected period."
+        "evidence_excerpt": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals",
+        "headline": "Coinbase confirms exploit of platform vulnerability with corporate funds stolen",
+        "significance": "A confirmed exploit that took corporate funds places the assurance question on detection of anomalous withdrawals and on the evidence trail for platform exposure. The accountable owner should confirm whether withdrawal activity would be surfaced, how the exposure window is documented and who accepted the residual risk."
       },
       {
-        "control_id": "incident_response",
+        "control_id": "data_protection",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "Vodafone",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information",
+        "headline": "Vodafone confirms data breach exposing bank account details",
+        "significance": "A confirmed breach reaching bank account details and partial payment card information tests whether data inventories, access restrictions and audit logging match the actual exposure. Data and privacy owners should confirm the documented exposure assessment and the retained evidence covering the affected records."
+      },
+      {
+        "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
           5
         ],
-        "focus": "Florida healthcare system Orlando Health",
+        "focus": "Rogers Communications",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline",
-        "headline": "Florida healthcare system Orlando Health confirms AI-powered ARTEX attack forced systems offline",
-        "significance": "An incident that forces a healthcare organization to take IT systems offline tests whether containment, communications and evidence preservation hold end to end. The accountable owner should confirm containment responsibilities, retained logs, and the most recent response exercise."
+        "evidence_excerpt": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information",
+        "headline": "Rogers Communications warns of data breach via internal system access",
+        "significance": "Access to an internal system holding customer information raises the question of which internal access paths reach customer data and how they are reviewed. The access owner should confirm the internal access scope involved, session revocation evidence and how the exposure was contained."
       },
       {
-        "control_id": "governance",
-        "priority": "medium",
+        "control_id": "vulnerability_management",
+        "priority": "low",
         "source_ids": [
-          3
+          7
         ],
-        "focus": "iOS 27.3.1",
+        "focus": "Wireshark release 5.0.1",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.",
-        "headline": "iOS 27.3.1 closes a certificate flaw an advisory described only as traffic interception risk",
-        "significance": "Assurance that relies on vendor advisories to triage exposure can lag the reported impact, since the advisory accompanying the fix described only traffic interception while independent research described a file opening without a tap. The accountable owner should confirm how advisory severity is validated and whether affected mobile versions have been verified across the estate."
+        "evidence_excerpt": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.",
+        "headline": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs",
+        "significance": "A maintenance release closing a batch of reported defects is the routine evidence asset owners use to confirm deployed version currency. The vulnerability owner should confirm installation coverage for affected deployments and record any exception with a named owner."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of vendor products dominates this period for control owners: European cybersecurity agencies have warned that Trellix HX appliances are under active exploitation, and a U.S. agency added vulnerabilities affecting Quantum CatDV Server and Six Apart Movable Type to its Known Exploited Vulnerabilities catalog. Both events shift the review from patch scheduling to confirming exposed asset scope, emergency mitigations and whether pre-patch compromise has been checked. Evidence of active exploitation makes these the first review priority, with asset owners confirming remediation status.",
+          "text": "Active exploitation evidence dominates the review priority for this period, with European cybersecurity agencies warning that vulnerabilities in Trellix HX appliances are under active exploitation and CISA adding Quantum CatDV Server to its Known Exploited Vulnerabilities catalog on evidence of active exploitation. Coinbase has also confirmed exploitation of a platform vulnerability that took corporate funds. For control owners the assurance question is whether exposure scope, emergency remediation and pre-patch compromise review are evidenced before the finding is closed.",
           "source_ids": [
             1,
-            2
+            2,
+            9
           ]
         },
         {
-          "text": "Payment data exposure and detection quality continue to drive assurance questions. Two organizations disclosed card data compromises: an Italian payments group reported unauthorized access to payment transaction data including card details, and an Australian fashion retailer reported a skimmer on its checkout page affecting more than 32,000 customers. A Florida healthcare system confirmed an AI-powered attack forced IT systems offline, and a fix for an iOS certificate flaw arrived with an advisory that described only traffic interception risk. Taken together, these events test whether data inventories, detection coverage, incident ownership and advisory validation are evidenced rather than assumed.",
+          "text": "Confirmed data breaches at Vodafone and Rogers Communications shift attention to how personal and customer data is reached, held and evidenced, with bank account details and partial payment card information cited among the exposed data. Alongside them, a routine Wireshark maintenance release shows continued reliance on version currency to close reported defects. Data and privacy owners and access owners should confirm data inventories, internal access scope and remediation coverage, and record any accepted exposure with an accountable owner.",
           "source_ids": [
-            8,
-            9,
+            4,
             5,
-            3
+            7
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-27T13:13:24.592855Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2026-12-27T18:23:08.299651Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/52d673b4fa0f449a8907b9f8ac673d818cf9d8be/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-27",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/",
@@ -175,6 +175,72 @@
           "extraction_version": 1,
           "raw_text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…",
           "text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-38569d1f2dc8",
+      "cves": [],
+      "snippet": "Vodafone data breach exposes banking details of some UK customers Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information… Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information…",
+          "text": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information…",
+          "text": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-f3a6a4f5a1c8",
+      "cves": [],
+      "snippet": "Rogers warns of data breach impacting internet and TV customers Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information… Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information…",
+          "text": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information…",
+          "text": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a696edd28276",
+      "cves": [],
+      "snippet": "Dedicated cryptanalysis safeguards for Gemini No summary available No summary available",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "No summary available",
+          "text": "No summary available"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "No summary available",
+          "text": "No summary available"
         }
       ],
       "effective_date_evidence": null
@@ -307,72 +373,6 @@
           "extraction_version": 1,
           "raw_text": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026. In a statement shared with Australia's public broadcaster, a…",
           "text": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026. In a statement shared with Australia's public broadcaster, a…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
-      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-b1b86a7fbec9",
-      "cves": [],
-      "snippet": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance… A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effor",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance…",
-          "text": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance…",
-          "text": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
-      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-b06e0d093626",
-      "cves": [],
-      "snippet": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and… Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress we",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…",
-          "text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…",
-          "text": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-29356c40f4d4",
-      "cves": [],
-      "snippet": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited… Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that the",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…",
-          "text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…",
-          "text": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited…"
         }
       ],
       "effective_date_evidence": null

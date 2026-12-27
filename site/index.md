@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-27
-**Generated:** 2026-12-27T13:13:24.592855Z
+**Generated:** 2026-12-27T18:23:08.299651Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://sentrydigest.ricomanifesto.com/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/52d673b4fa0f449a8907b9f8ac673d818cf9d8be/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-27](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 42
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation of vendor products dominates this period for control owners: European cybersecurity agencies have warned that Trellix HX appliances are under active exploitation, and a U.S. agency added vulnerabilities affecting Quantum CatDV Server and Six Apart Movable Type to its Known Exploited Vulnerabilities catalog. Both events shift the review from patch scheduling to confirming exposed asset scope, emergency mitigations and whether pre-patch compromise has been checked. Evidence of active exploitation makes these the first review priority, with asset owners confirming remediation status. [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html); [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html)
+Active exploitation evidence dominates the review priority for this period, with European cybersecurity agencies warning that vulnerabilities in Trellix HX appliances are under active exploitation and CISA adding Quantum CatDV Server to its Known Exploited Vulnerabilities catalog on evidence of active exploitation. Coinbase has also confirmed exploitation of a platform vulnerability that took corporate funds. For control owners the assurance question is whether exposure scope, emergency remediation and pre-patch compromise review are evidenced before the finding is closed. [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html); [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html); [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/)
 
-Payment data exposure and detection quality continue to drive assurance questions. Two organizations disclosed card data compromises: an Italian payments group reported unauthorized access to payment transaction data including card details, and an Australian fashion retailer reported a skimmer on its checkout page affecting more than 32,000 customers. A Florida healthcare system confirmed an AI-powered attack forced IT systems offline, and a fix for an iOS certificate flaw arrived with an advisory that described only traffic interception risk. Taken together, these events test whether data inventories, detection coverage, incident ownership and advisory validation are evidenced rather than assumed. [Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs](https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html); [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html); [Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/); [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html)
+Confirmed data breaches at Vodafone and Rogers Communications shift attention to how personal and customer data is reached, held and evidenced, with bank account details and partial payment card information cited among the exposed data. Alongside them, a routine Wireshark maintenance release shows continued reliance on version currency to close reported defects. Data and privacy owners and access owners should confirm data inventories, internal access scope and remediation coverage, and record any accepted exposure with an accountable owner. [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/); [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/); [Wireshark 5.0.1 Released, \(Sun, Dec 27th\)](https://isc.sans.edu/diary/rss/33656)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,11 +26,11 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Trellix HX appliances face active exploitation flagged by European cybersecurity agencies
+### Trellix HX appliances face active exploitation of critical flaws
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of security appliances moves the question from scheduled patching to whether exposure was bounded and whether protected information was at risk before mitigation. The accountable owner should confirm exposed asset scope, emergency mitigation status, and whether a pre-patch compromise review has been completed.
+**Why it matters:** Warnings from European cybersecurity agencies about active exploitation mean affected appliances cannot be treated as routine patch-pending inventory. Vulnerability and platform owners should confirm exposed asset scope, emergency remediation status and verification that any service restart or mitigation took effect.
 
 **Source evidence:** “Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 &#40;CVSS score: 9.2&#41; - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.” [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html)
 
@@ -40,11 +40,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Quantum CatDV Server enters the KEV catalog on evidence of active exploitation
+### Quantum CatDV Server joins CISA KEV catalog on active exploitation evidence
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** A Known Exploited Vulnerabilities listing gives vulnerability and asset owners a documented basis for reviewing remediation ahead of other backlog items, but only if the affected products are located in the estate. The accountable owner should confirm installed versions, emergency mitigation status, and whether an exception owner is recorded for any remaining exposure.
+**Why it matters:** A KEV listing resting on evidence of active exploitation shortens the assurance window for owners that rely on the product for critical functions. Vulnerability and asset owners should confirm whether affected deployments exist, what emergency remediation or mitigation is in place, and whether pre-patch compromise review has been recorded.
 
 **Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html)
 
@@ -54,27 +54,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Italian payments group Nexi reports unauthorized access to payment transaction data
+### Coinbase confirms exploit of platform vulnerability with corporate funds stolen
 
-**Review priority:** Medium · Data protection · Owner: Data and privacy owners
+**Review priority:** High · Monitoring and detection · Owner: Detection and monitoring owner
 
-**Why it matters:** Unauthorized access to payment transaction data, including card details, shows that data protection assurance depends on detecting access to transaction systems rather than assuming boundary controls hold. The accountable owner should confirm the data inventory for transaction records, access restrictions, audit logging, and a documented exposure assessment covering affected customers.
+**Why it matters:** A confirmed exploit that took corporate funds places the assurance question on detection of anomalous withdrawals and on the evidence trail for platform exposure. The accountable owner should confirm whether withdrawal activity would be surfaced, how the exposure window is documented and who accepted the residual risk.
 
-**Source evidence:** “Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a "limited number" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details.” [Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs](https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html)
-
-**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
-
-**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
-
-### Australian fashion retailer Supré reports a checkout page skimmer affecting 32,000 customers
-
-**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
-
-**Why it matters:** A skimmer that stayed on a checkout page across an extended period shows that payment page integrity depends on detection coverage rather than periodic review alone. The accountable owner should confirm the telemetry that would reveal unexpected checkout page changes, alert routing, and the investigation record for the affected period.
-
-**Source evidence:** “Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026.” [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html)
+**Source evidence:** “Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals” [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/)
 
 **Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
 
@@ -82,45 +68,59 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
 
-### Florida healthcare system Orlando Health confirms AI-powered ARTEX attack forced systems offline
+### Vodafone confirms data breach exposing bank account details
 
-**Review priority:** Medium · Incident response · Owner: Incident response lead
+**Review priority:** High · Data protection · Owner: Data and privacy owners
 
-**Why it matters:** An incident that forces a healthcare organization to take IT systems offline tests whether containment, communications and evidence preservation hold end to end. The accountable owner should confirm containment responsibilities, retained logs, and the most recent response exercise.
+**Why it matters:** A confirmed breach reaching bank account details and partial payment card information tests whether data inventories, access restrictions and audit logging match the actual exposure. Data and privacy owners should confirm the documented exposure assessment and the retained evidence covering the affected records.
 
-**Source evidence:** “Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline” [Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/)
+**Source evidence:** “Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information” [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/)
 
-**Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
-**Decision trigger:** If an exercise exposes an ownership or evidence gap, assign a response-plan correction and retest it.
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
 
-### iOS 27.3.1 closes a certificate flaw an advisory described only as traffic interception risk
+### Rogers Communications warns of data breach via internal system access
 
-**Review priority:** Medium · Governance and accountability · Owner: Risk and control owners
+**Review priority:** Medium · Access management · Owner: Identity and access owner
 
-**Why it matters:** Assurance that relies on vendor advisories to triage exposure can lag the reported impact, since the advisory accompanying the fix described only traffic interception while independent research described a file opening without a tap. The accountable owner should confirm how advisory severity is validated and whether affected mobile versions have been verified across the estate.
+**Why it matters:** Access to an internal system holding customer information raises the question of which internal access paths reach customer data and how they are reviewed. The access owner should confirm the internal access scope involved, session revocation evidence and how the exposure was contained.
 
-**Source evidence:** “A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception.” [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html)
+**Source evidence:** “Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information” [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/)
 
-**Evidence to request:** The affected assumption, accountable owner and a recorded decision to act or accept risk.
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
-**Decision trigger:** If an assumption no longer holds, record an accountable decision to change the control or accept the resulting uncertainty.
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+
+### Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs
+
+**Review priority:** Low · Vulnerability management · Owner: Vulnerability and asset owners
+
+**Why it matters:** A maintenance release closing a batch of reported defects is the routine evidence asset owners use to confirm deployed version currency. The vulnerability owner should confirm installation coverage for affected deployments and record any exception with a named owner.
+
+**Source evidence:** “Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.” [Wireshark 5.0.1 Released, \(Sun, Dec 27th\)](https://isc.sans.edu/diary/rss/33656)
+
+**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
+
+**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
 ## Source Highlights
 
 - [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-ce0a01345b9e)
 - [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-345cdcb168dd)
 - [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-959925edd58a)
+- [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-38569d1f2dc8)
+- [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-f3a6a4f5a1c8)
+- [Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a696edd28276)
 - [Wireshark 5.0.1 Released, \(Sun, Dec 27th\)](https://isc.sans.edu/diary/rss/33656) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a92b9aedac3d)
 - [Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-d83bcec0872d)
 - [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a5074d175fa4)
 - [Kali Linux 2026.4 released with 5 new tools, GNOME 51](https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-d2c15a6e4daa)
 - [Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs](https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-e2f7fc1710f0)
 - [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-ae7e46dbea82)
-- [INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects](https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-b1b86a7fbec9)
-- [Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites](https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-b06e0d093626)
-- [Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds](https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-29356c40f4d4)
