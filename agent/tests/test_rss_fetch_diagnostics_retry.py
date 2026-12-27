@@ -159,7 +159,8 @@ def test_transient_http_failure_is_bounded_to_one_retry_and_preserves_safe_error
 @pytest.mark.parametrize(
     ("failure", "expected_reason"),
     [
-        (socket.gaierror("temporary dns failure"), "dns_error"),
+        (socket.gaierror(socket.EAI_AGAIN, "temporary dns failure"), "dns_error"),
+        (socket.gaierror(socket.EAI_FAIL, "resolver failure"), "dns_error"),
         (httpx.ConnectError("connection failed"), "connect_error"),
         (httpx.ReadError("read failed"), "read_error"),
         (httpx.RemoteProtocolError("incomplete response body"), "remote_protocol_error"),
@@ -196,20 +197,86 @@ def test_transient_transport_and_dns_errors_retry_once_and_recover(
     )
 
 
-def test_attempt_timeout_retries_within_overall_budget_and_recovers(monkeypatch):
+@pytest.mark.parametrize(
+    "dns_error",
+    [
+        socket.gaierror(socket.EAI_NONAME, "name or service not known"),
+        socket.gaierror("missing errno"),
+    ],
+)
+def test_non_transient_dns_errors_do_not_retry(rss_harness, dns_error: socket.gaierror):
+    requests, resolutions, _, outcomes, sleeps = rss_harness
+    outcomes.extend([dns_error, httpx.Response(200, text=VALID_RSS)])
+
+    messages, sink_id = _capture_logs()
+    try:
+        result = asyncio.run(
+            rss_service.RSSService().fetch_feed("https://publisher.example/feed.xml")
+        )
+    finally:
+        logger.remove(sink_id)
+
+    assert result == {"error": "RSS feed fetch failed", "entries": []}
+    assert requests == []
+    assert resolutions == ["publisher.example"]
+    assert sleeps == []
+    assert any(
+        "ERROR:Error fetching RSS feed: gaierror (reason=dns_error, attempts=1)" in message
+        for message in messages
+    )
+
+
+def test_slow_valid_feed_uses_full_attempt_one_timeout_budget(monkeypatch):
     calls: list[float] = []
+
+    async def slow_valid_fetch(_url: str, *, max_bytes: int, timeout: float) -> tuple[str, bool]:
+        assert max_bytes == rss_service.FEED_BYTE_LIMIT
+        calls.append(timeout)
+        async with asyncio.timeout(timeout):
+            await asyncio.sleep(0.25)
+        return VALID_RSS, False
+
+    async def fast_parse(_text: str):
+        return {
+            "title": "Synthetic Feed",
+            "description": "",
+            "link": "https://publisher.example/",
+            "last_updated": "",
+            "entry_count": 1,
+            "entries": [{"title": "Control Update", "link": "https://publisher.example/article"}],
+        }
+
+    monkeypatch.setattr(rss_service, "fetch_public_text", slow_valid_fetch)
+    monkeypatch.setattr(rss_service.RSSService, "_parse_feed", staticmethod(fast_parse))
+    service = rss_service.RSSService()
+    service.timeout = 0.4
+
+    result = asyncio.run(service.fetch_feed("https://publisher.example/feed.xml"))
+
+    assert "error" not in result
+    assert result["entry_count"] == 1
+    assert len(calls) == 1
+    assert calls[0] > 0.35
+
+
+def test_transient_timeout_error_retries_when_sufficient_budget_remains(monkeypatch):
+    calls: list[float] = []
+    sleeps: list[float] = []
 
     async def flaky_fetch(_url: str, *, max_bytes: int, timeout: float) -> tuple[str, bool]:
         assert max_bytes == rss_service.FEED_BYTE_LIMIT
         calls.append(timeout)
         if len(calls) == 1:
-            await asyncio.sleep(timeout + 0.5)
+            raise TimeoutError("upstream read timed out")
         return VALID_RSS, False
 
+    async def fake_sleep(delay: float) -> None:
+        sleeps.append(delay)
+
     monkeypatch.setattr(rss_service, "fetch_public_text", flaky_fetch)
-    monkeypatch.setattr(rss_service, "FEED_RETRY_BACKOFF_SECONDS", 0.005)
+    monkeypatch.setattr(rss_service.asyncio, "sleep", fake_sleep)
     service = rss_service.RSSService()
-    service.timeout = 0.4
+    service.timeout = 30.0
 
     messages, sink_id = _capture_logs()
     try:
@@ -220,12 +287,52 @@ def test_attempt_timeout_retries_within_overall_budget_and_recovers(monkeypatch)
     assert "error" not in result
     assert result["entry_count"] == 1
     assert len(calls) == 2
-    assert calls[0] < service.timeout
+    assert calls[0] > 29.0
+    assert sleeps == [rss_service.FEED_RETRY_BACKOFF_SECONDS]
     assert any(
         "Transient RSS feed fetch failure on attempt 1/2: TimeoutError (reason=timeout); retrying"
         in message
         for message in messages
     )
+
+
+def test_retry_skipped_when_remaining_budget_lacks_minimum_attempt_two_margin(monkeypatch):
+    calls = 0
+    sleeps: list[float] = []
+    now = [100.0]
+
+    def fake_monotonic() -> float:
+        return now[0]
+
+    async def near_deadline_503(_url: str, **_kwargs):
+        nonlocal calls
+        calls += 1
+        # Leave slightly more than backoff (0.505s), but less than backoff + min retry budget (1.5s).
+        now[0] += 29.495
+        raise public_fetch.PublicFetchError("Destination did not return content", reason="http_503")
+
+    async def fake_sleep(delay: float) -> None:
+        sleeps.append(delay)
+        now[0] += delay
+
+    monkeypatch.setattr(rss_service.time, "monotonic", fake_monotonic)
+    monkeypatch.setattr(rss_service, "fetch_public_text", near_deadline_503)
+    monkeypatch.setattr(rss_service.asyncio, "sleep", fake_sleep)
+    service = rss_service.RSSService()
+    service.timeout = 30.0
+
+    messages, sink_id = _capture_logs()
+    try:
+        result = asyncio.run(service.fetch_feed("https://publisher.example/feed.xml"))
+    finally:
+        logger.remove(sink_id)
+
+    assert result == {"error": "RSS feed fetch failed", "entries": []}
+    assert calls == 1
+    assert sleeps == []
+    joined = "\n".join(messages)
+    assert "ERROR:Error fetching RSS feed: PublicFetchError (reason=http_503, attempts=1)" in joined
+    assert "reason=timeout" not in joined
 
 
 def test_retry_is_skipped_when_remaining_budget_cannot_cover_backoff(monkeypatch):
@@ -423,7 +530,8 @@ def test_feed_size_and_parse_failures_do_not_retry_and_log_fixed_reason(
 @pytest.mark.parametrize(
     ("returncode", "stdout", "expected_reason"),
     [
-        (4, b"", "parsed_feed_oversize"),
+        (12, b"", "parsed_feed_oversize"),
+        (2, b"", "parse_failed"),
         (1, b"", "parse_failed"),
         (0, b"not-json", "parse_invalid_json"),
     ],

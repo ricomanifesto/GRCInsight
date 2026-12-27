@@ -7,9 +7,9 @@ import sys
 
 import feedparser
 
-EXIT_INVALID_FEED = 2
-EXIT_MISSING_METADATA = 3
-EXIT_OUTPUT_LIMIT = 4
+EXIT_INVALID_FEED = 10
+EXIT_MISSING_METADATA = 11
+EXIT_OUTPUT_LIMIT = 12
 
 
 def parse_feed(raw: bytes, max_entries: int) -> dict:

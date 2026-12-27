@@ -26,16 +26,22 @@ PAGE_FETCH_TIMEOUT = 10.0
 FEED_BYTE_LIMIT = 2 * 1024 * 1024
 FEED_FETCH_MAX_ATTEMPTS = 2
 FEED_RETRY_BACKOFF_SECONDS = 0.5
+FEED_RETRY_MIN_ATTEMPT_BUDGET_SECONDS = 1.0
 SIGNALS_BYTE_LIMIT = 1 * 1024 * 1024
 SIGNALS_FETCH_TIMEOUT = 10.0
 ENRICHMENT_TIMEOUT = 30.0
 ARTICLE_ENRICH_CONCURRENCY = 6
 
 _PARSE_EXIT_REASONS = {
-    2: "invalid_feed",
-    3: "missing_feed_metadata",
-    4: "parsed_feed_oversize",
+    10: "invalid_feed",
+    11: "missing_feed_metadata",
+    12: "parsed_feed_oversize",
 }
+_RETRYABLE_DNS_ERRNOS = frozenset(
+    code
+    for name in ("EAI_AGAIN", "EAI_FAIL")
+    if isinstance(code := getattr(socket, name, None), int)
+)
 _RSS_FEED_REASONS = frozenset(
     {
         "feed_oversize",
@@ -79,7 +85,7 @@ def classify_rss_fetch_error(error: Exception) -> tuple[str, bool]:
     if isinstance(error, (TimeoutError, httpx.TimeoutException)):
         return "timeout", True
     if isinstance(error, socket.gaierror):
-        return "dns_error", True
+        return "dns_error", error.errno in _RETRYABLE_DNS_ERRNOS
     if isinstance(error, httpx.ConnectError):
         return "connect_error", True
     if isinstance(error, httpx.RemoteProtocolError):
@@ -116,6 +122,7 @@ class RSSService:
         deadline = time.monotonic() + self.timeout
         max_attempts = max(1, int(FEED_FETCH_MAX_ATTEMPTS))
         backoff = max(0.0, float(FEED_RETRY_BACKOFF_SECONDS))
+        min_retry_budget = max(0.0, float(FEED_RETRY_MIN_ATTEMPT_BUDGET_SECONDS))
         attempt = 0
         stage = "fetch"
         try:
@@ -125,18 +132,19 @@ class RSSService:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise TimeoutError("RSS feed fetch budget exhausted")
-                    can_retry = attempt < max_attempts and remaining > backoff
-                    attempt_timeout = remaining / 2 if can_retry else remaining
                     try:
-                        async with asyncio.timeout(attempt_timeout):
-                            response_text, truncated = await fetch_public_text(
-                                feed_url, max_bytes=FEED_BYTE_LIMIT, timeout=attempt_timeout
-                            )
+                        response_text, truncated = await fetch_public_text(
+                            feed_url, max_bytes=FEED_BYTE_LIMIT, timeout=remaining
+                        )
                         break
                     except Exception as error:
                         reason, retryable = classify_rss_fetch_error(error)
                         remaining_after = deadline - time.monotonic()
-                        if retryable and attempt < max_attempts and remaining_after > backoff:
+                        if (
+                            retryable
+                            and attempt < max_attempts
+                            and remaining_after >= backoff + min_retry_budget
+                        ):
                             logger.warning(
                                 "Transient RSS feed fetch failure on attempt {}/{}: {} (reason={}); retrying",
                                 attempt,
