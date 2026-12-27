@@ -3,9 +3,11 @@
 import asyncio
 import json
 from pathlib import Path
+import socket
 import sys
 import time
 from typing import Dict, Any, List
+import httpx
 from loguru import logger
 
 from models.api import ArticleInput, MAX_ARTICLES, validate_article_batch
@@ -15,17 +17,91 @@ from core.exploitation_signals import (
     ExploitationSignalsSnapshot,
     parse_exploitation_signals,
 )
-from services.public_fetch import fetch_public_text
+from services.public_fetch import PUBLIC_FETCH_REASONS, PublicFetchError, fetch_public_text
 
 # Publisher pages fetched for empty feed items are kept up to this length.
 PAGE_CONTENT_LIMIT = 5000
 PAGE_BYTE_LIMIT = 65536
 PAGE_FETCH_TIMEOUT = 10.0
 FEED_BYTE_LIMIT = 2 * 1024 * 1024
+FEED_FETCH_MAX_ATTEMPTS = 2
+FEED_RETRY_BACKOFF_SECONDS = 0.5
 SIGNALS_BYTE_LIMIT = 1 * 1024 * 1024
 SIGNALS_FETCH_TIMEOUT = 10.0
 ENRICHMENT_TIMEOUT = 30.0
 ARTICLE_ENRICH_CONCURRENCY = 6
+
+_PARSE_EXIT_REASONS = {
+    2: "invalid_feed",
+    3: "missing_feed_metadata",
+    4: "parsed_feed_oversize",
+}
+_RSS_FEED_REASONS = frozenset(
+    {
+        "feed_oversize",
+        "empty_feed",
+        "invalid_feed",
+        "missing_feed_metadata",
+        "parsed_feed_oversize",
+        "parse_failed",
+        "parse_invalid_json",
+    }
+)
+_RETRYABLE_PUBLIC_FETCH_REASONS = frozenset(
+    {
+        "http_408",
+        "http_429",
+        "http_500",
+        "http_502",
+        "http_503",
+        "http_504",
+        "http_5xx",
+    }
+)
+
+
+class RSSFeedError(ValueError):
+    """Typed RSS validation or parsing failure with a fixed diagnostic reason."""
+
+    def __init__(self, message: str, *, reason: str) -> None:
+        super().__init__(message)
+        self.reason = reason if reason in _RSS_FEED_REASONS else "unclassified"
+
+
+def classify_rss_fetch_error(error: Exception) -> tuple[str, bool]:
+    """Map an RSS fetch exception to a fixed safe reason and retryability flag."""
+    if isinstance(error, PublicFetchError):
+        reason = error.reason if error.reason in PUBLIC_FETCH_REASONS else "unclassified"
+        return reason, reason in _RETRYABLE_PUBLIC_FETCH_REASONS
+    if isinstance(error, RSSFeedError):
+        reason = error.reason if error.reason in _RSS_FEED_REASONS else "unclassified"
+        return reason, False
+    if isinstance(error, (TimeoutError, httpx.TimeoutException)):
+        return "timeout", True
+    if isinstance(error, socket.gaierror):
+        return "dns_error", True
+    if isinstance(error, httpx.ConnectError):
+        return "connect_error", True
+    if isinstance(error, httpx.RemoteProtocolError):
+        return "remote_protocol_error", True
+    if isinstance(error, httpx.ReadError):
+        return "read_error", True
+    if isinstance(error, httpx.NetworkError):
+        return "network_error", True
+    if isinstance(error, httpx.TransportError):
+        return "transport_error", False
+    if isinstance(error, httpx.HTTPError):
+        return "http_client_error", False
+    if isinstance(error, ConnectionError):
+        return "connection_error", True
+    return "unclassified", False
+
+
+def _classify_rss_failure_reason(error: Exception, *, stage: str) -> str:
+    if stage == "parse" and isinstance(error, TimeoutError):
+        return "parse_timeout"
+    reason, _ = classify_rss_fetch_error(error)
+    return reason
 
 
 class RSSService:
@@ -36,17 +112,56 @@ class RSSService:
 
     async def fetch_feed(self, feed_url: str) -> Dict[str, Any]:
         """Fetch and parse an RSS feed."""
+        logger.info("Fetching RSS feed")
+        deadline = time.monotonic() + self.timeout
+        max_attempts = max(1, int(FEED_FETCH_MAX_ATTEMPTS))
+        backoff = max(0.0, float(FEED_RETRY_BACKOFF_SECONDS))
+        attempt = 0
+        stage = "fetch"
         try:
-            logger.info("Fetching RSS feed")
             async with asyncio.timeout(self.timeout):
-                response_text, truncated = await fetch_public_text(
-                    feed_url, max_bytes=FEED_BYTE_LIMIT, timeout=self.timeout
-                )
-                if truncated or not response_text.strip():
-                    raise ValueError("Invalid feed size")
+                while True:
+                    attempt += 1
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("RSS feed fetch budget exhausted")
+                    can_retry = attempt < max_attempts and remaining > backoff
+                    attempt_timeout = remaining / 2 if can_retry else remaining
+                    try:
+                        async with asyncio.timeout(attempt_timeout):
+                            response_text, truncated = await fetch_public_text(
+                                feed_url, max_bytes=FEED_BYTE_LIMIT, timeout=attempt_timeout
+                            )
+                        break
+                    except Exception as error:
+                        reason, retryable = classify_rss_fetch_error(error)
+                        remaining_after = deadline - time.monotonic()
+                        if retryable and attempt < max_attempts and remaining_after > backoff:
+                            logger.warning(
+                                "Transient RSS feed fetch failure on attempt {}/{}: {} (reason={}); retrying",
+                                attempt,
+                                max_attempts,
+                                type(error).__name__,
+                                reason,
+                            )
+                            await asyncio.sleep(backoff)
+                            continue
+                        raise
+
+                if truncated:
+                    raise RSSFeedError("Feed exceeds byte limit", reason="feed_oversize")
+                if not response_text.strip():
+                    raise RSSFeedError("Feed body is empty", reason="empty_feed")
+                stage = "parse"
                 return await self._parse_feed(response_text)
         except Exception as error:
-            logger.error("Error fetching RSS feed: {}", type(error).__name__)
+            reason = _classify_rss_failure_reason(error, stage=stage)
+            logger.error(
+                "Error fetching RSS feed: {} (reason={}, attempts={})",
+                type(error).__name__,
+                reason,
+                max(attempt, 1),
+            )
             return {"error": "RSS feed fetch failed", "entries": []}
 
     @staticmethod
@@ -65,8 +180,14 @@ class RSSService:
         try:
             data, _ = await process.communicate(text.encode())
             if process.returncode != 0:
-                raise ValueError("Feed parsing failed")
-            return json.loads(data)
+                reason = _PARSE_EXIT_REASONS.get(process.returncode or 1, "parse_failed")
+                raise RSSFeedError("Feed parsing failed", reason=reason)
+            try:
+                return json.loads(data)
+            except json.JSONDecodeError as error:
+                raise RSSFeedError(
+                    "Feed parser returned invalid JSON", reason="parse_invalid_json"
+                ) from error
         finally:
             if process.returncode is None:
                 process.kill()

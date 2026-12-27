@@ -10,6 +10,73 @@ import httpx
 
 MAX_REDIRECTS = 3
 DEFAULT_PORTS = {"http": 80, "https": 443}
+PUBLIC_FETCH_REASONS = frozenset(
+    {
+        "unsupported_destination",
+        "non_public_address",
+        "no_public_address",
+        "redirect_missing_location",
+        "redirect_limit_exceeded",
+        "compressed_response",
+        "http_204",
+        "http_2xx_non_200",
+        "http_3xx_unhandled",
+        "http_400",
+        "http_401",
+        "http_403",
+        "http_404",
+        "http_408",
+        "http_429",
+        "http_4xx",
+        "http_500",
+        "http_501",
+        "http_502",
+        "http_503",
+        "http_504",
+        "http_505",
+        "http_5xx",
+        "http_unexpected_status",
+    }
+)
+_HTTP_STATUS_REASONS = {
+    204: "http_204",
+    400: "http_400",
+    401: "http_401",
+    403: "http_403",
+    404: "http_404",
+    408: "http_408",
+    429: "http_429",
+    500: "http_500",
+    501: "http_501",
+    502: "http_502",
+    503: "http_503",
+    504: "http_504",
+    505: "http_505",
+}
+
+
+class PublicFetchError(ValueError):
+    """Typed public-fetch policy or HTTP status failure with a fixed reason."""
+
+    def __init__(self, message: str, *, reason: str) -> None:
+        super().__init__(message)
+        self.reason = reason if reason in PUBLIC_FETCH_REASONS else "unclassified"
+
+
+def _http_status_reason(status_code: int) -> str:
+    if status_code in _HTTP_STATUS_REASONS:
+        return _HTTP_STATUS_REASONS[status_code]
+    if 200 <= status_code < 300:
+        return "http_2xx_non_200"
+    if 300 <= status_code < 400:
+        return "http_3xx_unhandled"
+    if 400 <= status_code < 500:
+        return "http_4xx"
+    if 500 <= status_code < 600:
+        return "http_5xx"
+    return "http_unexpected_status"
+
+
 _IPV6_UNICAST = ipaddress.IPv6Network("2000::/3")
 _IPV4_NON_GLOBAL_NETWORKS = (
     ipaddress.IPv4Network("0.0.0.0/8"),
@@ -41,8 +108,15 @@ _IPV6_NON_GLOBAL_NETWORKS = (
 
 def _public_address(value: str) -> str:
     if not isinstance(value, str) or "%" in value:
-        raise ValueError("Destination address is not public unicast")
-    address = ipaddress.ip_address(value)
+        raise PublicFetchError(
+            "Destination address is not public unicast", reason="non_public_address"
+        )
+    try:
+        address = ipaddress.ip_address(value)
+    except ValueError as error:
+        raise PublicFetchError(
+            "Destination address is not public unicast", reason="non_public_address"
+        ) from error
     if (
         not address.is_global
         or address.is_multicast
@@ -52,10 +126,14 @@ def _public_address(value: str) -> str:
         or address.is_link_local
         or address.is_unspecified
     ):
-        raise ValueError("Destination address is not public unicast")
+        raise PublicFetchError(
+            "Destination address is not public unicast", reason="non_public_address"
+        )
     if isinstance(address, ipaddress.IPv4Address):
         if any(address in network for network in _IPV4_NON_GLOBAL_NETWORKS):
-            raise ValueError("Destination address is not public unicast")
+            raise PublicFetchError(
+                "Destination address is not public unicast", reason="non_public_address"
+            )
     else:
         if (
             address not in _IPV6_UNICAST
@@ -65,7 +143,9 @@ def _public_address(value: str) -> str:
             or address.scope_id is not None
             or any(address in network for network in _IPV6_NON_GLOBAL_NETWORKS)
         ):
-            raise ValueError("Destination address is not public unicast")
+            raise PublicFetchError(
+                "Destination address is not public unicast", reason="non_public_address"
+            )
     return str(address)
 
 
@@ -83,7 +163,9 @@ def validate_public_url(url: str | httpx.URL) -> httpx.URL:
     try:
         parsed = url if isinstance(url, httpx.URL) else httpx.URL(url)
     except (httpx.InvalidURL, ValueError) as error:
-        raise ValueError("Unsupported public destination") from error
+        raise PublicFetchError(
+            "Unsupported public destination", reason="unsupported_destination"
+        ) from error
 
     default_port = DEFAULT_PORTS.get(parsed.scheme)
     raw_host = parsed.raw_host.decode("ascii", errors="replace") if parsed.raw_host else ""
@@ -97,7 +179,7 @@ def validate_public_url(url: str | httpx.URL) -> httpx.URL:
         or "%" in parsed.host
         or "%" in raw_host
     ):
-        raise ValueError("Unsupported public destination")
+        raise PublicFetchError("Unsupported public destination", reason="unsupported_destination")
 
     try:
         ipaddress.ip_address(raw_host)
@@ -120,7 +202,7 @@ async def _destination(url: httpx.URL) -> str:
         # Reject mixed public/private answers rather than selecting a convenient answer.
         addresses = [_public_address(str(result[4][0])) for result in results]
         if not addresses:
-            raise ValueError("Destination has no public address")
+            raise PublicFetchError("Destination has no public address", reason="no_public_address")
         # Prefer IPv4 for dual-stack publishers.
         addresses.sort(key=lambda address: ":" in address)
         return addresses[0]
@@ -149,15 +231,35 @@ async def fetch_public_text(url: str, *, max_bytes: int, timeout: float) -> tupl
                 ) as response:
                     if response.status_code in (301, 302, 303, 307, 308):
                         location = response.headers.get("location")
-                        if not location or hop == MAX_REDIRECTS:
-                            raise ValueError("Redirect limit or missing destination")
+                        if not location:
+                            raise PublicFetchError(
+                                "Redirect missing destination",
+                                reason="redirect_missing_location",
+                            )
+                        if hop == MAX_REDIRECTS:
+                            raise PublicFetchError(
+                                "Redirect limit exceeded",
+                                reason="redirect_limit_exceeded",
+                            )
                         # Resolve relative locations against the original hostname, not the IP.
-                        current = current.join(location)
+                        try:
+                            current = current.join(location)
+                        except (httpx.InvalidURL, ValueError) as error:
+                            raise PublicFetchError(
+                                "Unsupported public destination",
+                                reason="unsupported_destination",
+                            ) from error
                         continue
                     if response.status_code != 200:
-                        raise ValueError("Destination did not return content")
+                        raise PublicFetchError(
+                            "Destination did not return content",
+                            reason=_http_status_reason(response.status_code),
+                        )
                     if response.headers.get("content-encoding", "identity").lower() != "identity":
-                        raise ValueError("Compressed content is unsupported")
+                        raise PublicFetchError(
+                            "Compressed content is unsupported",
+                            reason="compressed_response",
+                        )
 
                     body = bytearray()
                     async for chunk in response.aiter_bytes(chunk_size=4096):
@@ -168,4 +270,4 @@ async def fetch_public_text(url: str, *, max_bytes: int, timeout: float) -> tupl
                         response.encoding or "utf-8", errors="replace"
                     )
                     return text, len(body) > max_bytes
-    raise ValueError("Redirect limit exceeded")
+    raise PublicFetchError("Redirect limit exceeded", reason="redirect_limit_exceeded")
