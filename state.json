@@ -1981,6 +1981,12 @@
       "run_id": "52107558030",
       "source_revision": "df5d7eaec80bb325a5fadb17e474493d067c859f",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:df5d7eaec80bb325a5fadb17e474493d067c859f",
+      "at": "2026-12-27T12:20:56.807Z",
+      "run_id": "52107558030",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
