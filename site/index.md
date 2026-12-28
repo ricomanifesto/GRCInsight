@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-28
-**Generated:** 2026-12-28T06:28:27.979337Z
+**Generated:** 2026-12-28T21:17:55.745239Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/771247d78c629b75f2984f3e2631e20beadf767d/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a342b78cdace96dfc74c21bac09e20d7727265b1/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-28](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 43
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Control owners face three supplier and exploitation events this period: Halo took its hosted PSA platform offline after a no-login exploit for HaloPSA went public, CISA added vulnerabilities to its KEV catalog citing active exploitation, and Rewst Classic instructed users to rotate passwords and API keys after unauthorized access. These events shift assurance toward supplier-hosted access, credential rotation and exposure checks. Accountable owners should confirm affected platform scope, containment evidence and the status of emergency remediation or rotation. [Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html); [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html); [Rewst Classic US security incident](https://fieldeffect.com/blog/rewst-classic-us-security-incident)
+Active exploitation dominates the review priority for control owners this period. CISA added three vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog based on evidence of active exploitation, and self-hosted HaloPSA platforms used by IT service providers face exploitation after exploit code became publicly available. These events change assurance over vulnerability and platform response because exposure may predate remediation. Vulnerability and platform owners should confirm affected asset scope, emergency mitigation status and pre-patch exposure checks. [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog); [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/)
 
-AI workspace and product configuration risks also need assurance: Vibe sandboxes may have held customer source code after an intruder accessed a limited number, while Apache ActiveMQ Classic and the Cacti network monitoring tool have flaws that depend on deployment conditions. Accountable owners should confirm sandbox permission boundaries, the relevant deployment conditions and remediation evidence. [Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html); [Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html); [Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html)
+AI infrastructure and software supply chain dependencies also require assurance attention. An unknown actor attempted to target artificial intelligence &#40;AI&#41; infrastructure to steal credentials and compromise cloud accounts, while nine malicious versions of a Python library named adalflow carried a credential stealer targeting AI API keys and cloud credentials. Separately, a vulnerable terminal Vim can run operating system commands, and legitimate RMM tools such as ScreenConnect and AnyDesk can deploy malware. AI governance, supplier, vulnerability and monitoring owners should confirm permission scope, version provenance, remediation evidence and detection coverage for these exposures. [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html); [Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html); [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html); [Abuse With RMMs: The Needle in a Haystack](https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### HaloPSA takes hosted PSA platform offline after public exploit
+### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds three actively exploited flaws
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** The offline withdrawal of a hosted platform makes supplier-side exploitation an availability and assurance event, not only a vulnerability event. The accountable owner should confirm the affected client work, the platform status and the evidence available from the offline period.
+**Why it matters:** The catalog listing changes assurance because the vulnerabilities are a frequent attack vector and pose risks to the federal enterprise. The vulnerability owner should confirm affected asset scope and remediation or compensating control evidence.
 
-**Source evidence:** “Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed his code. HaloPSA is a platform that managed service providers &#40;MSPs&#41; and IT teams use to manage support tickets, billing, and client work, and its servers can…” [Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html)
+**Source evidence:** “CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation.” [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Quantum CatDV Server enters KEV catalog after active exploitation
+### HaloPSA platforms face exploitation after public exploit release
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** The KEV listing gives control owners a clear exploitation signal for emergency remediation and exposure checks. The accountable owner should confirm whether Quantum CatDV Server is deployed, the emergency patch or mitigation status and any pre-patch compromise review.
+**Why it matters:** The event challenges assurance because self-hosted HaloPSA platforms used by IT service providers are exposed while unpatched and exploit code is publicly available. The vulnerability, platform and incident response owners should confirm exposure scope, emergency mitigation status and pre-patch compromise checks.
 
-**Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html)
+**Source evidence:** “Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…” [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -54,27 +54,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Rewst Classic triggers credential rotation across client integrations
-
-**Review priority:** High · Third-party risk · Owner: Supplier risk owner
-
-**Why it matters:** The event places supplier-held integration credentials and client environment access under review even though credential theft or downstream customer compromise remains unconfirmed. The accountable owner should confirm the rotation scope, audit log review evidence and the supplier's assurance on client environment access.
-
-**Source evidence:** “At a glance: On December 26, 2026, Rewst identified and blocked unauthorized access to the US instance of Rewst Classic, an automation platform used by managed service providers &#40;MSPs&#41; to run workflows across client environments. Rewst instructed Rewst Classic users to rotate all passwords and API keys associated with their integrations, including secrets stored in organization variables, and review audit logs from December 26 onward. Credentials stored in Rewst Classic may provide access to Microsoft 365 tenants, remote monitoring and management &#40;RMM&#41; platforms, and documentation tools. Rewst has not confirmed credential theft or downstream customer compromise.” [Rewst Classic US security incident](https://fieldeffect.com/blog/rewst-classic-us-security-incident)
-
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
-
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
-
-### Vibe sandboxes may expose customer source code after intrusion
+### Artificial intelligence &#40;AI&#41; infrastructure faces credential theft and cloud account compromise attempts
 
 **Review priority:** High · AI and agentic governance · Owner: AI systems and security governance owner
 
-**Why it matters:** The event puts AI assistant workspace isolation and customer code handling in scope for assurance because affected sandboxes may have held source code from customer repositories. The accountable owner should confirm sandbox permission boundaries, the record of affected workspaces and the supplier's notification evidence.
+**Why it matters:** The campaign changes assurance because attempted targeting of artificial intelligence &#40;AI&#41; infrastructure can expose credentials and cloud accounts that support AI services. The AI and security governance owner should confirm the permission scope of deployed AI infrastructure and the evidence of credential protection.
 
-**Source evidence:** “An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe…” [Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html)
+**Source evidence:** “Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence &#40;AI&#41; infrastructure with an aim to steal credentials and compromise cloud accounts.” [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html)
 
 **Evidence to request:** Agent and tool permission scope, untrusted-context isolation checks, model or skill provenance records and pre-deployment evaluation results.
 
@@ -82,13 +68,27 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 42001:2023 A.6 (AI system lifecycle), A.8 (information for interested parties), A.9 (use of AI systems); NIST AI RMF 1.0 GOVERN 1, MAP 3, MEASURE 2, MANAGE 2; OWASP Top 10 for LLM and Agentic Applications; MITRE ATLAS
 
-### Apache ActiveMQ Classic allows code execution without login on reachable brokers
+### Adalflow releases distribute credential stealer through nine malicious versions
+
+**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+
+**Why it matters:** The event challenges dependency assurance because nine malicious versions of a Python library named adalflow carried a credential stealer targeting artificial intelligence &#40;AI&#41; API keys and cloud credentials. The supplier risk owner should confirm whether adalflow is deployed and what provenance evidence exists for installed versions.
+
+**Source evidence:** “Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence &#40;AI&#41; API keys, cloud credentials, SSH…” [Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html)
+
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### Terminal Vim allows operating system commands from crafted text files
 
 **Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** The flaw makes deployment configuration a key assurance condition because only installations with a WebSocket connector enabled and reachable are within the described exposure. The accountable owner should confirm connector exposure, installed versions against the fixed releases and remediation evidence.
+**Why it matters:** The flaw matters for assurance because a vulnerable terminal Vim can run operating system commands with the opener's privileges despite a strict modeline setting. The vulnerability and asset owners should confirm installed versions and evidence that patch 9.2.1608 or a compensating control is in place.
 
-**Source evidence:** “A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages.” [Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html)
+**Source evidence:** “Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw.” [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -96,31 +96,31 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Cacti network monitoring tool allows permanent administrator account creation without login
+### Legitimate RMM tools enable malware deployment through remote management abuse
 
-**Review priority:** Medium · Access management · Owner: Identity and access owner
+**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
 
-**Why it matters:** The bypass turns a web server configuration detail into an account-integrity risk because an unauthenticated party can create a permanent administrator account where the described nginx condition exists. The accountable owner should confirm deployed versions, nginx handling of PHP-FPM requests and evidence of administrative account review.
+**Why it matters:** The event matters for monitoring assurance because attackers can use legitimate RMM tools such as ScreenConnect and AnyDesk to deploy malware. The detection and monitoring owner should confirm whether telemetry can distinguish malicious RMM abuse from expected administrative use.
 
-**Source evidence:** “A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists.” [Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html)
+**Source evidence:** “Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse.” [Abuse With RMMs: The Needle in a Haystack](https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/)
 
-**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
 
-**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
 
 ## Source Highlights
 
-- [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-ce0a01345b9e)
-- [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-345cdcb168dd)
+- [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-253932536ab0)
 - [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-a7016433e97b)
 - [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-959925edd58a)
-- [Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-fe5e5d7699d5)
-- [Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-c9236509423e)
-- [Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-7554ecbe47e3)
-- [Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-6b6899539012)
-- [Halo2Shell could compromise Windows servers](https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-c8493ceb2b90)
-- [Rewst Classic US security incident](https://fieldeffect.com/blog/rewst-classic-us-security-incident) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-18af89c29233)
-- [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-38569d1f2dc8)
-- [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-f3a6a4f5a1c8)
+- [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-88d1867898fb)
+- [⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More](https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-38d99e058ae2)
+- [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-25cd586db4c2)
+- [Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-4f0ea43b164b)
+- [CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo](https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-574c930342af)
+- [Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic](https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-49fdd605ecb5)
+- [Mistral AI discloses breach, asks users to rotate credentials](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-253a7835f2b9)
+- [Anthropic removes Claude app system scanner after privacy backlash](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-d4219c9c6918)
+- [Abuse With RMMs: The Needle in a Haystack](https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-d3fdbe319e35)
