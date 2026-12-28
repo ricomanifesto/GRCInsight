@@ -288,6 +288,15 @@ def markdown_inline_text(value: str) -> str:
     return re.sub(r"\\([\\[\]()|])", r"\1", value)
 
 
+def parse_manifest_schema_version(manifest: dict) -> int:
+    if "schema_version" not in manifest:
+        return 1
+    raw = manifest["schema_version"]
+    if type(raw) is not int or raw not in {1, 2, 3}:
+        fail("evidence-manifest.json has an unsupported schema version")
+    return raw
+
+
 def validate_evidence_manifest(
     markdown: str,
     metadata: dict[str, str],
@@ -302,9 +311,7 @@ def validate_evidence_manifest(
         fail(f"evidence-manifest.json is invalid JSON: {error}")
     if not isinstance(manifest, dict):
         fail("evidence-manifest.json must be an object")
-    schema_version = manifest.get("schema_version", 1)
-    if schema_version not in {1, 2, 3}:
-        fail("evidence-manifest.json has an unsupported schema version")
+    schema_version = parse_manifest_schema_version(manifest)
     if require_current_schema and schema_version != 3:
         fail("current evidence manifest must include dated digest issue provenance")
     if manifest.get("generated_at") != metadata["generated"]:

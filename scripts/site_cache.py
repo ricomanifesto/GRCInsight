@@ -10,7 +10,7 @@ from typing import NamedTuple
 
 import source_history
 
-SITE_BUILD_CACHE_VERSION = "site-build-cache/v2"
+SITE_BUILD_CACHE_VERSION = "site-build-cache/v3"
 
 
 class CachedReport(NamedTuple):
@@ -20,6 +20,8 @@ class CachedReport(NamedTuple):
     anchors: frozenset[int]
     exclusion_reason: str | None
     regulatory_rows: int
+    archive_controls: tuple[str, ...] = ()
+    archive_search_text: str = ""
 
 
 def _serialize_cache_entry(entry: CachedReport) -> dict[str, object]:
@@ -48,11 +50,15 @@ def _serialize_cache_entry(entry: CachedReport) -> dict[str, object]:
             ],
             "anchors": sorted(entry.anchors),
             "regulatory_rows": entry.regulatory_rows,
+            "archive_controls": list(entry.archive_controls),
+            "archive_search_text": entry.archive_search_text,
         }
     return {
         "report_html": entry.report_html,
         "comparable": False,
         "exclusion_reason": entry.exclusion_reason,
+        "archive_controls": list(entry.archive_controls),
+        "archive_search_text": entry.archive_search_text,
     }
 
 
@@ -65,8 +71,17 @@ def _deserialize_cache_entry(raw: object) -> CachedReport | None:
         return None
     report_html = raw.get("report_html")
     comparable = raw.get("comparable")
-    if not isinstance(report_html, str) or not isinstance(comparable, bool):
+    raw_archive_controls = raw.get("archive_controls")
+    archive_search_text = raw.get("archive_search_text")
+    if (
+        not isinstance(report_html, str)
+        or not isinstance(comparable, bool)
+        or not isinstance(raw_archive_controls, list)
+        or not all(isinstance(cid, str) for cid in raw_archive_controls)
+        or not isinstance(archive_search_text, str)
+    ):
         return None
+    archive_controls = tuple(raw_archive_controls)
     if comparable:
         raw_findings = raw.get("findings")
         raw_anchors = raw.get("anchors")
@@ -141,6 +156,8 @@ def _deserialize_cache_entry(raw: object) -> CachedReport | None:
             anchors=frozenset(raw_anchors),
             exclusion_reason=None,
             regulatory_rows=regulatory_rows,
+            archive_controls=archive_controls,
+            archive_search_text=archive_search_text,
         )
     reason = raw.get("exclusion_reason")
     if not isinstance(reason, str) or not reason:
@@ -152,6 +169,8 @@ def _deserialize_cache_entry(raw: object) -> CachedReport | None:
         anchors=frozenset(),
         exclusion_reason=reason,
         regulatory_rows=0,
+        archive_controls=archive_controls,
+        archive_search_text=archive_search_text,
     )
 
 

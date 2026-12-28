@@ -57,6 +57,7 @@ from site_report_checks import (  # noqa: E402
     has_http_scheme,
     legacy_sentrydigest_item_url as legacy_sentrydigest_item_url,
     markdown_links,
+    parse_manifest_schema_version,
     report_metadata,
     sentrydigest_item_url as sentrydigest_item_url,
     validate_evidence_manifest,
@@ -759,11 +760,9 @@ def validate_archive_history(archive_dir: Path, archive_html: str) -> None:
             archived_manifest_data = json.loads(archived_manifest)
         except json.JSONDecodeError as error:
             fail(f"evidence-manifest.json is invalid JSON: {error}")
-        manifest_schema = (
-            archived_manifest_data.get("schema_version", 1)
-            if isinstance(archived_manifest_data, dict)
-            else None
-        )
+        if not isinstance(archived_manifest_data, dict):
+            fail("evidence-manifest.json must be an object")
+        manifest_schema = parse_manifest_schema_version(archived_manifest_data)
         required_metadata = (
             REQUIRED_PUBLIC_METADATA
             if manifest_schema in {2, 3}
@@ -1768,14 +1767,19 @@ def main() -> None:
     validate_social_preview(SOCIAL_PREVIEW_PNG)
     validate_brand_assets()
 
-    # The page loads the shared style, canonical renderer, and small controller.
+    # The page loads the shared style and small controller; the canonical
+    # renderer stays shipped as a static asset and is lazy-loaded only when
+    # client-side Markdown recovery is needed.
     for asset in (
         "static/style.css",
-        "static/renderer.js",
         "static/app.js",
     ):
         if asset not in html:
             fail(f"index.html does not reference {asset}")
+    if '<script src="static/renderer.js">' in html:
+        fail("index.html should lazy-load static/renderer.js instead of a synchronous script tag")
+    if "static/renderer.js" not in app_js:
+        fail("app.js does not lazy-load static/renderer.js for fallback rendering")
 
     # The operator workspace modules were removed; keep them gone.
     for removed in ("static/metadata.js", "static/filters.js", "static/archive.js"):

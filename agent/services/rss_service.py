@@ -1,12 +1,15 @@
 """RSS feed processing service."""
 
 import asyncio
+from collections import defaultdict
+from collections.abc import Callable
 import json
 from pathlib import Path
 import socket
 import sys
 import time
 from typing import Dict, Any, List
+from urllib.parse import urlsplit
 import httpx
 from loguru import logger
 
@@ -17,6 +20,7 @@ from core.exploitation_signals import (
     ExploitationSignalsSnapshot,
     parse_exploitation_signals,
 )
+from core.runtime import earliest_deadline
 from services.public_fetch import PUBLIC_FETCH_REASONS, PublicFetchError, fetch_public_text
 
 # Publisher pages fetched for empty feed items are kept up to this length.
@@ -31,6 +35,8 @@ SIGNALS_BYTE_LIMIT = 1 * 1024 * 1024
 SIGNALS_FETCH_TIMEOUT = 10.0
 ENRICHMENT_TIMEOUT = 30.0
 ARTICLE_ENRICH_CONCURRENCY = 6
+PER_HOST_ENRICH_CONCURRENCY = 2
+HOST_CIRCUIT_BREAKER_THRESHOLD = 2
 
 _PARSE_EXIT_REASONS = {
     10: "invalid_feed",
@@ -110,26 +116,42 @@ def _classify_rss_failure_reason(error: Exception, *, stage: str) -> str:
     return reason
 
 
+def _normalized_host(url: str) -> str:
+    try:
+        return (urlsplit(url).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
 class RSSService:
     """Service for handling RSS feed operations."""
 
-    def __init__(self):
+    def __init__(self, *, clock: Callable[[], float] | None = None):
         self.timeout = float(settings.rss_timeout)
+        self._clock = clock
 
-    async def fetch_feed(self, feed_url: str) -> Dict[str, Any]:
+    def _now(self) -> float:
+        return time.monotonic() if self._clock is None else self._clock()
+
+    async def fetch_feed(self, feed_url: str, *, deadline: float | None = None) -> Dict[str, Any]:
         """Fetch and parse an RSS feed."""
         logger.info("Fetching RSS feed")
-        deadline = time.monotonic() + self.timeout
+        now = self._now()
+        effective_deadline = earliest_deadline(now + self.timeout, deadline)
+        assert effective_deadline is not None
+        initial_budget = effective_deadline - now
         max_attempts = max(1, int(FEED_FETCH_MAX_ATTEMPTS))
         backoff = max(0.0, float(FEED_RETRY_BACKOFF_SECONDS))
         min_retry_budget = max(0.0, float(FEED_RETRY_MIN_ATTEMPT_BUDGET_SECONDS))
         attempt = 0
         stage = "fetch"
         try:
-            async with asyncio.timeout(self.timeout):
+            if initial_budget <= 0:
+                raise TimeoutError("RSS feed fetch budget exhausted")
+            async with asyncio.timeout(initial_budget):
                 while True:
                     attempt += 1
-                    remaining = deadline - time.monotonic()
+                    remaining = effective_deadline - self._now()
                     if remaining <= 0:
                         raise TimeoutError("RSS feed fetch budget exhausted")
                     try:
@@ -139,11 +161,17 @@ class RSSService:
                         break
                     except Exception as error:
                         reason, retryable = classify_rss_fetch_error(error)
-                        remaining_after = deadline - time.monotonic()
+                        retry_after = (
+                            error.retry_after_seconds
+                            if isinstance(error, PublicFetchError)
+                            else None
+                        )
+                        wait_seconds = max(backoff, retry_after or 0.0)
+                        remaining_after = effective_deadline - self._now()
                         if (
                             retryable
                             and attempt < max_attempts
-                            and remaining_after >= backoff + min_retry_budget
+                            and remaining_after >= wait_seconds + min_retry_budget
                         ):
                             logger.warning(
                                 "Transient RSS feed fetch failure on attempt {}/{}: {} (reason={}); retrying",
@@ -152,7 +180,7 @@ class RSSService:
                                 type(error).__name__,
                                 reason,
                             )
-                            await asyncio.sleep(backoff)
+                            await asyncio.sleep(wait_seconds)
                             continue
                         raise
 
@@ -202,7 +230,7 @@ class RSSService:
                 await process.wait()
 
     async def fetch_exploitation_signals(
-        self, signals_url: str
+        self, signals_url: str, *, deadline: float | None = None
     ) -> ExploitationSignalsSnapshot | None:
         """Fetch and validate an optional exploitation-signals-v1 sidecar snapshot.
 
@@ -213,11 +241,19 @@ class RSSService:
         target = str(signals_url or "").strip()
         if not target:
             return None
+        now = self._now()
+        step_timeout = min(self.timeout, SIGNALS_FETCH_TIMEOUT)
+        effective_deadline = earliest_deadline(now + step_timeout, deadline)
+        assert effective_deadline is not None
+        remaining = effective_deadline - now
+        if remaining <= 0:
+            logger.warning("Exploitation signals sidecar skipped: caller deadline exhausted")
+            return None
         try:
             response_text, truncated = await fetch_public_text(
                 target,
                 max_bytes=SIGNALS_BYTE_LIMIT,
-                timeout=min(self.timeout, SIGNALS_FETCH_TIMEOUT),
+                timeout=remaining,
             )
             if truncated:
                 logger.warning("Exploitation signals sidecar exceeded response byte limit")
@@ -230,40 +266,74 @@ class RSSService:
             logger.warning("Exploitation signals sidecar unavailable: {}", type(error).__name__)
             return None
 
-    async def enrich_articles(self, articles: List[ArticleInput]) -> List[ArticleInput]:
+    async def enrich_articles(
+        self, articles: List[ArticleInput], *, deadline: float | None = None
+    ) -> List[ArticleInput]:
         """Enrich articles with additional content."""
         validate_article_batch(articles)
         eligible = [article for article in articles if not article.content and article.url]
         if not eligible:
             return articles
 
-        deadline = time.monotonic() + ENRICHMENT_TIMEOUT
+        now = self._now()
+        effective_deadline = earliest_deadline(now + ENRICHMENT_TIMEOUT, deadline)
+        assert effective_deadline is not None
+        outer_budget = effective_deadline - now
+        if outer_budget <= 0:
+            logger.warning("Publisher enrichment skipped: caller deadline exhausted")
+            return articles
+
         semaphore = asyncio.Semaphore(ARTICLE_ENRICH_CONCURRENCY)
+        host_semaphores: defaultdict[str, asyncio.Semaphore] = defaultdict(
+            lambda: asyncio.Semaphore(PER_HOST_ENRICH_CONCURRENCY)
+        )
+        host_failures: defaultdict[str, int] = defaultdict(int)
+        tripped_hosts: set[str] = set()
 
         async def _enrich_one(article: ArticleInput) -> None:
-            async with semaphore:
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
+            host = _normalized_host(article.url)
+            if host and host in tripped_hosts:
+                return
+            host_semaphore = host_semaphores[host]
+            async with host_semaphore:
+                if host and host in tripped_hosts:
                     return
-                per_page_timeout = min(PAGE_FETCH_TIMEOUT, remaining)
-                try:
-                    async with asyncio.timeout(per_page_timeout):
-                        content, truncated = await fetch_public_text(
-                            article.url,
-                            max_bytes=PAGE_BYTE_LIMIT,
-                            timeout=per_page_timeout,
-                        )
-                except Exception as error:
-                    # Enrichment is optional; retain the item on policy/network failure.
-                    logger.warning("Publisher enrichment unavailable: {}", type(error).__name__)
-                    return
-                article.content = content[:PAGE_CONTENT_LIMIT]
-                article.content_origin = "publisher_page"
-                article.content_truncated = truncated or len(content) > PAGE_CONTENT_LIMIT
+                async with semaphore:
+                    if host and host in tripped_hosts:
+                        return
+                    remaining = effective_deadline - self._now()
+                    if remaining <= 0:
+                        return
+                    per_page_timeout = min(PAGE_FETCH_TIMEOUT, remaining)
+                    try:
+                        async with asyncio.timeout(per_page_timeout):
+                            content, truncated = await fetch_public_text(
+                                article.url,
+                                max_bytes=PAGE_BYTE_LIMIT,
+                                timeout=per_page_timeout,
+                            )
+                    except Exception as error:
+                        if host:
+                            if isinstance(error, PublicFetchError) and error.reason == "http_429":
+                                tripped_hosts.add(host)
+                            else:
+                                _reason, retryable = classify_rss_fetch_error(error)
+                                if retryable:
+                                    host_failures[host] += 1
+                                    if host_failures[host] >= HOST_CIRCUIT_BREAKER_THRESHOLD:
+                                        tripped_hosts.add(host)
+                        # Enrichment is optional; retain the item on policy/network failure.
+                        logger.warning("Publisher enrichment unavailable: {}", type(error).__name__)
+                        return
+                    if host:
+                        host_failures[host] = 0
+                    article.content = content[:PAGE_CONTENT_LIMIT]
+                    article.content_origin = "publisher_page"
+                    article.content_truncated = truncated or len(content) > PAGE_CONTENT_LIMIT
 
         tasks = [asyncio.create_task(_enrich_one(article)) for article in eligible]
         try:
-            async with asyncio.timeout(ENRICHMENT_TIMEOUT):
+            async with asyncio.timeout(outer_budget):
                 await asyncio.gather(*tasks)
         except TimeoutError:
             logger.warning("Publisher enrichment budget exhausted")

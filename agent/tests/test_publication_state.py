@@ -296,3 +296,36 @@ def test_record_cli_rejects_publication_event_before_report(tmp_path):
     assert "superseded" not in result.stderr
     assert state_path.read_bytes() == state_before
     assert history_path.read_bytes() == history_before
+
+
+def test_write_json_is_crash_atomic_and_cleans_up_temp_file_on_replace_failure(
+    tmp_path, monkeypatch
+):
+    namespace = publication_namespace()
+    target = tmp_path / "publication-history.json"
+    original_payload = {"schema_version": 1, "events": [{"outcome": "published"}]}
+    target.write_text(json.dumps(original_payload, indent=2) + "\n", encoding="utf-8")
+    original_bytes = target.read_bytes()
+
+    os_mod = namespace["write_json"].__globals__["os"]
+
+    def failing_replace(_src, _dst):
+        raise OSError("simulated crash before atomic rename")
+
+    monkeypatch.setattr(os_mod, "replace", failing_replace)
+
+    with pytest.raises(OSError, match="simulated crash"):
+        namespace["write_json"](target, {"schema_version": 1, "events": []})
+
+    assert target.read_bytes() == original_bytes
+    assert [p.name for p in tmp_path.iterdir()] == ["publication-history.json"]
+
+    # Normal atomic write replaces cleanly and preserves readable 0644 permissions.
+    import stat
+
+    monkeypatch.undo()
+    updated_payload = {"schema_version": 1, "events": []}
+    namespace["write_json"](target, updated_payload)
+    assert json.loads(target.read_text(encoding="utf-8")) == updated_payload
+    assert stat.S_IMODE(target.stat().st_mode) == 0o644
+    assert [p.name for p in tmp_path.iterdir()] == ["publication-history.json"]

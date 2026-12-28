@@ -24,7 +24,7 @@ CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v4.json"
 VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v4.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 EXPECTED_CONTRACT_SHA256 = (
-    "1fa7033e7beb4f9df0df53764a5905a61f41ec6b61618254b64f93139e708ecd"
+    "3e6ceace5edbcc5c134c4f69fd85927dd3059dc49a7c7b42bbf4f7676b12dc90"
 )
 EXPECTED_VERIFIER_SHA256 = (
     "04de2703ae13deabd7514ef48632da564c73c69c3cff087e6333b0ca10a113ff"

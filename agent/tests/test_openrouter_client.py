@@ -458,3 +458,158 @@ def test_transport_refuses_ineligible_extended_plans(model, cap):
                 mode=GenerationMode.REPORT_PLAN,
             )
         )
+
+
+def test_openrouter_retries_with_backoff_jitter_and_honors_retry_after():
+    attempts = 0
+    sleeps: list[float] = []
+
+    def handler(_request):
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            return httpx.Response(429, headers={"Retry-After": "4"}, json={"error": {"code": 429}})
+        return httpx.Response(
+            200,
+            json={
+                "model": "google/gemini-test",
+                "choices": [{"message": {"content": "Recovered after retry-after"}}],
+            },
+        )
+
+    async def fake_sleep(delay: float) -> None:
+        sleeps.append(delay)
+
+    client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=4096,
+        base_url="https://openrouter.test/api/v1",
+        transport=httpx.MockTransport(handler),
+        sleep=fake_sleep,
+        jitter=lambda _base: 0.1,
+    )
+
+    result = asyncio.run(
+        client.generate(
+            system_prompt="system",
+            user_prompt="user",
+            model=parse_openrouter_model("openrouter/openrouter/free"),
+            title="test",
+        )
+    )
+
+    assert result.text == "Recovered after retry-after"
+    assert attempts == 2
+    assert len(sleeps) == 1
+    assert sleeps[0] >= 4.0
+
+
+def test_openrouter_fails_fast_when_retry_after_exceeds_cap_or_deadline():
+    attempts = 0
+    sleeps: list[float] = []
+
+    def handler(_request):
+        nonlocal attempts
+        attempts += 1
+        return httpx.Response(429, headers={"Retry-After": "120"}, json={"error": {"code": 429}})
+
+    async def fake_sleep(delay: float) -> None:
+        sleeps.append(delay)
+
+    client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=4096,
+        base_url="https://openrouter.test/api/v1",
+        transport=httpx.MockTransport(handler),
+        sleep=fake_sleep,
+        jitter=lambda _base: 0.0,
+    )
+
+    with pytest.raises(OpenRouterError, match="HTTP 429"):
+        asyncio.run(
+            client.generate(
+                system_prompt="system",
+                user_prompt="user",
+                model=parse_openrouter_model("openrouter/openrouter/free"),
+                title="test",
+            )
+        )
+
+    assert attempts == 1
+    assert sleeps == []
+
+    # Tight deadline shorter than Retry-After also fails fast with zero sleep.
+    attempts = 0
+    clock = FakeClock()
+
+    def handler_deadline(_request):
+        nonlocal attempts
+        attempts += 1
+        return httpx.Response(503, headers={"Retry-After": "8"}, json={"error": {"code": 503}})
+
+    deadline_client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=4096,
+        base_url="https://openrouter.test/api/v1",
+        transport=httpx.MockTransport(handler_deadline),
+        clock=clock,
+        deadline=105.0,
+        sleep=fake_sleep,
+        jitter=lambda _base: 0.0,
+    )
+    with pytest.raises(OpenRouterError, match="HTTP 503"):
+        asyncio.run(
+            deadline_client.generate(
+                system_prompt="system",
+                user_prompt="user",
+                model=parse_openrouter_model("openrouter/openrouter/free"),
+                title="test",
+            )
+        )
+
+    assert attempts == 1
+    assert sleeps == []
+
+
+def test_openrouter_applies_exponential_backoff_and_jitter_without_retry_after():
+    attempts = 0
+    sleeps: list[float] = []
+
+    def handler(_request):
+        nonlocal attempts
+        attempts += 1
+        if attempts < 3:
+            return httpx.Response(503, json={"error": {"code": 503}})
+        return httpx.Response(
+            200,
+            json={
+                "model": "google/gemini-test",
+                "choices": [{"message": {"content": "Recovered"}}],
+            },
+        )
+
+    async def fake_sleep(delay: float) -> None:
+        sleeps.append(delay)
+
+    client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=4096,
+        max_attempts=3,
+        base_url="https://openrouter.test/api/v1",
+        transport=httpx.MockTransport(handler),
+        sleep=fake_sleep,
+        jitter=lambda base: base * 0.2,
+    )
+
+    result = asyncio.run(
+        client.generate(
+            system_prompt="system",
+            user_prompt="user",
+            model=parse_openrouter_model("openrouter/openrouter/free"),
+            title="test",
+        )
+    )
+
+    assert result.text == "Recovered"
+    assert attempts == 3
+    assert sleeps == [pytest.approx(0.6), pytest.approx(1.2)]

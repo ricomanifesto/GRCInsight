@@ -2,6 +2,8 @@
 
 from contextvars import ContextVar, Token
 from collections.abc import Callable
+from datetime import timezone
+from email.utils import parsedate_to_datetime
 import math
 import re
 import time
@@ -70,3 +72,28 @@ def set_report_id(report_id: object) -> Token:
 def reset_report_id(token: Token) -> None:
     """Restore the previous invocation context."""
     _report_id.reset(token)
+
+
+def parse_retry_after(header_value: str | None, *, now: float | None = None) -> float | None:
+    """Parse an HTTP Retry-After header (delta-seconds or RFC 9110 HTTP-date) into seconds."""
+    if not isinstance(header_value, str):
+        return None
+    raw = header_value.strip()
+    if not raw:
+        return None
+    try:
+        delta = float(raw)
+    except ValueError:
+        delta = None
+    if delta is not None:
+        if not math.isfinite(delta) or delta < 0:
+            return None
+        return delta
+    try:
+        parsed = parsedate_to_datetime(raw)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    current = time.time() if now is None else now
+    return max(0.0, parsed.timestamp() - current)

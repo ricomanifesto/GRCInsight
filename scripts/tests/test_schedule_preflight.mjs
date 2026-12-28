@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import http from 'node:http';
+import https from 'node:https';
 import { createRequire } from 'node:module';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -12,9 +15,14 @@ import { promisify } from 'node:util';
 const execFileAsync = promisify(childProcess.execFile);
 
 import {
+  MAX_DESCRIPTOR_BYTES,
+  defaultFetchUrl,
   evaluateSchedulePreflight,
   formatStepSummary,
+  isPublicUnicastIp,
+  main,
   parseDescriptorPayload,
+  validatePublicHttpsUrl,
   writePreflightOutputs,
 } from '../check_schedule_preflight.mjs';
 
@@ -454,22 +462,61 @@ test('CLI integration reads real publication-admission branch and skips matching
     binding: 'feed-bytes',
   });
 
-  // Serve the matching descriptor on loopback only.
+  const outputPath = path.join(dir, 'gh-output.txt');
+  const summaryPath = path.join(dir, 'gh-summary.md');
+
+  // Exercise main() against the real publication-admission branch with an injected fetchUrl.
+  const chunks = [];
+  const origWrite = process.stdout.write.bind(process.stdout);
+  process.stdout.write = (chunk) => {
+    chunks.push(String(chunk));
+    return true;
+  };
+  let code;
+  try {
+    code = await main(
+      [
+        '--event-name',
+        'schedule',
+        '--repo-root',
+        repo,
+        '--remote',
+        'origin',
+        '--descriptor-url',
+        'https://sentrydigest.ricomanifesto.com/_release/descriptor.json',
+        '--github-output',
+        outputPath,
+        '--step-summary',
+        summaryPath,
+      ],
+      GIT_ENV,
+      {
+        fetchUrl: async () => ({ status: 200, headers: {}, body: built.bytes }),
+      },
+    );
+  } finally {
+    process.stdout.write = origWrite;
+  }
+  assert.equal(code, 0);
+  const parsed = JSON.parse(chunks.join('').trim());
+  assert.equal(parsed.should_run, false);
+  assert.equal(parsed.reason, 'digest_already_completed');
+  assert.equal(parsed.matched_admission_key, admitted.admission_key);
+  assert.equal(parsed.matched_outcome, 'unchanged');
+  assert.equal(
+    fs.readFileSync(outputPath, 'utf8'),
+    'should_run=false\nreason=digest_already_completed\n',
+  );
+  assert.match(fs.readFileSync(summaryPath, 'utf8'), /## Scheduled backup preflight/);
+
+  // Subprocess CLI refuses http://127.0.0.1 descriptor URLs fail-closed and fails open at preflight.
   const server = http.createServer((req, res) => {
-    if (req.url === '/_release/descriptor.json') {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(built.bytes);
-      return;
-    }
-    res.writeHead(404);
-    res.end('not found');
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(built.bytes);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
   const { port } = server.address();
-
-  const outputPath = path.join(dir, 'gh-output.txt');
-  const summaryPath = path.join(dir, 'gh-summary.md');
 
   const { stdout, stderr } = await execFileAsync(
     process.execPath,
@@ -483,22 +530,222 @@ test('CLI integration reads real publication-admission branch and skips matching
       'origin',
       '--descriptor-url',
       `http://127.0.0.1:${port}/_release/descriptor.json`,
-      '--github-output',
-      outputPath,
-      '--step-summary',
-      summaryPath,
     ],
     { encoding: 'utf8', env: GIT_ENV },
   );
   assert.equal(stderr, '');
-  const parsed = JSON.parse(stdout.trim());
-  assert.equal(parsed.should_run, false);
-  assert.equal(parsed.reason, 'digest_already_completed');
-  assert.equal(parsed.matched_admission_key, admitted.admission_key);
-  assert.equal(parsed.matched_outcome, 'unchanged');
-  assert.equal(
-    fs.readFileSync(outputPath, 'utf8'),
-    'should_run=false\nreason=digest_already_completed\n',
+  const failOpen = JSON.parse(stdout.trim());
+  assert.equal(failOpen.should_run, true);
+  assert.equal(failOpen.reason, 'digest_descriptor_unavailable');
+});
+
+test('defaultFetchUrl rejects non-HTTPS, non-public IPs/DNS, and aborts oversized streams', async () => {
+  // Public vs non-public IP checks (IPv4 + IPv6).
+  assert.equal(isPublicUnicastIp('93.184.216.34'), true);
+  assert.equal(isPublicUnicastIp('2606:2800:220:1:248:1893:25c8:1946'), true);
+  for (const badIp of [
+    '',
+    '127.0.0.1',
+    '10.0.0.1',
+    '169.254.169.254',
+    '192.168.1.1',
+    '::1',
+    'fc00::1',
+    '2001:db8::1',
+    '2002::1',
+    '2001::1',
+    '2001:2::1',
+    '2001:10::1',
+    '3fff::1',
+    '::ffff:127.0.0.1',
+    'fe80::1%en0',
+  ]) {
+    assert.equal(isPublicUnicastIp(badIp), false, badIp);
+  }
+
+  // URL policy rejections.
+  for (const badUrl of [
+    '',
+    'not-a-url',
+    'http://127.0.0.1/descriptor.json',
+    'https://user:pass@sentrydigest.ricomanifesto.com/descriptor.json',
+    'https://sentrydigest.ricomanifesto.com:8443/descriptor.json',
+    'https://localhost/descriptor.json',
+    'https://127.0.0.1/descriptor.json',
+    'https://internal/descriptor.json',
+  ]) {
+    assert.throws(() => validatePublicHttpsUrl(badUrl), badUrl);
+  }
+
+  // Non-public DNS answer rejected before making any socket request.
+  await assert.rejects(
+    defaultFetchUrl('https://sentrydigest.ricomanifesto.com/_release/descriptor.json', {
+      lookupAll: async () => [{ address: '10.0.0.1', family: 4 }],
+      requestImpl: () => {
+        throw new Error('must not connect to non-public IP');
+      },
+    }),
+    /non-public address/,
   );
-  assert.match(fs.readFileSync(summaryPath, 'utf8'), /## Scheduled backup preflight/);
+
+  // Empty DNS answer rejected.
+  await assert.rejects(
+    defaultFetchUrl('https://sentrydigest.ricomanifesto.com/_release/descriptor.json', {
+      lookupAll: async () => [],
+      requestImpl: () => {
+        throw new Error('must not connect on empty DNS');
+      },
+    }),
+    /no addresses/,
+  );
+
+  // Valid response pins resolved public IP for both scalar and { all: true } lookup modes.
+  let pinnedScalar = null;
+  let pinnedAll = null;
+  let observedAgent = undefined;
+  const okResponse = await defaultFetchUrl(
+    'https://sentrydigest.ricomanifesto.com/_release/descriptor.json',
+    {
+      lookupAll: async () => [{ address: '93.184.216.34', family: 4 }],
+      requestImpl: (options, onResponse) => {
+        observedAgent = options.agent;
+        const req = new EventEmitter();
+        req.destroy = () => {};
+        req.end = () => {
+          options.lookup('ignored', {}, (_err, addr, fam) => {
+            pinnedScalar = { addr, fam };
+          });
+          options.lookup('ignored', { all: true, hints: 1024 }, (_err, list) => {
+            pinnedAll = list;
+          });
+          const res = new EventEmitter();
+          res.statusCode = 200;
+          res.headers = { 'content-type': 'application/json' };
+          onResponse(res);
+          res.emit('data', Buffer.from('{"ok":true}'));
+          res.emit('end');
+        };
+        return req;
+      },
+    },
+  );
+  assert.equal(observedAgent, false);
+  assert.deepEqual(pinnedScalar, { addr: '93.184.216.34', fam: 4 });
+  assert.deepEqual(pinnedAll, [{ address: '93.184.216.34', family: 4 }]);
+  assert.equal(okResponse.status, 200);
+  assert.equal(okResponse.body.toString('utf8'), '{"ok":true}');
+
+  // Exercise real Node https.request (autoSelectFamily / opts.all) against a hermetic loopback socket.
+  const tcpServer = net.createServer((socket) => socket.end());
+  await new Promise((resolve) => tcpServer.listen(0, '127.0.0.1', resolve));
+  const { port: loopbackPort } = tcpServer.address();
+  try {
+    await assert.rejects(
+      defaultFetchUrl('https://sentrydigest.ricomanifesto.com/_release/descriptor.json', {
+        timeoutMs: 2_000,
+        lookupAll: async () => [{ address: '93.184.216.34', family: 4 }],
+        requestImpl: (options, onResponse) =>
+          https.request(
+            {
+              ...options,
+              port: loopbackPort,
+              lookup: (host, opts, cb) =>
+                options.lookup(host, opts, (err, result, family) => {
+                  if (err) return cb(err);
+                  if (Array.isArray(result)) {
+                    return cb(
+                      null,
+                      result.map(() => ({ address: '127.0.0.1', family: 4 })),
+                    );
+                  }
+                  return cb(null, result, family);
+                }),
+            },
+            onResponse,
+          ),
+      }),
+      (err) => {
+        assert.notEqual(err.code, 'ERR_INVALID_IP_ADDRESS');
+        assert.notEqual(err.name, 'TypeError');
+        return true;
+      },
+    );
+  } finally {
+    tcpServer.close();
+  }
+
+  // Chunked stream exceeding MAX_DESCRIPTOR_BYTES aborts early via req.destroy().
+  let lastDestroyed = false;
+  let lastPulledChunks = 0;
+  const oversizedFetch = (url) =>
+    defaultFetchUrl(url, {
+      lookupAll: async () => [{ address: '93.184.216.34', family: 4 }],
+      requestImpl: (_options, onResponse) => {
+        let destroyed = false;
+        let pulledChunks = 0;
+        const req = new EventEmitter();
+        req.destroy = () => {
+          destroyed = true;
+          lastDestroyed = true;
+        };
+        req.end = () => {
+          const res = new EventEmitter();
+          res.statusCode = 200;
+          res.headers = {};
+          onResponse(res);
+          const chunk = Buffer.alloc(16 * 1024, 0x61);
+          for (let i = 0; i < 64 && !destroyed; i += 1) {
+            pulledChunks += 1;
+            lastPulledChunks = pulledChunks;
+            res.emit('data', chunk);
+          }
+          if (!destroyed) res.emit('end');
+        };
+        return req;
+      },
+    });
+
+  await assert.rejects(
+    oversizedFetch('https://sentrydigest.ricomanifesto.com/_release/descriptor.json'),
+    /exceeded size limit/,
+  );
+  assert.equal(lastDestroyed, true);
+  assert.ok(lastPulledChunks > 0 && lastPulledChunks <= MAX_DESCRIPTOR_BYTES / (16 * 1024) + 1);
+
+  // Explicit fast timeout check verifies request abort on stall.
+  let timedOutDestroyed = false;
+  await assert.rejects(
+    defaultFetchUrl('https://sentrydigest.ricomanifesto.com/_release/descriptor.json', {
+      timeoutMs: 25,
+      lookupAll: async () => [{ address: '93.184.216.34', family: 4 }],
+      requestImpl: () => {
+        const req = new EventEmitter();
+        req.destroy = () => {
+          timedOutDestroyed = true;
+        };
+        req.end = () => {};
+        return req;
+      },
+    }),
+    /timed out/,
+  );
+  assert.equal(timedOutDestroyed, true);
+
+  // Oversized descriptor fails open to digest_descriptor_unavailable in preflight evaluation.
+  const preflightResult = await evaluateSchedulePreflight({
+    eventName: 'schedule',
+    fetchUrl: oversizedFetch,
+    admissionFactory: fakeAdmissionFactory([
+      {
+        stage: 'completed',
+        admission_key: 'digest:1111',
+        outcome: 'published',
+        digest_content_digest: DIGEST_A,
+      },
+    ]),
+    readConfig: fakeConfig,
+    now: FIXED_NOW,
+  });
+  assert.equal(preflightResult.should_run, true);
+  assert.equal(preflightResult.reason, 'digest_descriptor_unavailable');
 });

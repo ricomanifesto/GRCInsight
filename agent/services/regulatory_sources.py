@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import datetime, timezone
+import json
 import time
 from typing import Any
 
@@ -12,6 +13,7 @@ from core.regulatory_dates import document_effective_date, federal_register_api_
 from core.runtime import earliest_deadline, get_model_deadline
 
 DOCUMENT_FIELDS = ("document_number", "html_url", "type", "effective_on")
+MAX_RESPONSE_BYTES = 256 * 1024
 
 
 async def enrich_regulatory_sources(
@@ -34,16 +36,36 @@ async def enrich_regulatory_sources(
     if not targets or budget <= 0:
         return enriched
 
-    async with httpx.AsyncClient(timeout=min(2.0, budget), follow_redirects=False) as client:
+    async with httpx.AsyncClient(
+        timeout=min(2.0, budget),
+        follow_redirects=False,
+        trust_env=False,
+        limits=httpx.Limits(max_keepalive_connections=0),
+    ) as client:
 
         async def fetch_records() -> None:
             for api_url, matching_sources in targets.items():
                 try:
-                    response = await client.get(
-                        api_url, params=[("fields[]", field) for field in DOCUMENT_FIELDS]
-                    )
-                    response.raise_for_status()
-                    payload = response.json()
+                    async with client.stream(
+                        "GET",
+                        api_url,
+                        params=[("fields[]", field) for field in DOCUMENT_FIELDS],
+                    ) as response:
+                        response.raise_for_status()
+                        content_length = response.headers.get("content-length")
+                        if content_length is not None:
+                            try:
+                                if int(content_length) > MAX_RESPONSE_BYTES:
+                                    raise ValueError("document response exceeds byte limit")
+                            except ValueError as err:
+                                if "byte limit" in str(err):
+                                    raise
+                        body = bytearray()
+                        async for chunk in response.aiter_bytes(chunk_size=4096):
+                            body.extend(chunk)
+                            if len(body) > MAX_RESPONSE_BYTES:
+                                raise ValueError("document response exceeds byte limit")
+                        payload = json.loads(bytes(body).decode("utf-8"))
                     if not isinstance(payload, dict):
                         raise ValueError("document response must be an object")
                     receipt = {
@@ -56,7 +78,7 @@ async def enrich_regulatory_sources(
                         document_effective_date({**source, "effective_date_evidence": receipt})
                     for source in matching_sources:
                         source["effective_date_evidence"] = receipt
-                except (httpx.HTTPError, ValueError):
+                except (httpx.HTTPError, UnicodeDecodeError, ValueError):
                     logger.warning("Regulatory date metadata unavailable; retaining Unknown")
 
         try:

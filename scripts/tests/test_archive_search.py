@@ -126,11 +126,28 @@ def test_archive_entry_extraction_enriches_controls_focus_sources_and_excludes_r
     )
 
     assert entry.controls == ("access_management", "vulnerability_management")
-    assert "vmware vcenter added to cisa kev catalog" in entry.search_text
-    assert "privileged vcenter admin accounts" in entry.search_text
-    assert "thehackernews.com" in entry.search_text
-    assert "access_management" in entry.search_text
-    assert CONTROLS["vulnerability_management"][0].lower() in entry.search_text
+    for token in (
+        "vmware",
+        "vcenter",
+        "added",
+        "cisa",
+        "kev",
+        "catalog",
+        "privileged",
+        "admin",
+        "accounts",
+        "thehackernews.com",
+        "access_management",
+    ):
+        assert token in entry.search_text
+    assert "https://" not in entry.search_text
+    assert "vmware-vcenter.html" not in entry.search_text
+    tokens = entry.search_text.split()
+    assert len(tokens) == len(set(tokens))
+    vuln_tokens = CONTROLS["vulnerability_management"][0].lower().split()
+    assert len(vuln_tokens) >= 2
+    for token in vuln_tokens:
+        assert token in entry.search_text
     assert "sec.gov" not in entry.search_text
     assert "rulemaking" not in entry.search_text
     assert "javascript:" not in entry.search_text
@@ -214,10 +231,25 @@ def test_expected_outputs_enriches_archive_deterministically_cold_and_warm(tmp_p
 
     uncached = ns["expected_outputs"](v5_md, template, state, history, cache_path=None)
     cold = ns["expected_outputs"](v5_md, template, state, history)
-    warm = ns["expected_outputs"](v5_md, template, state, history)
+
+    parse_calls = 0
+    real_parse = globals_dict["_parse_manifest_bytes"]
+
+    def counting_parse(manifest_state: str, raw: bytes):
+        nonlocal parse_calls
+        parse_calls += 1
+        return real_parse(manifest_state, raw)
+
+    globals_dict["_parse_manifest_bytes"] = counting_parse
+    try:
+        warm = ns["expected_outputs"](v5_md, template, state, history)
+    finally:
+        globals_dict["_parse_manifest_bytes"] = real_parse
 
     assert cold == uncached
     assert warm == uncached
+    # Warm cache hit must not re-parse archived manifests (at most 1 call for current manifest).
+    assert parse_calls <= 1
 
     archive_html = warm[archive_dir / "index.html"]
     assert f'data-report-key="{v5_slug}"' in archive_html

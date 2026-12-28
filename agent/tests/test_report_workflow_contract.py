@@ -2012,3 +2012,121 @@ def test_relevance_diagnostics_skip_an_unexpected_report_handle(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert summary == "" and "unexpected report handle" in result.stdout
+
+
+def test_evidence_manifest_schema_version_requires_strict_integer_while_allowing_legacy_omission():
+    import pytest
+
+    checker = runpy.run_path(str(SITE_REPORT_CHECK))
+    builder = runpy.run_path(str(SITE_BUILDER))
+
+    markdown = (
+        "# GRC Intelligence Report - 2026-08-13\n"
+        "**Generated:** 2026-08-13T13:00:00Z\n"
+        "**Date of Issue:** August 2026\n"
+        "**Source:** [SentryDigest](https://example.com/feed.xml)\n"
+        "**Articles Analyzed:** 1\n"
+        "**Analysis Mode:** Model-backed\n\n"
+        "## Executive Summary\n"
+        "Review [Evidence](https://example.com/evidence).\n\n"
+        "## Key Regulatory Developments\n"
+        "No new rules.\n\n"
+        "## Industry Impact Analysis\n"
+        "Careful industry analysis.\n\n"
+        "## Risk Assessment\n"
+        "Careful risk analysis.\n\n"
+        "## Recommendations for Action\n"
+        "Careful recommendations.\n\n"
+        "## Source Highlights\n"
+        "- [Evidence](https://example.com/evidence)\n"
+    )
+    metadata = builder["report_fields"](markdown)
+    metadata_norm = {k.lower(): v for k, v in metadata.items()}
+    metadata_norm["source"] = "[SentryDigest](https://example.com/feed.xml)"
+
+    legacy_manifest = {
+        "generated_at": "2026-08-13T13:00:00Z",
+        "feed_url": "https://example.com/feed.xml",
+        "sources": [{"title": "Evidence", "url": "https://example.com/evidence", "cves": []}],
+    }
+    # Omitted schema_version (legacy v1) and explicit integer 1 both pass.
+    assert checker["validate_evidence_manifest"](
+        markdown, metadata_norm, json.dumps(legacy_manifest)
+    )["sources"]
+    assert checker["validate_evidence_manifest"](
+        markdown, metadata_norm, json.dumps({**legacy_manifest, "schema_version": 1})
+    )["sources"]
+
+    # Non-int values (including bool True and float 1.0/3.0 that equal ints in Python) must fail.
+    for bad_version in (True, False, 1.0, 2.0, 3.0, "3", None, 4, 0):
+        with pytest.raises(SystemExit, match="unsupported schema version"):
+            checker["validate_evidence_manifest"](
+                markdown,
+                metadata_norm,
+                json.dumps({**legacy_manifest, "schema_version": bad_version}),
+            )
+
+
+def test_workflow_fallback_published_timestamp_is_utc_aware_across_timezones(monkeypatch):
+    import os
+    import time as time_mod
+    from models.api import GRCAnalysisConfig
+
+    for tz_name in ("Pacific/Honolulu", "Pacific/Kiritimati"):
+        monkeypatch.setenv("TZ", tz_name)
+        if hasattr(time_mod, "tzset"):
+            time_mod.tzset()
+
+        captured: list[ArticleInput] = []
+
+        async def fake_fetch_feed(_url: str):
+            return {
+                "title": "SentryDigest",
+                "link": "https://digest.example/",
+                "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
+                "entries": [
+                    {
+                        "title": "Undated governance advisory",
+                        "link": "https://publisher.example/undated",
+                        "description": "Board oversight review",
+                        "published": "",
+                        "content": "Board oversight compliance guidance.",
+                    },
+                    {
+                        "title": "Dated governance advisory",
+                        "link": "https://publisher.example/dated",
+                        "description": "Control assessment",
+                        "published": "2026-03-20T05:00:00+02:00",
+                        "content": "Internal controls compliance guidance.",
+                    },
+                ],
+            }
+
+        async def fake_enrich(articles: list[ArticleInput]):
+            captured.extend(articles)
+            return articles
+
+        class Unavailable:
+            def __init__(self, *args, **kwargs):
+                raise ValueError("unavailable")
+
+        monkeypatch.setattr(workflow_mod.rss_service, "fetch_feed", fake_fetch_feed)
+        monkeypatch.setattr(workflow_mod.rss_service, "enrich_articles", fake_enrich)
+        monkeypatch.setattr(workflow_mod, "GRCModelService", Unavailable)
+
+        asyncio.run(
+            workflow_mod.run_grc_analysis_endpoint(
+                "https://digest.example/feed.xml", GRCAnalysisConfig()
+            )
+        )
+
+        assert len(captured) == 2
+        assert captured[0].published_known is False
+        assert captured[0].published.tzinfo is timezone.utc
+        assert captured[1].published_known is True
+        assert captured[1].published.tzinfo is timezone.utc
+        assert captured[1].published.hour == 3
+    if hasattr(time_mod, "tzset"):
+        monkeypatch.delenv("TZ", raising=False)
+        time_mod.tzset()
+        assert "TZ" not in os.environ

@@ -595,7 +595,32 @@
     return title;
   }
 
-  function renderOverview(rows, stats, generatedAt) {
+  function renderReviewMapControls(rows) {
+    const controls = [];
+    const seen = new Set();
+    rows.forEach(row => {
+      if (row.control && !seen.has(row.control)) {
+        seen.add(row.control);
+        controls.push(row.control);
+      }
+    });
+    const controlOptions = '<option value="">All control areas</option>' +
+      controls.map(control => `<option value="${escapeAttribute(control)}">${escapeHtml(control)}</option>`).join('');
+    const priorityOptions = '<option value="">All priorities</option>' +
+      PRIORITY_LEVELS.map(level => `<option value="${level}">${level}</option>`).join('');
+    const noun = rows.length === 1 ? 'finding' : 'findings';
+    return '<section class="archive-controls" aria-label="Filter review map" data-review-map-filter="true">' +
+      '<div class="archive-controls-grid">' +
+      `<div class="archive-field"><label for="review-map-control">Control area</label><select id="review-map-control">${controlOptions}</select></div>` +
+      `<div class="archive-field"><label for="review-map-priority">Inferred priority</label><select id="review-map-priority">${priorityOptions}</select></div>` +
+      '<button type="button" id="review-map-reset" class="archive-reset" aria-label="Show all findings" data-active="false">All</button>' +
+      '</div>' +
+      `<p id="review-map-status" class="archive-filter-status" role="status" aria-live="polite">Showing ${rows.length} of ${rows.length} ${noun}</p>` +
+      '<p id="review-map-empty" class="archive-filter-empty" hidden>No findings in this report match the selected control and priority filter.</p>' +
+      '</section>';
+  }
+
+  function renderOverview(rows, stats, generatedAt, options = {}) {
     const areas = coverageControlAreas(rows, generatedAt);
     const findingRows = rows.map((row, index) => {
       const level = row.priority.toLowerCase();
@@ -628,7 +653,8 @@
       `<h3 class="exhibit-title">${escapeHtml(coverageTitle(rows, stats, areas))}</h3>` +
       `<div class="exhibit-table"><table class="coverage-table"><thead><tr><th scope="col">Control area</th>${PRIORITY_LEVELS.map(level => `<th scope="col">${level}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${coverageRows}</tbody></table></div>` +
       `<figcaption class="exhibit-note">Counts are findings in this report, grouped by the report's control catalog. An empty row means no finding this period, not an absence of risk.</figcaption></figure>`;
-    return `<section class="card briefing-overview"><h2>Findings at a glance</h2><nav class="review-map" aria-label="Review map">${findingsExhibit}${coverageExhibit}</nav></section>`;
+    const controlsHtml = options && options.includeReviewMapFilter ? renderReviewMapControls(rows) : '';
+    return `<section class="card briefing-overview"><h2>Findings at a glance</h2><nav class="review-map" aria-label="Review map">${controlsHtml}${findingsExhibit}${coverageExhibit}</nav></section>`;
   }
 
   function renderFindingBlocks(part) {
@@ -706,7 +732,7 @@
     }).join('');
   }
 
-  function renderReportSections(markdown, reviewMap = [], generatedAt = '') {
+  function renderReportSections(markdown, reviewMap = [], generatedAt = '', options = {}) {
     // Historical source bytes remain unchanged. Make their classification limit
     // visible without claiming a modern evidence check ran at publication.
     markdown = normalizeReportMarkdown(markdown).replace(
@@ -747,16 +773,16 @@
           return `<section class="card evidence-section">${renderFindingBlocks(part)}</section>`;
         }
         if (hasMap && part.startsWith('<h2>Executive Summary</h2>')) {
-          return `<section class="card executive-summary">${renderSummary(part, stats)}</section>${renderOverview(reviewMap, stats, generatedAt)}`;
+          return `<section class="card executive-summary">${renderSummary(part, stats)}</section>${renderOverview(reviewMap, stats, generatedAt, options)}`;
         }
         return `<section class="card">${part}</section>`;
       })
       .join('');
   }
 
-  function renderReportDocument(markdown, reviewMap = [], origins = {}) {
+  function renderReportDocument(markdown, reviewMap = [], origins = {}, options = {}) {
     const report = parseReportDocument(markdown);
-    const html = renderReportSections(report.bodyMarkdown, reviewMap, report.metadata.generated) + renderReportMetadata(report.metadata);
+    const html = renderReportSections(report.bodyMarkdown, reviewMap, report.metadata.generated, options) + renderReportMetadata(report.metadata);
     // Only reader link targets change. Stored markdown, evidence, labels and
     // timestamps remain publication-era records, including their original URLs.
     return html.replace(/href="([^"]*)"/g, (attribute, url) => {
@@ -776,6 +802,7 @@
     normalizeReportMarkdown,
     renderMarkdown,
     parseReportDocument,
+    renderReviewMapControls,
     renderReportDocument,
   };
 })();

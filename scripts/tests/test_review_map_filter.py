@@ -323,7 +323,9 @@ function assert(cond, msg) {
   controlSelect.dispatch('change');
   const visibleAfterControl = findingRows.filter(r => !r.hidden);
   assert(visibleAfterControl.length === expectedControlMatches, 'control filter mismatch');
-  assert(findingRows.filter(r => r.hidden).every(r => r.style.display === 'none'), 'hidden rows must set style.display=none for mobile CSS');
+  const hiddenAfterControl = findingRows.filter(r => r.hidden);
+  assert(hiddenAfterControl.length > 0, 'expected at least one hidden row when filtering by control');
+  assert(hiddenAfterControl.every(r => r.style.display === 'none'), 'hidden rows must set style.display=none for mobile CSS');
   assert(statusEl.textContent === `Showing ${expectedControlMatches} of ${total} findings`, `unexpected control status: ${statusEl.textContent}`);
   assert(resetBtn.getAttribute('data-active') === 'true', 'expected active reset indicator');
   const visibleCoverage = coverageRows.filter(r => !r.hidden);
@@ -337,6 +339,8 @@ function assert(cond, msg) {
     f => f.control === targetControl && f.className.includes('priority-low'),
   ).length;
   if (expectedZero === 0) {
+    assert(findingRows.length > 0, 'expected non-empty findingRows');
+    assert(coverageRows.length > 0, 'expected non-empty coverageRows');
     assert(findingRows.every(r => r.hidden), 'expected all rows hidden on zero match');
     assert(coverageRows.every(r => r.hidden), 'expected all coverage rows hidden on zero match');
     assert(statusEl.textContent === `Showing 0 of ${total} findings`, `unexpected zero status: ${statusEl.textContent}`);
@@ -351,6 +355,8 @@ function assert(cond, msg) {
   controlSelect.focused = false;
   resetBtn.dispatch('click');
   assert(controlSelect.value === '' && prioritySelect.value === '', 'expected selects cleared on reset');
+  assert(findingRows.length > 0, 'expected non-empty findingRows on reset');
+  assert(coverageRows.length > 0, 'expected non-empty coverageRows on reset');
   assert(findingRows.every(r => !r.hidden && r.style.display === ''), 'expected all findings restored');
   assert(coverageRows.every(r => !r.hidden && r.style.display === ''), 'expected all coverage rows restored');
   assert(emptyEl.hidden === true, 'expected empty notice hidden after reset');
@@ -419,6 +425,240 @@ function assert(cond, msg) {
 
     result = subprocess.run(
         ["node", "-e", script, str(APP_JS_PATH), fixture_payload],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_site_index_prerenders_review_map_controls_and_lazy_loads_renderer():
+    index_html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+    assert 'data-review-map-filter="true"' in index_html
+    assert 'id="review-map-control"' in index_html
+    assert 'id="review-map-priority"' in index_html
+    assert 'id="review-map-status"' in index_html
+    assert '<script src="static/renderer.js">' not in index_html
+    assert '<script src="static/app.js"></script>' in index_html
+
+    # Verify hydration of pre-rendered controls inserts 0 DOM nodes and works without renderer.js,
+    # while unrendered pages lazy-load static/renderer.js dynamically.
+    script = r"""
+const fs = require('fs');
+const vm = require('vm');
+const source = fs.readFileSync(process.argv[1], 'utf8');
+
+function makeNode(tag, opts = {}) {
+  const listeners = {};
+  const attrs = {};
+  const classes = new Set((opts.className || '').split(/\s+/).filter(Boolean));
+  const children = [];
+  const node = {
+    tagName: tag.toUpperCase(),
+    id: opts.id || '',
+    value: opts.value || '',
+    textContent: opts.textContent || '',
+    innerHTML: '',
+    hidden: Boolean(opts.hidden),
+    dataset: { ...(opts.dataset || {}) },
+    style: {},
+    children,
+    get firstChild() { return children[0] || null; },
+    get className() { return Array.from(classes).join(' '); },
+    set className(val) {
+      classes.clear();
+      String(val || '').split(/\s+/).filter(Boolean).forEach(c => classes.add(c));
+    },
+    classList: {
+      toggle(name, force) {
+        const active = force === undefined ? !classes.has(name) : Boolean(force);
+        if (active) classes.add(name); else classes.delete(name);
+        return active;
+      },
+      contains(name) { return classes.has(name); },
+      add(name) { classes.add(name); },
+      remove(name) { classes.delete(name); },
+    },
+    appendChild(child) { children.push(child); return child; },
+    insertBefore() { throw new Error('unexpected DOM insertion on pre-rendered controls'); },
+    setAttribute(name, val) { attrs[name] = String(val); },
+    getAttribute(name) { return name in attrs ? attrs[name] : null; },
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+    dispatch(type) { (listeners[type] || []).forEach(fn => fn({ target: node })); },
+    querySelector(sel) { return node.querySelectorAll(sel)[0] || null; },
+    querySelectorAll(sel) {
+      const matches = [];
+      function matchOne(el, selector) {
+        if (selector === '.card') return el.classList.contains('card');
+        if (selector === '.card h2') return el.tagName === 'H2';
+        if (selector === 'nav.review-map') return el.tagName === 'NAV' && el.classList.contains('review-map');
+        if (selector === '[data-review-map-filter="true"]') return el.getAttribute('data-review-map-filter') === 'true';
+        if (selector === '.findings-table') return el.tagName === 'TABLE' && el.classList.contains('findings-table');
+        if (selector === '.coverage-table') return el.tagName === 'TABLE' && el.classList.contains('coverage-table');
+        if (selector === 'tbody tr') return el.tagName === 'TR' && el._inTbody;
+        if (selector === 'td') return el.tagName === 'TD';
+        if (selector === 'th') return el.tagName === 'TH';
+        if (selector === 'a') return el.tagName === 'A';
+        if (selector === 'a[href^="#finding-"]') return el.tagName === 'A' && (el.getAttribute('href') || '').startsWith('#finding-');
+        return false;
+      }
+      function walk(el) {
+        for (const child of el.children) {
+          if (matchOne(child, sel)) matches.push(child);
+          walk(child);
+        }
+      }
+      walk(node);
+      return matches;
+    },
+  };
+  if (opts.attrs) Object.entries(opts.attrs).forEach(([k, v]) => node.setAttribute(k, v));
+  return node;
+}
+
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+
+// A. Pre-rendered page: 0 script loads, 0 insertBefore calls, TOC escapes headings safely without renderer.js.
+{
+  const root = makeNode('div', { id: 'report', dataset: { prerendered: 'true' } });
+  const toc = makeNode('nav', { id: 'toc' });
+  const card = makeNode('section', { className: 'card briefing-overview' });
+  const h2 = makeNode('h2', { textContent: 'Findings <at> & a glance' });
+  const reviewMap = makeNode('nav', { className: 'review-map' });
+  const preControls = makeNode('section', {
+    className: 'archive-controls',
+    attrs: { 'data-review-map-filter': 'true' },
+  });
+  const controlSelect = makeNode('select', { id: 'review-map-control' });
+  const prioritySelect = makeNode('select', { id: 'review-map-priority' });
+  const resetBtn = makeNode('button', { id: 'review-map-reset' });
+  const statusEl = makeNode('p', { id: 'review-map-status' });
+  const emptyEl = makeNode('p', { id: 'review-map-empty', hidden: true });
+  [controlSelect, prioritySelect, resetBtn, statusEl, emptyEl].forEach(c => preControls.appendChild(c));
+
+  const table = makeNode('table', { className: 'findings-table' });
+  const tbody = makeNode('tbody');
+  const rows = [
+    ['01', 'A', 'Access management', 'High', 'priority-high'],
+    ['02', 'B', 'Access management', 'Medium', 'priority-medium'],
+    ['03', 'C', 'Vulnerability management', 'High', 'priority-high'],
+  ].map(([num, title, control, prio, cls]) => {
+    const tr = makeNode('tr', { className: cls });
+    tr._inTbody = true;
+    [num, title, control, prio].forEach(text => tr.appendChild(makeNode('td', { textContent: text })));
+    tbody.appendChild(tr);
+    return tr;
+  });
+  table.appendChild(tbody);
+  reviewMap.appendChild(preControls);
+  reviewMap.appendChild(table);
+  card.appendChild(h2);
+  card.appendChild(reviewMap);
+  root.appendChild(card);
+
+  const byId = {
+    report: root,
+    toc,
+    'review-map-control': controlSelect,
+    'review-map-priority': prioritySelect,
+    'review-map-reset': resetBtn,
+    'review-map-status': statusEl,
+    'review-map-empty': emptyEl,
+  };
+  let scriptsCreated = 0;
+  const ctx = {
+    URLSearchParams,
+    IntersectionObserver: function () { return { observe() {}, disconnect() {} }; },
+    window: { addEventListener() {} },
+    document: {
+      head: makeNode('head'),
+      body: makeNode('body'),
+      createElement: tag => {
+        if (tag === 'script') scriptsCreated += 1;
+        return makeNode(tag);
+      },
+      getElementById: id => byId[id] || null,
+      querySelector: sel => root.querySelector(sel),
+    },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    fetch: () => { throw new Error('unexpected fetch'); },
+  };
+
+  vm.runInNewContext(source, ctx);
+
+  assert(scriptsCreated === 0, 'prerendered page must not load static/renderer.js');
+  assert(toc.innerHTML.includes('Findings &lt;at&gt; &amp; a glance'), 'TOC must escape HTML without renderer.js');
+  assert(statusEl.textContent === 'Showing 3 of 3 findings', 'initial hydrated status mismatch');
+
+  // Metamorphic subset law: filter(control && priority) <= filter(control) intersect filter(priority).
+  const visibleIds = () => rows.map((r, i) => (r.hidden ? null : i)).filter(i => i !== null);
+  controlSelect.value = 'Access management';
+  controlSelect.dispatch('change');
+  const setControl = new Set(visibleIds());
+
+  controlSelect.value = '';
+  prioritySelect.value = 'High';
+  prioritySelect.dispatch('change');
+  const setPriority = new Set(visibleIds());
+
+  controlSelect.value = 'Access management';
+  prioritySelect.value = 'High';
+  prioritySelect.dispatch('change');
+  const setBoth = visibleIds();
+  assert(setBoth.length === 1 && setBoth[0] === 0, 'expected exact intersection');
+  assert(setBoth.every(id => setControl.has(id) && setPriority.has(id)), 'compound filter must be a subset of individual filters');
+}
+
+// B. Fallback unrendered page (data-prerendered="false") dynamically loads static/renderer.js.
+(async () => {
+  const root = makeNode('div', { id: 'report', dataset: { prerendered: 'false' } });
+  const head = makeNode('head');
+  const loadedScripts = [];
+  let renderedMarkdown = null;
+  const ctx = {
+    URLSearchParams,
+    IntersectionObserver: function () { return { observe() {}, disconnect() {} }; },
+    window: { addEventListener() {} },
+    document: {
+      head,
+      body: makeNode('body'),
+      createElement: tag => {
+        const el = makeNode(tag);
+        if (tag === 'script') {
+          const origAppend = head.appendChild.bind(head);
+          head.appendChild = child => {
+            origAppend(child);
+            loadedScripts.push(child.src);
+            ctx.window.GRCInsightRenderer = {
+              escapeHtml: s => s,
+              renderReportDocument: (md) => {
+                renderedMarkdown = md;
+                return '<section class="card"><h2>Recovered</h2></section>';
+              },
+            };
+            if (typeof child.onload === 'function') child.onload();
+            return child;
+          };
+        }
+        return el;
+      },
+      getElementById: id => (id === 'report' ? root : null),
+      querySelector: sel => root.querySelector(sel),
+    },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    fetch: async () => ({ ok: true, status: 200, text: async () => '# Recovered\n' }),
+  };
+
+  vm.runInNewContext(source, ctx);
+  await new Promise(resolve => setImmediate(resolve));
+  assert(loadedScripts.length === 1 && loadedScripts[0] === 'static/renderer.js', 'expected lazy load of static/renderer.js');
+  assert(renderedMarkdown === '# Recovered\n', 'expected fetched markdown to render via lazy renderer');
+})().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
+"""
+    result = subprocess.run(
+        ["node", "-e", script, str(APP_JS_PATH)],
         capture_output=True,
         text=True,
     )

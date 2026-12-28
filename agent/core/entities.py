@@ -70,44 +70,22 @@ def extract_entities(text: str) -> Dict[str, Any]:
     return result
 
 
-def extract_regulations(text: str) -> List[str]:
-    """Extract regulation references from text"""
-    regulation_patterns = [
-        # Common regulation patterns
-        re.compile(r"SOX\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-        re.compile(r"Sarbanes[-\s]?Oxley\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-        re.compile(r"GDPR\s+(?:Article\s+)?(\d+)", re.IGNORECASE),
-        re.compile(r"CCPA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-        re.compile(r"HIPAA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-        re.compile(r"PCI\s+DSS\s+(?:v)?(\d+\.\d+)", re.IGNORECASE),
-        re.compile(r"SOC\s+(\d+)\s+Type\s+([I|II])", re.IGNORECASE),
-        # General regulation pattern
-        re.compile(r"([A-Z]{2,})\s+(?:Section|Article|Rule)\s+(\d+(?:\.\d+)?)", re.IGNORECASE),
-    ]
+_REGULATION_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # Common regulation patterns
+    re.compile(r"SOX\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"Sarbanes[-\s]?Oxley\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"GDPR\s+(?:Article\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"CCPA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"HIPAA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"PCI\s+DSS\s+(?:v)?(\d+\.\d+)", re.IGNORECASE),
+    re.compile(r"SOC\s+(\d+)\s+Type\s+([I|II])", re.IGNORECASE),
+    # General regulation pattern
+    re.compile(r"([A-Z]{2,})\s+(?:Section|Article|Rule)\s+(\d+(?:\.\d+)?)", re.IGNORECASE),
+)
 
-    regulations = []
-
-    for pattern in regulation_patterns:
-        for match in pattern.finditer(text):
-            if len(match.groups()) == 1:
-                regulations.append(f"{match.group(0)}")
-            elif len(match.groups()) == 2:
-                regulations.append(f"{match.group(1)} {match.group(2)}")
-
-    # Remove duplicates while preserving order
-    seen = set()
-    unique_regulations = []
-    for item in regulations:
-        if item not in seen:
-            seen.add(item)
-            unique_regulations.append(item)
-
-    return unique_regulations
-
-
-def extract_frameworks(text: str) -> List[str]:
-    """Extract compliance framework references from text"""
-    framework_patterns = [
+_FRAMEWORK_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in (
         r"ISO\s+27001(?::\d{4})?",
         r"ISO\s+27002(?::\d{4})?",
         r"NIST\s+(?:CSF|Cybersecurity\s+Framework)",
@@ -125,28 +103,12 @@ def extract_frameworks(text: str) -> List[str]:
         r"FFIEC",
         r"BASEL\s+[I|II|III]",
         r"MiFID\s+[I|II]",
-    ]
+    )
+)
 
-    frameworks = []
-
-    for pattern in framework_patterns:
-        matches = re.findall(pattern, text, re.IGNORECASE)
-        frameworks.extend(matches)
-
-    # Remove duplicates while preserving order
-    seen = set()
-    unique_frameworks = []
-    for item in frameworks:
-        if item not in seen:
-            seen.add(item)
-            unique_frameworks.append(item)
-
-    return unique_frameworks
-
-
-def extract_compliance_requirements(text: str) -> List[str]:
-    """Extract compliance requirement keywords from text"""
-    requirement_keywords = [
+_REQUIREMENT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
+    (keyword.title(), re.compile(keyword, re.IGNORECASE))
+    for keyword in (
         "audit requirement",
         "compliance obligation",
         "regulatory requirement",
@@ -164,20 +126,12 @@ def extract_compliance_requirements(text: str) -> List[str]:
         "retention policy",
         "monitoring controls",
         "reporting requirements",
-    ]
+    )
+)
 
-    requirements = []
-
-    for keyword in requirement_keywords:
-        if re.search(keyword, text, re.IGNORECASE):
-            requirements.append(keyword.title())
-
-    return list(set(requirements))
-
-
-def extract_industries(text: str) -> List[str]:
-    """Extract industry references from text"""
-    industry_patterns = [
+_INDUSTRY_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in (
         r"financial\s+services",
         r"banking",
         r"healthcare",
@@ -193,20 +147,12 @@ def extract_industries(text: str) -> List[str]:
         r"education",
         r"insurance",
         r"real\s+estate",
-    ]
+    )
+)
 
-    industries = []
-
-    for pattern in industry_patterns:
-        matches = re.findall(pattern, text, re.IGNORECASE)
-        industries.extend([match.title() for match in matches])
-
-    return list(set(industries))
-
-
-def extract_regulatory_bodies(text: str) -> List[str]:
-    """Extract regulatory body references from text"""
-    regulatory_bodies = [
+_REGULATORY_BODY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
+    (body, re.compile(r"\b" + re.escape(body) + r"\b", re.IGNORECASE))
+    for body in (
         "SEC",
         "PCAOB",
         "FINRA",
@@ -236,69 +182,18 @@ def extract_regulatory_bodies(text: str) -> List[str]:
         "GDPR Authority",
         "ICO",
         "CNIL",
-    ]
+    )
+)
 
-    found_bodies = []
+_RISK_LEVEL_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(high|medium|low|critical)\s+risk", re.IGNORECASE),
+    re.compile(r"risk\s+(?:level|rating):\s*(high|medium|low|critical)", re.IGNORECASE),
+    re.compile(r"(significant|material|immaterial)\s+(?:risk|impact)", re.IGNORECASE),
+)
 
-    for body in regulatory_bodies:
-        if re.search(r"\b" + re.escape(body) + r"\b", text, re.IGNORECASE):
-            found_bodies.append(body)
-
-    return found_bodies
-
-
-def extract_risk_levels(text: str) -> List[Dict[str, Any]]:
-    """Extract risk level assessments from text"""
-    risk_patterns = [
-        re.compile(r"(high|medium|low|critical)\s+risk", re.IGNORECASE),
-        re.compile(r"risk\s+(?:level|rating):\s*(high|medium|low|critical)", re.IGNORECASE),
-        re.compile(r"(significant|material|immaterial)\s+(?:risk|impact)", re.IGNORECASE),
-    ]
-
-    risks = []
-
-    for pattern in risk_patterns:
-        for match in pattern.finditer(text):
-            risk_level = match.group(1).lower()
-            risks.append({"level": risk_level.title(), "context": match.group(0)})
-
-    return risks
-
-
-def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Analyze an article to identify GRC-related content
-
-    Args:
-        article: Article dictionary
-
-    Returns:
-        Dictionary with GRC analysis
-    """
-    result = {
-        "has_grc_content": False,
-        "regulations": [],
-        "frameworks": [],
-        "compliance_requirements": [],
-        "industries": [],
-        "regulatory_bodies": [],
-        "risk_levels": [],
-    }
-
-    # Construct the text to analyze
-    text = article.get("title", "") + "\n" + article.get("summary", "")
-    if "content" in article and article["content"]:
-        text += "\n" + article["content"]
-
-    # Extract GRC entities
-    entities = extract_entities(text)
-    result.update(entities)
-
-    # Extract risk levels
-    result["risk_levels"] = extract_risk_levels(text)
-
-    # GRC-related keywords for content detection
-    grc_keywords = [
+_GRC_KEYWORDS_LOWER: tuple[str, ...] = tuple(
+    keyword.lower()
+    for keyword in (
         "governance",
         "risk",
         "compliance",
@@ -347,14 +242,143 @@ def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
         "external audit",
         "regulatory examination",
         "supervisory review",
-    ]
+    )
+)
+
+_GOVERNANCE_TERMS: tuple[str, ...] = (
+    "board",
+    "director",
+    "executive",
+    "officer",
+    "committee",
+    "oversight",
+)
+
+
+def extract_regulations(text: str) -> List[str]:
+    """Extract regulation references from text"""
+    regulations = []
+
+    for pattern in _REGULATION_PATTERNS:
+        for match in pattern.finditer(text):
+            if len(match.groups()) == 1:
+                regulations.append(f"{match.group(0)}")
+            elif len(match.groups()) == 2:
+                regulations.append(f"{match.group(1)} {match.group(2)}")
+
+    # Remove duplicates while preserving order
+    seen = set()
+    unique_regulations = []
+    for item in regulations:
+        if item not in seen:
+            seen.add(item)
+            unique_regulations.append(item)
+
+    return unique_regulations
+
+
+def extract_frameworks(text: str) -> List[str]:
+    """Extract compliance framework references from text"""
+    frameworks = []
+
+    for pattern in _FRAMEWORK_PATTERNS:
+        matches = pattern.findall(text)
+        frameworks.extend(matches)
+
+    # Remove duplicates while preserving order
+    seen = set()
+    unique_frameworks = []
+    for item in frameworks:
+        if item not in seen:
+            seen.add(item)
+            unique_frameworks.append(item)
+
+    return unique_frameworks
+
+
+def extract_compliance_requirements(text: str) -> List[str]:
+    """Extract compliance requirement keywords from text"""
+    requirements = []
+
+    for label, pattern in _REQUIREMENT_PATTERNS:
+        if pattern.search(text):
+            requirements.append(label)
+
+    return list(set(requirements))
+
+
+def extract_industries(text: str) -> List[str]:
+    """Extract industry references from text"""
+    industries = []
+
+    for pattern in _INDUSTRY_PATTERNS:
+        matches = pattern.findall(text)
+        industries.extend([match.title() for match in matches])
+
+    return list(set(industries))
+
+
+def extract_regulatory_bodies(text: str) -> List[str]:
+    """Extract regulatory body references from text"""
+    found_bodies = []
+
+    for body, pattern in _REGULATORY_BODY_PATTERNS:
+        if pattern.search(text):
+            found_bodies.append(body)
+
+    return found_bodies
+
+
+def extract_risk_levels(text: str) -> List[Dict[str, Any]]:
+    """Extract risk level assessments from text"""
+    risks = []
+
+    for pattern in _RISK_LEVEL_PATTERNS:
+        for match in pattern.finditer(text):
+            risk_level = match.group(1).lower()
+            risks.append({"level": risk_level.title(), "context": match.group(0)})
+
+    return risks
+
+
+def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Analyze an article to identify GRC-related content
+
+    Args:
+        article: Article dictionary
+
+    Returns:
+        Dictionary with GRC analysis
+    """
+    result = {
+        "has_grc_content": False,
+        "regulations": [],
+        "frameworks": [],
+        "compliance_requirements": [],
+        "industries": [],
+        "regulatory_bodies": [],
+        "risk_levels": [],
+    }
+
+    # Construct the text to analyze
+    text = article.get("title", "") + "\n" + article.get("summary", "")
+    if "content" in article and article["content"]:
+        text += "\n" + article["content"]
+
+    # Extract GRC entities
+    entities = extract_entities(text)
+    result.update(entities)
+
+    # Extract risk levels
+    result["risk_levels"] = extract_risk_levels(text)
 
     # Check for GRC keywords
     title_lower = article.get("title", "").lower()
     content_lower = text.lower()
 
-    for keyword in grc_keywords:
-        if keyword.lower() in title_lower or keyword.lower() in content_lower:
+    for keyword in _GRC_KEYWORDS_LOWER:
+        if keyword in title_lower or keyword in content_lower:
             result["has_grc_content"] = True
             break
 
@@ -366,8 +390,7 @@ def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
         result["has_grc_content"] = True
 
     # Check for governance-related terms
-    governance_terms = ["board", "director", "executive", "officer", "committee", "oversight"]
-    if any(term in content_lower for term in governance_terms):
+    if any(term in content_lower for term in _GOVERNANCE_TERMS):
         result["has_grc_content"] = True
 
     return result

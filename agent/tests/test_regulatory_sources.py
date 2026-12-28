@@ -108,6 +108,7 @@ def install_http(monkeypatch, handler):
 
     def client(**kwargs):
         assert kwargs["follow_redirects"] is False
+        assert kwargs["trust_env"] is False
         return real_client(transport=httpx.MockTransport(handler), **kwargs)
 
     monkeypatch.setattr(regulatory_sources.httpx, "AsyncClient", client)
@@ -295,3 +296,27 @@ def test_date_provenance_survives_workflow_prompt_composer_and_manifest(monkeypa
         checker["validate_evidence_manifest"](
             markdown, builder["report_fields"](markdown), json.dumps(manifest)
         )
+
+
+def test_oversized_federal_register_response_aborts_streaming_and_retains_unknown(monkeypatch):
+    from services import regulatory_sources
+
+    pulled_chunks = 0
+
+    class OversizedStream(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            nonlocal pulled_chunks
+            for _ in range(200):
+                pulled_chunks += 1
+                yield b"a" * 4096
+
+    enrich = install_http(
+        monkeypatch,
+        lambda _request: httpx.Response(200, stream=OversizedStream()),
+    )
+    sources = asyncio.run(enrich([SOURCE]))
+
+    assert sources[0]["effective_date_evidence"] is None
+    # Streaming read must stop as soon as MAX_RESPONSE_BYTES (256 KiB = 64 * 4 KiB) is crossed.
+    expected_max_chunks = (regulatory_sources.MAX_RESPONSE_BYTES // 4096) + 2
+    assert 0 < pulled_chunks <= expected_max_chunks

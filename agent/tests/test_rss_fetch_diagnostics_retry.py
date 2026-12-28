@@ -665,3 +665,36 @@ def test_non_retryable_and_unknown_errors_map_safely_without_leaking_messages(
     )
     assert "secret" not in joined
     assert "injected-untrusted-reason" not in joined
+
+
+def test_feed_fetch_honors_retry_after_and_fails_fast_when_exceeding_budget(rss_harness):
+    requests, _, _, outcomes, sleeps = rss_harness
+    service = rss_service.RSSService()
+    service.timeout = 10.0
+
+    # Retry-After > remaining budget fails fast after 1 attempt with zero sleep.
+    outcomes.extend(
+        [
+            httpx.Response(429, headers={"Retry-After": "60"}, text="rate limited"),
+            httpx.Response(200, text=VALID_RSS),
+        ]
+    )
+    result_fail_fast = asyncio.run(service.fetch_feed("https://publisher.example/feed.xml"))
+    assert result_fail_fast == {"error": "RSS feed fetch failed", "entries": []}
+    assert len(requests) == 1
+    assert sleeps == []
+
+    # Retry-After within budget sleeps the requested interval before attempt 2 succeeds.
+    requests.clear()
+    outcomes.clear()
+    outcomes.extend(
+        [
+            httpx.Response(429, headers={"Retry-After": "2"}, text="rate limited"),
+            httpx.Response(200, text=VALID_RSS),
+        ]
+    )
+    result_recovered = asyncio.run(service.fetch_feed("https://publisher.example/feed.xml"))
+    assert "error" not in result_recovered
+    assert result_recovered["entry_count"] == 1
+    assert len(requests) == 2
+    assert sleeps == [2.0]

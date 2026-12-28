@@ -91,3 +91,68 @@ def test_workflow_skips_tagged_promotions_before_analysis(monkeypatch):
         source["url"] != "https://example.com/webinar"
         for source in response.metadata.source_articles
     )
+
+
+def test_contains_virtual_event_skips_html_parser_for_clean_and_html_free_inputs(monkeypatch):
+    from core import content_policy
+
+    parser_feeds = 0
+    real_feed = content_policy._VisibleText.feed
+
+    def counting_feed(self, data):
+        nonlocal parser_feeds
+        parser_feeds += 1
+        return real_feed(self, data)
+
+    monkeypatch.setattr(content_policy._VisibleText, "feed", counting_feed)
+
+    clean_fixture = {
+        "sources": [
+            {
+                "id": "src-1",
+                "title": "CISA Adds Critical Gateway Vulnerability to KEV",
+                "url": "https://thehackernews.com/2026/12/critical-gateway-flaw.html",
+                "snippet": "Read [ISO 27001](https://example.com/iso) controls for virtual event platforms.",
+            },
+            {
+                "id": "src-2",
+                "title": "Short title",
+                "url": "https://bleepingcomputer.com/news/security/patch-release/",
+                "snippet": "Virtual Event prose without brackets and [CVE-2026-1234] notes.",
+            },
+        ],
+        "control_implications": [
+            {
+                "control_id": "vulnerability_management",
+                "focus": "Edge gateways",
+                "priority": "high",
+            },
+            {
+                "control_id": "access_management",
+                "focus": "Admin MFA [review]",
+                "priority": "medium",
+            },
+        ],
+    }
+
+    assert contains_virtual_event(clean_fixture) is False
+    assert parser_feeds == 0
+
+    # HTML-free positive cases also bypass HTMLParser while matching accurately.
+    for plain_positive in (
+        "[Virtual Event] Register now",
+        r"\[Virtual Event\] Webinar",
+        "[**Virtual** _Event_] Briefing",
+        "[V\u0131rtual Event] Regional briefing",
+    ):
+        assert contains_virtual_event(plain_positive) is True
+    assert parser_feeds == 0
+
+    # Entity-encoded and HTML-tagged positive cases still invoke HTMLParser and match.
+    for html_or_entity_positive in (
+        "&#91;Virtual Event&#93; Register",
+        "&amp;#91;Virtual Event&amp;#93; Register",
+        "<span>[Virtual</span> Event] Register",
+    ):
+        assert contains_virtual_event(html_or_entity_positive) is True
+    assert parser_feeds == 3

@@ -1,10 +1,11 @@
 """LangGraph workflow for FastAPI service."""
 
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
@@ -515,6 +516,40 @@ def _matches_current_manifest(
     return True
 
 
+def _accepts_deadline(fn: Callable[..., Any]) -> bool:
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+    return "deadline" in params or any(
+        param.kind is inspect.Parameter.VAR_KEYWORD for param in params.values()
+    )
+
+
+async def _call_with_optional_deadline(
+    fn: Callable[..., Any], arg: Any, deadline: float | None
+) -> Any:
+    if deadline is not None and _accepts_deadline(fn):
+        return await fn(arg, deadline=deadline)
+    return await fn(arg)
+
+
+def _parse_entry_published(published_raw: Any) -> datetime | None:
+    if not published_raw:
+        return None
+    published_dt: datetime | None = None
+    try:
+        published_dt = parsedate_to_datetime(published_raw)
+    except Exception:
+        try:
+            published_dt = datetime.fromisoformat(str(published_raw).replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if published_dt.tzinfo is None:
+        return published_dt.replace(tzinfo=timezone.utc)
+    return published_dt.astimezone(timezone.utc)
+
+
 async def run_grc_analysis_endpoint(
     feed_url: str,
     config: GRCAnalysisConfig,
@@ -535,7 +570,9 @@ async def run_grc_analysis_endpoint(
     try:
         # Step 1: Fetch RSS feed
         logger.info("Step 1: Fetching RSS feed")
-        feed_data = await rss_service.fetch_feed(feed_url)
+        feed_data = await _call_with_optional_deadline(
+            rss_service.fetch_feed, feed_url, model_deadline
+        )
 
         if "error" in feed_data:
             failed_outcome = GenerationRunOutcome.pre_model_failed()
@@ -591,18 +628,7 @@ async def run_grc_analysis_endpoint(
                     logger.info("Skipping a tagged virtual-event promotion")
                     continue
                 seen_article_urls.add(url)
-                published_raw = entry.get("published", "")
-                published_dt = None
-                if published_raw:
-                    try:
-                        published_dt = parsedate_to_datetime(published_raw)
-                    except Exception:
-                        try:
-                            from datetime import datetime as _dt
-
-                            published_dt = _dt.fromisoformat(published_raw.replace("Z", "+00:00"))
-                        except Exception:
-                            published_dt = None
+                published_dt = _parse_entry_published(entry.get("published", ""))
 
                 article = ArticleInput(
                     title=title,
@@ -611,7 +637,7 @@ async def run_grc_analysis_endpoint(
                     summary=entry.get("description", ""),
                     source=feed_data.get("title", "Unknown Source"),
                     digest_url=_sentrydigest_item_url(feed_home_url, source_issue_date, url),
-                    published=published_dt or datetime.now(),
+                    published=published_dt or datetime.now(timezone.utc),
                     published_known=published_dt is not None,
                 )
                 articles.append(article)
@@ -633,7 +659,9 @@ async def run_grc_analysis_endpoint(
 
         # Step 3: Enrich articles with full content
         logger.info("Step 3: Enriching articles with full content")
-        enriched_articles = await rss_service.enrich_articles(articles)
+        enriched_articles = await _call_with_optional_deadline(
+            rss_service.enrich_articles, articles, model_deadline
+        )
 
         # Build local analysis upfront, used as fallback if model output is unavailable.
         local_signals, local_analysis = _build_local_analysis(enriched_articles)
@@ -688,7 +716,9 @@ async def run_grc_analysis_endpoint(
         if effective_signals_url:
             fetch_signals = getattr(rss_service, "fetch_exploitation_signals", None)
             if callable(fetch_signals):
-                exploitation_signals = await fetch_signals(effective_signals_url)
+                exploitation_signals = await _call_with_optional_deadline(
+                    fetch_signals, effective_signals_url, model_deadline
+                )
         source_evidence = await enrich_regulatory_sources(
             _build_source_evidence(enriched_articles, exploitation_signals=exploitation_signals),
             model_deadline=model_deadline,

@@ -8,6 +8,8 @@ import socket
 
 import httpx
 
+from core.runtime import parse_retry_after
+
 MAX_REDIRECTS = 3
 DEFAULT_PORTS = {"http": 80, "https": 443}
 PUBLIC_FETCH_REASONS = frozenset(
@@ -58,9 +60,12 @@ _HTTP_STATUS_REASONS = {
 class PublicFetchError(ValueError):
     """Typed public-fetch policy or HTTP status failure with a fixed reason."""
 
-    def __init__(self, message: str, *, reason: str) -> None:
+    def __init__(
+        self, message: str, *, reason: str, retry_after_seconds: float | None = None
+    ) -> None:
         super().__init__(message)
         self.reason = reason if reason in PUBLIC_FETCH_REASONS else "unclassified"
+        self.retry_after_seconds = retry_after_seconds
 
 
 def _http_status_reason(status_code: int) -> str:
@@ -251,9 +256,15 @@ async def fetch_public_text(url: str, *, max_bytes: int, timeout: float) -> tupl
                             ) from error
                         continue
                     if response.status_code != 200:
+                        retry_after = (
+                            parse_retry_after(response.headers.get("retry-after"))
+                            if response.status_code in (429, 503)
+                            else None
+                        )
                         raise PublicFetchError(
                             "Destination did not return content",
                             reason=_http_status_reason(response.status_code),
+                            retry_after_seconds=retry_after,
                         )
                     if response.headers.get("content-encoding", "identity").lower() != "identity":
                         raise PublicFetchError(

@@ -136,3 +136,74 @@ def test_cryptographic_and_agency_signals_avoid_substring_false_positives(title,
     assert extract_regulatory_bodies(text) == []
     assert detect_risk_categories(text) == []
     assert local_overrides(article) == (False, False)
+
+
+def test_hot_path_entity_analysis_uses_precompiled_patterns_without_recompiling(monkeypatch):
+    import core.entities as entities_mod
+
+    compile_calls = 0
+    escape_calls = 0
+    real_compile = entities_mod.re.compile
+    real_escape = entities_mod.re.escape
+
+    def counting_compile(*args, **kwargs):
+        nonlocal compile_calls
+        compile_calls += 1
+        return real_compile(*args, **kwargs)
+
+    def counting_escape(*args, **kwargs):
+        nonlocal escape_calls
+        escape_calls += 1
+        return real_escape(*args, **kwargs)
+
+    monkeypatch.setattr(entities_mod.re, "compile", counting_compile)
+    monkeypatch.setattr(entities_mod.re, "escape", counting_escape)
+
+    articles = [
+        {
+            "title": "SEC enforces SOX Section 404 internal controls",
+            "summary": "High risk disclosure for banking under ISO 27001:2022.",
+            "content": "SEC and PCAOB noted mandatory disclosure and audit requirement gaps.",
+        },
+        {
+            "title": "GDPR Article 33 breach notification update",
+            "summary": "ICO and CNIL review privacy policy and data protection controls.",
+            "content": "Healthcare and financial services face critical risk under NIST CSF.",
+        },
+        {
+            "title": "PCI DSS v4.0 assessment for retail",
+            "summary": "SOC 2 Type II monitoring controls and access controls reviewed.",
+            "content": "Risk level: medium with significant impact on retail operations.",
+        },
+        {
+            "title": "CISA and NIST publish SP 800-208 post-quantum update",
+            "summary": "CNSA 2.0 adoption of FIPS 203 ML-KEM and ML-DSA.",
+            "content": "Government and telecommunications plan incident response.",
+        },
+        {
+            "title": "Routine garden show schedule",
+            "summary": "Local growers shared seasonal planting notes.",
+            "content": "Rain is expected over the weekend near the river trail.",
+        },
+    ] * 5  # 25 diverse articles
+
+    results = [entities_mod.analyze_article_grc_content(item) for item in articles]
+
+    assert compile_calls == 0
+    assert escape_calls == 0
+    assert len(results) == 25
+    assert results[0]["has_grc_content"] is True
+    assert "SOX Section 404" in results[0]["regulations"]
+    assert "ISO 27001:2022" in results[0]["frameworks"]
+    assert "SEC" in results[0]["regulatory_bodies"]
+    assert "PCAOB" in results[0]["regulatory_bodies"]
+    assert "Banking" in results[0]["industries"]
+    assert "Audit Requirement" in results[0]["compliance_requirements"]
+    assert any(r["level"] == "High" for r in results[0]["risk_levels"])
+    assert results[1]["has_grc_content"] is True
+    assert "GDPR Article 33" in results[1]["regulations"]
+    assert "ICO" in results[1]["regulatory_bodies"]
+    assert results[4]["has_grc_content"] is False
+    assert results[4]["regulations"] == []
+    assert results[4]["frameworks"] == []
+    assert results[4]["regulatory_bodies"] == []

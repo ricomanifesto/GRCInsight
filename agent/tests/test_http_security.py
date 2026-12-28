@@ -304,13 +304,13 @@ def test_enrichment_fetches_concurrently_within_bound_preserving_order_and_isola
 
     monkeypatch.setattr(rss_service, "fetch_public_text", fetch)
     items = [
-        article(content="already present", url="https://publisher.example/keep"),
-        article(content="", url="https://publisher.example/1"),
-        article(content="", url="https://publisher.example/fail"),
-        article(content="", url="https://publisher.example/truncated"),
-        article(content="", url="https://publisher.example/4"),
-        article(content="", url="https://publisher.example/5"),
-        article(content="", url="https://publisher.example/6"),
+        article(content="already present", url="https://publisher-0.example/keep"),
+        article(content="", url="https://publisher-1.example/1"),
+        article(content="", url="https://publisher-2.example/fail"),
+        article(content="", url="https://publisher-3.example/truncated"),
+        article(content="", url="https://publisher-4.example/4"),
+        article(content="", url="https://publisher-5.example/5"),
+        article(content="", url="https://publisher-6.example/6"),
     ]
 
     started = time.monotonic()
@@ -324,7 +324,7 @@ def test_enrichment_fetches_concurrently_within_bound_preserving_order_and_isola
     assert [item.url for item in enriched] == [item.url for item in items]
     assert enriched[0].content == "already present"
     assert enriched[0].content_origin == "feed_item"
-    assert enriched[1].content == "body for https://publisher.example/1"
+    assert enriched[1].content == "body for https://publisher-1.example/1"
     assert enriched[1].content_origin == "publisher_page"
     assert enriched[1].content_truncated is False
     assert enriched[2].content == ""
@@ -332,7 +332,7 @@ def test_enrichment_fetches_concurrently_within_bound_preserving_order_and_isola
     assert len(enriched[3].content) == rss_service.PAGE_CONTENT_LIMIT
     assert enriched[3].content_origin == "publisher_page"
     assert enriched[3].content_truncated is True
-    assert enriched[6].content == "body for https://publisher.example/6"
+    assert enriched[6].content == "body for https://publisher-6.example/6"
 
 
 def test_enrichment_caps_concurrency_and_retains_completed_work_on_budget_timeout(monkeypatch):

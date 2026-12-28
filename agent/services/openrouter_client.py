@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import Enum
+import random
 import re
 import time
 from time import monotonic
@@ -19,6 +20,7 @@ from core.run_outcome import (
     RefusalCategory,
     classify_http_status_category,
 )
+from core.runtime import parse_retry_after
 from services.model_route import (
     ModelRouteError,
     RouteActivation,
@@ -33,6 +35,13 @@ SERVER_MAX_OUTPUT_TOKENS = 16000
 ANALYSIS_TIMEOUT_SECONDS = 360.0
 EXTENDED_PLAN_TIMEOUT_SECONDS = 600.0
 EXTENDED_PLAN_TOKENS = 32000
+RETRY_BASE_DELAY_SECONDS = 0.5
+MAX_RETRY_DELAY_SECONDS = 30.0
+MIN_RETRY_ATTEMPT_MARGIN_SECONDS = 1.0
+
+
+def _default_retry_jitter(base_delay: float) -> float:
+    return random.uniform(0.0, base_delay * 0.25)
 
 
 def validate_output_limit(value) -> None:
@@ -96,6 +105,7 @@ class OpenRouterError(RuntimeError):
         sent: bool = True,
         transport_timeout: bool = False,
         refusal_category: RefusalCategory = RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+        retry_after: float | None = None,
     ) -> None:
         super().__init__(message)
         self.retryable = retryable
@@ -103,6 +113,7 @@ class OpenRouterError(RuntimeError):
         self.sent = sent
         self.transport_timeout = transport_timeout
         self.refusal_category = refusal_category
+        self.retry_after = retry_after
 
 
 @dataclass
@@ -225,6 +236,8 @@ class OpenRouterClient:
         transport: httpx.AsyncBaseTransport | None = None,
         max_attempts: int = 2,
         clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        jitter: Callable[[float], float] = _default_retry_jitter,
         activation: RouteActivation = RouteActivation.DISABLED,
         extended_report_budget: bool = False,
     ) -> None:
@@ -243,6 +256,8 @@ class OpenRouterClient:
         self.transport = transport
         self.max_attempts = max_attempts
         self.clock = clock
+        self._sleep = sleep
+        self._jitter = jitter
         self._deadline = deadline
         self._total_timeout_applied = False
         self.activation = activation
@@ -436,10 +451,40 @@ class OpenRouterClient:
                     if not failure.retryable or attempt + 1 >= attempts:
                         raise
                     error = failure
-                if on_retry is not None:
-                    on_retry(error)
+                await self._wait_before_retry(attempt, error, on_retry)
 
         raise OpenRouterError("OpenRouter request failed")
+
+    async def _wait_before_retry(
+        self,
+        attempt: int,
+        error: OpenRouterError,
+        on_retry: Callable[[OpenRouterError], None] | None,
+    ) -> None:
+        delay = self._retry_delay(attempt, error)
+        if delay is None:
+            raise error
+        if on_retry is not None:
+            on_retry(error)
+        if delay > 0:
+            await self._sleep(delay)
+
+    def _retry_delay(self, attempt: int, error: OpenRouterError) -> float | None:
+        """Compute bounded backoff with jitter and Retry-After; return None to fail fast."""
+        base_delay = RETRY_BASE_DELAY_SECONDS * (2**attempt)
+        jitter = max(0.0, float(self._jitter(base_delay)))
+        delay = max(base_delay + jitter, error.retry_after or 0.0)
+        if self._deadline is not None:
+            remaining = self._deadline - self.clock()
+            if remaining <= 0:
+                self._remaining_timeout()
+            if delay > MAX_RETRY_DELAY_SECONDS or delay >= (
+                remaining - MIN_RETRY_ATTEMPT_MARGIN_SECONDS
+            ):
+                return None
+        elif delay > MAX_RETRY_DELAY_SECONDS:
+            return None
+        return delay
 
     def _remaining_timeout(self) -> float:
         """Return this attempt's limit within all workflow runtime budgets."""
@@ -482,10 +527,16 @@ class OpenRouterClient:
             # An HTTP status alone can justify a retry on the original route.
             # Only a bare, corroborating error object can justify switching.
             envelope = payload if isinstance(payload, dict) else {}
+            retry_after = (
+                parse_retry_after(response.headers.get("Retry-After"))
+                if response.status_code in (429, 503)
+                else None
+            )
             error = self._provider_error(
                 envelope.get("error", {}),
                 response.status_code,
                 envelope=envelope,
+                retry_after=retry_after,
             )
             if observation and error.rejection_reason is not None:
                 observation.state = "rejected"
@@ -611,7 +662,12 @@ class OpenRouterClient:
         )
 
     def _provider_error(
-        self, error: Any, status: int | None = None, *, envelope: dict[str, Any] | None = None
+        self,
+        error: Any,
+        status: int | None = None,
+        *,
+        envelope: dict[str, Any] | None = None,
+        retry_after: float | None = None,
     ) -> OpenRouterError:
         """Use only known signals. A denial or unknown field defeats a retry hint."""
         envelope = envelope or {}
@@ -678,4 +734,5 @@ class OpenRouterClient:
             retryable=retryable,
             rejection_reason=rejection_reason,
             refusal_category=classify_http_status_category(category_code),
+            retry_after=retry_after,
         )

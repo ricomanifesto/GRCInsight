@@ -7,9 +7,51 @@
   const generatedEl = document.getElementById('generated');
   const themeBtn = document.getElementById('themeToggle');
   const mobileToc = document.getElementById('mobileToc');
-  const renderer = window.GRCInsightRenderer;
 
   let sectionObserver = null;
+  let rendererLoadPromise = null;
+
+  function escapeHtml(value) {
+    const currentRenderer = window.GRCInsightRenderer;
+    if (currentRenderer && typeof currentRenderer.escapeHtml === 'function') {
+      return currentRenderer.escapeHtml(value);
+    }
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function loadRenderer() {
+    if (window.GRCInsightRenderer) {
+      return Promise.resolve(window.GRCInsightRenderer);
+    }
+    if (rendererLoadPromise) {
+      return rendererLoadPromise;
+    }
+    rendererLoadPromise = new Promise((resolve, reject) => {
+      if (!document || typeof document.createElement !== 'function') {
+        reject(new Error('Renderer unavailable'));
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'static/renderer.js';
+      script.onload = () => {
+        if (window.GRCInsightRenderer) resolve(window.GRCInsightRenderer);
+        else reject(new Error('Renderer did not register'));
+      };
+      script.onerror = () => reject(new Error('Unable to load static/renderer.js'));
+      const host = document.head || document.body;
+      if (!host || typeof host.appendChild !== 'function') {
+        reject(new Error('Unable to attach renderer script'));
+        return;
+      }
+      host.appendChild(script);
+    });
+    return rendererLoadPromise;
+  }
 
   function slugify(text) {
     return text.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
@@ -47,10 +89,10 @@
   function buildNavigation() {
     const toc = document.getElementById('toc');
     const headings = sectionHeadings();
-    if (!toc || !headings.length || !renderer) return;
+    if (!toc || !headings.length) return;
 
     toc.innerHTML = headings
-      .map(heading => `<a href="#${heading.id}">${renderer.escapeHtml(heading.textContent.trim())}</a>`)
+      .map(heading => `<a href="#${heading.id}">${escapeHtml(heading.textContent.trim())}</a>`)
       .join('');
 
     const links = Array.from(toc.querySelectorAll('a'));
@@ -74,7 +116,7 @@
 
     if (mobileToc) {
       mobileToc.innerHTML = '<option value="">Jump to section</option>' + headings
-        .map(heading => `<option value="${heading.id}">${renderer.escapeHtml(heading.textContent.trim())}</option>`)
+        .map(heading => `<option value="${heading.id}">${escapeHtml(heading.textContent.trim())}</option>`)
         .join('');
       mobileToc.onchange = event => {
         const target = document.getElementById(event.target.value);
@@ -149,48 +191,7 @@
     });
   }
 
-  function initReviewMapFilter() {
-    if (
-      !document ||
-      typeof document.querySelector !== 'function' ||
-      typeof document.createElement !== 'function'
-    ) {
-      return;
-    }
-    const reviewMap = (
-      reportEl && typeof reportEl.querySelector === 'function'
-        ? reportEl.querySelector('nav.review-map')
-        : null
-    ) || document.querySelector('nav.review-map');
-    if (!reviewMap || reviewMap.querySelector('[data-review-map-filter="true"]')) return;
-
-    const findingsTable = reviewMap.querySelector('.findings-table');
-    const findingRows = findingsTable ? Array.from(findingsTable.querySelectorAll('tbody tr')) : [];
-    if (!findingRows.length) return;
-
-    const coverageTable = reviewMap.querySelector('.coverage-table');
-    const coverageRows = coverageTable ? Array.from(coverageTable.querySelectorAll('tbody tr')) : [];
-
-    const controls = [];
-    const seenControls = new Set();
-    const findingEntries = findingRows.map(row => {
-      const cells = Array.from(row.querySelectorAll('td'));
-      const control = (cells[2] ? cells[2].textContent : '').trim();
-      const priority = readRowPriority(row, cells[3]);
-      const link = row.querySelector('a[href^="#finding-"]');
-      if (control && !seenControls.has(control)) {
-        seenControls.add(control);
-        controls.push(control);
-      }
-      bindEvidenceFocus(link);
-      return { row, control, priority };
-    });
-
-    const coverageEntries = coverageRows.map(row => {
-      const heading = row.querySelector('th');
-      return { row, control: (heading ? heading.textContent : '').trim() };
-    });
-
+  function createReviewMapControls(reviewMap, controls) {
     const controlsSection = document.createElement('section');
     controlsSection.className = 'archive-controls';
     controlsSection.setAttribute('aria-label', 'Filter review map');
@@ -241,9 +242,87 @@
     controlsSection.appendChild(emptyEl);
     reviewMap.insertBefore(controlsSection, reviewMap.firstChild || null);
 
+    return {
+      controlsSection,
+      controlSelect: controlField.select,
+      prioritySelect: priorityField.select,
+      resetBtn,
+      statusEl,
+      emptyEl,
+    };
+  }
+
+  function resolveReviewMapControls(reviewMap, controls) {
+    const existing = reviewMap.querySelector('[data-review-map-filter="true"]');
+    if (existing) {
+      if (existing.getAttribute('data-review-map-bound') === 'true') return null;
+      const controlSelect = document.getElementById('review-map-control');
+      const prioritySelect = document.getElementById('review-map-priority');
+      const resetBtn = document.getElementById('review-map-reset');
+      const statusEl = document.getElementById('review-map-status');
+      const emptyEl = document.getElementById('review-map-empty');
+      if (controlSelect && prioritySelect && resetBtn && statusEl && emptyEl) {
+        return {
+          controlsSection: existing,
+          controlSelect,
+          prioritySelect,
+          resetBtn,
+          statusEl,
+          emptyEl,
+        };
+      }
+      return null;
+    }
+    if (typeof document.createElement !== 'function') return null;
+    return createReviewMapControls(reviewMap, controls);
+  }
+
+  function initReviewMapFilter() {
+    if (!document || typeof document.querySelector !== 'function') {
+      return;
+    }
+    const reviewMap = (
+      reportEl && typeof reportEl.querySelector === 'function'
+        ? reportEl.querySelector('nav.review-map')
+        : null
+    ) || document.querySelector('nav.review-map');
+    if (!reviewMap) return;
+
+    const findingsTable = reviewMap.querySelector('.findings-table');
+    const findingRows = findingsTable ? Array.from(findingsTable.querySelectorAll('tbody tr')) : [];
+    if (!findingRows.length) return;
+
+    const coverageTable = reviewMap.querySelector('.coverage-table');
+    const coverageRows = coverageTable ? Array.from(coverageTable.querySelectorAll('tbody tr')) : [];
+
+    const controls = [];
+    const seenControls = new Set();
+    const findingEntries = findingRows.map(row => {
+      const cells = Array.from(row.querySelectorAll('td'));
+      const control = (cells[2] ? cells[2].textContent : '').trim();
+      const priority = readRowPriority(row, cells[3]);
+      const link = row.querySelector('a[href^="#finding-"]');
+      if (control && !seenControls.has(control)) {
+        seenControls.add(control);
+        controls.push(control);
+      }
+      bindEvidenceFocus(link);
+      return { row, control, priority };
+    });
+
+    const coverageEntries = coverageRows.map(row => {
+      const heading = row.querySelector('th');
+      return { row, control: (heading ? heading.textContent : '').trim() };
+    });
+
+    const resolved = resolveReviewMapControls(reviewMap, controls);
+    if (!resolved) return;
+    const { controlsSection, controlSelect, prioritySelect, resetBtn, statusEl, emptyEl } = resolved;
+    controlsSection.setAttribute('data-review-map-bound', 'true');
+
     function applyReviewMapFilter() {
-      const selectedControl = controlField.select.value;
-      const selectedPriority = priorityField.select.value;
+      const selectedControl = controlSelect.value;
+      const selectedPriority = prioritySelect.value;
       const hasActiveFilter = Boolean(selectedControl || selectedPriority);
       let visibleCount = 0;
       const visibleControls = new Set();
@@ -276,23 +355,28 @@
       resetBtn.setAttribute('data-active', hasActiveFilter ? 'true' : 'false');
     }
 
-    controlField.select.addEventListener('change', applyReviewMapFilter);
-    priorityField.select.addEventListener('change', applyReviewMapFilter);
+    controlSelect.addEventListener('change', applyReviewMapFilter);
+    prioritySelect.addEventListener('change', applyReviewMapFilter);
     resetBtn.addEventListener('click', () => {
-      controlField.select.value = '';
-      priorityField.select.value = '';
+      controlSelect.value = '';
+      prioritySelect.value = '';
       applyReviewMapFilter();
-      if (typeof controlField.select.focus === 'function') {
-        controlField.select.focus();
+      if (typeof controlSelect.focus === 'function') {
+        controlSelect.focus();
       }
     });
 
     applyReviewMapFilter();
   }
 
-  function renderReport(markdown) {
+  function renderReport(markdown, renderer) {
     setGeneratedLabel(markdown);
-    reportEl.innerHTML = renderer.renderReportDocument(markdown, [], JSON.parse(reportEl.dataset.publicOrigins || "{}"));
+    reportEl.innerHTML = renderer.renderReportDocument(
+      markdown,
+      [],
+      JSON.parse(reportEl.dataset.publicOrigins || '{}'),
+      { includeReviewMapFilter: true },
+    );
     prepareSections();
     buildNavigation();
     initReviewMapFilter();
@@ -309,13 +393,15 @@
     }
 
     // A pre-rendered report and its evidence navigation are one validated snapshot.
-    // Fetch Markdown only to recover a page that has no pre-rendered report.
-    if (!hasPrerenderedReport) fetch('index.md', { cache: 'no-store' })
-      .then(response => {
+    // Fetch Markdown and lazy-load renderer.js only to recover a page that has no pre-rendered report.
+    if (!hasPrerenderedReport) Promise.all([
+      loadRenderer(),
+      fetch('index.md', { cache: 'no-store' }).then(response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.text();
-      })
-      .then(renderReport)
+      }),
+    ])
+      .then(([renderer, markdown]) => renderReport(markdown, renderer))
       .catch(() => {
         if (!hasPrerenderedReport) {
           reportEl.innerHTML = '<section class="card report-status"><p>Unable to load the report. Please refresh to try again.</p></section>';

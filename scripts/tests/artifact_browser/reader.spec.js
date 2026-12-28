@@ -154,3 +154,41 @@ test('review map links land on their evidence headings and the theme toggles', a
   await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
   expect(failures).toEqual([]);
 });
+
+test('pre-rendered review-map filter avoids post-load CLS and uses tabular numerals', async ({ page, request }) => {
+  const failures = collectPageFailures(page);
+  const rawResponse = await request.get('/');
+  expect(rawResponse.ok()).toBeTruthy();
+  const rawHtml = await rawResponse.text();
+  expect(rawHtml).toContain('data-review-map-filter="true"');
+  expect(rawHtml).not.toContain('<script src="static/renderer.js">');
+
+  await page.addInitScript(() => {
+    window.__clsTotal = 0;
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.__clsTotal += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {
+      // Older engines without layout-shift observer keep default 0.
+    }
+  });
+
+  await page.goto('/', { waitUntil: 'load' });
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+
+  const metrics = await page.evaluate(() => {
+    const status = document.querySelector('#review-map-status');
+    return {
+      cls: window.__clsTotal,
+      statusFontVariantNumeric: status ? getComputedStyle(status).fontVariantNumeric : '',
+    };
+  });
+  expect(metrics.cls).toBeLessThan(0.005);
+  expect(metrics.statusFontVariantNumeric).toContain('tabular-nums');
+  expect(failures).toEqual([]);
+});

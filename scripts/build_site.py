@@ -7,7 +7,7 @@ import argparse
 from collections.abc import Sequence
 from datetime import date, datetime, timedelta, timezone
 import hashlib
-from html import escape
+from html import escape, unescape
 import json
 import os
 from pathlib import Path
@@ -469,6 +469,59 @@ def render_report(markdown: str, manifest: object = None) -> str:
     return render_reports([(markdown, manifest)])[0]
 
 
+def _review_map_controls_html(report_html: str) -> str:
+    """Pre-render the interactive review-map filter bar matching renderer.js."""
+    marker = '<nav class="review-map" aria-label="Review map">'
+    if marker not in report_html or 'data-review-map-filter="true"' in report_html:
+        return report_html
+    table_match = re.search(
+        r'<table class="findings-table">.*?<tbody>(.*?)</tbody></table>',
+        report_html,
+        re.DOTALL,
+    )
+    if table_match is None:
+        return report_html
+    row_bodies = re.findall(r"<tr\b[^>]*>(.*?)</tr>", table_match.group(1), re.DOTALL)
+    if not row_bodies:
+        return report_html
+    controls: list[str] = []
+    seen: set[str] = set()
+    for row_body in row_bodies:
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row_body, re.DOTALL)
+        if len(cells) >= 3:
+            control = unescape(re.sub(r"<[^>]+>", "", cells[2])).strip()
+            if control and control not in seen:
+                seen.add(control)
+                controls.append(control)
+    control_options = '<option value="">All control areas</option>' + "".join(
+        f'<option value="{escape(control, quote=True)}">{escape(control)}</option>'
+        for control in controls
+    )
+    priority_options = '<option value="">All priorities</option>' + "".join(
+        f'<option value="{level}">{level}</option>' for level in ("High", "Medium", "Low")
+    )
+    count = len(row_bodies)
+    noun = "finding" if count == 1 else "findings"
+    controls_html = (
+        '<section class="archive-controls" aria-label="Filter review map" '
+        'data-review-map-filter="true">'
+        '<div class="archive-controls-grid">'
+        '<div class="archive-field"><label for="review-map-control">Control area</label>'
+        f'<select id="review-map-control">{control_options}</select></div>'
+        '<div class="archive-field"><label for="review-map-priority">Inferred priority</label>'
+        f'<select id="review-map-priority">{priority_options}</select></div>'
+        '<button type="button" id="review-map-reset" class="archive-reset" '
+        'aria-label="Show all findings" data-active="false">All</button>'
+        "</div>"
+        '<p id="review-map-status" class="archive-filter-status" role="status" '
+        f'aria-live="polite">Showing {count} of {count} {noun}</p>'
+        '<p id="review-map-empty" class="archive-filter-empty" hidden>'
+        "No findings in this report match the selected control and priority filter.</p>"
+        "</section>"
+    )
+    return report_html.replace(marker, marker + controls_html, 1)
+
+
 def current_index_html(
     template: str,
     markdown: str,
@@ -483,6 +536,7 @@ def current_index_html(
     generated = parse_generated(generated_raw)
     if report_html is None:
         report_html = render_report(markdown, manifest)
+    report_html = _review_map_controls_html(report_html)
     report_html, after_report = with_earlier_coverage(report_html, history_html)
     report_node = (
         f"{REPORT_START}\n"
@@ -956,20 +1010,23 @@ class ArchiveReportEntry(NamedTuple):
 
 def _normalize_search_text(parts: Sequence[str]) -> str:
     seen: set[str] = set()
-    terms: list[str] = []
+    tokens: list[str] = []
     for part in parts:
-        cleaned = " ".join(part.split()).strip().lower()
-        if cleaned and cleaned not in seen:
-            seen.add(cleaned)
-            terms.append(cleaned)
-    return " ".join(terms)
+        for token in part.lower().split():
+            if token not in seen:
+                seen.add(token)
+                tokens.append(token)
+    return " ".join(tokens)
 
 
-def _is_http_url(url: str) -> bool:
+def _extract_source_host(url: str) -> str:
     try:
-        return urlsplit(url.strip()).scheme.lower() in {"http", "https"}
+        parsed = urlsplit(url.strip())
     except ValueError:
-        return False
+        return ""
+    if parsed.scheme.lower() not in {"http", "https"}:
+        return ""
+    return (parsed.hostname or "").lower()
 
 
 def archive_report_entry(
@@ -1033,8 +1090,10 @@ def archive_report_entry(
         if isinstance(source_title, str) and source_title.strip():
             source_terms.append(source_title.strip())
         source_url = source.get("url")
-        if isinstance(source_url, str) and _is_http_url(source_url):
-            source_terms.append(source_url.strip())
+        if isinstance(source_url, str):
+            source_host = _extract_source_host(source_url)
+            if source_host:
+                source_terms.append(source_host)
 
     search_parts = [
         report_key,
@@ -1466,7 +1525,14 @@ def _report_cache_key(
     return hasher.hexdigest()
 
 
-def _build_cached_report(plan, manifest: object, report_html: str) -> CachedReport:
+def _build_cached_report(
+    plan,
+    manifest: object,
+    report_html: str,
+    *,
+    archive_controls: tuple[str, ...] = (),
+    archive_search_text: str = "",
+) -> CachedReport:
     if plan is None:
         return CachedReport(
             report_html=report_html,
@@ -1475,6 +1541,8 @@ def _build_cached_report(plan, manifest: object, report_html: str) -> CachedRepo
             anchors=frozenset(),
             exclusion_reason=source_history.exclusion_reason(manifest),
             regulatory_rows=0,
+            archive_controls=archive_controls,
+            archive_search_text=archive_search_text,
         )
     findings = source_history.findings_from_plan(report_finding_groups(plan), manifest["sources"])
     anchors = frozenset(
@@ -1487,6 +1555,8 @@ def _build_cached_report(plan, manifest: object, report_html: str) -> CachedRepo
         anchors=anchors,
         exclusion_reason=None,
         regulatory_rows=len(plan.regulatory_changes),
+        archive_controls=archive_controls,
+        archive_search_text=archive_search_text,
     )
 
 
@@ -1751,19 +1821,46 @@ def expected_outputs(
                 )
             )
 
-    all_specs: list[tuple[str, str, bytes, str | None]] = [
-        (markdown, current_manifest_state, current_manifest_bytes, current_cache_key)
+    current_fields = report_fields(markdown)
+    current_generated = parse_generated(current_fields.get("generated", ""))
+    current_meta = (
+        archive_slug(current_generated),
+        current_fields.get("title", "GRC Intelligence Report"),
+        current_generated.isoformat().replace("+00:00", "Z"),
+        display_timestamp(current_generated),
+    )
+    all_specs: list[
+        tuple[str, str, bytes, str | None, tuple[str, str, str, str]]
+    ] = [
+        (
+            markdown,
+            current_manifest_state,
+            current_manifest_bytes,
+            current_cache_key,
+            current_meta,
+        )
     ] + [
-        (archived_markdown, manifest_state, manifest_bytes, entry_key)
-        for _, archived_markdown, manifest_state, manifest_bytes, _, _, entry_key in archived
+        (
+            archived_markdown,
+            manifest_state,
+            manifest_bytes,
+            entry_key,
+            (
+                report_md.parent.name,
+                fields.get("title", "GRC Intelligence Report"),
+                generated.isoformat().replace("+00:00", "Z"),
+                display_timestamp(generated),
+            ),
+        )
+        for report_md, archived_markdown, manifest_state, manifest_bytes, fields, generated, entry_key in archived
     ]
 
     miss_index_by_key: dict[str, int] = {}
-    misses: list[tuple[str, object, str | None]] = []
+    misses: list[tuple[str, object, str | None, tuple[str, str, str, str]]] = []
     slot_resolution: list[tuple[str, CachedReport | int]] = []
     had_cache_miss = False
 
-    for md_text, manifest_state, manifest_bytes, entry_key in all_specs:
+    for md_text, manifest_state, manifest_bytes, entry_key, entry_meta in all_specs:
         if entry_key is not None and entry_key in cached_entries:
             slot_resolution.append(("hit", cached_entries[entry_key]))
             continue
@@ -1774,14 +1871,16 @@ def expected_outputs(
         miss_idx = len(misses)
         if entry_key is not None:
             miss_index_by_key[entry_key] = miss_idx
-        misses.append((md_text, _parse_manifest_bytes(manifest_state, manifest_bytes), entry_key))
+        misses.append(
+            (md_text, _parse_manifest_bytes(manifest_state, manifest_bytes), entry_key, entry_meta)
+        )
         slot_resolution.append(("miss", miss_idx))
 
     # Gate and batch-render only uncached reports; warm runs spawn zero Node processes.
-    missed_plans = [eligible_plan(md_text, manifest) for md_text, manifest, _ in misses]
+    missed_plans = [eligible_plan(md_text, manifest) for md_text, manifest, _, _ in misses]
     missed_html = (
         render_reports(
-            [(md_text, manifest) for md_text, manifest, _ in misses],
+            [(md_text, manifest) for md_text, manifest, _, _ in misses],
             [plan_review_rows(plan) for plan in missed_plans],
         )
         if misses
@@ -1790,16 +1889,58 @@ def expected_outputs(
 
     history_failed = False
     missed_entries: list[CachedReport] = []
-    for (_md_text, manifest, _entry_key), plan, html in zip(misses, missed_plans, missed_html):
+    for (md_text, manifest, _entry_key, entry_meta), plan, html in zip(
+        misses, missed_plans, missed_html
+    ):
+        report_key_meta, title_meta, generated_at_meta, label_meta = entry_meta
+        derived_archive = archive_report_entry(
+            report_key_meta,
+            title_meta,
+            generated_at_meta,
+            label_meta,
+            md_text,
+            manifest,
+            plan,
+        )
         if history_failed:
-            missed_entries.append(CachedReport(html, False, (), frozenset(), None, 0))
+            missed_entries.append(
+                CachedReport(
+                    html,
+                    False,
+                    (),
+                    frozenset(),
+                    None,
+                    0,
+                    derived_archive.controls,
+                    derived_archive.search_text,
+                )
+            )
             continue
         try:
-            missed_entries.append(_build_cached_report(plan, manifest, html))
+            missed_entries.append(
+                _build_cached_report(
+                    plan,
+                    manifest,
+                    html,
+                    archive_controls=derived_archive.controls,
+                    archive_search_text=derived_archive.search_text,
+                )
+            )
         except Exception as error:  # noqa: BLE001 - optional projection, never a publication gate
             _omitted("source history", error)
             history_failed = True
-            missed_entries.append(CachedReport(html, False, (), frozenset(), None, 0))
+            missed_entries.append(
+                CachedReport(
+                    html,
+                    False,
+                    (),
+                    frozenset(),
+                    None,
+                    0,
+                    derived_archive.controls,
+                    derived_archive.search_text,
+                )
+            )
 
     resolved: list[CachedReport] = [
         value if kind == "hit" else missed_entries[value]  # type: ignore[index]
@@ -1825,7 +1966,7 @@ def expected_outputs(
 
     if resolved_cache_path is not None and base_hasher is not None and not history_failed:
         active_entries: dict[str, CachedReport] = {}
-        for (_, _, _, entry_key), entry in zip(all_specs, resolved):
+        for (_, _, _, entry_key, _), entry in zip(all_specs, resolved):
             if entry_key is not None:
                 active_entries[entry_key] = entry
         if (
@@ -1859,10 +2000,10 @@ def expected_outputs(
     }
     reports: list[tuple[str, str, str, str]] = []
     archive_entries: list[ArchiveReportEntry] = []
-    for archive_index, (
-        (report_md, archived_markdown, manifest_state, manifest_bytes, fields, generated, _),
+    for (
+        (report_md, archived_markdown, _manifest_state, _manifest_bytes, fields, generated, _),
         entry,
-    ) in enumerate(zip(archived, archived_entries), start=1):
+    ) in zip(archived, archived_entries):
         # Markdown and manifests retain publication-era evidence; HTML is a
         # deterministic reader projection shared with the current report.
         report_key = report_md.parent.name
@@ -1876,23 +2017,14 @@ def expected_outputs(
         label = display_timestamp(generated)
         reports.append((report_key, title, generated_at, label))
 
-        slot_kind, slot_value = slot_resolution[archive_index]
-        if slot_kind == "miss":
-            assert isinstance(slot_value, int)
-            archived_manifest = misses[slot_value][1]
-            archived_plan = missed_plans[slot_value]
-        else:
-            archived_manifest = _parse_manifest_bytes(manifest_state, manifest_bytes)
-            archived_plan = None
         archive_entries.append(
-            archive_report_entry(
-                report_key,
-                title,
-                generated_at,
-                label,
-                archived_markdown,
-                archived_manifest,
-                archived_plan,
+            ArchiveReportEntry(
+                report_key=report_key,
+                title=title,
+                generated_at=generated_at,
+                label=label,
+                controls=entry.archive_controls,
+                search_text=entry.archive_search_text,
             )
         )
     outputs[ARCHIVE_DIR / "index.html"] = archive_index_html(archive_entries, archive_history)
