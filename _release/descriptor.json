@@ -14,9 +14,9 @@
     "mode": "active",
     "proof": "on"
   },
-  "release_key": "de5d45b4d428d1fc437024d2e252166cd1ed8e5afd248fa4bffcea0e8ad5ee76",
+  "release_key": "27eb4ea32171f4c872c4f6c239a9d5f53d155f26c4cde69b044da747f653968a",
   "schema_version": 1,
   "site": "GRCInsight",
-  "source_committed_at": "2026-12-27T18:24:00.000Z",
-  "source_revision": "9e3d609fad352249dfd5319ea5d8a58c4f06b6d1"
+  "source_committed_at": "2026-12-27T21:56:13.000Z",
+  "source_revision": "324b0530f07b50924393d07a1a34f29cb7450fba"
 }
