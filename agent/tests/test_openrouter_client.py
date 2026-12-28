@@ -6,10 +6,20 @@ import pytest
 from loguru import logger
 
 from config.settings import Settings
+from core.run_outcome import RefusalCategory
+from services.model_route import ModelRouteError, validate_backup_usage, validate_completion
 from services.openrouter_client import (
+    ALLOWED_FAILURE_DETAILS,
+    ALLOWED_FAILURE_STAGES,
+    ALLOWED_HTTP_STATUS,
+    FREE_LIGHTNING,
+    PAID_BACKUP,
     GenerationMode,
+    ModelFailure,
     OpenRouterClient,
     OpenRouterError,
+    _classify_http_status,
+    model_failure,
     parse_openrouter_model,
 )
 
@@ -613,3 +623,482 @@ def test_openrouter_applies_exponential_backoff_and_jitter_without_retry_after()
     assert result.text == "Recovered"
     assert attempts == 3
     assert sleeps == [pytest.approx(0.6), pytest.approx(1.2)]
+
+
+@pytest.mark.parametrize(
+    ("raw_status", "expected"),
+    [
+        (None, "none"),
+        (True, "none"),
+        (200, "200"),
+        (202, "2xx_other"),
+        (206, "2xx_other"),
+        (400, "400"),
+        (401, "401"),
+        (402, "402"),
+        (403, "403"),
+        (404, "404"),
+        (408, "408"),
+        (422, "422"),
+        (429, "429"),
+        (418, "4xx_other"),
+        (500, "500"),
+        (502, "502"),
+        (503, "503"),
+        (504, "504"),
+        (520, "5xx_other"),
+        (302, "other"),
+    ],
+)
+def test_http_status_classification_stays_within_closed_allowlist(raw_status, expected):
+    classified = _classify_http_status(raw_status)
+    assert classified == expected
+    assert classified in ALLOWED_HTTP_STATUS
+
+
+def test_model_failure_rejects_unlisted_tokens_and_resets_on_alternate():
+    obs = ModelFailure()
+    obs.state = "response"
+    obs.record_http_status(503)
+    obs.record_failure("http_error", "provider_unavailable")
+    obs.finish(GenerationMode.REPORT_PLAN, correction=False, configured=True)
+    line = obs.diagnostic()
+    assert line is not None
+    assert line.endswith(
+        " http_status=503 failure_stage=http_error failure_detail=provider_unavailable"
+    )
+
+    obs.reset(alternate=True)
+    assert obs.http_status == "none"
+    assert obs.failure_stage == "unknown"
+    assert obs.failure_detail == "none"
+
+    obs.record_failure("private-stage", "sk-or-v1-secret-value")
+    assert obs.failure_stage == "unknown"
+    assert obs.failure_detail == "unknown"
+
+    obs.http_status = "500 ::error::injected"
+    obs.failure_stage = "private-stage"
+    obs.failure_detail = "private-detail"
+    obs.state = "response"
+    obs.finish(GenerationMode.TEXT, correction=False, configured=False)
+    sanitized = obs.diagnostic()
+    assert sanitized is not None
+    assert sanitized.endswith(" http_status=none failure_stage=unknown failure_detail=unknown")
+    for forbidden in ("injected", "private-stage", "private-detail", "sk-or-v1"):
+        assert forbidden not in sanitized
+
+    obs.record_failure("http_error", None)
+    assert obs.failure_detail == "none"
+
+    setattr(obs, "failure_detail", None)
+    sanitized_none = obs.diagnostic()
+    assert sanitized_none is not None
+    assert sanitized_none.endswith(" failure_detail=none")
+
+
+def _valid_free_payload(model_id: str = FREE_LIGHTNING.model_id) -> dict:
+    return {
+        "model": model_id,
+        "choices": [{"finish_reason": "stop", "message": {"content": "ok"}}],
+        "usage": {"cost": 0},
+    }
+
+
+def _valid_paid_payload() -> dict:
+    return {
+        "model": PAID_BACKUP.model_id,
+        "provider": "DigitalOcean",
+        "choices": [{"finish_reason": "stop", "message": {"content": "ok"}}],
+        "usage": {
+            "prompt_tokens": 100,
+            "completion_tokens": 50,
+            "total_tokens": 150,
+            "cost": 0.00004,
+            "is_byok": False,
+        },
+    }
+
+
+def _client_failure_fixture(case: str):
+    if case == "http_502_json":
+        return httpx.Response(502, json={"error": {"code": 502}})
+    if case == "http_500_text":
+        return httpx.Response(500, text="server crash")
+    if case == "http_503_metadata_keys":
+        return httpx.Response(
+            503, json={"error": {"code": 503, "metadata": {"raw": "provider text"}}}
+        )
+    if case == "http_503_conflicting_fields":
+        return httpx.Response(503, json={"error": {"code": 503}, "usage": {"cost": 0}})
+    if case == "http_403":
+        return httpx.Response(403)
+    if case == "invalid_json_200":
+        return httpx.Response(200, text="not-json")
+    if case == "duplicate_key_200":
+        return httpx.Response(200, content=b'{"a":1,"a":2}')
+    if case == "top_level_error_200":
+        return httpx.Response(200, json={"error": {"code": 502}})
+    if case == "choice_error_200":
+        return httpx.Response(
+            200,
+            json={
+                "model": FREE_LIGHTNING.model_id,
+                "choices": [{"finish_reason": "error", "error": {"code": 502}}],
+            },
+        )
+    if case == "http_202":
+        return httpx.Response(202, json=_valid_free_payload())
+    if case == "finish_reason_length":
+        payload = _valid_free_payload()
+        payload["choices"][0]["finish_reason"] = "length"
+        return httpx.Response(200, json=payload)
+    if case == "empty_content_stop":
+        payload = _valid_free_payload()
+        payload["choices"][0]["message"]["content"] = ""
+        return httpx.Response(200, json=payload)
+    if case == "native_finish_reason":
+        payload = _valid_free_payload()
+        payload["choices"][0]["native_finish_reason"] = "length"
+        return httpx.Response(200, json=payload)
+    if case == "token_limit_exceeded":
+        payload = _valid_free_payload()
+        payload["usage"] = {"completion_tokens": 16001, "cost": 0}
+        return httpx.Response(200, json=payload)
+    if case == "deepseek_unexpected_usage_keys":
+        payload = _valid_paid_payload()
+        payload["usage"]["unexpected_field"] = 1
+        return httpx.Response(200, json=payload)
+    if case == "deepseek_missing_usage":
+        payload = _valid_paid_payload()
+        del payload["usage"]
+        return httpx.Response(200, json=payload)
+    if case == "deepseek_tool_calls":
+        payload = _valid_paid_payload()
+        payload["choices"][0]["message"]["tool_calls"] = [{"name": "search"}]
+        return httpx.Response(200, json=payload)
+    if case == "read_timeout":
+        return httpx.ReadTimeout("timeout")
+    if case == "connect_error":
+        return httpx.ConnectError("connect")
+    raise AssertionError(f"Unknown case: {case}")
+
+
+@pytest.mark.parametrize(
+    (
+        "case",
+        "start_on_backup",
+        "expected_category",
+        "expected_status",
+        "expected_stage",
+        "expected_detail",
+    ),
+    [
+        (
+            "http_502_json",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "502",
+            "http_error",
+            "unmapped_status",
+        ),
+        (
+            "http_500_text",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "500",
+            "http_error",
+            "non_json_body",
+        ),
+        (
+            "http_503_metadata_keys",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "503",
+            "http_error",
+            "metadata_keys",
+        ),
+        (
+            "http_503_conflicting_fields",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "503",
+            "http_error",
+            "conflicting_fields",
+        ),
+        (
+            "http_403",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "403",
+            "http_error",
+            "unmapped_status",
+        ),
+        (
+            "invalid_json_200",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "json_decode",
+            "invalid_json",
+        ),
+        (
+            "duplicate_key_200",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "json_decode",
+            "duplicate_key",
+        ),
+        (
+            "top_level_error_200",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "embedded_error",
+            "top_level_error",
+        ),
+        (
+            "choice_error_200",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "embedded_error",
+            "choice_error",
+        ),
+        (
+            "http_202",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "2xx_other",
+            "http_status_unconfirmed",
+            "non_200_success",
+        ),
+        (
+            "finish_reason_length",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "finish_reason",
+            "length",
+        ),
+        (
+            "empty_content_stop",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "completion_shape",
+            "empty_content",
+        ),
+        (
+            "native_finish_reason",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "finish_reason",
+            "native_finish_reason",
+        ),
+        (
+            "token_limit_exceeded",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "usage_validation",
+            "token_limit_exceeded",
+        ),
+        (
+            "deepseek_unexpected_usage_keys",
+            True,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "usage_validation",
+            "unexpected_usage_keys",
+        ),
+        (
+            "deepseek_missing_usage",
+            True,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "usage_validation",
+            "missing_usage",
+        ),
+        (
+            "deepseek_tool_calls",
+            True,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "200",
+            "signal_conflict",
+            "tool_calls",
+        ),
+        (
+            "read_timeout",
+            False,
+            RefusalCategory.PROVIDER_DEADLINE,
+            "none",
+            "transport_timeout",
+            "deadline",
+        ),
+        (
+            "connect_error",
+            False,
+            RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE,
+            "none",
+            "transport_error",
+            "request_error",
+        ),
+    ],
+)
+def test_openrouter_client_records_gateway_failure_diagnostics(
+    case,
+    start_on_backup,
+    expected_category,
+    expected_status,
+    expected_stage,
+    expected_detail,
+):
+    calls = []
+    outcome = _client_failure_fixture(case)
+
+    def handler(request):
+        calls.append(json.loads(request.content))
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=16000,
+        extended_report_budget=start_on_backup,
+        transport=httpx.MockTransport(handler),
+    )
+    obs = ModelFailure()
+    token = model_failure.set(obs)
+    try:
+        with pytest.raises(OpenRouterError) as exc_info:
+            asyncio.run(
+                client.generate(
+                    system_prompt="system",
+                    user_prompt="user",
+                    model=FREE_LIGHTNING,
+                    title="test",
+                    mode=GenerationMode.TEXT,
+                    single_free_attempt=True,
+                    start_on_backup=start_on_backup,
+                    fallback_on_rejection=PAID_BACKUP,
+                )
+            )
+    finally:
+        model_failure.reset(token)
+
+    assert len(calls) == 1
+    assert exc_info.value.refusal_category is expected_category
+    assert obs.http_status == expected_status
+    assert obs.failure_stage == expected_stage
+    assert obs.failure_detail == expected_detail
+    assert obs.http_status in ALLOWED_HTTP_STATUS
+    assert obs.failure_stage in ALLOWED_FAILURE_STAGES
+    assert obs.failure_detail in ALLOWED_FAILURE_DETAILS
+
+
+def test_openrouter_client_resets_diagnostics_after_corroborated_503_to_alternate_502():
+    calls = []
+    responses = [
+        httpx.Response(503, json={"error": {"code": 503}}),
+        httpx.Response(502, json={"error": {"code": 502}}),
+    ]
+
+    def handler(request):
+        calls.append(json.loads(request.content)["model"])
+        return responses[len(calls) - 1]
+
+    client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=16000,
+        transport=httpx.MockTransport(handler),
+    )
+    obs = ModelFailure()
+    token = model_failure.set(obs)
+    try:
+        with pytest.raises(OpenRouterError) as exc_info:
+            asyncio.run(
+                client.generate(
+                    system_prompt="system",
+                    user_prompt="user",
+                    model=FREE_LIGHTNING,
+                    title="test",
+                    mode=GenerationMode.REPORT_PLAN,
+                    single_free_attempt=True,
+                    fallback_on_rejection=PAID_BACKUP,
+                )
+            )
+    finally:
+        model_failure.reset(token)
+
+    obs.finish(GenerationMode.REPORT_PLAN, correction=False, configured=True)
+    line = obs.diagnostic()
+    assert calls == [FREE_LIGHTNING.model_id, PAID_BACKUP.model_id]
+    assert exc_info.value.refusal_category is RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE
+    assert line is not None
+    assert "leg=alternate " in line
+    assert line.endswith(" http_status=502 failure_stage=http_error failure_detail=unmapped_status")
+
+
+@pytest.mark.parametrize(
+    ("payload_mutator", "expected_stage", "expected_detail"),
+    [
+        (lambda p: p.update(service_tier="priority"), "provenance", "service_tier"),
+        (lambda p: p.update(choices=[]), "completion_shape", "choices_shape"),
+        (lambda p: p.update(usage="bad"), "usage_validation", "invalid_usage"),
+        (
+            lambda p: p["usage"].update(completion_tokens_details="bad"),
+            "usage_validation",
+            "invalid_usage_details",
+        ),
+        (
+            lambda p: p["usage"].update(
+                completion_tokens=10, completion_tokens_details={"reasoning_tokens": 11}
+            ),
+            "usage_validation",
+            "invalid_reasoning_tokens",
+        ),
+        (
+            lambda p: p["choices"][0]["message"].update(content=[{"type": "text"}]),
+            "completion_shape",
+            "non_text_content",
+        ),
+    ],
+)
+def test_validate_completion_tags_static_route_error_diagnostics(
+    payload_mutator, expected_stage, expected_detail
+):
+    payload = _valid_free_payload()
+    payload_mutator(payload)
+    with pytest.raises(ModelRouteError) as exc_info:
+        validate_completion(payload, FREE_LIGHTNING.model_id, 16000)
+    assert exc_info.value.diagnostic_stage == expected_stage
+    assert exc_info.value.diagnostic_detail == expected_detail
+
+
+@pytest.mark.parametrize(
+    ("mutator", "expected_detail"),
+    [
+        (lambda p: p["usage"].update(is_byok=True), "byok_unconfirmed"),
+        (lambda p: p["usage"].update(cost=0.5), "usage_budget_exceeded"),
+        (
+            lambda p: p["usage"].update(cost_details={"server_tool_cost": 0.01}),
+            "unexpected_charge",
+        ),
+        (
+            lambda p: p["usage"].update(prompt_tokens_details={"audio_tokens": 1}),
+            "unexpected_usage_counters",
+        ),
+    ],
+)
+def test_validate_backup_usage_tags_static_route_error_diagnostics(mutator, expected_detail):
+    payload = _valid_paid_payload()
+    mutator(payload)
+    usage = validate_completion(payload, PAID_BACKUP.model_id, 16000)
+    with pytest.raises(ModelRouteError) as exc_info:
+        validate_backup_usage(payload, usage)
+    assert exc_info.value.diagnostic_stage == "usage_validation"
+    assert exc_info.value.diagnostic_detail == expected_detail

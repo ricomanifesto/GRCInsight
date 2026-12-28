@@ -20,6 +20,17 @@ class RouteActivation(Enum):
 class ModelRouteError(ValueError):
     """Static refusal that contains no prompt, answer or provider body."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        diagnostic_stage: str | None = None,
+        diagnostic_detail: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.diagnostic_stage = diagnostic_stage
+        self.diagnostic_detail = diagnostic_detail
+
 
 @dataclass(frozen=True)
 class ModelRoutePolicy:
@@ -104,35 +115,82 @@ def selected_route(model_id: str, provider_id: str = "openrouter") -> ModelRoute
     return ARGON_ROUTE
 
 
+def _classify_finish_reason(reason: object) -> str:
+    if reason is None:
+        return "missing_finish_reason"
+    if reason in ("length", "content_filter", "tool_calls"):
+        return str(reason)
+    return "non_stop"
+
+
+def _validate_completion_choice(choice: object) -> None:
+    msg = "Selected model did not return one complete visible answer"
+    if type(choice) is not dict:
+        raise ModelRouteError(
+            msg, diagnostic_stage="completion_shape", diagnostic_detail="invalid_choice"
+        )
+    if "error" in choice or choice.get("finish_reason") == "error":
+        raise ModelRouteError(
+            msg, diagnostic_stage="embedded_error", diagnostic_detail="choice_error"
+        )
+    if choice.get("finish_reason") != "stop":
+        raise ModelRouteError(
+            msg,
+            diagnostic_stage="finish_reason",
+            diagnostic_detail=_classify_finish_reason(choice.get("finish_reason")),
+        )
+    message = choice.get("message")
+    if type(message) is not dict:
+        raise ModelRouteError(
+            msg, diagnostic_stage="completion_shape", diagnostic_detail="invalid_message"
+        )
+    if "error" in message:
+        raise ModelRouteError(
+            msg, diagnostic_stage="embedded_error", diagnostic_detail="message_error"
+        )
+    if message.get("refusal"):
+        raise ModelRouteError(msg, diagnostic_stage="signal_conflict", diagnostic_detail="refusal")
+    content = message.get("content")
+    if content is None or (isinstance(content, str) and not content.strip()):
+        raise ModelRouteError(
+            msg, diagnostic_stage="completion_shape", diagnostic_detail="empty_content"
+        )
+    if not isinstance(content, str):
+        raise ModelRouteError(
+            msg, diagnostic_stage="completion_shape", diagnostic_detail="non_text_content"
+        )
+
+
 def validate_completion(payload: dict, model_id: str, max_tokens: int) -> dict | None:
     """Accept complete visible output; account for reasoning inside completion."""
+    header_msg = "Selected model completion identity or tier is invalid"
+    if "error" in payload:
+        raise ModelRouteError(
+            header_msg, diagnostic_stage="embedded_error", diagnostic_detail="top_level_error"
+        )
+    if payload.get("model") != model_id:
+        raise ModelRouteError(
+            header_msg, diagnostic_stage="provenance", diagnostic_detail="model_mismatch"
+        )
+    if payload.get("service_tier") not in (None, "default"):
+        raise ModelRouteError(
+            header_msg, diagnostic_stage="provenance", diagnostic_detail="service_tier"
+        )
     choices = payload.get("choices")
-    if (
-        "error" in payload
-        or payload.get("model") != model_id
-        or payload.get("service_tier") not in (None, "default")
-        or type(choices) is not list
-        or len(choices) != 1
-    ):
-        raise ModelRouteError("Selected model completion identity or tier is invalid")
-    choice = choices[0]
-    message = choice.get("message") if type(choice) is dict else None
-    if (
-        type(choice) is not dict
-        or choice.get("finish_reason") != "stop"
-        or "error" in choice
-        or type(message) is not dict
-        or message.get("refusal")
-        or "error" in message
-        or not isinstance(message.get("content"), str)
-        or not message["content"].strip()
-    ):
-        raise ModelRouteError("Selected model did not return one complete visible answer")
+    if type(choices) is not list or len(choices) != 1:
+        raise ModelRouteError(
+            header_msg, diagnostic_stage="completion_shape", diagnostic_detail="choices_shape"
+        )
+    _validate_completion_choice(choices[0])
     raw = payload.get("usage")
     if raw is None:
         return None  # Missing accounting is unknown, never zero cost.
     if type(raw) is not dict:
-        raise ModelRouteError("Selected model usage is invalid")
+        raise ModelRouteError(
+            "Selected model usage is invalid",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="invalid_usage",
+        )
     result = {}
     for name in ("prompt_tokens", "completion_tokens", "total_tokens", "cost"):
         if name not in raw:
@@ -140,19 +198,35 @@ def validate_completion(payload: dict, model_id: str, max_tokens: int) -> dict |
         value = raw[name]
         allowed = (int, float) if name == "cost" else (int,)
         if type(value) not in allowed or not 0 <= value <= 2**53 or not math.isfinite(value):
-            raise ModelRouteError("Selected model usage is invalid")
+            raise ModelRouteError(
+                "Selected model usage is invalid",
+                diagnostic_stage="usage_validation",
+                diagnostic_detail="invalid_usage_value",
+            )
         result[name] = value
     details = raw.get("completion_tokens_details")
     if details is not None:
         if type(details) is not dict:
-            raise ModelRouteError("Selected model usage is invalid")
+            raise ModelRouteError(
+                "Selected model usage is invalid",
+                diagnostic_stage="usage_validation",
+                diagnostic_detail="invalid_usage_details",
+            )
         if "reasoning_tokens" in details:
             value = details["reasoning_tokens"]
             if type(value) is not int or not 0 <= value <= result.get("completion_tokens", -1):
-                raise ModelRouteError("Selected model reasoning accounting is invalid")
+                raise ModelRouteError(
+                    "Selected model reasoning accounting is invalid",
+                    diagnostic_stage="usage_validation",
+                    diagnostic_detail="invalid_reasoning_tokens",
+                )
             result["reasoning_tokens"] = value
     if result.get("completion_tokens", 0) > max_tokens:
-        raise ModelRouteError("Selected model combined output exceeded its allowance")
+        raise ModelRouteError(
+            "Selected model combined output exceeded its allowance",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="token_limit_exceeded",
+        )
     return result
 
 
@@ -176,7 +250,11 @@ def backup_provider(base_url: str, messages: list[dict], max_tokens: int) -> dic
         > BACKUP_CONTEXT
         or not _backup_limit(BACKUP_CONTEXT, max_tokens) <= BACKUP_CAP_USD
     ):
-        raise ModelRouteError("Backup request outside the allowed route or budget")
+        raise ModelRouteError(
+            "Backup request outside the allowed route or budget",
+            diagnostic_stage="preflight",
+            diagnostic_detail="preflight_refused",
+        )
     return {
         "only": ["digitalocean"],
         "allow_fallbacks": False,
@@ -198,7 +276,11 @@ def validate_backup_usage(payload: dict, usage: dict | None) -> None:
         not usage
         or not {"prompt_tokens", "completion_tokens", "total_tokens", "cost"} <= usage.keys()
     ):
-        raise ModelRouteError("Backup accounting is missing")
+        raise ModelRouteError(
+            "Backup accounting is missing",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="missing_usage",
+        )
     prompt = usage["prompt_tokens"]
     completion = usage["completion_tokens"]
     raw = payload["usage"]
@@ -208,10 +290,18 @@ def validate_backup_usage(payload: dict, usage: dict | None) -> None:
         or prompt + completion != usage["total_tokens"]
         or usage["total_tokens"] > BACKUP_CONTEXT
         or usage["cost"] > min(BACKUP_CAP_USD, _backup_limit(prompt, completion))
-        or raw.get("is_byok") is not False
-        or payload.get("is_byok", False) is not False
     ):
-        raise ModelRouteError("Backup usage outside the allowed budget")
+        raise ModelRouteError(
+            "Backup usage outside the allowed budget",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="usage_budget_exceeded",
+        )
+    if raw.get("is_byok") is not False or payload.get("is_byok", False) is not False:
+        raise ModelRouteError(
+            "Backup usage outside the allowed budget",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="byok_unconfirmed",
+        )
     # Provider cost details break down the same inference. Discounts can
     # reduce the billed cost below upstream prices. No separate fees apply.
     costs = {
@@ -226,7 +316,11 @@ def validate_backup_usage(payload: dict, usage: dict | None) -> None:
         or (value is not None and (type(value) not in (float, int) or not 0 <= value <= costs[key]))
         for key, value in details.items()
     ):
-        raise ModelRouteError("Unexpected backup charge")
+        raise ModelRouteError(
+            "Unexpected backup charge",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="unexpected_charge",
+        )
     counters = {
         "server_tool_use": {"web_search_requests": 0, "web_fetch_requests": 0},
         "prompt_tokens_details": {
@@ -253,11 +347,19 @@ def validate_backup_usage(payload: dict, usage: dict | None) -> None:
         "cost_details",
         *counters,
     }:
-        raise ModelRouteError("Unexpected backup accounting")
+        raise ModelRouteError(
+            "Unexpected backup accounting",
+            diagnostic_stage="usage_validation",
+            diagnostic_detail="unexpected_usage_keys",
+        )
     for name, limits in counters.items():
         counts = raw.get(name, {})
         if not isinstance(counts, dict) or any(
             type(value) is not int or not 0 <= value <= limits.get(key, -1)
             for key, value in counts.items()
         ):
-            raise ModelRouteError("Unexpected backup token or tool usage")
+            raise ModelRouteError(
+                "Unexpected backup token or tool usage",
+                diagnostic_stage="usage_validation",
+                diagnostic_detail="unexpected_usage_counters",
+            )
