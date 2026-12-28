@@ -1,20 +1,20 @@
-# GRC Intelligence Report - 2026-12-27
-**Generated:** 2026-12-27T18:23:08.299651Z
+# GRC Intelligence Report - 2026-12-28
+**Generated:** 2026-12-28T06:28:27.979337Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/52d673b4fa0f449a8907b9f8ac673d818cf9d8be/site/feed.xml)
-**Source Issue:** [SentryDigest 2026-12-27](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/771247d78c629b75f2984f3e2631e20beadf767d/site/feed.xml)
+**Source Issue:** [SentryDigest 2026-12-28](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/)
 **Articles Analyzed:** 45
-**GRC-Relevant Articles:** 42
+**GRC-Relevant Articles:** 43
 **Authoring Model:** deepseek/deepseek-v4.1-flash-1214
 **Requested Route:** openrouter/nvidia/nemotron-3.5-lightning:free
 **Analysis Mode:** Model-backed
 
 ## Executive Summary
 
-Active exploitation evidence dominates the review priority for this period, with European cybersecurity agencies warning that vulnerabilities in Trellix HX appliances are under active exploitation and CISA adding Quantum CatDV Server to its Known Exploited Vulnerabilities catalog on evidence of active exploitation. Coinbase has also confirmed exploitation of a platform vulnerability that took corporate funds. For control owners the assurance question is whether exposure scope, emergency remediation and pre-patch compromise review are evidenced before the finding is closed. [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html); [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html); [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/)
+Control owners face three supplier and exploitation events this period: Halo took its hosted PSA platform offline after a no-login exploit for HaloPSA went public, CISA added vulnerabilities to its KEV catalog citing active exploitation, and Rewst Classic instructed users to rotate passwords and API keys after unauthorized access. These events shift assurance toward supplier-hosted access, credential rotation and exposure checks. Accountable owners should confirm affected platform scope, containment evidence and the status of emergency remediation or rotation. [Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html); [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html); [Rewst Classic US security incident](https://fieldeffect.com/blog/rewst-classic-us-security-incident)
 
-Confirmed data breaches at Vodafone and Rogers Communications shift attention to how personal and customer data is reached, held and evidenced, with bank account details and partial payment card information cited among the exposed data. Alongside them, a routine Wireshark maintenance release shows continued reliance on version currency to close reported defects. Data and privacy owners and access owners should confirm data inventories, internal access scope and remediation coverage, and record any accepted exposure with an accountable owner. [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/); [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/); [Wireshark 5.0.1 Released, \(Sun, Dec 27th\)](https://isc.sans.edu/diary/rss/33656)
+AI workspace and product configuration risks also need assurance: Vibe sandboxes may have held customer source code after an intruder accessed a limited number, while Apache ActiveMQ Classic and the Cacti network monitoring tool have flaws that depend on deployment conditions. Accountable owners should confirm sandbox permission boundaries, the relevant deployment conditions and remediation evidence. [Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html); [Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html); [Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Trellix HX appliances face active exploitation of critical flaws
+### HaloPSA takes hosted PSA platform offline after public exploit
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Warnings from European cybersecurity agencies about active exploitation mean affected appliances cannot be treated as routine patch-pending inventory. Vulnerability and platform owners should confirm exposed asset scope, emergency remediation status and verification that any service restart or mitigation took effect.
+**Why it matters:** The offline withdrawal of a hosted platform makes supplier-side exploitation an availability and assurance event, not only a vulnerability event. The accountable owner should confirm the affected client work, the platform status and the evidence available from the offline period.
 
-**Source evidence:** “Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 &#40;CVSS score: 9.2&#41; - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.” [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html)
+**Source evidence:** “Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed his code. HaloPSA is a platform that managed service providers &#40;MSPs&#41; and IT teams use to manage support tickets, billing, and client work, and its servers can…” [Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,11 +40,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Quantum CatDV Server joins CISA KEV catalog on active exploitation evidence
+### Quantum CatDV Server enters KEV catalog after active exploitation
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** A KEV listing resting on evidence of active exploitation shortens the assurance window for owners that rely on the product for critical functions. Vulnerability and asset owners should confirm whether affected deployments exist, what emergency remediation or mitigation is in place, and whether pre-patch compromise review has been recorded.
+**Why it matters:** The KEV listing gives control owners a clear exploitation signal for emergency remediation and exposure checks. The accountable owner should confirm whether Quantum CatDV Server is deployed, the emergency patch or mitigation status and any pre-patch compromise review.
 
 **Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, citing evidence of active exploitation.” [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html)
 
@@ -54,55 +54,41 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Coinbase confirms exploit of platform vulnerability with corporate funds stolen
+### Rewst Classic triggers credential rotation across client integrations
 
-**Review priority:** High · Monitoring and detection · Owner: Detection and monitoring owner
+**Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** A confirmed exploit that took corporate funds places the assurance question on detection of anomalous withdrawals and on the evidence trail for platform exposure. The accountable owner should confirm whether withdrawal activity would be surfaced, how the exposure window is documented and who accepted the residual risk.
+**Why it matters:** The event places supplier-held integration credentials and client environment access under review even though credential theft or downstream customer compromise remains unconfirmed. The accountable owner should confirm the rotation scope, audit log review evidence and the supplier's assurance on client environment access.
 
-**Source evidence:** “Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals” [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/)
+**Source evidence:** “At a glance: On December 26, 2026, Rewst identified and blocked unauthorized access to the US instance of Rewst Classic, an automation platform used by managed service providers &#40;MSPs&#41; to run workflows across client environments. Rewst instructed Rewst Classic users to rotate all passwords and API keys associated with their integrations, including secrets stored in organization variables, and review audit logs from December 26 onward. Credentials stored in Rewst Classic may provide access to Microsoft 365 tenants, remote monitoring and management &#40;RMM&#41; platforms, and documentation tools. Rewst has not confirmed credential theft or downstream customer compromise.” [Rewst Classic US security incident](https://fieldeffect.com/blog/rewst-classic-us-security-incident)
 
-**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
-**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
 
-**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Vodafone confirms data breach exposing bank account details
+### Vibe sandboxes may expose customer source code after intrusion
 
-**Review priority:** High · Data protection · Owner: Data and privacy owners
+**Review priority:** High · AI and agentic governance · Owner: AI systems and security governance owner
 
-**Why it matters:** A confirmed breach reaching bank account details and partial payment card information tests whether data inventories, access restrictions and audit logging match the actual exposure. Data and privacy owners should confirm the documented exposure assessment and the retained evidence covering the affected records.
+**Why it matters:** The event puts AI assistant workspace isolation and customer code handling in scope for assurance because affected sandboxes may have held source code from customer repositories. The accountable owner should confirm sandbox permission boundaries, the record of affected workspaces and the supplier's notification evidence.
 
-**Source evidence:** “Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information” [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/)
+**Source evidence:** “An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe…” [Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html)
 
-**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
+**Evidence to request:** Agent and tool permission scope, untrusted-context isolation checks, model or skill provenance records and pre-deployment evaluation results.
 
-**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
+**Decision trigger:** If an unguarded tool path, unverified model dependency or evaluation gap applies, restrict permissions or hold deployment until remediated; otherwise retain the review evidence.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
+**Reference controls:** ISO/IEC 42001:2023 A.6 (AI system lifecycle), A.8 (information for interested parties), A.9 (use of AI systems); NIST AI RMF 1.0 GOVERN 1, MAP 3, MEASURE 2, MANAGE 2; OWASP Top 10 for LLM and Agentic Applications; MITRE ATLAS
 
-### Rogers Communications warns of data breach via internal system access
+### Apache ActiveMQ Classic allows code execution without login on reachable brokers
 
-**Review priority:** Medium · Access management · Owner: Identity and access owner
+**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** Access to an internal system holding customer information raises the question of which internal access paths reach customer data and how they are reviewed. The access owner should confirm the internal access scope involved, session revocation evidence and how the exposure was contained.
+**Why it matters:** The flaw makes deployment configuration a key assurance condition because only installations with a WebSocket connector enabled and reachable are within the described exposure. The accountable owner should confirm connector exposure, installed versions against the fixed releases and remediation evidence.
 
-**Source evidence:** “Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information” [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/)
-
-**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
-
-**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
-
-**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
-
-### Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs
-
-**Review priority:** Low · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** A maintenance release closing a batch of reported defects is the routine evidence asset owners use to confirm deployed version currency. The vulnerability owner should confirm installation coverage for affected deployments and record any exception with a named owner.
-
-**Source evidence:** “Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.” [Wireshark 5.0.1 Released, \(Sun, Dec 27th\)](https://isc.sans.edu/diary/rss/33656)
+**Source evidence:** “A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages.” [Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -110,17 +96,31 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
+### Cacti network monitoring tool allows permanent administrator account creation without login
+
+**Review priority:** Medium · Access management · Owner: Identity and access owner
+
+**Why it matters:** The bypass turns a web server configuration detail into an account-integrity risk because an unauthenticated party can create a permanent administrator account where the described nginx condition exists. The accountable owner should confirm deployed versions, nginx handling of PHP-FPM requests and evidence of administrative account review.
+
+**Source evidence:** “A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists.” [Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html)
+
+**Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
+
+**Decision trigger:** If a permission gap is reproduced, assign a control correction and verify it; otherwise retain the test evidence.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
+
 ## Source Highlights
 
-- [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-ce0a01345b9e)
-- [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-345cdcb168dd)
-- [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-959925edd58a)
-- [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-38569d1f2dc8)
-- [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-f3a6a4f5a1c8)
-- [Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a696edd28276)
-- [Wireshark 5.0.1 Released, \(Sun, Dec 27th\)](https://isc.sans.edu/diary/rss/33656) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a92b9aedac3d)
-- [Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-d83bcec0872d)
-- [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-a5074d175fa4)
-- [Kali Linux 2026.4 released with 5 new tools, GNOME 51](https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-d2c15a6e4daa)
-- [Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs](https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-e2f7fc1710f0)
-- [WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data](https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-27/#reporting-ae7e46dbea82)
+- [Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw](https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-ce0a01345b9e)
+- [Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files](https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-345cdcb168dd)
+- [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-a7016433e97b)
+- [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-959925edd58a)
+- [Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-fe5e5d7699d5)
+- [Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-c9236509423e)
+- [Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-7554ecbe47e3)
+- [Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public](https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-6b6899539012)
+- [Halo2Shell could compromise Windows servers](https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-c8493ceb2b90)
+- [Rewst Classic US security incident](https://fieldeffect.com/blog/rewst-classic-us-security-incident) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-18af89c29233)
+- [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-38569d1f2dc8)
+- [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-f3a6a4f5a1c8)
