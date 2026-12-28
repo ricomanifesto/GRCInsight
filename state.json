@@ -130,6 +130,14 @@
       "at": "2026-12-28T13:11:42.379Z",
       "run_id": "52301999782",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:52301999782",
+      "at": "2026-12-28T13:17:24.888Z",
+      "binding": "none",
+      "outcome": "retained",
+      "run_id": "52301999782",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
