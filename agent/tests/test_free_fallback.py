@@ -885,19 +885,42 @@ def failure_lines(capfd):
     ]
 
 
+def parse_model_failure(line: str) -> dict[str, str]:
+    prefix, *parts = line.split()
+    assert prefix == "model_failure"
+    return dict(part.split("=", 1) for part in parts)
+
+
 @pytest.mark.parametrize(
-    "failure,dispatch",
+    "failure,dispatch,http_status,stage,detail",
     [
-        (httpx.ReadTimeout("private"), "unknown"),
-        (OpenRouterError("private", sent=False, rejection_reason="provider_rate_limit"), "unknown"),
+        (httpx.ReadTimeout("private"), "unknown", "none", "transport_timeout", "deadline"),
+        (
+            OpenRouterError("private", sent=False, rejection_reason="provider_rate_limit"),
+            "unknown",
+            "none",
+            "unknown",
+            "none",
+        ),
         (
             httpx.Response(503, json={"error": {"code": 503}, "usage": {"cost": 0}}),
             "response_observed",
+            "503",
+            "http_error",
+            "conflicting_fields",
         ),
-        (answer(PAID, "private"), "response_observed"),
+        (
+            answer(PAID, "private"),
+            "response_observed",
+            "200",
+            "provenance",
+            "model_mismatch",
+        ),
     ],
 )
-def test_retained_failure_does_not_infer_completion(generate, capfd, failure, dispatch):
+def test_retained_failure_does_not_infer_completion(
+    generate, capfd, failure, dispatch, http_status, stage, detail
+):
     calls, metadata = generate([analysis(), failure], {})
     assert [call["model"] for call in calls] == [PRIMARY, PRIMARY]
     assert metadata["outcome"] == "fallback_refused"
@@ -906,11 +929,14 @@ def test_retained_failure_does_not_infer_completion(generate, capfd, failure, di
         f"model_failure phase=report_plan leg=primary dispatch={dispatch} completion=unknown "
         "alternate_reason=no_confirmed_rejection elapsed_ms="
     )
+    assert line.endswith(
+        f" http_status={http_status} failure_stage={stage} failure_detail={detail}"
+    )
     assert "private" not in line
 
 
 @pytest.mark.parametrize(
-    "responses,options,phase,leg,reason",
+    "responses,options,phase,leg,reason,http_status,detail",
     [
         (
             [analysis(), answer(PRIMARY, "{}"), rejected()],
@@ -918,18 +944,32 @@ def test_retained_failure_does_not_infer_completion(generate, capfd, failure, di
             "report_correction",
             "primary",
             "correction",
+            "429",
+            "provider_rate_limit",
         ),
-        ([rejected(), rejected()], {ANALYSIS: "off"}, "analysis", "primary", "unconfigured"),
+        (
+            [rejected(), rejected()],
+            {ANALYSIS: "off"},
+            "analysis",
+            "primary",
+            "unconfigured",
+            "429",
+            "provider_rate_limit",
+        ),
         (
             [analysis(), rejected(), rejected(503)],
             {},
             "report_plan",
             "alternate",
             "alternate_exhausted",
+            "503",
+            "provider_unavailable",
         ),
     ],
 )
-def test_retained_rejection(generate, capfd, responses, options, phase, leg, reason):
+def test_retained_rejection(
+    generate, capfd, responses, options, phase, leg, reason, http_status, detail
+):
     calls, metadata = generate(responses, options)
     assert len(calls) == len(responses)
     assert metadata["outcome"] == "fallback_refused"
@@ -937,6 +977,9 @@ def test_retained_rejection(generate, capfd, responses, options, phase, leg, rea
     assert line.startswith(
         f"model_failure phase={phase} leg={leg} dispatch=response_observed "
         f"completion=rejection_confirmed alternate_reason={reason} elapsed_ms="
+    )
+    assert line.endswith(
+        f" http_status={http_status} failure_stage=http_error failure_detail={detail}"
     )
 
 
@@ -956,7 +999,8 @@ def test_failure_timing_resets_on_switch_without_consuming_budget_clock(
     (line,) = failure_lines(capfd)
     assert line == (
         "model_failure phase=report_plan leg=alternate dispatch=unknown completion=unknown "
-        "alternate_reason=alternate_exhausted elapsed_ms=7250 remaining_ms=1502750"
+        "alternate_reason=alternate_exhausted elapsed_ms=7250 remaining_ms=1502750 "
+        "http_status=none failure_stage=transport_timeout failure_detail=deadline"
     )
 
 
@@ -974,7 +1018,13 @@ def test_unsent_alternate_is_no_attempt(generate, capfd, monkeypatch, budget):
         "model_failure phase=report_plan leg=alternate dispatch=not_sent "
         f"completion=not_started alternate_reason={reason} "
     )
-    assert line.endswith("remaining_ms=0" if budget else "elapsed_ms=unknown remaining_ms=unknown")
+    expected_tail = (
+        "remaining_ms=0 http_status=none failure_stage=preflight failure_detail=budget_exhausted"
+        if budget
+        else "elapsed_ms=unknown remaining_ms=unknown "
+        "http_status=none failure_stage=preflight failure_detail=preflight_refused"
+    )
+    assert line.endswith(expected_tail)
 
 
 @pytest.mark.parametrize("value", [float("nan"), -1, 1e300, RuntimeError("private")])
@@ -986,7 +1036,8 @@ def test_diagnostic_clock_failure_is_isolated(generate, monkeypatch, capfd, valu
     (line,) = failure_lines(capfd)
     assert line == (
         "model_failure phase=analysis leg=primary dispatch=unknown completion=unknown "
-        "alternate_reason=no_confirmed_rejection elapsed_ms=unknown remaining_ms=unknown"
+        "alternate_reason=no_confirmed_rejection elapsed_ms=unknown remaining_ms=unknown "
+        "http_status=none failure_stage=transport_error failure_detail=request_error"
     )
 
 
@@ -1326,3 +1377,412 @@ def test_no_paid_circuit_evidence_from_alternate_or_unsent_preflight(
     assert models == [PRIMARY]
     assert len(metadata["route_provenance"]["attempts"]) == 1
     assert not (tmp_path / "model-deadlines.json").exists()
+
+
+def _synthetic_failure_response(case: str):
+    if case == "http_502_json":
+        return httpx.Response(502, json={"error": {"code": 502, "message": "upstream bad gateway"}})
+    if case == "http_500_text":
+        return httpx.Response(500, text="internal server failure")
+    if case == "http_503_extra_metadata":
+        return httpx.Response(
+            503,
+            json={"error": {"code": 503, "metadata": {"raw": "provider capacity"}}},
+        )
+    if case == "http_503_conflicting_envelope":
+        return httpx.Response(503, json={"error": {"code": 503}, "choices": []})
+    if case == "http_403":
+        return httpx.Response(403, json={"error": {"code": 403}})
+    if case == "invalid_json_200":
+        return httpx.Response(200, text="{truncated json")
+    if case == "duplicate_json_key":
+        return httpx.Response(
+            200,
+            content=(
+                b'{"model":"nvidia/nemotron-3.5-lightning:free",'
+                b'"model":"nvidia/nemotron-3.5-lightning:free"}'
+            ),
+        )
+    if case == "top_level_error_200":
+        return httpx.Response(200, json={"error": {"code": 502, "message": "upstream error"}})
+    if case == "choice_error_200":
+        return httpx.Response(
+            200,
+            json={
+                "model": PRIMARY,
+                "choices": [{"finish_reason": "error", "error": {"code": 502}}],
+            },
+        )
+    if case == "http_202":
+        return httpx.Response(202, json=answer(PRIMARY).json())
+    if case == "finish_reason_length":
+        payload = answer(PRIMARY).json()
+        payload["choices"][0]["finish_reason"] = "length"
+        return httpx.Response(200, json=payload)
+    if case == "empty_content_stop":
+        payload = answer(PRIMARY).json()
+        payload["choices"][0]["message"]["content"] = "   "
+        return httpx.Response(200, json=payload)
+    if case == "disallowed_native_finish_reason":
+        payload = answer(PRIMARY).json()
+        payload["choices"][0]["native_finish_reason"] = "MAX_TOKENS"
+        return httpx.Response(200, json=payload)
+    if case == "completion_tokens_over_limit":
+        payload = answer(PRIMARY).json()
+        payload["usage"] = {"completion_tokens": 32001, "cost": 0}
+        return httpx.Response(200, json=payload)
+    if case == "deepseek_unexpected_usage_key":
+        payload = paid_answer().json()
+        payload["usage"]["extra_fee"] = 0
+        return httpx.Response(200, json=payload)
+    if case == "deepseek_missing_usage":
+        payload = paid_answer().json()
+        del payload["usage"]
+        return httpx.Response(200, json=payload)
+    if case == "deepseek_tool_calls":
+        payload = paid_answer().json()
+        payload["choices"][0]["message"]["tool_calls"] = [{"id": "tool-1"}]
+        return httpx.Response(200, json=payload)
+    if case == "read_timeout":
+        return httpx.ReadTimeout("private-timeout")
+    if case == "connect_error":
+        return httpx.ConnectError("private-connect")
+    raise AssertionError(f"Unexpected synthetic case: {case}")
+
+
+@pytest.mark.parametrize(
+    (
+        "case",
+        "options",
+        "expected_model",
+        "expected_category",
+        "expected_reason",
+        "expected_status",
+        "expected_stage",
+        "expected_detail",
+    ),
+    [
+        (
+            "http_502_json",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "502",
+            "http_error",
+            "unmapped_status",
+        ),
+        (
+            "http_500_text",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "500",
+            "http_error",
+            "non_json_body",
+        ),
+        (
+            "http_503_extra_metadata",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "503",
+            "http_error",
+            "metadata_keys",
+        ),
+        (
+            "http_503_conflicting_envelope",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "503",
+            "http_error",
+            "conflicting_fields",
+        ),
+        (
+            "http_403",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "403",
+            "http_error",
+            "unmapped_status",
+        ),
+        (
+            "invalid_json_200",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "json_decode",
+            "invalid_json",
+        ),
+        (
+            "duplicate_json_key",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "json_decode",
+            "duplicate_key",
+        ),
+        (
+            "top_level_error_200",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "embedded_error",
+            "top_level_error",
+        ),
+        (
+            "choice_error_200",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "embedded_error",
+            "choice_error",
+        ),
+        (
+            "http_202",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "2xx_other",
+            "http_status_unconfirmed",
+            "non_200_success",
+        ),
+        (
+            "finish_reason_length",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "finish_reason",
+            "length",
+        ),
+        (
+            "empty_content_stop",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "completion_shape",
+            "empty_content",
+        ),
+        (
+            "disallowed_native_finish_reason",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "finish_reason",
+            "native_finish_reason",
+        ),
+        (
+            "completion_tokens_over_limit",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "200",
+            "usage_validation",
+            "token_limit_exceeded",
+        ),
+        (
+            "deepseek_unexpected_usage_key",
+            {ROUTING: "on"},
+            PAID,
+            "unclassified_provider_failure",
+            "unconfigured",
+            "200",
+            "usage_validation",
+            "unexpected_usage_keys",
+        ),
+        (
+            "deepseek_missing_usage",
+            {ROUTING: "on"},
+            PAID,
+            "unclassified_provider_failure",
+            "unconfigured",
+            "200",
+            "usage_validation",
+            "missing_usage",
+        ),
+        (
+            "deepseek_tool_calls",
+            {ROUTING: "on"},
+            PAID,
+            "unclassified_provider_failure",
+            "unconfigured",
+            "200",
+            "signal_conflict",
+            "tool_calls",
+        ),
+        (
+            "read_timeout",
+            {},
+            PRIMARY,
+            "provider_deadline",
+            "no_confirmed_rejection",
+            "none",
+            "transport_timeout",
+            "deadline",
+        ),
+        (
+            "connect_error",
+            {},
+            PRIMARY,
+            "unclassified_provider_failure",
+            "no_confirmed_rejection",
+            "none",
+            "transport_error",
+            "request_error",
+        ),
+    ],
+)
+def test_model_failure_diagnostics_synthetic_fixtures(
+    generate,
+    capfd,
+    case,
+    options,
+    expected_model,
+    expected_category,
+    expected_reason,
+    expected_status,
+    expected_stage,
+    expected_detail,
+):
+    calls, metadata = generate([analysis(), _synthetic_failure_response(case)], options)
+    assert [call["model"] for call in calls] == [PRIMARY, expected_model]
+    assert metadata["outcome"] == "fallback_refused"
+    assert metadata["refusal_category"] == expected_category
+    assert not metadata["route_provenance"]["used_fallback"]
+    (line,) = failure_lines(capfd)
+    fields = parse_model_failure(line)
+    assert fields["phase"] == "report_plan"
+    assert fields["leg"] == "primary"
+    assert fields["alternate_reason"] == expected_reason
+    assert fields["http_status"] == expected_status
+    assert fields["failure_stage"] == expected_stage
+    assert fields["failure_detail"] == expected_detail
+
+
+def test_primary_corroborated_503_then_alternate_502_resets_diagnostic_fields(generate, capfd):
+    calls, metadata = generate(
+        [
+            analysis(),
+            rejected(503),
+            httpx.Response(502, json={"error": {"code": 502, "message": "alternate bad gateway"}}),
+        ],
+        {},
+    )
+    assert [call["model"] for call in calls] == [PRIMARY, PRIMARY, PAID]
+    assert metadata["outcome"] == "fallback_refused"
+    assert metadata["refusal_category"] == "unclassified_provider_failure"
+    (line,) = failure_lines(capfd)
+    fields = parse_model_failure(line)
+    assert fields["phase"] == "report_plan"
+    assert fields["leg"] == "alternate"
+    assert fields["dispatch"] == "response_observed"
+    assert fields["completion"] == "unknown"
+    assert fields["alternate_reason"] == "alternate_exhausted"
+    assert fields["http_status"] == "502"
+    assert fields["failure_stage"] == "http_error"
+    assert fields["failure_detail"] == "unmapped_status"
+
+
+@pytest.mark.parametrize(
+    "response_factory",
+    [
+        lambda: httpx.Response(
+            500,
+            text=(
+                "private-body-sentinel\n::error::body-cmd\n"
+                f"sk-or-v1-deadbeef0123456789 {SOURCE['title']}"
+            ),
+            headers={
+                "X-Provider-Error": "private-header-sentinel ::warning::header-cmd",
+                "X-Key-Echo": "sk-or-v1-headersecret9876543210",
+            },
+        ),
+        lambda: httpx.Response(
+            503,
+            json={
+                "error": {
+                    "code": 503,
+                    "message": "private-body-sentinel ::error::body-cmd",
+                    "metadata": {
+                        "raw": f"sk-or-v1-deadbeef0123456789 {SOURCE['title']}",
+                    },
+                }
+            },
+            headers={"X-Provider-Detail": "private-header-sentinel ::warning::header-cmd"},
+        ),
+        lambda: httpx.Response(
+            200,
+            json={
+                **answer(PRIMARY).json(),
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "native_finish_reason": (
+                            "private-body-sentinel ::error::body-cmd " "sk-or-v1-deadbeef0123456789"
+                        ),
+                        "message": {"content": json.dumps(selection_plan())},
+                    }
+                ],
+            },
+            headers={
+                "X-Provider-Error": f"private-header-sentinel ::warning::header-cmd {SOURCE['title']}"
+            },
+        ),
+    ],
+)
+def test_model_failure_redacts_sentinels_and_preserves_bytes_when_disabled(
+    generate, monkeypatch, capfd, response_factory
+):
+    sentinels = (
+        "private-body-sentinel",
+        "private-header-sentinel",
+        "::error::",
+        "::warning::",
+        "sk-or-v1-",
+        "deadbeef0123456789",
+        "headersecret9876543210",
+        "synthetic",
+        SOURCE["title"],
+    )
+    fixed = Mock(now=Mock(return_value=workflow._utc_now()))
+    monkeypatch.setattr(workflow, "datetime", fixed)
+    monkeypatch.setattr("services.model_service.datetime", fixed)
+
+    enabled_calls, enabled_metadata = generate([analysis(), response_factory()], {})
+    stderr_text = capfd.readouterr().err
+    assert "model_failure " in stderr_text
+    for sentinel in sentinels:
+        assert sentinel not in stderr_text
+
+    disabled: ContextVar[None] = ContextVar("disabled", default=None)
+    monkeypatch.setattr("services.model_service.model_failure", disabled)
+    monkeypatch.setattr("services.openrouter_client.model_failure", disabled)
+
+    disabled_calls, disabled_metadata = generate([analysis(), response_factory()], {})
+    assert failure_lines(capfd) == []
+    assert json.dumps(disabled_calls, sort_keys=True) == json.dumps(enabled_calls, sort_keys=True)
+    assert json.dumps(disabled_metadata, sort_keys=True) == json.dumps(
+        enabled_metadata, sort_keys=True
+    )

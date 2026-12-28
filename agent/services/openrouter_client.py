@@ -116,6 +116,167 @@ class OpenRouterError(RuntimeError):
         self.retry_after = retry_after
 
 
+ALLOWED_HTTP_STATUS = frozenset(
+    {
+        "none",
+        "200",
+        "2xx_other",
+        "400",
+        "401",
+        "402",
+        "403",
+        "404",
+        "408",
+        "422",
+        "429",
+        "4xx_other",
+        "500",
+        "502",
+        "503",
+        "504",
+        "5xx_other",
+        "other",
+    }
+)
+ALLOWED_FAILURE_STAGES = frozenset(
+    {
+        "preflight",
+        "transport_timeout",
+        "transport_error",
+        "http_error",
+        "json_decode",
+        "embedded_error",
+        "http_status_unconfirmed",
+        "provenance",
+        "completion_shape",
+        "finish_reason",
+        "usage_validation",
+        "signal_conflict",
+        "unknown",
+    }
+)
+ALLOWED_FAILURE_DETAILS = frozenset(
+    {
+        "none",
+        "unknown",
+        "budget_exhausted",
+        "preflight_refused",
+        "deadline",
+        "request_error",
+        "non_json_body",
+        "unmapped_status",
+        "empty_body",
+        "conflicting_fields",
+        "error_code_mismatch",
+        "error_fields",
+        "metadata_keys",
+        "provider_rate_limit",
+        "provider_unavailable",
+        "duplicate_key",
+        "invalid_json",
+        "top_level_error",
+        "choice_error",
+        "message_error",
+        "embedded_error_field",
+        "non_200_success",
+        "model_mismatch",
+        "provider_mismatch",
+        "service_tier",
+        "missing_model",
+        "invalid_model",
+        "choices_shape",
+        "invalid_choice",
+        "invalid_message",
+        "empty_content",
+        "non_text_content",
+        "missing_choices",
+        "length",
+        "content_filter",
+        "tool_calls",
+        "missing_finish_reason",
+        "non_stop",
+        "native_finish_reason",
+        "invalid_usage",
+        "invalid_usage_value",
+        "invalid_usage_details",
+        "invalid_reasoning_tokens",
+        "token_limit_exceeded",
+        "missing_usage",
+        "byok_unconfirmed",
+        "usage_budget_exceeded",
+        "unexpected_charge",
+        "unexpected_usage_keys",
+        "unexpected_usage_counters",
+        "nonzero_free_cost",
+        "refusal",
+        "unexpected_type",
+        "unexpected_status",
+        "unexpected_status_code",
+    }
+)
+_EXACT_HTTP_STATUS = {
+    200: "200",
+    400: "400",
+    401: "401",
+    402: "402",
+    403: "403",
+    404: "404",
+    408: "408",
+    422: "422",
+    429: "429",
+    500: "500",
+    502: "502",
+    503: "503",
+    504: "504",
+}
+
+
+def _classify_http_status(status: int | None) -> str:
+    if type(status) is not int:
+        return "none"
+    if status in _EXACT_HTTP_STATUS:
+        return _EXACT_HTTP_STATUS[status]
+    if 200 <= status <= 299:
+        return "2xx_other"
+    if 400 <= status <= 499:
+        return "4xx_other"
+    if 500 <= status <= 599:
+        return "5xx_other"
+    return "other"
+
+
+def _conflicting_signal(part: dict[str, Any], model: OpenRouterModel) -> tuple[str, str] | None:
+    finish_reason = part.get("finish_reason", "stop")
+    if finish_reason != "stop":
+        detail = (
+            "missing_finish_reason"
+            if finish_reason is None
+            else (
+                str(finish_reason)
+                if finish_reason in ("length", "content_filter", "tool_calls")
+                else "non_stop"
+            )
+        )
+        return ("finish_reason", detail)
+    if part.get("native_finish_reason") not in (None, "stop", "STOP", "end_turn"):
+        return ("finish_reason", "native_finish_reason")
+    if part.get("refusal") is not None:
+        return ("signal_conflict", "refusal")
+    if "error" in part:
+        return ("embedded_error", "embedded_error_field")
+    if "content_filter" in part:
+        return ("signal_conflict", "content_filter")
+    if model == PAID_BACKUP and (part.get("tool_calls") or part.get("function_call")):
+        return ("signal_conflict", "tool_calls")
+    if part.get("type") not in (None, "chat.completion", "message", "text", "output_text"):
+        return ("signal_conflict", "unexpected_type")
+    if part.get("status") not in (None, "completed", "success", "ok", 200, "200"):
+        return ("signal_conflict", "unexpected_status")
+    if part.get("status_code") not in (None, 200, "200"):
+        return ("signal_conflict", "unexpected_status_code")
+    return None
+
+
 @dataclass
 class ModelFailure:
     """Invocation-local CLI diagnostics, independent of routing and report provenance."""
@@ -128,6 +289,9 @@ class ModelFailure:
     configured: bool = False
     elapsed_ms: int | None = None
     remaining_ms: int | None = None
+    http_status: str = "none"
+    failure_stage: str = "unknown"
+    failure_detail: str = "none"
 
     def reset(self, *, alternate: bool = False) -> None:
         self.phase = None
@@ -136,6 +300,23 @@ class ModelFailure:
         self.state = "preflight" if alternate else None
         self.started = self.budget = None
         self.elapsed_ms = self.remaining_ms = None
+        self.http_status = "none"
+        self.failure_stage = "unknown"
+        self.failure_detail = "none"
+
+    def record_http_status(self, status: int | None) -> None:
+        self.http_status = _classify_http_status(status)
+
+    def record_failure(self, stage: str, detail: str | None = None) -> None:
+        self.failure_stage = (
+            stage if type(stage) is str and stage in ALLOWED_FAILURE_STAGES else "unknown"
+        )
+        if detail is None:
+            self.failure_detail = "none"
+        elif type(detail) is str and detail in ALLOWED_FAILURE_DETAILS:
+            self.failure_detail = detail
+        else:
+            self.failure_detail = "unknown"
 
     def start_request(self) -> None:
         self.reset(alternate=self.alternate)
@@ -205,13 +386,35 @@ class ModelFailure:
 
         elapsed = milliseconds(self.elapsed_ms)
         remaining = milliseconds(self.remaining_ms)
+        http_status = (
+            self.http_status
+            if type(self.http_status) is str and self.http_status in ALLOWED_HTTP_STATUS
+            else "none"
+        )
+        failure_stage = (
+            self.failure_stage
+            if type(self.failure_stage) is str and self.failure_stage in ALLOWED_FAILURE_STAGES
+            else "unknown"
+        )
+        if self.failure_detail is None:
+            failure_detail = "none"
+        elif type(self.failure_detail) is str and self.failure_detail in ALLOWED_FAILURE_DETAILS:
+            failure_detail = self.failure_detail
+        else:
+            failure_detail = "unknown"
         return (
             f"model_failure phase={self.phase} leg={leg} dispatch={dispatch} completion={completion} "
-            f"alternate_reason={reason} elapsed_ms={elapsed} remaining_ms={remaining}"
+            f"alternate_reason={reason} elapsed_ms={elapsed} remaining_ms={remaining} "
+            f"http_status={http_status} failure_stage={failure_stage} failure_detail={failure_detail}"
         )
 
 
 model_failure: ContextVar[ModelFailure | None] = ContextVar("model_failure", default=None)
+
+
+def _record_model_failure(stage: str, detail: str | None = None) -> None:
+    if observation := model_failure.get():
+        observation.record_failure(stage, detail)
 
 
 def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -278,7 +481,11 @@ class OpenRouterClient:
                     payload["messages"],
                     max_tokens,
                 )
-            except ModelRouteError:
+            except ModelRouteError as exc:
+                _record_model_failure(
+                    exc.diagnostic_stage or "preflight",
+                    exc.diagnostic_detail or "preflight_refused",
+                )
                 raise OpenRouterError("Backup request refused", sent=False) from None
         return max_tokens
 
@@ -417,15 +624,17 @@ class OpenRouterClient:
                         self._check_errors(decoded)
                     if single_free_attempt:
                         if response.status_code != 200:
+                            _record_model_failure("http_status_unconfirmed", "non_200_success")
                             raise OpenRouterError("OpenRouter did not confirm a full completion")
                         usage = self._validate_routed_completion(decoded, model, max_tokens)
                     elif route is not None:
-                        usage = validate_completion(decoded, model.model_id, self.max_tokens)
+                        usage = self._validate_selected_route_completion(decoded, model.model_id)
                     else:
                         return self._extract_generation(decoded)
                     generation = self._extract_generation(decoded)
                     return OpenRouterGeneration(generation.text, generation.resolved_model, usage)
                 except TimeoutError as exc:
+                    _record_model_failure("transport_timeout", "deadline")
                     error = OpenRouterError(
                         "OpenRouter request deadline exceeded",
                         transport_timeout=True,
@@ -435,13 +644,18 @@ class OpenRouterClient:
                     if attempt + 1 >= attempts:
                         raise error from exc
                 except httpx.RequestError as exc:
+                    is_timeout = isinstance(exc, httpx.TimeoutException)
+                    _record_model_failure(
+                        "transport_timeout" if is_timeout else "transport_error",
+                        "deadline" if is_timeout else "request_error",
+                    )
                     error = OpenRouterError(
                         "OpenRouter request failed",
-                        transport_timeout=isinstance(exc, httpx.TimeoutException),
+                        transport_timeout=is_timeout,
                         retryable=True,
                         refusal_category=(
                             RefusalCategory.PROVIDER_DEADLINE
-                            if isinstance(exc, httpx.TimeoutException)
+                            if is_timeout
                             else RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE
                         ),
                     )
@@ -508,6 +722,7 @@ class OpenRouterClient:
         if remaining <= 0:
             if observation:
                 observation.state = "budget"
+                observation.record_failure("preflight", "budget_exhausted")
             raise OpenRouterError(
                 "OpenRouter total request budget exceeded",
                 sent=False,
@@ -519,8 +734,13 @@ class OpenRouterClient:
         observation = model_failure.get()
         if observation:
             observation.state = "response"
+            observation.record_http_status(response.status_code)
         try:
             payload = response.json(object_pairs_hook=_unique_fields) if response.content else {}
+        except OpenRouterError:
+            if observation:
+                observation.record_failure("json_decode", "duplicate_key")
+            raise
         except ValueError:
             payload = None
         if not response.is_success:
@@ -532,23 +752,34 @@ class OpenRouterClient:
                 if response.status_code in (429, 503)
                 else None
             )
-            error = self._provider_error(
+            error, detail = self._analyze_provider_error(
                 envelope.get("error", {}),
                 response.status_code,
                 envelope=envelope,
                 retry_after=retry_after,
+                has_content=bool(response.content),
+                valid_json_dict=isinstance(payload, dict),
             )
-            if observation and error.rejection_reason is not None:
-                observation.state = "rejected"
+            if observation:
+                observation.record_failure("http_error", detail)
+                if error.rejection_reason is not None:
+                    observation.state = "rejected"
             raise error
         if not isinstance(payload, dict):
+            if observation:
+                observation.record_failure("json_decode", "invalid_json")
             raise OpenRouterError("OpenRouter returned invalid JSON", retryable=True)
         return payload
 
     def _check_errors(self, payload: dict[str, Any]) -> None:
         """A completion can contain conflicting errors, even with HTTP success."""
-        errors = [payload["error"]] if "error" in payload else []
-        invalid = bool(payload.get("refusal"))
+        has_top_level_error = "error" in payload
+        errors = [payload["error"]] if has_top_level_error else []
+        has_refusal = bool(payload.get("refusal"))
+        has_choice_error = False
+        has_message_error = False
+        has_content_filter = False
+        invalid = has_refusal
         choices = payload.get("choices", [])
         if isinstance(choices, list):
             for choice in choices:
@@ -558,13 +789,35 @@ class OpenRouterClient:
                 message = choice.get("message") or {}
                 if not isinstance(message, dict) or message.get("refusal") or choice.get("refusal"):
                     invalid = True
+                    if (
+                        isinstance(message, dict)
+                        and message.get("refusal")
+                        or choice.get("refusal")
+                    ):
+                        has_refusal = True
                 elif "error" in message:
+                    has_message_error = True
                     errors.append(message["error"])
                 if "error" in choice or choice.get("finish_reason") == "error":
+                    has_choice_error = True
                     errors.append(choice.get("error"))
                 if choice.get("finish_reason") == "content_filter":
+                    has_content_filter = True
                     invalid = True
         if errors or invalid:
+            if observation := model_failure.get():
+                if has_top_level_error:
+                    observation.record_failure("embedded_error", "top_level_error")
+                elif has_choice_error:
+                    observation.record_failure("embedded_error", "choice_error")
+                elif has_message_error:
+                    observation.record_failure("embedded_error", "message_error")
+                elif has_content_filter:
+                    observation.record_failure("finish_reason", "content_filter")
+                elif has_refusal:
+                    observation.record_failure("signal_conflict", "refusal")
+                else:
+                    observation.record_failure("completion_shape", "invalid_choice")
             failures = [self._provider_error(error) for error in errors]
             for failure in failures:
                 if not failure.retryable:
@@ -573,12 +826,31 @@ class OpenRouterClient:
                 raise OpenRouterError("OpenRouter returned a conflicting completion")
             raise failures[0]
 
+    def _validate_selected_route_completion(
+        self, payload: dict[str, Any], model_id: str
+    ) -> dict | None:
+        try:
+            return validate_completion(payload, model_id, self.max_tokens)
+        except ModelRouteError as exc:
+            _record_model_failure(
+                exc.diagnostic_stage or "unknown",
+                exc.diagnostic_detail or "none",
+            )
+            raise
+
     def _validate_routed_completion(
         self, payload: dict, model: OpenRouterModel, max_tokens: int
     ) -> dict | None:
         if payload.get("model") != model.model_id or (
             model == PAID_BACKUP and payload.get("provider") not in ("DigitalOcean", "digitalocean")
         ):
+            if observation := model_failure.get():
+                detail = (
+                    "model_mismatch"
+                    if payload.get("model") != model.model_id
+                    else "provider_mismatch"
+                )
+                observation.record_failure("provenance", detail)
             raise OpenRouterError(
                 "OpenRouter returned a different model",
                 refusal_category=RefusalCategory.PROVIDER_PROVENANCE,
@@ -587,27 +859,26 @@ class OpenRouterClient:
             usage = validate_completion(payload, model.model_id, max_tokens)
             if model == PAID_BACKUP:
                 validate_backup_usage(payload, usage)
-        except ModelRouteError:
+        except ModelRouteError as exc:
+            if observation := model_failure.get():
+                observation.record_failure(
+                    exc.diagnostic_stage or "unknown",
+                    exc.diagnostic_detail or "none",
+                )
             raise OpenRouterError("OpenRouter returned an invalid completion") from None
         # A stop on the choice cannot override a denial or truncation elsewhere.
         choice = payload["choices"][0]
         for part in (payload, choice, choice["message"]):
-            if (
-                part.get("finish_reason", "stop") != "stop"
-                or part.get("native_finish_reason") not in (None, "stop", "STOP", "end_turn")
-                or part.get("refusal") is not None
-                or "error" in part
-                or "content_filter" in part
-                or (model == PAID_BACKUP and (part.get("tool_calls") or part.get("function_call")))
-                or part.get("type")
-                not in (None, "chat.completion", "message", "text", "output_text")
-                or part.get("status") not in (None, "completed", "success", "ok", 200, "200")
-                or part.get("status_code") not in (None, 200, "200")
-            ):
+            conflict = _conflicting_signal(part, model)
+            if conflict is not None:
+                if observation := model_failure.get():
+                    observation.record_failure(*conflict)
                 raise OpenRouterError("OpenRouter returned conflicting completion signals")
         if model == PAID_BACKUP:
             return usage
         if usage is not None and "cost" in usage and usage["cost"] != 0:
+            if observation := model_failure.get():
+                observation.record_failure("usage_validation", "nonzero_free_cost")
             raise OpenRouterError(
                 "OpenRouter returned a nonzero cost",
                 refusal_category=RefusalCategory.PROVIDER_QUOTA,
@@ -618,6 +889,8 @@ class OpenRouterClient:
     def _extract_generation(self, payload: dict[str, Any]) -> OpenRouterGeneration:
         resolved_model = payload.get("model")
         if not isinstance(resolved_model, str):
+            if observation := model_failure.get():
+                observation.record_failure("provenance", "missing_model")
             raise OpenRouterError(
                 "OpenRouter response did not include resolved model identity",
                 retryable=True,
@@ -625,6 +898,8 @@ class OpenRouterClient:
             )
         resolved_model = resolved_model.strip()
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/+-]{1,255}", resolved_model):
+            if observation := model_failure.get():
+                observation.record_failure("provenance", "invalid_model")
             raise OpenRouterError(
                 "OpenRouter response included invalid resolved model identity",
                 retryable=True,
@@ -633,6 +908,8 @@ class OpenRouterClient:
 
         choices = payload.get("choices")
         if not isinstance(choices, list):
+            if observation := model_failure.get():
+                observation.record_failure("completion_shape", "missing_choices")
             raise OpenRouterError(
                 "OpenRouter response did not include choices",
                 retryable=True,
@@ -655,7 +932,12 @@ class OpenRouterClient:
             )
 
         if any(isinstance(c, dict) and c.get("finish_reason") == "length" for c in choices):
+            if observation := model_failure.get():
+                observation.record_failure("finish_reason", "length")
             logger.warning("OpenRouter completion reached the token limit without text")
+        else:
+            if observation := model_failure.get():
+                observation.record_failure("completion_shape", "empty_content")
         raise OpenRouterError(
             "OpenRouter response did not include text output",
             retryable=True,
@@ -669,6 +951,24 @@ class OpenRouterClient:
         envelope: dict[str, Any] | None = None,
         retry_after: float | None = None,
     ) -> OpenRouterError:
+        """Use only known signals. A denial or unknown field defeats a retry hint."""
+        return self._analyze_provider_error(
+            error,
+            status,
+            envelope=envelope,
+            retry_after=retry_after,
+        )[0]
+
+    def _analyze_provider_error(
+        self,
+        error: Any,
+        status: int | None = None,
+        *,
+        envelope: dict[str, Any] | None = None,
+        retry_after: float | None = None,
+        has_content: bool = True,
+        valid_json_dict: bool = True,
+    ) -> tuple[OpenRouterError, str]:
         """Use only known signals. A denial or unknown field defeats a retry hint."""
         envelope = envelope or {}
         fields: dict[str, Any] = error if isinstance(error, dict) else {}
@@ -729,10 +1029,35 @@ class OpenRouterClient:
             and isinstance(metadata.get("provider_name", ""), str)
         ):
             rejection_reason = "provider_rate_limit" if status == 429 else "provider_unavailable"
-        return OpenRouterError(
-            message,
-            retryable=retryable,
-            rejection_reason=rejection_reason,
-            refusal_category=classify_http_status_category(category_code),
-            retry_after=retry_after,
+        if has_content and not valid_json_dict:
+            detail = "non_json_body"
+        elif status not in {429, 503}:
+            detail = "unmapped_status"
+        elif rejection_reason is not None:
+            detail = rejection_reason
+        elif not has_content:
+            detail = "empty_body"
+        elif invalid or not all(c == status for c in codes) or envelope.keys() != {"error"}:
+            detail = "conflicting_fields"
+        elif type(fields.get("code")) is not int or fields["code"] != status:
+            detail = "error_code_mismatch"
+        elif not (fields.keys() <= signal_keys | {"metadata", "message"}) or not isinstance(
+            fields.get("message", ""), str
+        ):
+            detail = "error_fields"
+        elif not (metadata.keys() <= signal_keys | {"provider_name"}) or not isinstance(
+            metadata.get("provider_name", ""), str
+        ):
+            detail = "metadata_keys"
+        else:
+            detail = "conflicting_fields"
+        return (
+            OpenRouterError(
+                message,
+                retryable=retryable,
+                rejection_reason=rejection_reason,
+                refusal_category=classify_http_status_category(category_code),
+                retry_after=retry_after,
+            ),
+            detail,
         )
