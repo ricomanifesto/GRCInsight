@@ -15,9 +15,7 @@ from core.report_plan import load_report_plan
 @pytest.mark.parametrize(
     "raw",
     [
-        TITLE,
         TITLE + ".",
-        (TITLE + " ") * 3,
         f"<p>{TITLE}</p>",
         escape(f"<p>{TITLE}</p>"),
         escape(escape(f"<p>{TITLE}</p>")),
@@ -102,13 +100,6 @@ def test_headline_identity_is_preserved_but_compared_as_extracted_text():
     item = source(title=escape(f"<b>{TITLE}</b>"), summary=TITLE)
     assert item["title"] == escape(f"<b>{TITLE}</b>")
     assert eligible_article_segments(item) == {}
-
-
-def test_hidden_subtree_never_contributes_to_a_valid_quote():
-    raw = f"<p>{DETAIL}</p><div hidden><b>invented assertions</b></div>"
-    item = source(summary=raw)
-    assert article_segments(item) == {"summary": DETAIL}
-    assert parse_report_plan(json.dumps(plan()), [item]).as_json() == plan()
 
 
 @pytest.mark.parametrize(

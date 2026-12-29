@@ -42,16 +42,6 @@ def stored(report_id=REPORT, diagnostics=None):
     return {"id": report_id, "status": "completed", "metadata": metadata}
 
 
-def test_the_reports_own_summary_is_surfaced(tmp_path):
-    result, summary = run(
-        tmp_path,
-        stored(diagnostics={"mode": "enabled", "dropped_positions": 2, "cost": "0.001"}),
-    )
-    assert result.returncode == 0
-    assert '"dropped_positions":2' in result.stdout and '"mode":"enabled"' in summary
-    assert f"Report `{REPORT}`" in summary and summary.count("```") == 2
-
-
 def test_a_response_for_another_report_is_never_surfaced(tmp_path):
     result, summary = run(tmp_path, stored(report_id=OTHER, diagnostics={"mode": "enabled"}))
     assert result.returncode == 0

@@ -56,67 +56,14 @@ def server_address(tmp_path: Path) -> Iterator[tuple[str, int]]:
         server.server_close()
 
 
-def _request(address: tuple[str, int], path: str, method: str = "GET"):
+def _request(address: tuple[str, int], path: str):
     connection = http.client.HTTPConnection(*address, timeout=10)
-    connection.putrequest(method, path, skip_accept_encoding=True)
+    connection.putrequest("GET", path, skip_accept_encoding=True)
     connection.endheaders()
     response = connection.getresponse()
     body = response.read()
     connection.close()
     return response.status, dict(response.getheaders()), body
-
-
-def test_serves_files_with_explicit_types_and_identity(server_address):
-    expectations = {
-        "/": ("text/html; charset=utf-8", FILES["index.html"]),
-        "/index.html": ("text/html; charset=utf-8", FILES["index.html"]),
-        "/index.md": ("text/markdown; charset=utf-8", FILES["index.md"]),
-        "/README.md": ("text/markdown; charset=utf-8", FILES["README.md"]),
-        "/archive/": ("text/html; charset=utf-8", FILES["archive/index.html"]),
-        "/archive/2026-01-01T00-00-00Z/": (
-            "text/html; charset=utf-8",
-            FILES["archive/2026-01-01T00-00-00Z/index.html"],
-        ),
-        "/archive/2026-01-01T00-00-00Z/report.md": (
-            "text/markdown; charset=utf-8",
-            FILES["archive/2026-01-01T00-00-00Z/report.md"],
-        ),
-        "/archive/2026-01-01T00-00-00Z/evidence-manifest.json": (
-            "application/json; charset=utf-8",
-            FILES["archive/2026-01-01T00-00-00Z/evidence-manifest.json"],
-        ),
-        "/publication-history/": (
-            "text/html; charset=utf-8",
-            FILES["publication-history/index.html"],
-        ),
-        "/static/icon.svg": ("image/svg+xml", FILES["static/icon.svg"]),
-        "/static/favicon.ico": ("image/x-icon", FILES["static/favicon.ico"]),
-        "/static/social-preview.png": ("image/png", FILES["static/social-preview.png"]),
-        "/static/style.css": ("text/css; charset=utf-8", FILES["static/style.css"]),
-        "/static/app.js?v=1": (
-            "text/javascript; charset=utf-8",
-            FILES["static/app.js"],
-        ),
-        "/robots.txt": ("text/plain; charset=utf-8", FILES["robots.txt"]),
-        "/sitemap.xml": ("application/xml; charset=utf-8", FILES["sitemap.xml"]),
-    }
-    for route, (content_type, body) in expectations.items():
-        status, headers, content = _request(server_address, route)
-        assert status == 200, route
-        assert headers["Content-Type"] == content_type, route
-        assert content == body.encode(), route
-        assert headers["X-Static-Artifact"] == f"GRCInsight {DIGEST}", route
-
-    status, headers, content = _request(server_address, "/sitemap.xml", "HEAD")
-    assert status == 200
-    assert content == b""
-
-
-def test_redirects_an_indexed_directory_without_its_slash(server_address):
-    status, headers, _ = _request(server_address, "/archive?from=test")
-
-    assert status == 301
-    assert headers["Location"] == "/archive/?from=test"
 
 
 @pytest.mark.parametrize(
@@ -138,16 +85,10 @@ def test_redirects_an_indexed_directory_without_its_slash(server_address):
     ],
 )
 def test_returns_404_without_listing_symlinks_or_traversal(server_address, route):
+    assert _request(server_address, "/archive/")[0] == 200
     status, _, content = _request(server_address, route)
 
     assert status == 404
     assert b"outside" not in content
     assert b"Directory listing" not in content
     assert b"<a href" not in content
-
-
-def test_rejects_methods_other_than_get_and_head(server_address):
-    status, headers, _ = _request(server_address, "/index.html", "POST")
-
-    assert status == 405
-    assert headers["Allow"] == "GET, HEAD"

@@ -1,9 +1,9 @@
-# GRC Intelligence Report - 2026-12-28
-**Generated:** 2026-12-28T21:17:55.745239Z
+# GRC Intelligence Report - 2026-12-29
+**Generated:** 2026-12-29T09:20:07.183551Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a342b78cdace96dfc74c21bac09e20d7727265b1/site/feed.xml)
-**Source Issue:** [SentryDigest 2026-12-28](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8a102c522f462d1bc6ddf195f3bd17104c641d58/site/feed.xml)
+**Source Issue:** [SentryDigest 2026-12-29](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 43
 **Authoring Model:** deepseek/deepseek-v4.1-flash-1214
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation dominates the review priority for control owners this period. CISA added three vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog based on evidence of active exploitation, and self-hosted HaloPSA platforms used by IT service providers face exploitation after exploit code became publicly available. These events change assurance over vulnerability and platform response because exposure may predate remediation. Vulnerability and platform owners should confirm affected asset scope, emergency mitigation status and pre-patch exposure checks. [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog); [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/)
+Active exploitation is the leading control concern in this period. CISA added three vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog based on evidence of active exploitation, and ByteDance UI-TARS and PaperCut NG and MF print management software are linked to active exploitation or targeted attacks. Owners should confirm affected asset scope and evidence of emergency remediation or mitigation for internet-facing services. [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog); [Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html); [PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution](https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html)
 
-AI infrastructure and software supply chain dependencies also require assurance attention. An unknown actor attempted to target artificial intelligence &#40;AI&#41; infrastructure to steal credentials and compromise cloud accounts, while nine malicious versions of a Python library named adalflow carried a credential stealer targeting AI API keys and cloud credentials. Separately, a vulnerable terminal Vim can run operating system commands, and legitimate RMM tools such as ScreenConnect and AnyDesk can deploy malware. AI governance, supplier, vulnerability and monitoring owners should confirm permission scope, version provenance, remediation evidence and detection coverage for these exposures. [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html); [Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html); [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html); [Abuse With RMMs: The Needle in a Haystack](https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/)
+Supplier and access assurance also changed. Citrix reported an Endpoint Management cloud breach that copied customer data and advised all customers to rotate every credential configured through the service, while Ansible Galaxy was compromised with uploaded collections targeting GitHub OAuth tokens. An Azure Arc SQL Server Extension flaw raises access assurance questions. Owners should confirm supplier dependencies, credential exposure and evidence that access boundaries are reviewed. [Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation](https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html); [Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens](https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html); [Elevation of Privilege Vulnerability in Azure Arc SQL Server \(CVE-2026-62895\)](https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds three actively exploited flaws
+### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds three vulnerabilities on active exploitation evidence
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** The catalog listing changes assurance because the vulnerabilities are a frequent attack vector and pose risks to the federal enterprise. The vulnerability owner should confirm affected asset scope and remediation or compensating control evidence.
+**Why it matters:** The listing changes remediation prioritization because CISA bases it on evidence of active exploitation and identifies risks to the federal enterprise. Owners should confirm whether affected products are present and whether emergency remediation or mitigation evidence is recorded.
 
-**Source evidence:** “CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation.” [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog)
+**Source evidence:** “CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability” [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### HaloPSA platforms face exploitation after public exploit release
+### ByteDance UI-TARS faces active exploitation after missing authentication flaw
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** The event challenges assurance because self-hosted HaloPSA platforms used by IT service providers are exposed while unpatched and exploit code is publicly available. The vulnerability, platform and incident response owners should confirm exposure scope, emergency mitigation status and pre-patch compromise checks.
+**Why it matters:** Active exploitation of an AI agent with missing authentication changes assurance over agent deployments and their authentication boundaries. Owners should confirm whether the agent is deployed and whether exposure, mitigation and remediation evidence is recorded.
 
-**Source evidence:** “Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…” [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/)
+**Source evidence:** “A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence &#40;AI&#41; agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 &#40;CVSS score: 10.0&#41;, is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.” [Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -54,27 +54,27 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Artificial intelligence &#40;AI&#41; infrastructure faces credential theft and cloud account compromise attempts
+### NG and MF print management software receives urgent updates after targeted attacks
 
-**Review priority:** High · AI and agentic governance · Owner: AI systems and security governance owner
+**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** The campaign changes assurance because attempted targeting of artificial intelligence &#40;AI&#41; infrastructure can expose credentials and cloud accounts that support AI services. The AI and security governance owner should confirm the permission scope of deployed AI infrastructure and the evidence of credential protection.
+**Why it matters:** The updates address vulnerabilities chained for remote code execution on internet-facing servers, and the company reports targeted attacks. Owners should confirm update coverage on internet-facing instances and evidence of post-update validation.
 
-**Source evidence:** “Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence &#40;AI&#41; infrastructure with an aim to steal credentials and compromise cloud accounts.” [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html)
+**Source evidence:** “PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks” [PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution](https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html)
 
-**Evidence to request:** Agent and tool permission scope, untrusted-context isolation checks, model or skill provenance records and pre-deployment evaluation results.
+**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
-**Decision trigger:** If an unguarded tool path, unverified model dependency or evaluation gap applies, restrict permissions or hold deployment until remediated; otherwise retain the review evidence.
+**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
 
-**Reference controls:** ISO/IEC 42001:2023 A.6 (AI system lifecycle), A.8 (information for interested parties), A.9 (use of AI systems); NIST AI RMF 1.0 GOVERN 1, MAP 3, MEASURE 2, MANAGE 2; OWASP Top 10 for LLM and Agentic Applications; MITRE ATLAS
+**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Adalflow releases distribute credential stealer through nine malicious versions
+### Citrix Endpoint Management &#40;CEM&#41; prompts credential rotation after customer data breach
 
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+**Review priority:** High · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** The event challenges dependency assurance because nine malicious versions of a Python library named adalflow carried a credential stealer targeting artificial intelligence &#40;AI&#41; API keys and cloud credentials. The supplier risk owner should confirm whether adalflow is deployed and what provenance evidence exists for installed versions.
+**Why it matters:** A supplier breach that copied customer data and prompted credential rotation for all customers changes assurance over secrets configured through the service. Owners should confirm dependence on the service, the scope of credentials configured through it and evidence that rotation has been completed.
 
-**Source evidence:** “Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence &#40;AI&#41; API keys, cloud credentials, SSH…” [Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html)
+**Source evidence:** “An attacker broke into Citrix Endpoint Management &#40;CEM&#41;, a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.” [Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation](https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html)
 
 **Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
 
@@ -82,13 +82,27 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
-### Terminal Vim allows operating system commands from crafted text files
+### Ansible Galaxy exposes GitHub OAuth tokens through compromised collections
+
+**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+
+**Why it matters:** The compromise of a public automation registry and uploaded collections changes assurance for credentials used with it, including GitHub OAuth tokens. Owners should confirm their use of the registry, the access granted to those tokens and evidence of token review and remediation.
+
+**Source evidence:** “Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.” [Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens](https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html)
+
+**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+
+**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+
+**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+
+### Azure Arc SQL Server Extension exposes elevation of privilege through browser reachable flaw
 
 **Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** The flaw matters for assurance because a vulnerable terminal Vim can run operating system commands with the opener's privileges despite a strict modeline setting. The vulnerability and asset owners should confirm installed versions and evidence that patch 9.2.1608 or a compensating control is in place.
+**Why it matters:** The reported flaw in an Azure Arc SQL Server Extension changes assurance over access boundaries for the extension and its service account. Owners should confirm whether the extension is deployed and whether version, configuration and remediation evidence address the reported conditions.
 
-**Source evidence:** “Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw.” [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html)
+**Source evidence:** “Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.” [Elevation of Privilege Vulnerability in Azure Arc SQL Server \(CVE-2026-62895\)](https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -96,31 +110,17 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### Legitimate RMM tools enable malware deployment through remote management abuse
-
-**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
-
-**Why it matters:** The event matters for monitoring assurance because attackers can use legitimate RMM tools such as ScreenConnect and AnyDesk to deploy malware. The detection and monitoring owner should confirm whether telemetry can distinguish malicious RMM abuse from expected administrative use.
-
-**Source evidence:** “Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse.” [Abuse With RMMs: The Needle in a Haystack](https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/)
-
-**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
-
-**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
-
 ## Source Highlights
 
-- [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-253932536ab0)
-- [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-a7016433e97b)
-- [iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-959925edd58a)
-- [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-88d1867898fb)
-- [⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More](https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-38d99e058ae2)
-- [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-25cd586db4c2)
-- [Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation](https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-4f0ea43b164b)
-- [CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo](https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-574c930342af)
-- [Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic](https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-49fdd605ecb5)
-- [Mistral AI discloses breach, asks users to rotate credentials](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-253a7835f2b9)
-- [Anthropic removes Claude app system scanner after privacy backlash](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-d4219c9c6918)
-- [Abuse With RMMs: The Needle in a Haystack](https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-d3fdbe319e35)
+- [Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-342f77946780)
+- [CISA Adds Three Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-253932536ab0)
+- [Elevation of Privilege Vulnerability in Azure Arc SQL Server \(CVE-2026-62895\)](https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-f6a304da3c6b)
+- [Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks](https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-a7016433e97b)
+- [Citrix discloses breach, urges customers to rotate credentials](https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-e19ccfcf9c60)
+- [2027 Cybercrime Report](https://www.huntress.com/blog/cybercrime-trends-2027) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-516195424998)
+- [Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers](https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-456897b9712a)
+- [Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One](https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-3bc5bd7cdf77)
+- [Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation](https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-25292a9e203e)
+- [PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution](https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-2eedbe0bb410)
+- [What Happens When Security Teams Give AI a Goal Instead of a Task](https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-507c76e35e2e)
+- [Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens](https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-4421ce592d73)

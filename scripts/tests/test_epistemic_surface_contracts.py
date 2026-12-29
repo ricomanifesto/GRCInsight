@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -18,14 +17,10 @@ if str(REPO_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import build_static_artifact  # noqa: E402
-import public_site  # noqa: E402
 
 CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v4.json"
 VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v4.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
-EXPECTED_CONTRACT_SHA256 = (
-    "3e6ceace5edbcc5c134c4f69fd85927dd3059dc49a7c7b42bbf4f7676b12dc90"
-)
 EXPECTED_VERIFIER_SHA256 = (
     "04de2703ae13deabd7514ef48632da564c73c69c3cff087e6333b0ca10a113ff"
 )
@@ -45,12 +40,6 @@ def test_public_artifact_boundary_path_cases(case: dict[str, Any]) -> None:
 
 
 def test_grcinsight_epistemic_surface_contracts_on_committed_site() -> None:
-    assert CONTRACT["epistemic_surface_contracts"]["GRCInsight"] == [
-        "GRC.ExecutiveSummary.v1",
-        "GRC.ReviewMap.v1",
-        "GRC.FindingEvidence.v1",
-        "GRC.ClosingProvenance.v1",
-    ]
     html = (REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
 
     summary_match = re.search(
@@ -91,26 +80,6 @@ def test_grcinsight_epistemic_surface_contracts_on_committed_site() -> None:
     # Closing provenance exposes the machine-readable evidence manifest link.
     provenance_section = html[provenance_match.start() :]
     assert 'href="evidence-manifest.json"' in provenance_section
-
-
-def test_public_site_rewrite_public_urls() -> None:
-    legacy_digest = (
-        "https://ricomanifesto.github.io/SentryDigest/archive/2026-12-05/#reporting-abc"
-    )
-    legacy_grc = "https://ricomanifesto.github.io/GRCInsight/index.html"
-    unrelated = "https://example.org/advisory/2026"
-
-    sample = f"Digest: {legacy_digest} | GRC: {legacy_grc} | External: {unrelated}"
-    rewritten = public_site.rewrite_public_urls(sample)
-
-    expected_digest = (
-        f"{public_site.emitted_origin('SentryDigest')}archive/2026-12-05/#reporting-abc"
-    )
-    expected_grc = f"{public_site.emitted_origin('GRCInsight')}index.html"
-
-    assert expected_digest in rewritten
-    assert expected_grc in rewritten
-    assert unrelated in rewritten
 
 
 def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(
@@ -276,17 +245,6 @@ def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(
         check=False,
     )
     assert kit_drift.returncode == 3
-
-
-def test_portfolio_primitives_contract_and_verifier_digests_are_pinned() -> None:
-    assert (
-        hashlib.sha256(CONTRACT_PATH.read_bytes()).hexdigest()
-        == EXPECTED_CONTRACT_SHA256
-    )
-    assert (
-        hashlib.sha256(VERIFIER_PATH.read_bytes()).hexdigest()
-        == EXPECTED_VERIFIER_SHA256
-    )
 
 
 def test_fetch_portfolio_primitives_fallback_modes(

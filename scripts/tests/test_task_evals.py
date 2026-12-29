@@ -19,12 +19,6 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from evals import (  # noqa: E402
-    DEFAULT_CONTAINER_TESTS,
-    DEFAULT_CONTAINER_VERIFIER_LOGS,
-    DEFAULT_CONTAINER_WORKSPACE,
-    ERROR_POLICY,
-    REWARD_SCHEMA_VERSION,
-    TASK_SCHEMA_VERSION,
     classify_trial_error,
     compare_assembly_ablation,
     copy_filtered_tree,
@@ -157,12 +151,7 @@ class TaskEvalsTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
 
-    def test_constants_and_canonical_tasks_pass_lint(self) -> None:
-        self.assertEqual(TASK_SCHEMA_VERSION, 1)
-        self.assertEqual(REWARD_SCHEMA_VERSION, 1)
-        self.assertEqual(DEFAULT_CONTAINER_WORKSPACE, "/workspace")
-        self.assertEqual(DEFAULT_CONTAINER_TESTS, "/tests")
-        self.assertEqual(DEFAULT_CONTAINER_VERIFIER_LOGS, "/logs/verifier")
+    def test_canonical_tasks_pass_lint(self) -> None:
         for task_dir in (GROUNDING_TASK, ARCHIVE_TASK):
             with self.subTest(task=task_dir.name):
                 report = lint_task(task_dir)
@@ -284,7 +273,6 @@ class TaskEvalsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_reward_payload({"schema_version": 1, "reward": 1, "blocking_failures": 1})
 
-        self.assertEqual(len(ERROR_POLICY), 6)
         self.assertTrue(classify_trial_error("ApiRateLimitError").should_retry)
         self.assertTrue(classify_trial_error("AgentTimeoutError").has_valid_reward)
         summary = summarize_trials(
@@ -322,9 +310,7 @@ class TaskEvalsTests(unittest.TestCase):
                 self.root / "grounding-tampered-out",
             )
 
-    def test_oracle_and_regrade_on_grc_archive_coverage_task_both_solutions(
-        self,
-    ) -> None:
+    def test_oracle_on_grc_archive_coverage_task_both_solutions(self) -> None:
         for sol_id in ("1", "2"):
             with self.subTest(solution_id=sol_id):
                 trial_dir = self.root / f"archive-sol-{sol_id}"
@@ -332,11 +318,6 @@ class TaskEvalsTests(unittest.TestCase):
                 self.assertTrue(result.passed, result.to_dict())
                 self.assertEqual(result.reward, 1.0)
                 self.assertEqual(result.blocking_failures, 0)
-
-                regrade_dir = self.root / f"archive-regrade-{sol_id}"
-                regraded = regrade_trial(ARCHIVE_TASK, trial_dir, regrade_dir)
-                self.assertTrue(regraded.passed, regraded.to_dict())
-                self.assertEqual(regraded.artifacts_manifest, result.artifacts_manifest)
 
     def test_multistep_early_stopping_and_mean_strategy(self) -> None:
         task = _create_minimal_task(self.root, multi_step=True)

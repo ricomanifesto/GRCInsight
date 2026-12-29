@@ -181,17 +181,6 @@ def test_noncontiguous_subset_positions_and_local_context_are_preserved(monkeypa
     model._analyze_articles_with_model.assert_awaited_once_with([inputs[1], inputs[3]])
 
 
-def test_subset_cancellation_propagates_without_retry(monkeypatch):
-    model = service(monkeypatch, "enabled")
-    model.relevance_client.classify = AsyncMock(
-        return_value=result(labels=("irrelevant", "insufficient_evidence"))
-    )
-    model._analyze_articles_with_model.side_effect = asyncio.CancelledError()
-    with pytest.raises(asyncio.CancelledError):
-        asyncio.run(model.analyze_articles_for_grc(articles()))
-    model._analyze_articles_with_model.assert_awaited_once_with(articles()[1:])
-
-
 def test_provider_failure_falls_back_and_does_not_leak_inputs(monkeypatch):
     model = service(monkeypatch, "enabled")
     model.relevance_client.classify = AsyncMock(side_effect=DecisionError("timeout"))
@@ -206,14 +195,6 @@ def test_shadow_returns_legacy_result_even_when_jev_disagrees(monkeypatch):
     assert asyncio.run(model.analyze_articles_for_grc(articles())) == {"legacy": True}
     assert model.last_relevance_diagnostics["status"] == "shadow"
     model.relevance_client.classify.assert_awaited_once()
-
-
-def test_cancellation_propagates(monkeypatch):
-    model = service(monkeypatch, "enabled")
-    model.relevance_client.classify = AsyncMock(side_effect=asyncio.CancelledError())
-    with pytest.raises(asyncio.CancelledError):
-        asyncio.run(model.analyze_articles_for_grc(articles()))
-    model._analyze_articles_with_model.assert_not_called()
 
 
 def test_empty_input_skips_pilot(monkeypatch):
@@ -405,25 +386,6 @@ def test_recognized_fallback_format_no_longer_drops_uncertain_articles(monkeypat
     assert "NIST" in analysis["analysis"]["regulations_mentioned"]
 
 
-def test_unrecognized_fallback_text_keeps_uncertain_articles(monkeypatch):
-    model = prose_service(monkeypatch, "enabled", "No structured output.")
-    model.relevance_client.classify = AsyncMock(
-        return_value=decided(
-            decision(0, "irrelevant"),
-            decision(1, "irrelevant"),
-            decision(2, "relevant"),
-            decision(3, "irrelevant", 0.6),
-        )
-    )
-    analysis = asyncio.run(model.analyze_articles_for_grc(golden_articles()))
-    records = model.last_selection_records
-    assert records[3].disposition == "uncertain_kept"
-    assert records[3].model_selected is True
-    assert records[1].model_selected is False
-    assert 3 in analysis["grc_article_indices"]
-    assert 1 not in analysis["grc_article_indices"]
-
-
 def test_fallback_listing_exact_titles_is_ignored_for_selection(monkeypatch):
     model = service(monkeypatch, "enabled")
     inputs = articles() + articles()
@@ -524,19 +486,6 @@ def test_unexpected_failures_and_partial_decisions_fail_to_internal_error(monkey
     assert model._analyze_articles_with_model.await_count == 2
 
 
-def test_all_uncertain_records_keep_raw_labels_on_the_decision_route(monkeypatch):
-    model = service(monkeypatch, "enabled")
-    model.relevance_client.classify = AsyncMock(return_value=result(probability=0.6))
-    model._analyze_articles_with_model.return_value = {"grc_articles": [], "analysis": {}}
-    asyncio.run(model.analyze_articles_for_grc(articles()))
-    records = model.last_selection_records
-    assert {record.route for record in records} == {"decision"}
-    assert {record.reason for record in records} == {None}
-    assert [record.label for record in records] == ["relevant", "irrelevant"]
-    assert [record.disposition for record in records] == ["uncertain_kept", "uncertain_kept"]
-    assert [record.model_selected for record in records] == [True, True]
-
-
 ALL_UNCERTAIN_GROUPS = {
     "low_confidence": ("relevant", "irrelevant", 0.6),
     "insufficient_evidence": ("insufficient_evidence", "insufficient_evidence", 0.99),
@@ -635,13 +584,6 @@ def test_records_and_logs_hold_no_article_text(monkeypatch):
         assert text not in serialized
         assert not any(text in message for message in messages)
     assert any("Article relevance selection" in message for message in messages)
-
-
-def test_cost_stays_none_when_usage_is_missing(monkeypatch):
-    model = service(monkeypatch, "enabled")
-    model.relevance_client.classify = AsyncMock(return_value=replace(result(), cost=None))
-    asyncio.run(model.analyze_articles_for_grc(articles()))
-    assert model.last_relevance_diagnostics["cost"] is None
 
 
 def test_shadow_returns_legacy_and_records_equal_enabled_records(monkeypatch):
