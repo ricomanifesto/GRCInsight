@@ -521,14 +521,16 @@ def _executive_narrative(plan: ReportPlan, sources: list[dict[str, Any]], citati
     )
 
 
+_MARKDOWN_REFERENCES = str.maketrans(
+    {character: f"&#{ord(character)};" for character in "&<>\\[]()|*_`#!@%"}
+)
+
+
 def _quoted_text(value: str) -> str:
     """Render untrusted quoted evidence as text, never Markdown or HTML commands."""
     # Numeric character references survive Markdown as literal text. Encode '&'
     # too, so a source's existing entity is displayed verbatim, not decoded twice.
-    reserved = set("&<>\\[]()|*_`#!@%")
-    return "".join(
-        f"&#{ord(character)};" if character in reserved else character for character in value
-    )
+    return value.translate(_MARKDOWN_REFERENCES)
 
 
 def _typographic_pattern(phrase: str) -> str:
@@ -1327,6 +1329,7 @@ def _editorial_content_roles(body: str, sources: list[dict]) -> tuple[list[str],
     Whole-report recomposition independently enforces exact structure and links.
     """
     quotes, analysis = [], []
+    links = [_link(source) for source in sources]
     section = ""
     for line in body.splitlines():
         if line.startswith("## "):
@@ -1342,8 +1345,8 @@ def _editorial_content_roles(body: str, sources: list[dict]) -> tuple[list[str],
         if block:
             quotes.append(block.group(1))
             continue
-        for source in sources:
-            line = line.replace(_link(source), "")
+        for link in links:
+            line = line.replace(link, "")
         analysis.append(line)
     return quotes, "\n".join(analysis)
 

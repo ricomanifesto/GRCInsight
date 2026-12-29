@@ -6,6 +6,7 @@ publisher's truth or recover provenance from an old flattened snippet.
 """
 
 import unicodedata
+from functools import lru_cache
 from html import unescape
 from html.parser import HTMLParser
 from typing import Any
@@ -163,8 +164,14 @@ class _StaticText(HTMLParser):
 
 def _extract_text(raw: str) -> str:
     """Derive bounded static article text; refuse ambiguous input, never repair it."""
-    if not isinstance(raw, str):
+    if not isinstance(raw, str) or len(raw) > MAX_RAW_BYTES:
         return ""
+    return _extract_bounded_text(raw)
+
+
+@lru_cache(maxsize=1024)
+def _extract_bounded_text(raw: str) -> str:
+    """Extraction depends only on the text, and the archive check repeats each one."""
     try:
         if len(raw.encode("utf-8")) > MAX_RAW_BYTES:
             return ""
