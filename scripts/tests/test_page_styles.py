@@ -58,7 +58,27 @@ def test_a_rebuild_replaces_old_styles_on_the_home_page(tmp_path, monkeypatch):
     assert build_site.with_root_styles(rebuilt) == rebuilt
 
     # Text that would end the style element, or a path that only works from static/.
-    for unsafe in ("/* </style> */", "body { background: url(paper.png); }"):
+    for unsafe in ("/* </style> */", "body { background: URL(paper.png); }", '@import "x.css";'):
         styles.write_text(unsafe, encoding="utf-8")
         with pytest.raises(SystemExit):
             build_site.with_root_styles(template)
+
+
+def test_the_home_page_carries_the_styles_exactly_once():
+    page = (SITE / "index.html").read_text(encoding="utf-8")
+    start = page.index("<style>")
+    prefetch = page.index('<link rel="prefetch" href="static/style.css"')
+    end = page.index(">", prefetch) + 1
+    link = '<link rel="stylesheet" href="static/style.css">'
+    linked = page[:start] + link + page[end:]
+    assert build_site.with_root_styles(linked) == page
+
+    for broken in (
+        page[:start] + page[end:],
+        page[:prefetch] + page[end:],
+        page[:start] + link + page[start:],
+        page[:start] + "<style>.x{}</style>" + page[start:],
+        page[:start] + '<link href="static/style.css" rel="stylesheet">' + page[end:],
+    ):
+        with pytest.raises(SystemExit):
+            build_site.with_root_styles(broken)

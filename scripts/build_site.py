@@ -599,9 +599,7 @@ def current_index_html(
         f"          {PUBLICATION_NOTICE_END}"
     )
     built = notice_region.sub(lambda _match: notice_node, built)
-    return with_root_styles(
-        with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
-    )
+    return with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
 
 
 def _serialize_json_ld(payload: dict[str, object]) -> str:
@@ -706,7 +704,8 @@ def page_styles_html(static_path: str) -> str:
     Dated reports still link the file. The prefetch keeps it ready for them.
     """
     css = read_text(STYLE_CSS)
-    if "</" in css or "url(" in css:
+    # Relative addresses would resolve against the page instead of static/.
+    if "</" in css or re.search(r"url\(|@import|image-set\(", css, re.IGNORECASE):
         fail("style.css has text that cannot be placed inside a page")
     return (
         f"<style>\n{css.rstrip()}\n    </style>\n"
@@ -715,13 +714,19 @@ def page_styles_html(static_path: str) -> str:
 
 
 def with_root_styles(html: str) -> str:
-    return re.sub(
-        r'(?:<style>.*?</style>\s*)?<link rel="(?:stylesheet|prefetch)" href="static/style\.css"[^>]*>',
+    """Refresh the styles in the home page, which is its own template."""
+    built, count = re.subn(
+        r'(?:<style>(?:(?!</style>).)*</style>\s*)?'
+        r'<link rel="(?:stylesheet|prefetch)" href="static/style\.css"[^>]*>',
         lambda _match: page_styles_html("static/"),
         html,
         count=1,
         flags=re.DOTALL,
     )
+    head = built.partition("</head>")[0]
+    if count != 1 or head.count("<style") != 1 or 'rel="stylesheet"' in head:
+        fail("index.html must carry the shared styles exactly once")
+    return built
 
 
 def with_root_footer_links(html: str) -> str:
@@ -2035,13 +2040,15 @@ def expected_outputs(
 
     current_history, archive_history = source_history_html(corpus)
     outputs = {
-        INDEX_HTML: current_index_html(
-            template,
-            markdown,
-            publication_state,
-            publication_history,
-            report_html=current_entry.report_html,
-            history_html=current_history,
+        INDEX_HTML: with_root_styles(
+            current_index_html(
+                template,
+                markdown,
+                publication_state,
+                publication_history,
+                report_html=current_entry.report_html,
+                history_html=current_history,
+            )
         ),
         CURRENT_FINDINGS: current_findings_json(markdown, current_manifest, current_plan),
         PUBLICATION_HISTORY_INDEX: publication_history_html(publication_history),
