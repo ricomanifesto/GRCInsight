@@ -2,7 +2,7 @@
 
 import asyncio
 from decimal import Decimal
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import json
 import re
@@ -223,6 +223,9 @@ class GRCModelService:
 
     fallback_models: FallbackModels = NO_FALLBACKS
     stage_routing: StageRouting | None = None
+    # Ask the generative model for category notes on articles the decisions
+    # already keep. The notes never change selection.
+    enrich_uncertain: bool = True
 
     def __init__(
         self,
@@ -452,6 +455,8 @@ class GRCModelService:
             legacy = await self._analyze_articles_with_model(articles)
             self._record_legacy_selection(articles, plan, legacy)
             return self._wrap_analysis_result(legacy)
+        if not self.enrich_uncertain:
+            plan = replace(plan, fallback_indices=())
         fallback: dict[str, Any] = {}
         if plan.fallback_indices:
             # Uncertain positions are already selected. This call only enriches

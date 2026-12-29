@@ -92,7 +92,7 @@ async def run_comparison(
     *,
     repeats: int = 3,
 ) -> dict[str, Any]:
-    """Measure the actual enabled policy, including any subset fallback."""
+    """Measure the analysis API's enabled policy, including its enrichment call."""
     if not 1 <= repeats <= 10 or len(articles) != len(expected):
         raise ValueError("Use one label per article and 1-10 repeats")
     classification_metrics(expected, [None] * len(expected))

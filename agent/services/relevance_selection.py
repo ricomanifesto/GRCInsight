@@ -431,7 +431,7 @@ def plan_selection(
         return _legacy(INTERNAL_ERROR, count)
     dispositions = tuple(disposition(item, threshold) for item in decisions)
     # An all-uncertain result is still a complete decision: every position stays
-    # selected and the whole group is enriched, never parsed for selection.
+    # selected. If the caller enriches the group, it is never parsed for selection.
     plan = SelectionPlan(
         DECISION_ROUTE,
         None,

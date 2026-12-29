@@ -77,6 +77,7 @@ overrides and the enabled pilot's decisions do not change.
 - **Enabled pilot.** For the decision route's uncertain subset, the pilot's
   decisions stay authoritative. The enrichment call's rows use positions within
   that subset and never change selection; its `analysis_rows` describes that call.
+  Report generation skips this call.
 
 Because a parsed analysis carries positions, the workflow and the analysis route
 report the GRC-relevant count as articles selected by the model or by local entity
