@@ -206,7 +206,11 @@ async def run_comparison(
                 if all(value is not None for value in completed_output_tokens)
                 else None
             ),
-            "cost": sum(costs) if all(cost is not None for cost in costs) else None,
+            "cost": (
+                sum(cost for cost in costs if cost is not None)
+                if all(cost is not None for cost in costs)
+                else None
+            ),
         },
         "limits": [
             "Measured article-analysis calls, not whole reports, Lambda latency or page loads.",

@@ -13,6 +13,8 @@ from typing import Any
 
 import httpx
 
+from core.tls import isolated_ssl_context
+
 MODEL = "typesafe/jev-1.13"
 MODEL_PATTERN = re.compile(r"^typesafe/jev-1\.13(?:[-.][A-Za-z0-9._-]{1,80})?$")
 ENDPOINT = "https://openrouter.ai/api/alpha/decisions"
@@ -253,6 +255,7 @@ async def execute_decision_batches(
                 transport=transport,
                 follow_redirects=False,
                 trust_env=False,
+                verify=isolated_ssl_context(),
                 headers={
                     "Authorization": f"Bearer {api_key}",
                     "Content-Type": "application/json",

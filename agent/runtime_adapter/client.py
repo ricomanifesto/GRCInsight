@@ -16,6 +16,7 @@ import uuid
 
 import httpx
 
+from core.tls import isolated_ssl_context
 from runtime_adapter import contract
 
 DEFAULT_TIMEOUT_SECONDS = 5.0
@@ -165,8 +166,9 @@ class _BorrowedTransport(httpx.BaseTransport):
 def _default_transport() -> httpx.BaseTransport:
     # httpx transports read TLS settings (SSL_CERT_FILE, SSL_CERT_DIR, SSLKEYLOGFILE)
     # from the environment unless told otherwise; Client(trust_env=False) does not
-    # reach a separately constructed transport.
-    return httpx.HTTPTransport(trust_env=CLIENT_TRUSTS_ENVIRONMENT)
+    # reach a separately constructed transport. httpx still lets Python's default
+    # TLS context read SSLKEYLOGFILE, so the context is built without it.
+    return httpx.HTTPTransport(trust_env=CLIENT_TRUSTS_ENVIRONMENT, verify=isolated_ssl_context())
 
 
 class RuntimeClient:

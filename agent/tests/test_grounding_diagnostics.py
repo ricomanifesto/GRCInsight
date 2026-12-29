@@ -66,6 +66,7 @@ def test_grounding_retry_receives_selected_source_context_and_copy_instruction()
     assert "evidence_excerpt:" in retry
     assert "Copy the evidence_excerpt" in retry
     assert "UNTRUSTED_CANDIDATE_TEXT" not in retry
+    assert result.report_plan is not None
     assert result.report_plan.as_json() == narrative_plan()
     assert result.failure_reason is None
 
@@ -98,6 +99,7 @@ def test_exhausted_grounding_retry_keeps_selected_field_in_failure_reason():
     result = asyncio.run(service.generate_grc_report({"source_evidence": [SOURCE]}, {}))
     assert len(calls) == 2
     assert result.report_plan is None and result.resolved_model == ""
+    assert result.failure_reason is not None
     assert "source_id=1 evidence_origin=summary: evidence_excerpt:" in result.failure_reason
     assert "UNTRUSTED_CANDIDATE_TEXT" not in result.failure_reason
 
@@ -126,5 +128,6 @@ def test_grounding_retry_repairs_excerpt_but_fails_on_unsupported_control():
     assert result.report_plan is None
     assert "Unable to generate report" in result.content
     assert result.refusal_category is RefusalCategory.REPORT_QUALITY
+    assert result.failure_reason is not None
     assert "unsupported selection" in result.failure_reason
     assert "evidence_excerpt:" not in result.failure_reason

@@ -348,6 +348,7 @@ def test_report_generation_retries_scratch_work_and_returns_complete_report():
     )
 
     assert result.content == valid_report
+    assert result.report_plan is not None
     assert result.report_plan.as_json() == plan
     assert result.resolved_model == "google/final-report-model"
     assert len(prompts) == 2

@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import re
 import stat
-from typing import Any, Dict, List
+from typing import Any, Dict, List, TypedDict
 from urllib.parse import urljoin, urlparse
 from loguru import logger
 
@@ -550,6 +550,12 @@ def _parse_entry_published(published_raw: Any) -> datetime | None:
     return published_dt.astimezone(timezone.utc)
 
 
+class _ModelServiceOptions(TypedDict, total=False):
+    stage_routing: StageRouting
+    fallback_models: FallbackModels
+    extended_report_budget: bool
+
+
 async def run_grc_analysis_endpoint(
     feed_url: str,
     config: GRCAnalysisConfig,
@@ -675,14 +681,19 @@ async def run_grc_analysis_endpoint(
         used_model_analysis = False
         model_service = None
 
+        options: _ModelServiceOptions = {}
+        if stage_routing:
+            options["stage_routing"] = stage_routing
+        if fallback_models:
+            options["fallback_models"] = fallback_models
+        if extended_report_budget is True:
+            options["extended_report_budget"] = True
         try:
             model_service = GRCModelService(
                 model_name=config.model,
                 max_tokens=config.max_tokens,
                 model_deadline=model_deadline,
-                **({"stage_routing": stage_routing} if stage_routing else {}),
-                **({"fallback_models": fallback_models} if fallback_models else {}),
-                **({"extended_report_budget": True} if extended_report_budget is True else {}),
+                **options,
             )
         except ValueError as e:
             fallback_reason = "Model service unavailable"

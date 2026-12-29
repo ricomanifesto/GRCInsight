@@ -7,6 +7,7 @@ from collections.abc import Awaitable, Callable, Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import Enum
+import json
 import random
 import re
 import time
@@ -595,7 +596,11 @@ class OpenRouterClient:
             async def post(limit: float) -> httpx.Response:
                 remaining = min(limit, self._remaining_timeout())
                 async with asyncio.timeout(remaining):
-                    return await client.post("/chat/completions", json=payload, timeout=remaining)
+                    # ASCII escapes keep the size estimate exact and stop a malformed
+                    # character in source text from failing the request.
+                    return await client.post(
+                        "/chat/completions", content=json.dumps(payload), timeout=remaining
+                    )
 
             for attempt in range(attempts):
                 try:
