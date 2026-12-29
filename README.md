@@ -110,7 +110,7 @@ The harness also supports blind A/B preference capture (`pair`, `prefer`, `tune-
 
 ## Checks
 
-`make check` runs the Python and Node tests, lint, formatting, type checks and static artifact checks. It enforces coverage thresholds for the Python report service and the Node schedule preflight. Site checks verify generated files against their inputs, trace citations to the analyzed sources and check archive and publication state.
+`make check` runs the Python and Node tests, lint, formatting, type checks and static artifact checks. It enforces coverage thresholds for the Python report service and the Node schedule preflight. Three agent test files that build the whole site run outside coverage. Site checks verify generated files against their inputs, trace citations to the analyzed sources and check archive and publication state.
 
 To narrow a failure, run the relevant target.
 
@@ -122,7 +122,7 @@ To narrow a failure, run the relevant target.
 | `make check-node` | Static analysis and schedule preflight coverage |
 | `npm test` | Publication and schedule preflight tests |
 
-CI runs `make audit` separately. It needs network access for npm dependency advisories.
+CI divides `make check` and `make audit` between parallel jobs, each named after the `make` command it runs. The `Repository Checks` job passes only when all of them pass. `make audit` needs network access for npm dependency advisories.
 
 Offline relevance replay, sample-size design (`scripts/evaluation_design.py`), and static-artifact build acceptance (`scripts/build_static_artifact.py`) are documented in [docs/verification-and-contracts.md](docs/verification-and-contracts.md).
 

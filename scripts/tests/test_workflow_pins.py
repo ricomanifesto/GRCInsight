@@ -4,7 +4,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from textwrap import dedent
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -43,15 +46,91 @@ def test_ci_checks_main_after_report_generation_without_consuming_run_data():
         assert forbidden not in jobs
 
 
-def test_repository_script_contracts_run_in_ci():
+def _ci_jobs() -> dict[str, str]:
     source = (ROOT / ".github/workflows/ci.yml").read_text()
+    blocks = re.split(r"^  ([\w-]+):\n", source.split("\njobs:\n")[1], flags=re.M)
+    return dict(zip(blocks[1::2], blocks[2::2]))
+
+
+def _ci_part_targets() -> list[list[str]]:
+    matrix = _ci_jobs()["parts"].split("        targets:\n", 1)[1].split("    steps:\n", 1)[0]
+    lines = matrix.splitlines()
+    assert lines and all(line.startswith("          - ") for line in lines), matrix
+    return [line.removeprefix("          - ").split() for line in lines]
+
+
+def _make_commands(*targets: str) -> list[str]:
+    env = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MAKELEVEL", "MFLAGS")}
+    return subprocess.check_output(
+        ["make", "--no-print-directory", "-n", *targets], cwd=ROOT, env=env, text=True
+    ).splitlines()
+
+
+def test_ci_parts_run_every_repository_check_exactly_once():
     makefile = (ROOT / "Makefile").read_text()
-    assert "run: make setup" in source
-    assert "run: make check\n" in source
-    assert "run: make audit" in source
-    assert "check: check-agent check-site test-static-artifact check-node" in makefile
-    assert "python -m pytest -q scripts/tests -p no:cacheprovider" in makefile
+    assert "\ncheck: check-agent check-site test-static-artifact check-node\n" in makefile
     assert "uv sync --locked" in makefile and "npm ci --ignore-scripts" in makefile
+    parts = [command for part in _ci_part_targets() for command in _make_commands(*part)]
+    assert sorted(parts) == sorted(_make_commands("check", "audit"))
+    coverage = _make_commands("test-agent-coverage")
+    assert coverage[-1] == "cd agent && uv run --locked coverage report"
+
+    # Make must not ignore a failing command.
+    assert not re.search(r"^\t[@+]*-|^\.IGNORE|MAKEFLAGS", makefile, re.M)
+
+    job = _ci_jobs()["parts"]
+    assert re.findall(r"^\s+(?:- )?run: (.*)$", job, re.M) == [
+        "make setup",
+        "make ${{ matrix.targets }}",
+    ]
+    source = (ROOT / ".github/workflows/ci.yml").read_text()
+    assert re.findall(r"\S*MAKEFLAGS.*", source) == [
+        "MAKEFLAGS: -j4 --keep-going --output-sync=target"
+    ]
+    assert "fail-fast: false" in job
+    for escape in ("if:", "continue-on-error", "include:", "exclude:"):
+        assert escape not in job
+
+
+def test_repository_checks_job_fails_unless_every_part_succeeded():
+    job = _ci_jobs()["checks"]
+    assert job.startswith("    name: Repository Checks\n    needs: parts\n    if: always()\n")
+    assert len(re.findall(r"\bif:", job)) == 1
+    assert "RESULT: ${{ needs.parts.result }}" in job
+    assert "continue-on-error" not in job
+    shell = dedent(job.split("run: |\n", 1)[1])
+    for result in ("success", "failure", "cancelled", "skipped", ""):
+        gate = subprocess.run(
+            ["bash", "-e", "-c", shell], env={"PATH": os.environ["PATH"], "RESULT": result}
+        )
+        assert (gate.returncode == 0) == (result == "success"), result
+
+
+@pytest.mark.parametrize(
+    ("target", "directory", "suite"),
+    [("test-agent", "agent", "tests"), ("test-static-artifact", ".", "scripts/tests")],
+)
+def test_divided_suites_collect_every_test_exactly_once(tmp_path, target, directory, suite):
+    parts = [command for command in _make_commands(target) if " pytest " in command]
+    assert len(parts) > 1
+    whole = f"cd {directory} && {sys.executable} -m pytest -q -p no:cacheprovider {suite}"
+    runs = [
+        subprocess.Popen(
+            ["bash", "-c", f"{command} --collect-only"],
+            cwd=ROOT,
+            env={**os.environ, "COVERAGE_FILE": str(tmp_path / "coverage")},
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        for command in (whole, *parts)
+    ]
+    collected = []
+    for run in runs:
+        output = run.communicate()[0]
+        assert run.returncode == 0, output[-4000:]
+        collected.append([line for line in output.splitlines() if "::" in line])
+    assert collected[0]
+    assert sorted(collected[0]) == sorted(test for part in collected[1:] for test in part)
 
 
 def test_all_jobs_are_bounded_and_checkout_does_not_store_credentials():
