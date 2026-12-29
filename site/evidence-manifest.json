@@ -8,99 +8,99 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
+          7
+        ],
+        "focus": "SonicWall authentication bypass flaw",
+        "evidence_origin": "content",
+        "evidence_excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday",
+        "headline": "SonicWall authentication bypass flaw faces confirmed exploitation",
+        "significance": "Confirmation that a recently patched flaw is exploited tests whether remediation was completed on exposed systems rather than assumed from the vendor patch. The accountable owner should confirm exposed-asset scope, installed patch status and checks for compromise before the patch was applied."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
           2
         ],
         "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds three vulnerabilities on active exploitation evidence",
-        "significance": "The listing changes remediation prioritization because CISA bases it on evidence of active exploitation and identifies risks to the federal enterprise. Owners should confirm whether affected products are present and whether emergency remediation or mitigation evidence is recorded."
+        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds three actively exploited flaws",
+        "significance": "Catalog additions record vulnerabilities with evidence of active exploitation, which tests whether asset inventories, remediation records and exception approvals reflect exploited status. The accountable owner should confirm affected-asset identification and remediation or compensating controls for the listed products."
       },
       {
-        "control_id": "active_exploitation_response",
+        "control_id": "ai_and_agentic_governance",
         "priority": "high",
         "source_ids": [
           1
         ],
         "focus": "ByteDance UI-TARS",
-        "evidence_origin": "summary",
+        "evidence_origin": "content",
         "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.",
-        "headline": "ByteDance UI-TARS faces active exploitation after missing authentication flaw",
-        "significance": "Active exploitation of an AI agent with missing authentication changes assurance over agent deployments and their authentication boundaries. Owners should confirm whether the agent is deployed and whether exposure, mitigation and remediation evidence is recorded."
+        "headline": "ByteDance UI-TARS faces active exploitation over missing authentication",
+        "significance": "An open-source artificial intelligence agent with missing authentication for a critical function sits in an estate that owners may not inventory as privileged software. The accountable owner should confirm where such agents run, what tool permissions they hold and whether pre-deployment evaluation covered authentication of critical functions."
       },
       {
-        "control_id": "active_exploitation_response",
+        "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          10
-        ],
-        "focus": "NG and MF print management software",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks",
-        "headline": "NG and MF print management software receives urgent updates after targeted attacks",
-        "significance": "The updates address vulnerabilities chained for remote code execution on internet-facing servers, and the company reports targeted attacks. Owners should confirm update coverage on internet-facing instances and evidence of post-update validation."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          9
+          12
         ],
         "focus": "Citrix Endpoint Management (CEM)",
         "evidence_origin": "summary",
         "evidence_excerpt": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.",
-        "headline": "Citrix Endpoint Management (CEM) prompts credential rotation after customer data breach",
-        "significance": "A supplier breach that copied customer data and prompted credential rotation for all customers changes assurance over secrets configured through the service. Owners should confirm dependence on the service, the scope of credentials configured through it and evidence that rotation has been completed."
+        "headline": "Citrix Endpoint Management (CEM) breach exposes customer credentials",
+        "significance": "A supplier breach that reached customer data and credentials configured through a device management service extends exposure to every organization that integrated with it, not only those contacted. The accountable owner should confirm which credentials were configured through the service, whether rotation was completed and what assurance the supplier provided."
+      },
+      {
+        "control_id": "change_management",
+        "priority": "medium",
+        "source_ids": [
+          6
+        ],
+        "focus": "Microsoft Defender for Endpoint Web Protection",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection",
+        "headline": "Microsoft Defender for Endpoint Web Protection fails to block sites on iPhones",
+        "significance": "An operating system update that lets users reach websites IT teams blocked through a web protection control removes the assurance assumed for iPhone endpoints. The accountable owner should confirm platform coverage, validation evidence after the update and compensating controls for mobile endpoints."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          12
+          11
         ],
-        "focus": "Ansible Galaxy",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.",
-        "headline": "Ansible Galaxy exposes GitHub OAuth tokens through compromised collections",
-        "significance": "The compromise of a public automation registry and uploaded collections changes assurance for credentials used with it, including GitHub OAuth tokens. Owners should confirm their use of the registry, the access granted to those tokens and evidence of token review and remediation."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "medium",
-        "source_ids": [
-          3
-        ],
-        "focus": "Azure Arc SQL Server Extension",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.",
-        "headline": "Azure Arc SQL Server Extension exposes elevation of privilege through browser reachable flaw",
-        "significance": "The reported flaw in an Azure Arc SQL Server Extension changes assurance over access boundaries for the extension and its service account. Owners should confirm whether the extension is deployed and whether version, configuration and remediation evidence address the reported conditions."
+        "focus": "Lantern",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update.",
+        "headline": "Lantern keeps signing Android app with exposed key",
+        "significance": "Continued signing with a key exposed in a breach weakens assurance that builds distributed through the supplier's own download channel are trustworthy, even with no public evidence of misuse. The accountable owner should confirm the supplier's key rotation status, the integrity of the distribution channel and the assurance the supplier has provided."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation is the leading control concern in this period. CISA added three vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, and ByteDance UI-TARS and PaperCut NG and MF print management software are linked to active exploitation or targeted attacks. Owners should confirm affected asset scope and evidence of emergency remediation or mitigation for internet-facing services.",
+          "text": "The clearest signal for control owners this period is that confirmed exploitation continues to follow recently patched flaws. CISA has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks, and its Known Exploited Vulnerabilities catalog added three flaws based on evidence of active exploitation. An open-source artificial intelligence agent was also reported under active exploitation for missing authentication of a critical function. Published fixes are therefore weak evidence of remediation on their own, and owners should confirm exposed-asset scope, patch status and checks for compromise before the patch was applied.",
           "source_ids": [
+            7,
             2,
-            1,
-            10
+            1
           ]
         },
         {
-          "text": "Supplier and access assurance also changed. Citrix reported an Endpoint Management cloud breach that copied customer data and advised all customers to rotate every credential configured through the service, while Ansible Galaxy was compromised with uploaded collections targeting GitHub OAuth tokens. An Azure Arc SQL Server Extension flaw raises access assurance questions. Owners should confirm supplier dependencies, credential exposure and evidence that access boundaries are reviewed.",
+          "text": "Supplier and platform dependencies also undercut assurance assumptions this period. A breach of Citrix Endpoint Management cloud service reached customer data, with the company advising all customers to rotate every credential configured through the service, while Microsoft reported that iPhone users who updated to iOS 27 can still open websites blocked through Defender for Endpoint Web Protection. A VPN supplier kept signing its Android app with a key exposed in its December breach. Owners should confirm credential rotation, post-update validation and supplier assurance evidence.",
           "source_ids": [
-            9,
             12,
-            3
+            6,
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-29T09:20:07.183551Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8a102c522f462d1bc6ddf195f3bd17104c641d58/site/feed.xml",
+  "generated_at": "2026-12-29T12:22:06.681039Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/93c1db2cc321437e8ca72ab24ea98c78e7534030/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-29",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/",
@@ -201,6 +201,72 @@
           "extraction_version": 1,
           "raw_text": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the…",
           "text": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
+      "url": "https://isc.sans.edu/diary/rss/33658",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-d9548819061d",
+      "cves": [],
+      "snippet": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th) [This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program] [This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+          "text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+          "text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Microsoft Defender fails to block malicious sites on iPhones",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-78317cad05ec",
+      "cves": [],
+      "snippet": "Microsoft Defender fails to block malicious sites on iPhones Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection… Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…",
+          "text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…",
+          "text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-f1b4936fcbba",
+      "cves": [],
+      "snippet": "CISA confirms SonicWall auth bypass now exploited in attacks The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday… The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…",
+          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…",
+          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…"
         }
       ],
       "effective_date_evidence": null
@@ -311,72 +377,6 @@
           "extraction_version": 1,
           "raw_text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…",
           "text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
-      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-2eedbe0bb410",
-      "cves": [],
-      "snippet": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not… PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, v",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…",
-          "text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…",
-          "text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
-      "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-507c76e35e2e",
-      "cves": [],
-      "snippet": "What Happens When Security Teams Give AI a Goal Instead of a Task At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash… At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the atta",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…",
-          "text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…",
-          "text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
-      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-4421ce592d73",
-      "cves": [],
-      "snippet": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account. Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity sai",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.",
-          "text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.",
-          "text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account."
         }
       ],
       "effective_date_evidence": null
