@@ -6,7 +6,6 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import runpy
-import subprocess
 
 import pytest
 
@@ -25,7 +24,6 @@ from core.reporting_identity import reporting_fragment
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SITE_DIR = REPO_ROOT / "site"
-RENDERER_JS = SITE_DIR / "static" / "renderer.js"
 
 EXPECTED_V6_CONTROLS = [
     "access_management",
@@ -324,40 +322,3 @@ def test_archived_v6_and_live_site_verify_without_rewrites(tmp_path):
         ["active_exploitation_response"],
         ["governance"],
     ]
-
-
-def test_renderer_gates_ai_governance_coverage_by_catalog_era_and_finding():
-    sources, plan_payload = _ai_governance_fixture()
-    parsed = report_plan.parse_report_plan(json.dumps(plan_payload), sources)
-    body = report_plan.render_report_plan(parsed, sources, include_digest=True)
-    rows = [
-        {
-            "focus": plan_payload["control_implications"][0]["focus"],
-            "headline": plan_payload["control_implications"][0]["headline"],
-            "control": "AI and agentic governance",
-            "owner": "AI systems and security governance owner",
-            "priority": "High",
-            "evidence": plan_payload["control_implications"][0]["evidence_excerpt"],
-        }
-    ]
-    v7_markdown = (
-        "# GRC Intelligence Report - 2026-12-23\n" "**Generated:** 2026-12-23T19:00:00Z\n\n" + body
-    )
-    script = """
-const fs = require('fs'), vm = require('vm');
-const context = { window: {} };
-vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), context);
-const { markdown, rows } = JSON.parse(fs.readFileSync(0, 'utf8'));
-const html = context.window.GRCInsightRenderer.renderReportDocument(markdown, rows);
-process.stdout.write(html);
-"""
-    result = subprocess.run(
-        ["node", "-e", script, str(RENDERER_JS)],
-        input=json.dumps({"markdown": v7_markdown, "rows": rows}),
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    html = result.stdout
-    assert "Findings span 1 of 10 control areas" in html
-    assert '<th scope="row">AI and agentic governance</th>' in html

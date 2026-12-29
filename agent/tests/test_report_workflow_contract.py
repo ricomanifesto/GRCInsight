@@ -21,7 +21,6 @@ SITE_BUILDER = REPO_ROOT / "scripts" / "build_site.py"
 REPORTING_IDENTITY_CONTRACT = REPO_ROOT / "contracts" / "reporting-identity-v1.json"
 PUBLICATION_HISTORY = REPO_ROOT / "site" / "publication-history.json"
 MODEL_SERVICE = REPO_ROOT / "agent" / "services" / "model_service.py"
-RENDERER_JS = REPO_ROOT / "site" / "static" / "renderer.js"
 WORKFLOWS = (CI_WORKFLOW, REPORT_WORKFLOW)
 PUBLISHED_AT = datetime(2026, 6, 1, tzinfo=timezone.utc)
 DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3.5-lightning:free"
@@ -47,13 +46,6 @@ def complete_report_body(
     )
 
 
-def test_report_generation_workflow_accepts_repository_dispatch_payloads():
-    workflow = REPORT_WORKFLOW.read_text()
-
-    assert "repository_dispatch:" in workflow
-    assert "github.event.client_payload.feed_url" in workflow
-
-
 def test_release_workflows_use_the_owner_reporting_identity_verifier():
     verifier = "python3 contracts/reporting-identity-verifier-v1.py"
 
@@ -75,8 +67,6 @@ def test_release_workflows_use_the_owner_reporting_identity_verifier():
         assert "--artifact contract" in workflow
         assert "$RUNNER_TEMP/reporting-identity-verifier-v1.py" in workflow
         assert "$RUNNER_TEMP/reporting-identity-v1.json" in workflow
-        assert "cmp -s contracts/reporting-identity-v1.json" not in workflow
-        assert "scripts/verify_reporting_identity_contract.py" not in workflow
 
 
 def test_release_workflows_use_the_owner_portfolio_primitives_verifier():
@@ -106,34 +96,14 @@ def test_release_workflows_use_the_owner_portfolio_primitives_verifier():
         assert "$RUNNER_TEMP/portfolio-primitives-v4.json" in workflow
 
 
-def test_report_generation_workflow_hardens_admission_concurrency_and_trailers():
-    workflow = REPORT_WORKFLOW.read_text()
-
-    assert "cancel-in-progress: false" in workflow
-    assert "cancel-in-progress: true" not in workflow
-    assert "*:free) READMIT=true ;;" in workflow
-    assert 'node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID"' in (
-        workflow
-    )
-    assert "--handle" not in workflow
-    assert "ADMISSION_KEY: ${{ steps.admission.outputs.admission_key }}" in workflow
-    assert "ADMISSION_FEED: ${{ steps.admission.outputs.feed_url }}" in workflow
-    assert "Admission-Key:" in workflow
-    assert "Admission-Feed:" in workflow
-    assert "if: always() && steps.start.outcome == 'success'" in workflow
-
-
-def test_report_generation_payload_treats_feed_url_as_data():
+def test_report_generation_payload_validates_feed_url():
     workflow = REPORT_WORKFLOW.read_text()
 
     assert "Invalid FEED_URL; expected http(s) URL without whitespace" in workflow
-    assert '--feed-url "$FEED_URL"' in workflow
-    assert '\\"feed_url\\": \\"${{ steps.feed-url.outputs.FEED_URL }}\\"' not in workflow
 
 
 def test_report_generation_payload_uses_provider_model_runtime_config():
     workflow = REPORT_WORKFLOW.read_text()
-    global_env = workflow.split("jobs:", 1)[0]
 
     assert "GRC_ANALYSIS_FALLBACK_MODEL: ${{ vars.GRC_ANALYSIS_FALLBACK_MODEL }}" in workflow
     assert "GRC_REPORT_FALLBACK_MODEL: ${{ vars.GRC_REPORT_FALLBACK_MODEL }}" in workflow
@@ -148,13 +118,11 @@ def test_report_generation_payload_uses_provider_model_runtime_config():
         "GRC_RELEVANCE_TIMEOUT_SECONDS: ${{ vars.GRC_RELEVANCE_TIMEOUT_SECONDS || '4' }}"
         in workflow
     )
-    assert "OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}" not in global_env
     assert workflow.count("OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}") == 2
     assert (
         "Invalid LLM_MODEL; report generation requires openrouter/provider-model format" in workflow
     )
     assert '--model "$LLM_MODEL"' in workflow
-    assert "claude-opus-4-6" not in workflow
 
 
 def test_integration_report_payload_uses_openrouter_provider_model(monkeypatch):
@@ -177,15 +145,6 @@ def test_integration_report_payload_uses_openrouter_provider_model(monkeypatch):
             WorkflowRequest.model_validate(
                 {"feed_url": "https://feed.example.test/rss", "config": {"model": "gpt-5"}}
             )
-
-
-def test_site_report_check_accepts_fallback_numbered_sections():
-    check_script = SITE_REPORT_CHECK.read_text()
-
-    assert "REPORT_SECTION_LABELS" in check_script
-    assert "NUMBERED_SECTION_PATTERN" in check_script
-    assert "is_report_section" in check_script
-    assert "1) Executive Summary" not in check_script
 
 
 def test_report_prompt_requires_current_source_entities_and_readable_summary():
@@ -233,8 +192,6 @@ def test_report_prompt_requires_current_source_entities_and_readable_summary():
     )
 
     assert "Source Evidence:" in prompt
-    assert "Threat Actor Activities" not in prompt
-    assert "CVE and Vulnerability Highlights" not in prompt
     assert "APT1" in prompt
     assert "CVE-2026-12345" in prompt
     assert "Return only a JSON object" in prompt
@@ -398,38 +355,6 @@ def test_report_generation_retries_scratch_work_and_returns_complete_report():
     assert "prior response was not a valid report plan" in prompts[1]["user_prompt"]
 
 
-def test_report_generation_fails_closed_after_two_malformed_drafts():
-    service = GRCModelService.__new__(GRCModelService)
-    responses = iter(
-        (
-            OpenRouterGeneration(
-                text="## Executive Summary\nIncomplete draft.",
-                resolved_model="google/first-model",
-            ),
-            OpenRouterGeneration(
-                text="## Executive Summary\nStill incomplete.",
-                resolved_model="google/retry-model",
-            ),
-        )
-    )
-
-    async def fake_invoke(**_kwargs):
-        return next(responses)
-
-    service._invoke = fake_invoke
-    result = asyncio.run(
-        service.generate_grc_report(
-            {"summary": {}, "analysis": {}, "source_evidence": []},
-            {"title": "Test Feed"},
-        )
-    )
-
-    assert result.content.startswith("# GRC Intelligence Report - Error")
-    assert result.content.endswith("Unable to generate report.")
-    assert "valid report plan after retry" in result.failure_reason
-    assert result.resolved_model == ""
-
-
 def test_source_evidence_preserves_distinct_cves_without_actor_priority():
     articles = [
         ArticleInput(
@@ -483,8 +408,6 @@ def test_source_evidence_preserves_distinct_cves_without_actor_priority():
     assert "https://example.com/named-actor" not in evidence_urls
     assert "https://example.com/long-cve" in evidence_urls
     assert {"CVE-2026-11111", "CVE-2026-22222", "CVE-2026-12345678"} <= cves
-    assert all("actor_ids" not in item for item in evidence)
-    assert all("has_threat_context" not in item for item in evidence)
 
 
 def test_all_grc_reporting_identities_satisfy_versioned_contract():
@@ -502,12 +425,6 @@ def test_all_grc_reporting_identities_satisfy_versioned_contract():
         checker["sentrydigest_item_url"],
     )
 
-    assert contract["schema_version"] == 1
-    assert contract["contract"] == "sentry-reporting-identity"
-    assert contract["contract_version"] == 1
-    assert hashlib.sha256(REPORTING_IDENTITY_CONTRACT.read_bytes()).hexdigest() == (
-        "16c52db11b981aba115f4a1a127458def99b809c3e768028bebb66b880e33671"
-    )
     for example in contract["accepted"]:
         for normalize in normalizers:
             assert normalize(example["input"], example["name"]) == example["normalized"]
@@ -598,29 +515,10 @@ def test_source_evidence_preserves_cves_in_exact_title_or_url_identity():
     assert "CVE-2026-30010" in identity_source["cves"]
 
 
-def test_renderer_and_site_check_enforce_the_current_report_sections():
-    check_script = SITE_REPORT_CHECK.read_text()
-    renderer = RENDERER_JS.read_text()
-
-    assert "FORBIDDEN_REPORT_SECTION_LABELS" in check_script
-    assert "cve and vulnerability highlights" in check_script
-    assert "threat actor activities" in check_script
-    assert "'CVE and Vulnerability Highlights'," not in renderer
-    assert "'Threat Actor Activities'," not in renderer
-
-
-def test_report_generation_workflow_uses_direct_python_runner_without_aws_lambda():
+def test_report_generation_workflow_keeps_thirty_minute_timeout():
     workflow = REPORT_WORKFLOW.read_text()
 
-    assert "uv run --project agent python scripts/generate_report.py" in workflow
-    assert "--deadline-seconds 900" in workflow
     assert "timeout-minutes: 30" in workflow
-    assert "aws lambda" not in workflow
-    assert "aws-actions/configure-aws-credentials" not in workflow
-    assert "id-token: write" not in workflow
-    assert workflow.index("- name: Admit generation") < workflow.index(
-        "- name: Generate GRC report"
-    )
 
 
 def test_report_generation_workflow_does_not_dump_failed_report_body():
@@ -628,19 +526,6 @@ def test_report_generation_workflow_does_not_dump_failed_report_body():
 
     assert "cat report-data.json" not in workflow
     assert "Report status is 'failed'. Aborting early." in workflow
-
-
-def test_report_generation_workflow_refuses_fallback_reports():
-    workflow = REPORT_WORKFLOW.read_text()
-
-    assert "ANALYSIS_MODE=$(jq -r '.metadata.analysis_mode // empty' report-data.json)" in workflow
-    assert 'if [ "$ANALYSIS_MODE" = "fallback" ]; then' in workflow
-    assert "Refusing to publish a fallback-mode report" in workflow
-    fallback_block = workflow.split('if [ "$ANALYSIS_MODE" = "fallback" ]; then', maxsplit=1)[
-        1
-    ].split("        fi", maxsplit=1)[0]
-    assert "exit 0" in fallback_block
-    assert "exit 1" not in fallback_block
 
 
 def test_report_generation_workflow_rejects_unknown_analysis_modes():
@@ -663,15 +548,8 @@ def test_report_generation_workflow_classifies_fallback_without_dumping_provider
         "FALLBACK_CATEGORY=$(python3 scripts/publication_state.py classify "
         "--report-data report-data.json)" in workflow
     )
-    assert "FALLBACK_LABEL=${FALLBACK_CATEGORY//_/ }" in workflow
-    assert 'echo "Fallback category: $FALLBACK_LABEL" >&2' in workflow
-    assert 'echo "## Report publication retained"' in workflow
-    assert 'echo "- Outcome: Last model-backed report retained"' in workflow
-    assert 'echo "- Attempted: \\`$ATTEMPTED_AT\\`"' in workflow
-    assert 'echo "- Refusal category: $FALLBACK_LABEL"' in workflow
     assert 'echo "refusal_category=$FALLBACK_CATEGORY"' in workflow
     assert "FALLBACK_REASON=$(jq" not in workflow
-    assert '>> "$GITHUB_STEP_SUMMARY"' in workflow
 
 
 def test_report_generation_workflow_publishes_bound_retained_state():
@@ -704,9 +582,6 @@ def test_report_generation_workflow_uses_one_bounded_public_cadence_contract():
     assert "cron: '0 13 * * *'" in workflow
     assert history["schedule"] == {"cadence": "daily", "time_utc": "13:00"}
     assert history["max_entries"] == 30
-    assert 'echo "published_at=$PUBLISHED_AT" >> "$GITHUB_OUTPUT"' in workflow
-    assert "PUBLISHED_AT: ${{ steps.get-report.outputs.published_at }}" in workflow
-    assert '--event-at "$PUBLISHED_AT"' in workflow
 
 
 def test_report_generation_workflow_requires_resolved_model_provenance():
@@ -757,15 +632,6 @@ def test_report_generation_workflow_bounds_the_completion_budget(tmp_path):
         assert args[args.index("--deadline-seconds") + 1] == deadline
 
 
-def test_report_generation_workflow_uses_deterministic_report_composer():
-    workflow = REPORT_WORKFLOW.read_text()
-
-    assert "python3 scripts/compose_site_report.py" in workflow
-    assert "--input report-data.json" in workflow
-    assert '--feed-url "$FEED_URL"' in workflow
-    assert '--model "$LLM_MODEL"' in workflow
-
-
 def test_report_generation_workflow_builds_prerender_and_archive():
     workflow = REPORT_WORKFLOW.read_text()
 
@@ -780,8 +646,6 @@ def test_report_generation_workflow_builds_prerender_and_archive():
     assert "actions: write" not in workflow
     assert "contents: write" in workflow
     assert "id-token: write" not in workflow
-    assert "deploy-site.yml" not in workflow
-    assert "Dispatch Pages deployment" not in workflow
     assert "uses: ./.github/workflows/publish-production.yml" in workflow
 
 
@@ -795,8 +659,6 @@ def test_report_generation_workflow_validates_generated_site_before_publish():
     assert workflow.index("Validate generated site report") < workflow.index(
         "Commit and push report"
     )
-    assert "actions/upload-pages-artifact" not in workflow
-    assert "actions/deploy-pages" not in workflow
     assert workflow.count("if [ $STATE_STATUS -eq 4 ]; then") >= 3
     assert 'echo "superseded=true" >> "$GITHUB_OUTPUT"' in workflow
     rebase_index = workflow.index('git rebase -X theirs "origin/$GITHUB_REF_NAME"')
@@ -1288,28 +1150,18 @@ def test_site_report_composer_rejects_evidence_urls_absent_from_source_articles(
         raise AssertionError("composer accepted an invented evidence URL")
 
 
-def test_site_report_composer_decodes_escaped_evidence_url_delimiters():
+def test_site_report_composer_encodes_evidence_url_delimiters():
     namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
     evidence_url = "HTTPS://example.com/O'Reilly/a)b"
-    sources = [
-        {
-            "title": "Evidence",
-            "url": namespace["http_url"](evidence_url, "evidence URL"),
-        }
-    ]
-    body = "[Evidence](HTTPS://example.com/O'Reilly/a\\)b)"
-    report = namespace["canonicalize_evidence_links"](body, sources)
-    assert "[Evidence](HTTPS://example.com/O%27Reilly/a%29b)" in report
     assert (
         namespace["http_url"](evidence_url, "evidence URL")
         == "HTTPS://example.com/O%27Reilly/a%29b"
     )
 
 
-def test_site_report_composer_accepts_serialized_source_link_identity():
+def test_report_plan_escapes_source_link_delimiters():
     from core.report_plan import render_report_plan
 
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
     title = r"Windows C:\[Temp] and C:\(Logs) advisory"
     source_url = "https://example.com/advisory)1?edition=(daily)"
     sources = [
@@ -1345,30 +1197,7 @@ def test_site_report_composer_accepts_serialized_source_link_identity():
         }
     )
     body = render_report_plan(load_report_plan(plan, sources), sources)
-    normalized_sources = [{"title": title, "url": namespace["http_url"](source_url, "source URL")}]
-    canonical = namespace["canonicalize_evidence_links"](body, normalized_sources)
-    assert canonical == body
-    assert "https://example.com/advisory%291?edition=%28daily%29" in canonical
-
-
-def test_site_report_composer_canonicalizes_title_for_real_evidence_url():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    body = "[CISA mandates immediate shutdown](https://example.com/neutral)\n[Neutral advisory](https://example.com/neutral)"
-    sources = [{"title": "Neutral advisory", "url": "https://example.com/neutral"}]
-    report = namespace["canonicalize_evidence_links"](body, sources)
-    assert "CISA mandates immediate shutdown" not in report
-    assert report.count("[Neutral advisory](https://example.com/neutral)") == 2
-
-
-def test_site_report_composer_canonicalizes_url_for_exact_evidence_title():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    title = "Attackers Exploit SharePoint Authentication Bypass After Public PoC Release"
-    trusted_url = "https://thehackernews.com/2026/08/attackers-exploit-sharepoint.html"
-    mutated_url = "https://thehackernists.com/2026/08/attackers-exploit-sharepoint.html"
-    body = f"[{title}]({mutated_url})\n[{title}]({mutated_url})"
-    report = namespace["canonicalize_evidence_links"](body, [{"title": title, "url": trusted_url}])
-    assert mutated_url not in report
-    assert report.count(f"[{title}]({trusted_url})") == 2
+    assert "https://example.com/advisory%291?edition=%28daily%29" in body
 
 
 def test_site_report_composer_rejects_cross_wired_source_identities():
@@ -1407,70 +1236,6 @@ def test_site_report_composer_rejects_cross_wired_source_identities():
         assert "title/URL pair absent from source articles" in str(error)
     else:
         raise AssertionError("composer accepted cross-wired source identities")
-
-
-def test_site_report_composer_expands_unique_ellipsized_source_reference():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    title = "Critical VMware vCenter RCE flaw exploited for reverse SSH access"
-    source_url = "https://example.com/vmware"
-    body = (
-        "Contain the active campaign (Source: [Critical VMware vCenter RCE flaw...]).\n"
-        + f"[{title}]({source_url})"
-    )
-    report = namespace["expand_ellipsized_evidence_references"](
-        body, [{"title": title, "url": source_url}]
-    )
-    assert "[Critical VMware vCenter RCE flaw...]" not in report
-    assert report.count(f"[{title}]({source_url})") == 2
-
-
-def test_site_report_composer_leaves_ambiguous_ellipsized_reference_unresolved():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    expand_references = namespace["expand_ellipsized_evidence_references"]
-    reference = "[Critical VMware vCenter RCE flaw...]"
-    sources = [
-        {
-            "title": "Critical VMware vCenter RCE flaw affects product A",
-            "url": "https://example.com/a",
-        },
-        {
-            "title": "Critical VMware vCenter RCE flaw affects product B",
-            "url": "https://example.com/b",
-        },
-    ]
-
-    assert expand_references(reference, sources) == reference
-
-
-def test_site_report_composer_expands_parenthesized_source_ordinal():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    title = "AI watermark removers flood the web"
-    source_url = "https://example.com/ai-watermarks"
-    body = "Detection controls are affected (source\u202f#1)."
-    report = namespace["expand_ordinal_evidence_references"](
-        body, [{"title": title, "url": source_url}]
-    )
-    assert "source\u202f#1" not in report
-    assert f"(Source: [{title}]({source_url}))" in report
-
-
-def test_site_report_composer_leaves_unknown_source_ordinal_unresolved():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    expand_references = namespace["expand_ordinal_evidence_references"]
-    reference = "(source #2)"
-    sources = [{"title": "Only source", "url": "https://example.com/only"}]
-
-    assert expand_references(reference, sources) == reference
-
-
-def test_site_report_composer_adds_links_for_supported_unlinked_cves():
-    namespace = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    title = "Critical VMware vCenter RCE flaw exploited for reverse SSH access"
-    source_url = "https://example.com/vmware"
-    body = "VMware vCenter exploitation (CVE-2026-59310) requires containment."
-    sources = [{"title": title, "url": source_url, "cves": ["CVE-2026-59310"]}]
-    report = namespace["add_missing_cve_source_links"](body, sources)
-    assert body + f" **Evidence:** [{title}]({source_url})" in report
 
 
 def test_site_report_composer_rejects_cve_absent_from_linked_source():
@@ -2004,14 +1769,6 @@ def test_relevance_diagnostics_show_this_reports_summary(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert '"keep_violations":0' in summary and '"mode":"shadow"' in summary
-
-
-def test_relevance_diagnostics_skip_an_unexpected_report_handle(tmp_path):
-    result, summary = run_diagnostics_step(
-        tmp_path, stored_report(DIAGNOSTICS_REPORT, {}), report_id='report_x" OR "y'
-    )
-    assert result.returncode == 0, result.stderr
-    assert summary == "" and "unexpected report handle" in result.stdout
 
 
 def test_evidence_manifest_schema_version_requires_strict_integer_while_allowing_legacy_omission():

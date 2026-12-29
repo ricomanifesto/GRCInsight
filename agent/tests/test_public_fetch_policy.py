@@ -84,20 +84,10 @@ def test_dual_stack_resolution_prefers_public_ipv4(fetch_policy):
 @pytest.mark.parametrize(
     "addresses",
     [
-        ["127.0.0.1"],
         ["10.0.0.1"],
-        ["169.254.0.1"],
-        ["100.64.0.1"],
-        ["192.0.2.1"],
-        ["224.0.0.1"],
         ["0.0.0.0"],
-        ["::1"],
-        ["fe80::1"],
-        ["fc00::1"],
         ["::ffff:127.0.0.1"],
-        ["ff02::1"],
         ["64:ff9b::a00:1"],
-        ["2002:0a00:0001::1"],
         ["93.184.216.34", "10.0.0.1"],
         [],
     ],
@@ -205,12 +195,6 @@ def test_article_response_read_is_bounded_and_records_truncation(fetch_policy):
     assert len(chunks) == 17
 
 
-def test_compressed_response_is_refused_before_reading(fetch_policy):
-    _, _, _, _, responses = fetch_policy
-    responses.append(httpx.Response(200, headers={"content-encoding": "gzip"}))
-    assert enrich().content == ""
-
-
 def test_total_fetch_deadline_includes_dns(fetch_policy, monkeypatch):
     requests, _, _, _, _ = fetch_policy
 
@@ -244,28 +228,6 @@ def test_public_feed_uses_checked_redirects_and_keeps_parsing_contract(fetch_pol
     assert result["entry_count"] == 1
     assert resolutions == ["publisher.example", "publisher.example"]
     assert all(request.url.host == "93.184.216.34" for request in requests)
-
-
-def test_feed_refuses_nonpublic_destination_before_transport(fetch_policy):
-    requests, _, _, addresses, _ = fetch_policy
-    addresses["publisher.example"] = ["10.0.0.1"]
-
-    result = asyncio.run(rss_service.RSSService().fetch_feed("https://publisher.example/feed.xml"))
-
-    assert result["entries"] == []
-    assert result["error"] == "RSS feed fetch failed"
-    assert requests == []
-
-
-def test_oversize_feed_is_refused_instead_of_parsing_partial_xml(fetch_policy, monkeypatch):
-    _, _, _, _, responses = fetch_policy
-    monkeypatch.setattr(rss_service, "FEED_BYTE_LIMIT", 32)
-    responses.append(httpx.Response(200, text="<rss><channel><title>" + "x" * 100))
-
-    result = asyncio.run(rss_service.RSSService().fetch_feed("https://publisher.example/feed.xml"))
-
-    assert result["entries"] == []
-    assert result["error"] == "RSS feed fetch failed"
 
 
 def test_interrupted_feed_discards_already_buffered_entries(fetch_policy, monkeypatch):

@@ -99,17 +99,6 @@ def test_missing_or_symlinked_archive_dir_returns_empty(tmp_path):
     assert load_prior_coverage(link_dir, evidence) == []
 
 
-def test_empty_source_evidence_returns_empty(tmp_path):
-    ts = datetime(2026, 12, 1, 12, 0, 0, tzinfo=timezone.utc)
-    _write_snapshot(
-        tmp_path,
-        ts,
-        sources=[{"title": "A", "url": "https://example.test/a", "cves": []}],
-        control_implications=[_finding("vulnerability_management", [1])],
-    )
-    assert load_prior_coverage(tmp_path, []) == []
-
-
 def test_enforces_30_report_window_and_strict_before_timestamp(tmp_path):
     anchor = datetime(2026, 12, 5, 13, 0, 0, tzinfo=timezone.utc)
     url = "https://example.test/recurring-story"

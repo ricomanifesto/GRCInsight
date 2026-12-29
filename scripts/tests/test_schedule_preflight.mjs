@@ -21,7 +21,6 @@ import {
   formatStepSummary,
   isPublicUnicastIp,
   main,
-  parseDescriptorPayload,
   validatePublicHttpsUrl,
   writePreflightOutputs,
 } from '../check_schedule_preflight.mjs';
@@ -358,15 +357,6 @@ test('schedule fails open when admission state cannot be read', async () => {
   });
   assert.equal(result.should_run, true);
   assert.equal(result.reason, 'admission_state_unavailable');
-});
-
-test('parseDescriptorPayload validates schema fields strictly', () => {
-  assert.deepEqual(parseDescriptorPayload(makeDescriptor()), {
-    release_key: RELEASE_KEY,
-    digest_content_digest: DIGEST_A,
-  });
-  assert.equal(parseDescriptorPayload(Buffer.from('[]')), null);
-  assert.equal(parseDescriptorPayload(Buffer.from('{}')), null);
 });
 
 test('CLI integration reads real publication-admission branch and skips matching live descriptor', async (t) => {

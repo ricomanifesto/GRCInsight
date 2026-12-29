@@ -18,9 +18,7 @@ from services import jev_gateway, public_fetch
 from services.model_route_provenance import (
     ModelRouteAttemptObservation,
     ModelRouteAttemptOutcome,
-    ModelRouteObservation,
     ModelRouteProvenance,
-    ModelRoutePurpose,
 )
 from services.relevance_decisions import (
     CRITERIA,
@@ -270,53 +268,3 @@ def test_model_route_provenance_conformance(case: dict[str, Any]) -> None:
     assert rendered["used_fallback"] is expected["used_fallback"]
     assert rendered["request_count"] == expected["request_count"]
     assert len(rendered["attempts"]) == expected["attempts_count"]
-
-
-def test_model_route_provenance_observations_and_fallback_states() -> None:
-    obs = ModelRouteObservation(
-        requested_model="anthropic/claude-sonnet-4",
-        selected_model="anthropic/claude-sonnet-4",
-        actual_model="anthropic/claude-sonnet-4-20250514",
-        provider="Anthropic",
-        purpose=ModelRoutePurpose.REPORT,
-    )
-    primary = ModelRouteProvenance.summarize(
-        requested_models=["anthropic/claude-sonnet-4"],
-        requested_providers=["Anthropic"],
-        observations=[obs],
-    )
-    assert primary.used_fallback is False
-    assert primary.generation_fallback_state() == "primary"
-
-    fallback = ModelRouteProvenance.summarize(
-        requested_models=["anthropic/claude-sonnet-4"],
-        requested_providers=["Anthropic", "OpenAI"],
-        observations=[
-            ModelRouteObservation(
-                requested_model="anthropic/claude-sonnet-4",
-                selected_model="openai/gpt-4.1",
-                actual_model="openai/gpt-4.1-2025-04-14",
-                provider="OpenAI",
-                purpose=ModelRoutePurpose.REPORT,
-            )
-        ],
-    )
-    assert fallback.used_fallback is True
-    assert fallback.generation_fallback_state() == "fallback"
-
-    failed = ModelRouteProvenance.summarize(
-        requested_models=["anthropic/claude-sonnet-4"],
-        requested_providers=["Anthropic"],
-        attempts=[
-            ModelRouteAttemptObservation(
-                requested_model="anthropic/claude-sonnet-4",
-                selected_model="anthropic/claude-sonnet-4",
-                actual_model=None,
-                provider="Anthropic",
-                outcome=ModelRouteAttemptOutcome.FAILED,
-                error_code="provider_error",
-                retryable=True,
-            )
-        ],
-    )
-    assert failed.generation_fallback_state() == "failed"

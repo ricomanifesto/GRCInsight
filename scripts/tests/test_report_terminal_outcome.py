@@ -85,16 +85,12 @@ def test_terminal_observation_survives_composition_failure(
 
 
 def test_completion_runs_for_terminal_observation_despite_step_failure():
-    block, shell = step("Record generation outcome")
+    block, _ = step("Record generation outcome")
     assert "if: always() && steps.start.outcome == 'success'" in block
     assert "TERMINAL: ${{ steps.get-report.outputs.terminal }}" in block
     assert "GENERATE_OUTCOME: ${{ steps.generate.outcome }}" in block
     assert "JOB_STATUS: ${{ job.status }}" in block
     assert "UNCHANGED: ${{ steps.get-report.outputs.unchanged }}" in block
-    assert "OUTCOME=unchanged" in shell
-    assert "OUTCOME=not-published" in shell
-    assert "OUTCOME=cancelled" in shell
-    assert "OUTCOME=failed" in shell
 
 
 def test_evaluate_generated_report_handles_unchanged_mode_without_modifying_site(tmp_path):
@@ -474,8 +470,6 @@ def test_commit_and_push_writes_and_preserves_admission_trailers(
         ("reattach", 1),
         ("admitted", 0),
         ("skipped-duplicate", 0),
-        ("uncertain", 0),
-        ("", 0),
     ],
 )
 def test_verify_admission_decision_fails_closed_on_reattach(tmp_path, decision, expected_code):

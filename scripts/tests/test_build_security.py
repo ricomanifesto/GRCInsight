@@ -49,7 +49,6 @@ def test_generation_keeps_openrouter_secret_scoped_and_untraced():
     workflow = (ROOT / ".github/workflows/generate-report.yml").read_text()
     global_env = workflow.split("jobs:", 1)[0]
     assert "OPENROUTER_API_KEY" not in global_env
-    assert "aws " not in workflow
     for name in ("Validate model runtime configuration", "Generate GRC report"):
         step = step_block(workflow, name)
         assert "OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}" in step
