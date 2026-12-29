@@ -765,6 +765,7 @@ def test_generation_rejects_an_unsupported_figure_after_retry(monkeypatch):
     assert len(calls) == 2
     assert result.report_plan is None
     assert "987654" not in result.content
+    assert result.failure_reason is not None
     assert "figure absent" in result.failure_reason
 
 

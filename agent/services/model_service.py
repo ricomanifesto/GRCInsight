@@ -273,8 +273,8 @@ class GRCModelService:
             total_timeout=total_timeout,
             extended_report_budget=extended_report_budget,
             deadline=model_deadline,
-            **({"activation": activation} if route else {}),
-            **({"transport": transport} if transport is not None else {}),
+            activation=activation if route else RouteActivation.DISABLED,
+            transport=transport,
         )
         self.relevance_mode = "off" if route else settings.grc_relevance_mode
         self.relevance_min_probability = settings.grc_relevance_min_probability

@@ -27,7 +27,7 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import threading
-from typing import Any, Callable, Iterator
+from typing import Any, Callable, Generator
 
 import httpx
 
@@ -172,7 +172,7 @@ def _feed_document(feed: dict[str, Any]) -> dict[str, Any]:
 @contextmanager
 def install_boundaries(
     fixture: dict[str, Any], *, attempt: int, record: Callable[[str], None]
-) -> Iterator[None]:
+) -> Generator[None, None, None]:
     """Install this fixture's boundaries for one attempt, then restore the originals."""
     import importlib
 

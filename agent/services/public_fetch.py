@@ -9,6 +9,7 @@ import socket
 import httpx
 
 from core.runtime import parse_retry_after
+from core.tls import isolated_ssl_context
 
 MAX_REDIRECTS = 3
 DEFAULT_PORTS = {"http": 80, "https": 443}
@@ -224,6 +225,7 @@ async def fetch_public_text(url: str, *, max_bytes: int, timeout: float) -> tupl
             async with httpx.AsyncClient(
                 follow_redirects=False,
                 trust_env=False,
+                verify=isolated_ssl_context(),
                 timeout=timeout,
                 limits=httpx.Limits(max_keepalive_connections=0),
             ) as client:

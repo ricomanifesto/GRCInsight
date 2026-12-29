@@ -88,5 +88,5 @@ def test_readme_and_verification_docs_maintain_modular_structure():
 def test_cors_allowed_origins_defaults_to_production_origin(monkeypatch):
     monkeypatch.delenv("CORS_ALLOWED_ORIGINS", raising=False)
 
-    settings = Settings(_env_file=None)  # ty: ignore[unknown-argument]
+    settings = Settings(_env_file=None)
     assert settings.cors_allowed_origins == ["https://grcinsight.ricomanifesto.com"]

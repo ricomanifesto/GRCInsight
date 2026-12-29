@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
-from typing import Any, Callable, Iterator
+from typing import Any, Callable, Generator
 
 from runtime_adapter import contract
 
@@ -474,7 +474,7 @@ class ReportStore:
         self._db.close()
 
     @contextmanager
-    def _write(self) -> Iterator[sqlite3.Connection]:
+    def _write(self) -> Generator[sqlite3.Connection, None, None]:
         self._db.execute("BEGIN IMMEDIATE")
         try:
             yield self._db

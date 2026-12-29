@@ -11,6 +11,7 @@ from loguru import logger
 
 from core.regulatory_dates import document_effective_date, federal_register_api_url
 from core.runtime import earliest_deadline, get_model_deadline
+from core.tls import isolated_ssl_context
 
 DOCUMENT_FIELDS = ("document_number", "html_url", "type", "effective_on")
 MAX_RESPONSE_BYTES = 256 * 1024
@@ -40,6 +41,7 @@ async def enrich_regulatory_sources(
         timeout=min(2.0, budget),
         follow_redirects=False,
         trust_env=False,
+        verify=isolated_ssl_context(),
         limits=httpx.Limits(max_keepalive_connections=0),
     ) as client:
 

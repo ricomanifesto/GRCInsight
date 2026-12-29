@@ -223,6 +223,39 @@ def test_openrouter_client_retries_transient_provider_error_once():
     assert len(requests) == 2
 
 
+def test_openrouter_client_sends_ascii_json_even_for_malformed_source_text():
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(
+            200,
+            json={"model": "example/model", "choices": [{"message": {"content": "Report"}}]},
+        )
+
+    client = OpenRouterClient(
+        api_key="test-key",
+        max_tokens=4096,
+        base_url="https://openrouter.test/api/v1",
+        transport=httpx.MockTransport(handler),
+    )
+    prompt = "r\u00e9sum\u00e9 \ud800 end"
+
+    result = asyncio.run(
+        client.generate(
+            system_prompt="system",
+            user_prompt=prompt,
+            model=parse_openrouter_model("openrouter/openrouter/free"),
+            title="test",
+        )
+    )
+
+    assert result.text == "Report"
+    assert requests[0].headers["content-type"] == "application/json"
+    assert requests[0].content.isascii()
+    assert json.loads(requests[0].content)["messages"][-1]["content"] == prompt
+
+
 def test_openrouter_client_rejects_text_without_resolved_model_identity():
     def handler(_request):
         return httpx.Response(

@@ -197,6 +197,7 @@ name = "grcinsight-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "fastapi" },
     { name = "feedparser" },
     { name = "httpx" },
@@ -219,6 +220,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", specifier = "==2026.11.20" },
     { name = "fastapi", specifier = "==0.168.5" },
     { name = "feedparser", specifier = "==6.0.14" },
     { name = "httpx", specifier = "==0.29.0" },
