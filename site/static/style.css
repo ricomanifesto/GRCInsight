@@ -358,7 +358,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .archive-list, .publication-history-list { margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
 .archive-controls + .archive-list { margin-top: 0; border-top: 0; }
 .archive-list > li, .publication-history-entry { list-style: none; border-bottom: 1px solid var(--rule); }
-.archive-list > li { padding: 14px 0; }
+/* Not displayed as list items: hiding numbered rows makes the browser renumber them all. */
+.archive-list > li { display: block; padding: 14px 0; }
 .archive-list > li[hidden] { display: none; }
 .archive-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; padding: 2px 0; color: var(--ink); text-decoration: none; }
 .archive-list a:hover span { color: var(--accent); text-decoration: underline; }

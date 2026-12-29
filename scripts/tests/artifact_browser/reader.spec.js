@@ -96,6 +96,8 @@ test('archive index filters reports locally and supports dark theme toggle', asy
   expect(total).toBeGreaterThan(0);
   await expect(page.locator('#archive-filter-status')).toHaveText(`Showing ${total} of ${total} archived reports.`);
   await expect(page.locator('#archive-filter-empty')).toBeHidden();
+  // Numbered rows would make every search renumber the whole list.
+  await expect(items.first()).toHaveCSS('display', 'block');
 
   await page.locator('#archive-control').selectOption({ index: 1 });
   const filtered = await page.locator('.archive-list > li[data-report-key]:not([hidden])').count();
@@ -104,6 +106,7 @@ test('archive index filters reports locally and supports dark theme toggle', asy
   await expect.poll(() => new URL(page.url()).hash).toBe('#sources-by-control');
 
   await page.locator('#archive-search').fill('no-report-should-match-this-token-99999');
+  await expect(items.first()).toBeHidden();
   await expect(page.locator('#archive-filter-status')).toHaveText(`Showing 0 of ${total} archived reports.`);
   await expect(page.locator('#archive-filter-empty')).toBeVisible();
 
