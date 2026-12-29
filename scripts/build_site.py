@@ -1229,6 +1229,7 @@ def _secondary_page_html(
     <link rel="stylesheet" href="../static/style.css">
   </head>
   <body>
+    <script data-saved-theme>document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
     <header class="app-header">
       <div class="container">
         <div class="brand-line">
