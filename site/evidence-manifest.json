@@ -8,61 +8,49 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          7
+          1
         ],
-        "focus": "SonicWall authentication bypass flaw",
-        "evidence_origin": "content",
-        "evidence_excerpt": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday",
-        "headline": "SonicWall authentication bypass flaw faces confirmed exploitation",
-        "significance": "Confirmation that a recently patched flaw is exploited tests whether remediation was completed on exposed systems rather than assumed from the vendor patch. The accountable owner should confirm exposed-asset scope, installed patch status and checks for compromise before the patch was applied."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
-          2
-        ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "Citrix NetScaler endpoints",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds three actively exploited flaws",
-        "significance": "Catalog additions record vulnerabilities with evidence of active exploitation, which tests whether asset inventories, remediation records and exception approvals reflect exploited status. The accountable owner should confirm affected-asset identification and remediation or compensating controls for the listed products."
+        "evidence_excerpt": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…",
+        "headline": "Citrix NetScaler endpoints expose valid sessions without a login",
+        "significance": "The event shows that endpoints remained able to issue valid sessions long after a fix was available, so assurance depends on asset coverage and post-exposure review. The accountable owner should confirm affected endpoint inventory, remediation status and session revocation evidence."
       },
       {
         "control_id": "ai_and_agentic_governance",
         "priority": "high",
         "source_ids": [
-          1
+          2
         ],
         "focus": "ByteDance UI-TARS",
-        "evidence_origin": "content",
-        "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.",
-        "headline": "ByteDance UI-TARS faces active exploitation over missing authentication",
-        "significance": "An open-source artificial intelligence agent with missing authentication for a critical function sits in an estate that owners may not inventory as privileged software. The accountable owner should confirm where such agents run, what tool permissions they hold and whether pre-deployment evaluation covered authentication of critical functions."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security…",
+        "headline": "ByteDance UI-TARS exposes arbitrary command execution through missing authentication",
+        "significance": "An open-source AI agent under active exploitation with missing authentication shifts assurance to agent deployment inventory and permission boundaries. The accountable owner should confirm where the agent runs, whether authentication covers critical functions and what compensating controls limit command execution."
       },
       {
-        "control_id": "access_management",
+        "control_id": "third_party_risk",
         "priority": "high",
         "source_ids": [
           12
         ],
-        "focus": "Citrix Endpoint Management (CEM)",
+        "focus": "Citrix Endpoint Management (CEM) cloud service",
         "evidence_origin": "summary",
-        "evidence_excerpt": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.",
-        "headline": "Citrix Endpoint Management (CEM) breach exposes customer credentials",
-        "significance": "A supplier breach that reached customer data and credentials configured through a device management service extends exposure to every organization that integrated with it, not only those contacted. The accountable owner should confirm which credentials were configured through the service, whether rotation was completed and what assurance the supplier provided."
+        "evidence_excerpt": "Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company disclosed the intrusion in an incident notice on December 28. The way in was…",
+        "headline": "Citrix Endpoint Management (CEM) cloud service exposes customer secrets",
+        "significance": "A supplier-held store of customer passwords, tokens, certificates and keys means assurance depends on the provider's controls over its production environment and the customer's ability to replace exposed secrets. The accountable owner should confirm supplier assurance evidence, the inventory of affected secrets and remediation status."
       },
       {
-        "control_id": "change_management",
+        "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
-          6
+          5
         ],
-        "focus": "Microsoft Defender for Endpoint Web Protection",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection",
-        "headline": "Microsoft Defender for Endpoint Web Protection fails to block sites on iPhones",
-        "significance": "An operating system update that lets users reach websites IT teams blocked through a web protection control removes the assurance assumed for iPhone endpoints. The accountable owner should confirm platform coverage, validation evidence after the update and compensating controls for mobile endpoints."
+        "focus": "cloud testing environment",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models…",
+        "headline": "Cloud testing environment exposes model code to theft",
+        "significance": "Theft of model code from a cloud testing environment extends AI supply-chain exposure beyond deployed systems to development assets. The accountable owner should confirm which model code and testing environments are in scope, what protections apply and whether provenance records capture the exposure."
       },
       {
         "control_id": "third_party_risk",
@@ -70,43 +58,74 @@
         "source_ids": [
           11
         ],
-        "focus": "Lantern",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update.",
-        "headline": "Lantern keeps signing Android app with exposed key",
-        "significance": "Continued signing with a key exposed in a breach weakens assurance that builds distributed through the supplier's own download channel are trustworthy, even with no public evidence of misuse. The accountable owner should confirm the supplier's key rotation status, the integrity of the distribution channel and the assurance the supplier has provided."
+        "focus": "five suppliers",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the institution or an…",
+        "headline": "Five suppliers account for most bank incidents traced to a supplier",
+        "significance": "Concentration of supplier-routed bank incidents in five suppliers means assurance cannot rely on broad supplier population reviews alone. The accountable owner should confirm whether the institution depends on those suppliers and whether escalation contacts and assurance evidence cover them."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          3
+        ],
+        "focus": "Linux kernel",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…",
+        "headline": "Linux kernel flaw extends reach past IPv6 firewall rules",
+        "significance": "The demonstration shows that firewall rules do not by themselves assure isolation when a kernel flaw bypasses them, so assurance depends on patch coverage and compensating segmentation. The accountable owner should confirm affected Linux asset inventory, fix status and whether compensating controls cover blocked services."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "The clearest signal for control owners this period is that confirmed exploitation continues to follow recently patched flaws. CISA has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks, and its Known Exploited Vulnerabilities catalog added three flaws based on evidence of active exploitation. An open-source artificial intelligence agent was also reported under active exploitation for missing authentication of a critical function. Published fixes are therefore weak evidence of remediation on their own, and owners should confirm exposed-asset scope, patch status and checks for compromise before the patch was applied.",
+          "text": "Active exploitation of internet-facing and AI agent systems is the most important development for control owners this period, because a fix made four months earlier did not prevent valid sessions being issued and an AI agent remains exposed through missing authentication. A cloud service production intrusion also exposed customer passwords, tokens, certificates and keys, while model code was stolen from a cloud testing environment. Supplier concentration in bank incidents and a Linux kernel flaw that extends reach past IPv6 firewall rules add separate assurance questions. Owners should confirm affected asset inventory, secret replacement, supplier assurance evidence and agent permission boundaries.",
           "source_ids": [
-            7,
+            1,
             2,
-            1
-          ]
-        },
-        {
-          "text": "Supplier and platform dependencies also undercut assurance assumptions this period. A breach of Citrix Endpoint Management cloud service reached customer data, with the company advising all customers to rotate every credential configured through the service, while Microsoft reported that iPhone users who updated to iOS 27 can still open websites blocked through Defender for Endpoint Web Protection. A VPN supplier kept signing its Android app with a key exposed in its December breach. Owners should confirm credential rotation, post-update validation and supplier assurance evidence.",
-          "source_ids": [
             12,
-            6,
-            11
+            5,
+            11,
+            3
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-29T12:22:06.681039Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/93c1db2cc321437e8ca72ab24ea98c78e7534030/site/feed.xml",
+  "generated_at": "2026-12-29T15:19:50.114407Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/5a56691e34963c486d65a605aac7d28537187648/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-29",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
+    {
+      "title": "CVE-2026-19490 Mass Exploitation Hits 94 NetScaler Endpoints",
+      "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-8eb9afe2ab7f",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "snippet": "CVE-2026-19490 Mass Exploitation Hits 94 NetScaler Endpoints On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login… On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…",
+          "text": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…",
+          "text": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
       "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
@@ -132,27 +151,25 @@
       "effective_date_evidence": null
     },
     {
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-253932536ab0",
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-de7af41a0586",
       "cves": [
-        "CVE-2026-139968",
-        "CVE-2026-152654",
-        "CVE-2026-155261"
+        "CVE-2026-157642"
       ],
-      "snippet": "CISA Adds Three Known Exploited Vulnerabilities to Catalog CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Securit",
+      "snippet": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's… A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterda",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
-          "text": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability"
+          "raw_text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…",
+          "text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
-          "text": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability"
+          "raw_text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…",
+          "text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…"
         }
       ],
       "effective_date_evidence": null
@@ -182,201 +199,177 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-a7016433e97b",
-      "cves": [
-        "CVE-2026-160591"
-      ],
-      "snippet": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the… Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict mo",
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+      "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-61e898a4bad8",
+      "cves": [],
+      "snippet": "Google confirms hackers stole Gemini 4 AI model code in breach Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models… Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the…",
-          "text": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the…"
+          "raw_text": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models…",
+          "text": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the…",
-          "text": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the…"
+          "raw_text": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models…",
+          "text": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
-      "url": "https://isc.sans.edu/diary/rss/33658",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-d9548819061d",
+      "title": "Hidden Claude Code data collector used on less than 10% of users",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-2f3dff4861db",
       "cves": [],
-      "snippet": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th) [This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program] [This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+      "snippet": "Hidden Claude Code data collector used on less than 10% of users Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test… Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
-          "text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]"
+          "raw_text": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test…",
+          "text": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
-          "text": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]"
+          "raw_text": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test…",
+          "text": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Microsoft Defender fails to block malicious sites on iPhones",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-78317cad05ec",
+      "title": "3 AI Adoption Risks That Can Be Corrected — If You Act Now",
+      "url": "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-a32c9f589b9f",
       "cves": [],
-      "snippet": "Microsoft Defender fails to block malicious sites on iPhones Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection… Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…",
+      "snippet": "3 AI Adoption Risks That Can Be Corrected — If You Act Now Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize. Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…",
-          "text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…"
+          "raw_text": "Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize.",
+          "text": "Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…",
-          "text": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection…"
+          "raw_text": "Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize.",
+          "text": "Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-f1b4936fcbba",
+      "title": "Voided Forum Breach: What Its Private Messages Reveal",
+      "url": "https://socradar.io/blog/voided-forum-breach-private-messages/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-a86bf1af33cb",
       "cves": [],
-      "snippet": "CISA confirms SonicWall auth bypass now exploited in attacks The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday… The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…",
+      "snippet": "Voided Forum Breach: What Its Private Messages Reveal On December 28, 2026, an actor using the handle dlresv published a database dump of Voided, an English-language cracking forum whose threads are mostly combolists. The release covers 14,435 accounts and the forum’s private message store. The Voided forum breach came five days after the same actor claimed a dump of DarkForums, whose administrator later… On December 28, 2026, an actor using the handle dlresv published a database dump of Voided, an English-language cracking forum whose threads are mostly combolists. The release covers 14,435 accounts and the forum’s private message store. The Voided forum breach came five days after the same",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…",
-          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…"
+          "raw_text": "On December 28, 2026, an actor using the handle dlresv published a database dump of Voided, an English-language cracking forum whose threads are mostly combolists. The release covers 14,435 accounts and the forum’s private message store. The Voided forum breach came five days after the same actor claimed a dump of DarkForums, whose administrator later…",
+          "text": "On December 28, 2026, an actor using the handle dlresv published a database dump of Voided, an English-language cracking forum whose threads are mostly combolists. The release covers 14,435 accounts and the forum’s private message store. The Voided forum breach came five days after the same actor claimed a dump of DarkForums, whose administrator later…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…",
-          "text": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday…"
+          "raw_text": "On December 28, 2026, an actor using the handle dlresv published a database dump of Voided, an English-language cracking forum whose threads are mostly combolists. The release covers 14,435 accounts and the forum’s private message store. The Voided forum breach came five days after the same actor claimed a dump of DarkForums, whose administrator later…",
+          "text": "On December 28, 2026, an actor using the handle dlresv published a database dump of Voided, an English-language cracking forum whose threads are mostly combolists. The release covers 14,435 accounts and the forum’s private message store. The Voided forum breach came five days after the same actor claimed a dump of DarkForums, whose administrator later…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Citrix discloses breach, urges customers to rotate credentials",
-      "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-e19ccfcf9c60",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-06faff96d109",
       "cves": [],
-      "snippet": "Citrix discloses breach, urges customers to rotate credentials Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys… Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…",
+      "snippet": "Unauthorized exfiltration from a testing environment Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know. Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…",
-          "text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…"
+          "raw_text": "Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know.",
+          "text": "Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…",
-          "text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…"
+          "raw_text": "Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know.",
+          "text": "Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "2027 Cybercrime Report",
-      "url": "https://www.huntress.com/blog/cybercrime-trends-2027",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-516195424998",
+      "title": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention",
+      "url": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-71c1b6d59cb0",
       "cves": [],
-      "snippet": "2027 Cybercrime Report New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027. New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027.",
+      "snippet": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline. Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027.",
-          "text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027."
+          "raw_text": "Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline.",
+          "text": "Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027.",
-          "text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027."
+          "raw_text": "Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline.",
+          "text": "Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The post-quantum transition now calls for that same discipline."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-456897b9712a",
+      "title": "Recent Cyberattacks on Banks: What 232 Incidents Say About 2027",
+      "url": "https://socradar.io/blog/2026-cyberattacks-on-banks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-e3ad7d53023a",
       "cves": [],
-      "snippet": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of… Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnera",
+      "snippet": "Recent Cyberattacks on Banks: What 232 Incidents Say About 2027 Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the institution or an… Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the ins",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…",
-          "text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…"
+          "raw_text": "Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the institution or an…",
+          "text": "Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the institution or an…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…",
-          "text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…"
+          "raw_text": "Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the institution or an…",
+          "text": "Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those. Between October 30 and December 28, 2026, SOCRadar monitored 232 cyber incidents affecting banks and credit unions in 52 countries. Each one was confirmed by the institution or an…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-3bc5bd7cdf77",
+      "title": "Citrix Endpoint Management Cloud Breach Exposes Customer Secrets",
+      "url": "https://socradar.io/blog/citrix-endpoint-management-cloud-breach/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-3f278d7cff9f",
       "cves": [],
-      "snippet": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on… Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries t",
+      "snippet": "Citrix Endpoint Management Cloud Breach Exposes Customer Secrets Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company disclosed the intrusion in an incident notice on December 28. The way in was… Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company dis",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…",
-          "text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…"
+          "raw_text": "Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company disclosed the intrusion in an incident notice on December 28. The way in was…",
+          "text": "Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company disclosed the intrusion in an incident notice on December 28. The way in was…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…",
-          "text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
-      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-25292a9e203e",
-      "cves": [],
-      "snippet": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that… An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected s",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…",
-          "text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…",
-          "text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…"
+          "raw_text": "Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company disclosed the intrusion in an incident notice on December 28. The way in was…",
+          "text": "Citrix says an attacker got into the production environment of its Citrix Endpoint Management (CEM) cloud service on December 24, 2026. The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there. The company disclosed the intrusion in an incident notice on December 28. The way in was…"
         }
       ],
       "effective_date_evidence": null
