@@ -2,10 +2,12 @@
 generation admission path, and the publisher workflow."""
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -111,12 +113,36 @@ print(json.dumps({{"build": build_site.PUBLIC_SITE_URL, "check": check_site_repo
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is required")
-def test_shared_publication_kit():
-    tests = sorted(str(path) for path in (ROOT / "publication" / "test").glob("*.test.js"))
-    result = subprocess.run(
-        ["node", "--test", "--test-concurrency=1", *tests], cwd=ROOT, capture_output=True, text=True, check=False
-    )
-    assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-2000:]
+def test_shared_publication_kit(tmp_path):
+    """Run the kit's test files side by side, one Node process per file.
+
+    One kit test lists the temporary directory to prove that scratch directories
+    are removed, and other files create scratch directories with the same names.
+    Each file gets its own TMPDIR so that it sees only its own.
+    """
+    tests = sorted((ROOT / "publication" / "test").glob("*.test.js"))
+    assert tests
+
+    def run(test: Path) -> subprocess.CompletedProcess[str]:
+        scratch = tmp_path / test.name
+        scratch.mkdir()
+        return subprocess.run(
+            ["node", "--test", "--test-concurrency=1", str(test)],
+            cwd=ROOT,
+            env={**os.environ, "TMPDIR": str(scratch)},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
+        results = list(pool.map(run, tests))
+    failures = [
+        f"{test.name}\n{result.stdout[-4000:]}{result.stderr[-2000:]}"
+        for test, result in zip(tests, results)
+        if result.returncode != 0
+    ]
+    assert not failures, "\n".join(failures)
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is required")
