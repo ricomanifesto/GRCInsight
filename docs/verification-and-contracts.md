@@ -11,7 +11,7 @@ Article analysis can use `typesafe/jev-1.13` through OpenRouter's Decisions API.
 - `GRC_RELEVANCE_MODE=enabled`: apply selection policy `keep-uncertain-v2`.
   - A relevant or irrelevant decision whose selected-label probability meets `GRC_RELEVANCE_MIN_PROBABILITY` (default `0.95`) is accepted.
   - When the decisions are complete and valid, every uncertain or insufficient-evidence article stays selected, including when every article is uncertain.
-  - Report generation makes no generative analysis call for those articles. It takes report aggregates from local entity and risk signals, plus any of the six known framework names those articles contain, and records `fallback_status: not_needed`.
+  - Report generation makes no generative analysis call for those articles. It takes report aggregates from local entity and risk signals, plus GDPR, SOX, PCI DSS, ISO 27001, NIST or CCPA when the title or first 500 characters of one of those articles names it, and records `fallback_status: not_needed`.
   - The analysis API still sends them to one generative call, the whole batch when all are uncertain, which only enriches the aggregates it returns; its prose selections never change article selection. A failed call remains an analysis error for the existing caller to handle, and its selections stay unknown.
   - All articles accepted as irrelevant is a valid zero selection, with no generative call.
   - Unavailable or invalid decisions fall back to the existing analysis for the entire batch.

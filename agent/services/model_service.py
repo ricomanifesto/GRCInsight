@@ -218,21 +218,25 @@ def _named_regulations(line: str) -> list[str]:
     return [reg for reg in ["GDPR", "SOX", "PCI-DSS", "ISO 27001", "NIST", "CCPA"] if reg in line]
 
 
+# Characters of each article the analysis prompt includes.
+ANALYSIS_EXCERPT_CHARS = 500
+
 # The names _named_regulations can report, matched as whole words in source text.
 _SOURCE_REGULATION_NAMES = {
     "GDPR": re.compile(r"\bGDPR\b"),
     "SOX": re.compile(r"\bSOX\b"),
-    "PCI-DSS": re.compile(r"\bPCI[ -]DSS\b"),
-    "ISO 27001": re.compile(r"\bISO(?:/IEC)?[ -]27001\b"),
+    "PCI-DSS": re.compile(r"\bPCI(?:\s+|-)DSS\b"),
+    "ISO 27001": re.compile(r"\bISO(?:/IEC)?(?:\s+|-)27001\b"),
     "NIST": re.compile(r"\bNIST\b"),
     "CCPA": re.compile(r"\bCCPA\b"),
 }
 
 
 def _source_regulation_notes(articles: List[ArticleInput]) -> dict[str, list[str]]:
-    """The framework names these articles contain, in the shape of the category notes."""
+    """Framework names in the text the notes call would read, in the shape of its notes."""
     text = "\n".join(
-        part for item in articles for part in (item.title, item.summary, item.content) if part
+        f"{item.title}\n{(item.content or item.summary or '')[:ANALYSIS_EXCERPT_CHARS]}"
+        for item in articles
     )
     names = [name for name, pattern in _SOURCE_REGULATION_NAMES.items() if pattern.search(text)]
     return {
@@ -931,7 +935,7 @@ The application checks every narrative field against the sources it cites, then 
 Article {i}:
 Title: {article.title}
 URL: {article.url}
-Content: {content[:500]}...
+Content: {content[:ANALYSIS_EXCERPT_CHARS]}...
 Published: {article.published}
 ---"""
 

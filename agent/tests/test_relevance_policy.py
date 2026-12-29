@@ -740,7 +740,9 @@ def test_skipping_the_notes_keeps_framework_names_from_uncertain_articles(monkey
     inputs = articles() + articles()[:1]
     inputs[0].title = "CCPA settlement"
     inputs[1].title = "Fine Over GDPR Violations"
-    inputs[1].summary = "PCI DSS and ISO/IEC 27001 audits. FEDERAL ADMINISTRATION news."
+    inputs[1].content = "PCI  DSS and ISO/IEC 27001 audits. FEDERAL ADMINISTRATION news."
+    # The notes call read only the start of each article.
+    inputs[1].content = inputs[1].content.ljust(500) + "NIST"
     inputs[2].content = "A CISO wants to improve SOX compliance."
     analysis = asyncio.run(model.analyze_articles_for_grc(inputs))["analysis"]
     # Whole names only, and only from articles the notes call would have read.

@@ -704,7 +704,7 @@ async def run_grc_analysis_endpoint(
         logger.info("Step 5: Analyzing articles for GRC content")
         if model_service is not None:
             # The notes would add only framework names to one prompt line, and the
-            # articles' own text supplies those. Waiting for the call delays every
+            # articles' own text supplies the ones it names. Waiting for the call delays every
             # report, and a failed call would refuse it.
             model_service.enrich_uncertain = False
             model_analysis = await model_service.analyze_articles_for_grc(enriched_articles)
