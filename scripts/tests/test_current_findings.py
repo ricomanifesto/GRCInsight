@@ -372,6 +372,10 @@ def test_build_site_check_detects_missing_or_tampered_current_findings(tmp_path,
     (site_dir / "publication-history.json").write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
 
     monkeypatch.setattr(build_site, "REPO_ROOT", tmp_path)
+    # Keep this small site out of the full site's shared build cache.
+    monkeypatch.setattr(
+        build_site, "SITE_BUILD_CACHE_PATH", tmp_path / ".cache" / "site-build-v1.json"
+    )
     monkeypatch.setattr(build_site, "SITE_DIR", site_dir)
     monkeypatch.setattr(build_site, "INDEX_MD", site_dir / "index.md")
     monkeypatch.setattr(build_site, "INDEX_HTML", site_dir / "index.html")

@@ -987,6 +987,8 @@ def test_site_builder_rebuilds_archive_reading_view_from_preserved_markdown(tmp_
         markdown,
         (REPO_ROOT / "site/index.html").read_text(),
         publication_history=history,
+        # A one-report archive would replace the full site's entries in the shared cache.
+        cache_path=None,
     )
     html = outputs[snapshot / "index.html"]
     assert "Preserved evidence." in html

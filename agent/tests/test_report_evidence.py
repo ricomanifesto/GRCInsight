@@ -302,6 +302,8 @@ def test_archive_rebuild_uses_reader_projection_without_rewriting_evidence(tmp_p
         (site / "index.html").read_text(),
         state,
         history,
+        # A one-report archive would replace the full site's entries in the shared cache.
+        cache_path=None,
     )
     assert "report-citation" in outputs[snapshot / "index.html"]
     assert "Inferred Control and Governance Implications" in outputs[snapshot / "index.html"]
