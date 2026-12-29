@@ -414,7 +414,7 @@ const fs = require('fs');
 const vm = require('vm');
 const rendererPath = process.argv[1];
 const renderer = new vm.Script(fs.readFileSync(rendererPath, 'utf8'), { filename: 'renderer.js' });
-const {origins, reports} = JSON.parse(fs.readFileSync(0, 'utf8'));
+const {origins, firstIndex, reports} = JSON.parse(fs.readFileSync(0, 'utf8'));
 const rendered = reports.map(({markdown, reviewMap}, index) => {
   // A fresh context per report keeps each rendering isolated, exactly as if
   // it ran in its own process; only the compiled script is shared.
@@ -424,7 +424,7 @@ const rendered = reports.map(({markdown, reviewMap}, index) => {
     renderer.runInContext(context);
     return context.window.GRCInsightRenderer.renderReportDocument(markdown, reviewMap, origins);
   } catch (error) {
-    error.message = `report ${index}: ${error.message}`;
+    error.message = `report ${firstIndex + index}: ${error.message}`;
     throw error;
   }
 });
@@ -432,23 +432,22 @@ process.stdout.write(JSON.stringify(rendered));
 """
 
 
-def render_reports(
-    reports: list[tuple[str, object]],
-    review_maps: list[list[dict[str, str]]] | None = None,
-) -> list[str]:
-    """Render (markdown, manifest) pairs with one Node process for the batch.
+# Node keeps the contexts of a whole batch in memory, so a cold build of the full
+# archive renders in several processes instead of holding every report at once.
+RENDER_BATCH_SIZE = 100
 
-    ``review_maps`` lets a caller that already gated each plan pass the rows
-    instead of loading and validating every plan a second time.
-    """
-    if not reports:
-        return []
-    if review_maps is None:
-        review_maps = [review_map_rows(markdown, manifest) for markdown, manifest in reports]
+
+def _render_batch(
+    origins: object,
+    reports: Sequence[tuple[str, object]],
+    review_maps: Sequence[list[dict[str, str]]],
+    first_index: int,
+) -> list[str]:
     result = subprocess.run(
         ["node", "-e", RENDER_BATCH_SCRIPT, str(RENDERER_JS)],
         input=json.dumps({
-            "origins": presentation_origins(),
+            "origins": origins,
+            "firstIndex": first_index,
             "reports": [
                 {"markdown": markdown, "reviewMap": review_map}
                 for (markdown, _manifest), review_map in zip(reports, review_maps)
@@ -462,6 +461,27 @@ def render_reports(
     rendered = json.loads(result.stdout)
     if not isinstance(rendered, list) or len(rendered) != len(reports):
         fail("renderer returned an unexpected number of reports")
+    return rendered
+
+
+def render_reports(
+    reports: list[tuple[str, object]],
+    review_maps: list[list[dict[str, str]]] | None = None,
+) -> list[str]:
+    """Render (markdown, manifest) pairs in order, one Node process per batch.
+
+    ``review_maps`` lets a caller that already gated each plan pass the rows
+    instead of loading and validating every plan a second time.
+    """
+    if not reports:
+        return []
+    if review_maps is None:
+        review_maps = [review_map_rows(markdown, manifest) for markdown, manifest in reports]
+    origins = presentation_origins()
+    rendered: list[str] = []
+    for start in range(0, len(reports), RENDER_BATCH_SIZE):
+        end = start + RENDER_BATCH_SIZE
+        rendered += _render_batch(origins, reports[start:end], review_maps[start:end], start)
     return rendered
 
 

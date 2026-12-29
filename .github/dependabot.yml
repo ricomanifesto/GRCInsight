@@ -18,6 +18,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Updates the current toolchain cannot take yet. Security updates are not held.
+    # Remove an entry when its reason no longer applies.
+    ignore:
+      # @typescript-eslint supports TypeScript below 6.1.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # The project runs on Node 24.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       node:
         patterns: ["*"]
