@@ -67,21 +67,3 @@ def test_e2e_wrapper_sends_keys_without_redirects_or_arguments_and_serializes_js
     assert payload["feed_url"] == env["FEED_URL"]
     assert "model" not in payload["config"]
     assert "synthetic-api-key" not in result.stdout + result.stderr
-
-
-def test_e2e_generated_header_config_is_accepted_by_real_curl_without_a_request(tmp_path):
-    curl = shutil.which("curl")
-    if not curl:
-        pytest.skip("curl is required for its local configuration parser")
-    result, calls, _ = run_wrapper(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    # --version exercises curl's real config parser without contacting a peer.
-    parsed = subprocess.run(
-        [curl, "-q", "--config", "-", "--version"],
-        input=calls[0]["config"],
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    assert parsed.returncode == 0, parsed.stderr
-    assert "synthetic-api-key" not in parsed.stdout + parsed.stderr

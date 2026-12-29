@@ -8,109 +8,133 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          1
+          2
         ],
         "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds three actively exploited flaws",
-        "significance": "The catalog listing changes assurance because the vulnerabilities are a frequent attack vector and pose risks to the federal enterprise. The vulnerability owner should confirm affected asset scope and remediation or compensating control evidence."
+        "evidence_excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds three vulnerabilities on active exploitation evidence",
+        "significance": "The listing changes remediation prioritization because CISA bases it on evidence of active exploitation and identifies risks to the federal enterprise. Owners should confirm whether affected products are present and whether emergency remediation or mitigation evidence is recorded."
       },
       {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          4
+          1
         ],
-        "focus": "HaloPSA platforms",
+        "focus": "ByteDance UI-TARS",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…",
-        "headline": "HaloPSA platforms face exploitation after public exploit release",
-        "significance": "The event challenges assurance because self-hosted HaloPSA platforms used by IT service providers are exposed while unpatched and exploit code is publicly available. The vulnerability, platform and incident response owners should confirm exposure scope, emergency mitigation status and pre-patch compromise checks."
+        "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.",
+        "headline": "ByteDance UI-TARS faces active exploitation after missing authentication flaw",
+        "significance": "Active exploitation of an AI agent with missing authentication changes assurance over agent deployments and their authentication boundaries. Owners should confirm whether the agent is deployed and whether exposure, mitigation and remediation evidence is recorded."
       },
       {
-        "control_id": "ai_and_agentic_governance",
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          6
+          10
         ],
-        "focus": "artificial intelligence (AI) infrastructure",
+        "focus": "NG and MF print management software",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts.",
-        "headline": "Artificial intelligence (AI) infrastructure faces credential theft and cloud account compromise attempts",
-        "significance": "The campaign changes assurance because attempted targeting of artificial intelligence (AI) infrastructure can expose credentials and cloud accounts that support AI services. The AI and security governance owner should confirm the permission scope of deployed AI infrastructure and the evidence of credential protection."
+        "evidence_excerpt": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks",
+        "headline": "NG and MF print management software receives urgent updates after targeted attacks",
+        "significance": "The updates address vulnerabilities chained for remote code execution on internet-facing servers, and the company reports targeted attacks. Owners should confirm update coverage on internet-facing instances and evidence of post-update validation."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          9
+        ],
+        "focus": "Citrix Endpoint Management (CEM)",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.",
+        "headline": "Citrix Endpoint Management (CEM) prompts credential rotation after customer data breach",
+        "significance": "A supplier breach that copied customer data and prompted credential rotation for all customers changes assurance over secrets configured through the service. Owners should confirm dependence on the service, the scope of credentials configured through it and evidence that rotation has been completed."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          7
+          12
         ],
-        "focus": "adalflow",
+        "focus": "Ansible Galaxy",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH…",
-        "headline": "Adalflow releases distribute credential stealer through nine malicious versions",
-        "significance": "The event challenges dependency assurance because nine malicious versions of a Python library named adalflow carried a credential stealer targeting artificial intelligence (AI) API keys and cloud credentials. The supplier risk owner should confirm whether adalflow is deployed and what provenance evidence exists for installed versions."
+        "evidence_excerpt": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.",
+        "headline": "Ansible Galaxy exposes GitHub OAuth tokens through compromised collections",
+        "significance": "The compromise of a public automation registry and uploaded collections changes assurance for credentials used with it, including GitHub OAuth tokens. Owners should confirm their use of the registry, the access granted to those tokens and evidence of token review and remediation."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          2
+          3
         ],
-        "focus": "terminal Vim",
+        "focus": "Azure Arc SQL Server Extension",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw.",
-        "headline": "Terminal Vim allows operating system commands from crafted text files",
-        "significance": "The flaw matters for assurance because a vulnerable terminal Vim can run operating system commands with the opener's privileges despite a strict modeline setting. The vulnerability and asset owners should confirm installed versions and evidence that patch 9.2.1608 or a compensating control is in place."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "medium",
-        "source_ids": [
-          12
-        ],
-        "focus": "legitimate RMM tools",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse.",
-        "headline": "Legitimate RMM tools enable malware deployment through remote management abuse",
-        "significance": "The event matters for monitoring assurance because attackers can use legitimate RMM tools such as ScreenConnect and AnyDesk to deploy malware. The detection and monitoring owner should confirm whether telemetry can distinguish malicious RMM abuse from expected administrative use."
+        "evidence_excerpt": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.",
+        "headline": "Azure Arc SQL Server Extension exposes elevation of privilege through browser reachable flaw",
+        "significance": "The reported flaw in an Azure Arc SQL Server Extension changes assurance over access boundaries for the extension and its service account. Owners should confirm whether the extension is deployed and whether version, configuration and remediation evidence address the reported conditions."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation dominates the review priority for control owners this period. CISA added three vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, and self-hosted HaloPSA platforms used by IT service providers face exploitation after exploit code became publicly available. These events change assurance over vulnerability and platform response because exposure may predate remediation. Vulnerability and platform owners should confirm affected asset scope, emergency mitigation status and pre-patch exposure checks.",
+          "text": "Active exploitation is the leading control concern in this period. CISA added three vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, and ByteDance UI-TARS and PaperCut NG and MF print management software are linked to active exploitation or targeted attacks. Owners should confirm affected asset scope and evidence of emergency remediation or mitigation for internet-facing services.",
           "source_ids": [
+            2,
             1,
-            4
+            10
           ]
         },
         {
-          "text": "AI infrastructure and software supply chain dependencies also require assurance attention. An unknown actor attempted to target artificial intelligence (AI) infrastructure to steal credentials and compromise cloud accounts, while nine malicious versions of a Python library named adalflow carried a credential stealer targeting AI API keys and cloud credentials. Separately, a vulnerable terminal Vim can run operating system commands, and legitimate RMM tools such as ScreenConnect and AnyDesk can deploy malware. AI governance, supplier, vulnerability and monitoring owners should confirm permission scope, version provenance, remediation evidence and detection coverage for these exposures.",
+          "text": "Supplier and access assurance also changed. Citrix reported an Endpoint Management cloud breach that copied customer data and advised all customers to rotate every credential configured through the service, while Ansible Galaxy was compromised with uploaded collections targeting GitHub OAuth tokens. An Azure Arc SQL Server Extension flaw raises access assurance questions. Owners should confirm supplier dependencies, credential exposure and evidence that access boundaries are reviewed.",
           "source_ids": [
-            6,
-            7,
-            2,
-            12
+            9,
+            12,
+            3
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-28T21:17:55.745239Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/a342b78cdace96dfc74c21bac09e20d7727265b1/site/feed.xml",
+  "generated_at": "2026-12-29T09:20:07.183551Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8a102c522f462d1bc6ddf195f3bd17104c641d58/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-28",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/",
+  "digest_issue_date": "2026-12-29",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
     {
+      "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-342f77946780",
+      "cves": [
+        "CVE-2026-81735"
+      ],
+      "snippet": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security… A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0),",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security…",
+          "text": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security…",
+          "text": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-253932536ab0",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-253932536ab0",
       "cves": [
         "CVE-2026-139968",
         "CVE-2026-152654",
@@ -134,9 +158,33 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)",
+      "url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-f6a304da3c6b",
+      "cves": [
+        "CVE-2026-62895"
+      ],
+      "snippet": "Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895) Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will fo",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two.",
+          "text": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two.",
+          "text": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
       "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-a7016433e97b",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-a7016433e97b",
       "cves": [
         "CVE-2026-160591"
       ],
@@ -158,223 +206,177 @@
       "effective_date_evidence": null
     },
     {
-      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
-      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-959925edd58a",
-      "cves": [
-        "CVE-2026-114015"
-      ],
-      "snippet": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the… A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported",
+      "title": "Citrix discloses breach, urges customers to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-e19ccfcf9c60",
+      "cves": [],
+      "snippet": "Citrix discloses breach, urges customers to rotate credentials Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys… Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…",
-          "text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…"
+          "raw_text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…",
+          "text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…",
-          "text": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the…"
+          "raw_text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…",
+          "text": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-88d1867898fb",
+      "title": "2027 Cybercrime Report",
+      "url": "https://www.huntress.com/blog/cybercrime-trends-2027",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-516195424998",
       "cves": [],
-      "snippet": "HaloPSA urges self-hosted users to go offline amid zero-day attacks Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available… Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…",
+      "snippet": "2027 Cybercrime Report New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027. New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027.",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…",
-          "text": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…"
+          "raw_text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027.",
+          "text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…",
-          "text": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available…"
+          "raw_text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027.",
+          "text": "New Huntress survey data shows nearly 1 in 5 organizations saw attacks on their AI infrastructure this year. Discover 9 cybercrime trends shaping 2027."
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
-      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-38d99e058ae2",
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-456897b9712a",
       "cves": [],
-      "snippet": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too. Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that che",
+      "snippet": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of… Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnera",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.",
-          "text": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too."
+          "raw_text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…",
+          "text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.",
-          "text": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too."
+          "raw_text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…",
+          "text": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
-      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-25cd586db4c2",
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-3bc5bd7cdf77",
       "cves": [],
-      "snippet": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"… Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to ste",
+      "snippet": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on… Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries t",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"…",
-          "text": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"…"
+          "raw_text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…",
+          "text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"…",
-          "text": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"…"
+          "raw_text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…",
+          "text": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today. There is no public evidence that anyone has used the key to push a fake update. The developers left the key in place on…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
-      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-4f0ea43b164b",
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-25292a9e203e",
       "cves": [],
-      "snippet": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH… Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which too",
+      "snippet": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that… An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected s",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH…",
-          "text": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH…"
+          "raw_text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…",
+          "text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH…",
-          "text": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH…"
+          "raw_text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…",
+          "text": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
-      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-574c930342af",
+      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-2eedbe0bb410",
       "cves": [],
-      "snippet": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are… Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, ",
+      "snippet": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not… PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, v",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are…",
-          "text": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are…"
+          "raw_text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…",
+          "text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are…",
-          "text": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are…"
+          "raw_text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…",
+          "text": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and 25.0.15, went out today and address seven vulnerabilities, two of them rated critical. The company is aware of a small number of targeted attacks and has not…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
-      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-49fdd605ecb5",
+      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-507c76e35e2e",
       "cves": [],
-      "snippet": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security… Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by An",
+      "snippet": "What Happens When Security Teams Give AI a Goal Instead of a Task At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash… At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the atta",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security…",
-          "text": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security…"
+          "raw_text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…",
+          "text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security…",
-          "text": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security…"
+          "raw_text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…",
+          "text": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Mistral AI discloses breach, asks users to rotate credentials",
-      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-253a7835f2b9",
+      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-29/#reporting-4421ce592d73",
       "cves": [],
-      "snippet": "Mistral AI discloses breach, asks users to rotate credentials Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November… Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November…",
+      "snippet": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account. Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity sai",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November…",
-          "text": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November…"
+          "raw_text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.",
+          "text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account."
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November…",
-          "text": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Anthropic removes Claude app system scanner after privacy backlash",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-d4219c9c6918",
-      "cves": [],
-      "snippet": "Anthropic removes Claude app system scanner after privacy backlash Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch… Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch…",
-          "text": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch…",
-          "text": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Abuse With RMMs: The Needle in a Haystack",
-      "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-28/#reporting-d3fdbe319e35",
-      "cves": [],
-      "snippet": "Abuse With RMMs: The Needle in a Haystack Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42. Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42.",
-          "text": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42.",
-          "text": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42."
+          "raw_text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account.",
+          "text": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account."
         }
       ],
       "effective_date_evidence": null

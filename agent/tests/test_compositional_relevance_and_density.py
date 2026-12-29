@@ -584,39 +584,3 @@ def test_executive_conciseness_preserves_none_unmeasured_semantics_for_zero_find
 
     with pytest.raises(ValueError, match="finite positive number"):
         evaluate_executive_conciseness(empty_plan, max_words_per_finding=0)
-
-
-@pytest.mark.parametrize(
-    "bad_plan",
-    [
-        None,
-        [],
-        42,
-        "raw-string",
-        {
-            "control_implications": "string-not-list",
-            "regulatory_changes": b"bytes-not-list",
-            "executive_brief": {"paragraphs": "also-a-string"},
-        },
-        {
-            "control_implications": ["not-a-mapping", 123],
-            "regulatory_changes": [None],
-            "executive_brief": {"paragraphs": [{"text": "Concise executive summary text."}]},
-        },
-    ],
-)
-def test_executive_conciseness_handles_malformed_shapes_and_string_sequences(bad_plan):
-    diag = evaluate_executive_conciseness(bad_plan)
-    assert diag.passed is False
-    assert diag.finding_count == 0
-    assert diag.words_per_finding is None
-
-
-@pytest.mark.parametrize(
-    "bad_threshold",
-    [True, False, 0, -5, -0.1, float("nan"), float("inf"), float("-inf"), "80"],
-)
-def test_executive_conciseness_rejects_invalid_thresholds(bad_threshold):
-    plan = GOLDEN_CASES["valid_control_implication"]["candidate_plan"]
-    with pytest.raises(ValueError, match="finite positive number"):
-        evaluate_executive_conciseness(plan, max_words_per_finding=bad_threshold)

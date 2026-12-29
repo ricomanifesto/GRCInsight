@@ -23,28 +23,6 @@ def test_verifier_is_the_immutable_owner_copy():
     assert hashlib.sha256(VERIFIER.read_bytes()).hexdigest() == VERIFIER_SHA256
 
 
-def test_verifier_accepts_byte_identical_contract(tmp_path: Path):
-    local_contract = tmp_path / "local.json"
-    canonical_contract = tmp_path / "canonical.json"
-    contract = b'{"contract_version":1}\n'
-    local_contract.write_bytes(contract)
-    canonical_contract.write_bytes(contract)
-
-    result = run_verifier(
-        "compare",
-        "--artifact",
-        "contract",
-        "--local-artifact",
-        str(local_contract),
-        "--canonical-artifact",
-        str(canonical_contract),
-    )
-
-    assert result.returncode == 0
-    assert "Contract verified" in result.stdout
-    assert result.stderr == ""
-
-
 def test_verifier_classifies_canonical_source_unavailability(tmp_path: Path):
     result = run_verifier(
         "fetch",

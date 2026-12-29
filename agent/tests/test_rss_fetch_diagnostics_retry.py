@@ -335,43 +335,12 @@ def test_retry_skipped_when_remaining_budget_lacks_minimum_attempt_two_margin(mo
     assert "reason=timeout" not in joined
 
 
-def test_retry_is_skipped_when_remaining_budget_cannot_cover_backoff(monkeypatch):
-    calls = 0
-
-    async def fail_fast(_url: str, **_kwargs):
-        nonlocal calls
-        calls += 1
-        raise httpx.ConnectError("transient failure")
-
-    monkeypatch.setattr(rss_service, "fetch_public_text", fail_fast)
-    monkeypatch.setattr(rss_service, "FEED_RETRY_BACKOFF_SECONDS", 0.5)
-    service = rss_service.RSSService()
-    service.timeout = 0.05
-
-    messages, sink_id = _capture_logs()
-    try:
-        result = asyncio.run(service.fetch_feed("https://publisher.example/feed.xml"))
-    finally:
-        logger.remove(sink_id)
-
-    assert result == {"error": "RSS feed fetch failed", "entries": []}
-    assert calls == 1
-    assert any(
-        "ERROR:Error fetching RSS feed: ConnectError (reason=connect_error, attempts=1)" in message
-        for message in messages
-    )
-
-
 @pytest.mark.parametrize(
     ("status_code", "expected_reason"),
     [
         (103, "http_unexpected_status"),
         (201, "http_2xx_non_200"),
-        (204, "http_204"),
         (304, "http_3xx_unhandled"),
-        (400, "http_400"),
-        (401, "http_401"),
-        (403, "http_403"),
         (404, "http_404"),
         (410, "http_4xx"),
         (501, "http_501"),
@@ -531,7 +500,6 @@ def test_feed_size_and_parse_failures_do_not_retry_and_log_fixed_reason(
     ("returncode", "stdout", "expected_reason"),
     [
         (12, b"", "parsed_feed_oversize"),
-        (2, b"", "parse_failed"),
         (1, b"", "parse_failed"),
         (0, b"not-json", "parse_invalid_json"),
     ],

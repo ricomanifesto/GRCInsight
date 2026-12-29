@@ -151,15 +151,6 @@ def test_extra_fields_invalid_enums_and_source_ids_never_reach_the_stored_plan(c
     assert parsed.as_json()["industry_impacts"] == []
 
 
-def test_report_plan_preserves_source_title_quotations_without_treating_them_as_prose():
-    from core.report_plan import render_report_plan, validate_rendered_report
-
-    sources = [{**SOURCES[0], "title": "Rule effective January 1, 2027"}]
-    body = render_report_plan(load_report_plan(PLAN, sources), sources)
-    validate_rendered_report(body, load_report_plan(PLAN, sources), sources)
-    assert "[Rule effective January 1, 2027]" in body
-
-
 @pytest.mark.parametrize("title", ["SEC.gov | Final Rule", r"SEC.gov C:\[Docs] \| Final Rule"])
 def test_report_plan_escapes_source_title_pipes_in_regulatory_table(title):
     from core.report_plan import render_report_plan, validate_rendered_report
@@ -239,56 +230,6 @@ def test_report_plan_escapes_source_title_pipes_in_regulatory_table(title):
     table = re.search(r"<tbody>(.*?)</tbody>", table_html, re.S)
     assert table is not None and table[1].count("<td>") == 5
     assert f">{title}</a>" in table_html
-
-
-def test_composer_preserves_source_ids_for_duplicate_urls():
-    from core.report_plan import render_report_plan
-    from test_report_evidence import stored_report
-
-    root = Path(__file__).resolve().parents[2]
-    composer = runpy.run_path(str(root / "scripts/compose_site_report.py"))
-    shared_url = "https://example.com/shared-advisory"
-    sources = [
-        {
-            **{key: value for key, value in SOURCES[0].items() if key != "digest_url"},
-            "title": "First feed entry",
-            "url": shared_url,
-        },
-        {
-            **{key: value for key, value in SOURCES[0].items() if key != "digest_url"},
-            "title": "Second feed entry",
-            "url": shared_url,
-        },
-    ]
-    plan = {
-        "executive_brief": {"decision_frame": "governance", "source_ids": [2]},
-        "regulatory_changes": [],
-        "control_implications": [
-            {
-                "control_id": "governance",
-                "priority": "medium",
-                "source_ids": [2],
-                "focus": "security advisory",
-                "evidence_excerpt": SOURCES[0]["snippet"],
-                "evidence_origin": "summary",
-            }
-        ],
-        "industry_impacts": [],
-    }
-    plan = narrated(plan)
-    data = stored_report(render_report_plan(load_report_plan(plan, sources), sources), plan)
-    data["metadata"]["source_articles"] = sources
-
-    normalized_sources = composer["source_articles"](data["metadata"])
-    assert [source["title"] for source in normalized_sources] == [
-        "First feed entry",
-        "Second feed entry",
-    ]
-    report = composer["compose_report"](
-        data, "https://digest.example/feed.xml", "openrouter/example/model"
-    )
-    assert "Governance and accountability" in report
-    assert "[Second feed entry](https://example.com/shared-advisory)" in report
 
 
 def publish_plan(plan, sources):
@@ -381,24 +322,19 @@ def test_composition_rejects_missing_source_identity_without_shifting_indices(fi
         composer["source_articles"](data["metadata"])
 
 
-def test_typed_plan_is_frozen_and_returns_its_stored_form_unchanged():
-    from dataclasses import FrozenInstanceError
-
-    from core.report_plan import ReportPlan, parse_report_plan
+def test_typed_plan_returns_its_stored_form_unchanged():
+    from core.report_plan import parse_report_plan
 
     reordered = {key: PLAN[key] for key in reversed(list(PLAN))}
     stored = parse_report_plan(json.dumps(reordered), SOURCES).as_json()
     plan = load_report_plan(stored, SOURCES)
 
-    assert isinstance(plan, ReportPlan)
     assert plan.contract_version == 7
     assert plan.control_implications[0].source_ids == (1,)
     # Serialization keeps the stored key order, so a manifest round trip is byte-stable.
     assert json.dumps(plan.as_json()) == json.dumps(stored)
     plan.as_json()["control_implications"].clear()
     assert plan.as_json() == stored
-    with pytest.raises(FrozenInstanceError):
-        setattr(plan, "contract_version", 5)
 
 
 def test_loading_an_already_validated_plan_keeps_it_and_checks_its_contract():

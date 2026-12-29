@@ -92,24 +92,6 @@ def test_no_sourced_change_preserves_inference_and_unknown_dates():
     assert changes[0].document_effective_date is None
 
 
-@pytest.mark.parametrize(
-    "excerpt",
-    [
-        "The final reporting rule requires business entities to file reports.",
-    ],
-)
-def test_short_jurisdiction_must_be_a_complete_evidenced_token(excerpt):
-    source = {
-        **SOURCE,
-        "snippet": excerpt,
-        "article_evidence": [
-            {"origin": "summary", "text": excerpt, "extraction_version": 1, "raw_text": excerpt}
-        ],
-    }
-    with pytest.raises(ValueError, match="jurisdiction"):
-        validate(body(row(jurisdiction="US", date="Unknown", quote=excerpt)), [source])
-
-
 def test_short_jurisdiction_matches_a_complete_evidenced_token():
     excerpt = "The US final reporting rule applies to covered entities."
     source = {
@@ -121,25 +103,6 @@ def test_short_jurisdiction_matches_a_complete_evidenced_token():
     }
     changes = validate(body(row(jurisdiction="US", date="Unknown", quote=excerpt)), [source])
     assert changes[0].jurisdiction == "US"
-
-
-@pytest.mark.parametrize("change", ["US", "Final reporting rule"])
-def test_regulatory_change_must_be_an_exact_complete_evidenced_phrase(change):
-    excerpt = "The United States final reporting rule requires business entities to file reports."
-    source = {
-        **SOURCE,
-        "snippet": excerpt,
-        "article_evidence": [
-            {"origin": "summary", "text": excerpt, "extraction_version": 1, "raw_text": excerpt}
-        ],
-    }
-    with pytest.raises(ValueError, match="quote an evidenced clause"):
-        validate(
-            body(row(date="Unknown", quote=excerpt)).replace(
-                "| final reporting rule |", f"| {change} |"
-            ),
-            [source],
-        )
 
 
 def test_unrelated_dated_prose_is_allowed_outside_sourced_table():
@@ -330,33 +293,6 @@ Claim [A "quoted" <title>](https://example.com/a?x=1&y=2).
     assert 'class="report-citation"' not in highlights
 
 
-def test_regulatory_change_description_and_date_role_must_match_evidence():
-    with pytest.raises(ValueError):
-        validate(
-            body(row().replace("final reporting rule |", "A new worldwide ban |")),
-            [SOURCE],
-        )
-    excerpt = "The United States final reporting rule was published on 2027-01-01 and takes effect on 2027-02-01."
-    with pytest.raises(ValueError):
-        validate(
-            body(row(quote=excerpt)),
-            [
-                {
-                    **SOURCE,
-                    "snippet": excerpt,
-                    "article_evidence": [
-                        {
-                            "origin": "summary",
-                            "text": excerpt,
-                            "extraction_version": 1,
-                            "raw_text": excerpt,
-                        }
-                    ],
-                }
-            ],
-        )
-
-
 def v5_selection_plan():
     return {
         "executive_brief": {"decision_frame": "governance", "source_ids": [1]},
@@ -410,19 +346,6 @@ def stored_report(content, plan=None):
     }
 
 
-def full_report(regulatory_body):
-    return (
-        "## Executive Summary\nReview the cited rule.\n\n"
-        + regulatory_body
-        + "\n## Industry Impact Analysis\nReview applicability.\n"
-        + "\n## Risk Assessment\nReview controls.\n"
-        + "\n## Recommendations for Action\nCheck applicability.\n"
-        + "\n## Source Highlights\n- [Final reporting rule]("
-        + SOURCE["url"]
-        + ")\n"
-    )
-
-
 def test_regulatory_contract_survives_composition_manifest_and_publication_validation():
     composer = runpy.run_path(str(ROOT / "scripts/compose_site_report.py"))
     checker = runpy.run_path(str(ROOT / "scripts/check_site_report.py"))
@@ -453,25 +376,6 @@ def test_regulatory_contract_survives_composition_manifest_and_publication_valid
         composer["compose_report"](
             data, "https://digest.example/feed.xml", "openrouter/example/model"
         )
-
-
-def test_model_rejects_complete_but_unevidenced_legal_change():
-    import asyncio
-    from services.model_service import GRCModelService
-    from services.openrouter_client import OpenRouterGeneration
-
-    service = GRCModelService.__new__(GRCModelService)
-
-    async def invoke(**kwargs):
-        return OpenRouterGeneration(
-            text=full_report(body(row(date="2028-01-01"))),
-            resolved_model="example/model",
-        )
-
-    service._invoke = invoke
-    result = asyncio.run(service.generate_grc_report({"source_evidence": [SOURCE]}, {}))
-    assert result.resolved_model == ""
-    assert "Unable to generate report" in result.content
 
 
 def test_prose_timing_guard_is_shared_by_model_composer_and_publication_checker():

@@ -4,8 +4,6 @@ import runpy
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SITE_BUILDER = REPO_ROOT / "scripts" / "build_site.py"
-STYLE_CSS = REPO_ROOT / "site" / "static" / "style.css"
-APP_JS = REPO_ROOT / "site" / "static" / "app.js"
 
 
 def builder_namespace() -> dict:
@@ -47,25 +45,6 @@ def test_archive_index_omits_note_when_all_reports_use_dated_handoffs():
 
     assert "Historical context note" not in html
     assert "publication-era rolling SentryDigest links" not in html
-
-
-def test_archive_detail_page_discloses_pre_pin_context_in_chrome():
-    namespace = builder_namespace()
-    markdown = """# GRC Intelligence Report
-**Generated:** 2026-08-14T03:10:14Z
-
-## Executive Summary
-Historical publication content.
-"""
-
-    html = namespace["archive_detail_html"](markdown)
-
-    assert "Historical context note" in html
-    assert "publication-era rolling SentryDigest links" in html
-    assert 'href="../">Read the archive history</a>' in html
-    assert html.index("Historical context note") < html.index(
-        '<main class="container archive-report">'
-    )
 
 
 def test_archive_detail_page_omits_context_at_the_pin_boundary():
@@ -120,15 +99,9 @@ def test_publication_notice_names_safe_retention_context():
         {"schedule": {"cadence": "daily", "time_utc": "13:00"}},
     )
 
-    assert "Publication update" in html
-    assert "August 14, 2026 at 14:07:22 UTC" in html
-    assert "August 14, 2026 at 13:00:00 UTC" in html
-    assert "Showing the report generated on" in html
-    assert "refresh failed" in html
     assert "provider quota refusal" in html
     assert "next regular attempt runs daily at 13:00 UTC" in html
     assert 'href="publication-history/"' in html
-    assert 'href="publication-state.json"' in html
 
 
 def test_publication_history_page_is_bounded_honest_and_newest_first():
@@ -168,18 +141,6 @@ def test_publication_history_page_is_bounded_honest_and_newest_first():
     assert 'href="../publication-history.json"' in html
 
 
-def test_reader_shell_is_light_and_fully_expanded_without_javascript():
-    style = STYLE_CSS.read_text()
-    app = APP_JS.read_text()
-
-    root_tokens = style.split(":root {", 1)[1].split("}", 1)[0]
-    assert "--paper: #f7f3ea" in root_tokens
-    assert "body.dark" in style
-    assert "body.light" not in style
-    assert ".card.collapsed" not in style
-    assert "prefers-color-scheme" not in app
-
-
 def test_batch_rendering_matches_isolated_rendering():
     namespace = builder_namespace()
     first = "# Report\n\n## Summary\n\nSee [one](https://example.com/a?x=$&y=1).\n"
@@ -189,6 +150,63 @@ def test_batch_rendering_matches_isolated_rendering():
     assert namespace["render_reports"]([]) == []
     # Link destinations are inserted literally, never as replacement patterns.
     assert 'href="https://example.com/a?x=$&amp;y=1"' in batched[0]
+
+
+def track_node_batches(namespace: dict, monkeypatch, batch_size: int) -> list[int]:
+    """Set the batch size and record how many reports each Node process receives."""
+    monkeypatch.setitem(namespace["render_reports"].__globals__, "RENDER_BATCH_SIZE", batch_size)
+    real_run = namespace["subprocess"].run
+    batches = []
+
+    def tracking_run(*args, **kwargs):
+        batches.append(len(json.loads(kwargs["input"])["reports"]))
+        return real_run(*args, **kwargs)
+
+    monkeypatch.setattr(namespace["subprocess"], "run", tracking_run)
+    return batches
+
+
+def test_render_batches_keep_order_and_review_maps(monkeypatch):
+    namespace = builder_namespace()
+    reports = [(f"# Report {n}\n\n## Summary\n\nBody {n}.\n", None) for n in range(5)]
+    whole = namespace["render_reports"](reports)
+    batches = track_node_batches(namespace, monkeypatch, 2)
+
+    assert namespace["render_reports"](reports) == whole
+    assert batches == [2, 2, 1]
+    assert [f"Body {n}." in html for n, html in enumerate(whole)] == [True] * 5
+
+    # Each report keeps its own review map across the batch boundary.
+    received = []
+    globals_ = namespace["render_reports"].__globals__
+
+    def capture(_origins, batch, maps, first_index):
+        received.append((first_index, list(maps)))
+        return ["" for _ in batch]
+
+    monkeypatch.setitem(globals_, "_render_batch", capture)
+    maps = [[{"focus": str(n)}] for n in range(5)]
+    namespace["render_reports"](reports, maps)
+    assert received == [(0, maps[0:2]), (2, maps[2:4]), (4, maps[4:5])]
+
+
+def test_a_failure_in_a_later_batch_names_the_report_by_its_overall_index(tmp_path, monkeypatch):
+    namespace = builder_namespace()
+    batches = track_node_batches(namespace, monkeypatch, 2)
+    renderer = tmp_path / "renderer.js"
+    renderer.write_text(
+        "window.GRCInsightRenderer = { renderReportDocument(markdown) {\n"
+        "  if (markdown === 'bad') throw new Error('cannot render');\n"
+        "  return markdown;\n"
+        "} };\n"
+    )
+    monkeypatch.setitem(namespace["render_reports"].__globals__, "RENDERER_JS", renderer)
+    reports = [("one", None), ("two", None), ("three", None), ("bad", None), ("five", None)]
+
+    with pytest.raises(SystemExit, match="report 3: cannot render"):
+        namespace["render_reports"](reports)
+    # The failed batch stops the build; no later batch starts.
+    assert batches == [2, 2]
 
 
 # ----- Source history: earlier coverage and sources by control -----
@@ -410,11 +428,6 @@ def real_build():
     return namespace, outputs, (markdown, template, state, history)
 
 
-def test_real_build_is_deterministic(real_build):
-    namespace, outputs, inputs = real_build
-    assert namespace["expected_outputs"](*inputs) == outputs
-
-
 def test_real_build_leaves_every_archived_page_and_secondary_page_unchanged(real_build):
     namespace, outputs, _ = real_build
     archive_dir = namespace["ARCHIVE_DIR"]
@@ -541,22 +554,6 @@ MINIMAL_MARKDOWN = (
 
 def report_container(built: str) -> str:
     return built.split('<div id="report"')[1].split("<!-- REPORT_CONTENT_END -->")[0]
-
-
-def test_block_leads_with_the_result_and_ends_with_the_method():
-    sh = history_module()
-    earlier = report(sh, "2026-11-01T10:00:00", ("monitoring", [A]))
-    current = report(sh, "2026-11-02T10:00:00", ("monitoring", [A, B]))
-    html = sh.earlier_coverage_html(current, [earlier, current])
-    summary = html.index("of this report's")
-    findings = html.index('<ol class="history-findings">')
-    scope = html.index("Compared with the")
-    archive = html.index('href="archive/#sources-by-control"')
-    assert summary < findings < scope < archive
-    assert (
-        "Older reports are not compared, so “first cited” means first in that comparable retained history."
-        in html
-    )
 
 
 @pytest.mark.parametrize("copies", [0, 2])

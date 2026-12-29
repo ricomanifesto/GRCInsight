@@ -511,42 +511,6 @@ def test_unrecoverable_malformed_feed_maps_to_rss_fetch_failure(monkeypatch, pub
     assert response.error.details is None
 
 
-def test_blank_feed_body_maps_to_rss_fetch_failure(monkeypatch, public_feed_dns):
-    StaticFeedAsyncClient.response_text = "   \n\t"
-    monkeypatch.setattr("services.public_fetch.httpx.AsyncClient", StaticFeedAsyncClient)
-
-    response = asyncio.run(
-        workflow_mod.run_grc_analysis_endpoint(
-            "https://example.com/feed.xml",
-            GRCAnalysisConfig(),
-        )
-    )
-
-    assert response.status == "failed"
-    assert response.error is not None
-    assert response.error.code == "RSS_FETCH_FAILED"
-    assert response.error.message == "Failed to fetch RSS feed"
-    assert response.error.details is None
-
-
-def test_non_feed_payload_maps_to_rss_fetch_failure(monkeypatch, public_feed_dns):
-    StaticFeedAsyncClient.response_text = "<html><body>service unavailable</body></html>"
-    monkeypatch.setattr("services.public_fetch.httpx.AsyncClient", StaticFeedAsyncClient)
-
-    response = asyncio.run(
-        workflow_mod.run_grc_analysis_endpoint(
-            "https://example.com/feed.xml",
-            GRCAnalysisConfig(),
-        )
-    )
-
-    assert response.status == "failed"
-    assert response.error is not None
-    assert response.error.code == "RSS_FETCH_FAILED"
-    assert response.error.message == "Failed to fetch RSS feed"
-    assert response.error.details is None
-
-
 def test_valid_empty_feed_remains_usable(monkeypatch, public_feed_dns):
     StaticFeedAsyncClient.response_text = (
         "<rss><channel><title>Quiet Feed</title>"

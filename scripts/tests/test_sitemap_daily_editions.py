@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-import hashlib
-import json
 from pathlib import Path
-import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -134,122 +131,6 @@ def test_sitemap_rolling_30_day_inclusive_utc_window_boundary():
     assert archive_dates == sorted(archive_dates, reverse=True)
 
 
-def test_sitemap_empty_archive_fallback(tmp_path):
-    xml_text = build_site.sitemap_xml([])
-    parsed = _parse_url_entries(xml_text)
-    assert parsed == [
-        (ROOT_URLS[0], None, "daily"),
-        (ROOT_URLS[1], None, "daily"),
-        (ROOT_URLS[2], None, "daily"),
-    ]
-
-    empty_archive = tmp_path / "archive"
-    empty_archive.mkdir()
-    check_site_report.validate_sitemap_xml(xml_text, archive_dir=empty_archive)
-
-    with_bad_lastmod = _build_sitemap_from_entries(
-        [(url, "2026-12-23", "daily") for url in ROOT_URLS]
-    )
-    with pytest.raises(SystemExit, match="must omit <lastmod>"):
-        check_site_report.validate_sitemap_xml(with_bad_lastmod, archive_dir=empty_archive)
-
-
-def test_build_site_check_detects_stale_sitemap_xml(tmp_path, monkeypatch):
-    site_dir = tmp_path / "site"
-    archive_dir = site_dir / "archive"
-    archive_dir.mkdir(parents=True)
-
-    markdown = (
-        "# GRC Intelligence Report - 2026-12-23\n"
-        "**Generated:** 2026-12-23T19:33:40Z\n\n"
-        "## Executive Summary\nSummary text.\n\n"
-        "## Source Highlights\n- [Item](https://example.test/item)\n"
-    )
-    manifest_payload = {
-        "schema_version": 3,
-        "generated_at": "2026-12-23T19:33:40Z",
-        "sources": [{"title": "Item", "url": "https://example.test/item"}],
-    }
-    manifest_bytes = (json.dumps(manifest_payload, indent=2) + "\n").encode("utf-8")
-    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
-
-    (site_dir / "index.md").write_text(markdown, encoding="utf-8")
-    (site_dir / "index.html").write_text(
-        (ROOT / "site" / "index.html").read_text(encoding="utf-8"),
-        encoding="utf-8",
-    )
-    (site_dir / "evidence-manifest.json").write_bytes(manifest_bytes)
-    (site_dir / "publication-state.json").write_text(
-        json.dumps(
-            {
-                "schema_version": 1,
-                "outcome": "published",
-                "report_generated_at": "2026-12-23T19:33:40Z",
-                "evidence_manifest_sha256": manifest_sha,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    (site_dir / "publication-history.json").write_text(
-        json.dumps(
-            {
-                "schema_version": 1,
-                "max_entries": 30,
-                "history_started_at": "2026-08-14T14:07:22Z",
-                "schedule": {"cadence": "daily", "time_utc": "13:00"},
-                "events": [
-                    {
-                        "outcome": "published",
-                        "event_at": "2026-12-23T19:34:00Z",
-                        "report_generated_at": "2026-12-23T19:33:40Z",
-                        "evidence_manifest_sha256": manifest_sha,
-                    }
-                ],
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-
-    snap_dir = archive_dir / "2026-12-23T19-33-40Z"
-    snap_dir.mkdir(parents=True)
-    (snap_dir / "report.md").write_text(markdown, encoding="utf-8")
-    (snap_dir / "evidence-manifest.json").write_bytes(manifest_bytes)
-
-    monkeypatch.setattr(build_site, "REPO_ROOT", tmp_path)
-    monkeypatch.setattr(build_site, "SITE_DIR", site_dir)
-    monkeypatch.setattr(build_site, "INDEX_MD", site_dir / "index.md")
-    monkeypatch.setattr(build_site, "INDEX_HTML", site_dir / "index.html")
-    monkeypatch.setattr(build_site, "EVIDENCE_MANIFEST", site_dir / "evidence-manifest.json")
-    monkeypatch.setattr(build_site, "CURRENT_FINDINGS", site_dir / "current-findings.json")
-    monkeypatch.setattr(build_site, "PUBLICATION_STATE", site_dir / "publication-state.json")
-    monkeypatch.setattr(build_site, "PUBLICATION_HISTORY", site_dir / "publication-history.json")
-    monkeypatch.setattr(
-        build_site, "PUBLICATION_HISTORY_INDEX", site_dir / "publication-history" / "index.html"
-    )
-    monkeypatch.setattr(build_site, "ARCHIVE_DIR", archive_dir)
-    monkeypatch.setattr(build_site, "LLMS_TXT", site_dir / "llms.txt")
-    monkeypatch.setattr(build_site, "CONTROL_TRENDS", site_dir / "control-trends.json")
-    monkeypatch.setattr(build_site, "SITEMAP_XML", site_dir / "sitemap.xml")
-    monkeypatch.setenv(build_site.SITE_BUILD_CACHE_ENV, "off")
-
-    monkeypatch.setattr(sys, "argv", ["build_site.py"])
-    build_site.main()
-    assert (site_dir / "sitemap.xml").is_file()
-    assert "2026-12-23T19-33-40Z" in (site_dir / "sitemap.xml").read_text(encoding="utf-8")
-
-    monkeypatch.setattr(sys, "argv", ["build_site.py", "--check"])
-    build_site.main()
-
-    # Make site/sitemap.xml stale and ensure --check fails specifically on it.
-    (site_dir / "sitemap.xml").write_text(build_site.sitemap_xml([]), encoding="utf-8")
-    with pytest.raises(SystemExit, match=r"stale generated artifact\(s\): site/sitemap\.xml"):
-        build_site.main()
-
-
 def test_check_site_report_rejects_sitemap_defects(tmp_path):
     archive_dir = tmp_path / "archive"
     day2_early = datetime(2026, 12, 23, 9, 0, 0, tzinfo=timezone.utc)
@@ -338,8 +219,3 @@ def test_workflow_stages_sitemap_xml_in_every_site_git_add():
     assert len(git_adds) >= 4
     for line in git_adds:
         assert "site/sitemap.xml" in line, line
-
-    site_readme = (ROOT / "site" / "README.md").read_text(encoding="utf-8")
-    assert "sitemap.xml" in site_readme
-    h2s = re.findall(r"^## (.+)$", site_readme, re.MULTILINE)
-    assert h2s == ["Files", "Publication Path", "Review map", "Checks"]

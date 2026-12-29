@@ -30,8 +30,8 @@ def test_tarpit_hosts_do_not_starve_fast_publishers_within_budget(monkeypatch):
     monkeypatch.setattr(rss_service, "ENRICHMENT_TIMEOUT", 0.4)
     monkeypatch.setattr(rss_service, "ARTICLE_ENRICH_CONCURRENCY", 6)
 
-    articles = [_article(i, url=f"https://tarpit.example/{i}") for i in range(3)] + [
-        _article(i, url=f"https://fast.example/{i}") for i in range(3, 18)
+    articles = [_article(i, url=f"https://tarpit.example/{i}") for i in range(6)] + [
+        _article(i, url=f"https://fast.example/{i}") for i in range(6, 18)
     ]
     expected_urls = [item.url for item in articles]
 
@@ -53,7 +53,7 @@ def test_tarpit_hosts_do_not_starve_fast_publishers_within_budget(monkeypatch):
                     tarpit_cancelled += 1
                     raise
             await asyncio.sleep(0.005)
-            if url.endswith("/3"):
+            if url.endswith("/6"):
                 return "x" * (rss_service.PAGE_CONTENT_LIMIT + 250), False
             return f"Body for {url}", False
         finally:
@@ -70,21 +70,21 @@ def test_tarpit_hosts_do_not_starve_fast_publishers_within_budget(monkeypatch):
     assert [item.url for item in result] == expected_urls
     assert 1 < peak_concurrency <= rss_service.ARTICLE_ENRICH_CONCURRENCY
     assert in_flight == 0
-    # Per-host circuit breaker trips after 2 consecutive timeouts on tarpit.example,
-    # short-circuiting the 3rd tarpit item without hitting the network.
-    assert tarpit_cancelled == 2
+    # The breaker trips on the 2nd timeout. One waiting item can start between the first
+    # two timeouts, so at most 3 of the 6 tarpit items reach the network.
+    assert 2 <= tarpit_cancelled <= 3
     assert remaining_tasks == 1
 
-    for stalled in result[:3]:
+    for stalled in result[:6]:
         assert stalled.content == ""
         assert stalled.content_origin == "feed_item"
         assert stalled.content_truncated is False
 
-    assert result[3].content == "x" * rss_service.PAGE_CONTENT_LIMIT
-    assert result[3].content_origin == "publisher_page"
-    assert result[3].content_truncated is True
+    assert result[6].content == "x" * rss_service.PAGE_CONTENT_LIMIT
+    assert result[6].content_origin == "publisher_page"
+    assert result[6].content_truncated is True
 
-    for fast in result[4:]:
+    for fast in result[7:]:
         assert fast.content == f"Body for {fast.url}"
         assert fast.content_origin == "publisher_page"
         assert fast.content_truncated is False
