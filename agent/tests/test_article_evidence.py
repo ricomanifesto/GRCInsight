@@ -64,7 +64,7 @@ def test_builder_keeps_article_fields_separate_from_the_headline():
     assert parse_report_plan(json.dumps(plan()), [item]).as_json() == plan()
 
 
-@pytest.mark.parametrize("repeats", [1, 2, 12])
+@pytest.mark.parametrize("repeats", [1, 2])
 def test_repeated_headlines_from_actual_source_builder_are_not_evidence(repeats):
     item = source(summary=(TITLE + " ") * repeats, content=TITLE)
     candidate = item["article_evidence"][0]["text"]

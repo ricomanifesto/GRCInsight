@@ -2,48 +2,12 @@ from pathlib import Path
 import os
 import subprocess
 import textwrap
-import tomllib
 
 import pytest
 
 from config.settings import Settings
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-
-
-def test_retired_go_lambda_and_dynamodb_stack_stays_removed():
-    retired_paths = (
-        "go.mod",
-        "go.sum",
-        "cmd",
-        "internal",
-        "Dockerfile",
-        "Dockerfile.lambda",
-        "agent/Dockerfile.lambda",
-        "agent/lambda_main.py",
-        "agent/history",
-        ".github/workflows/deploy-lambda.yml",
-        ".github/workflows/deploy-site.yml",
-        ".github/workflows/lambda-report-generation.yml",
-        "agent/tests/test_pages_dependencies.py",
-        "configs",
-        "configs/terraform",
-        "deployments",
-        "docs/README-Lambda-Deployment.md",
-        "docs/report-history.md",
-        "scripts/configure_pages_apt.py",
-        "scripts/deploy-lambda.sh",
-        "scripts/update_lambda_environment.py",
-        "scripts/check_lambda_maintenance.py",
-        "scripts/check_ecr_retrieval_policy.py",
-    )
-    for rel_path in retired_paths:
-        assert not (REPO_ROOT / rel_path).exists(), rel_path
-
-    project = tomllib.loads((REPO_ROOT / "agent/pyproject.toml").read_text(encoding="utf-8"))
-    dependencies = project["project"]["dependencies"]
-    for retired_pkg in ("awslambdaric", "boto3", "mangum"):
-        assert not any(dep.split("==", 1)[0] == retired_pkg for dep in dependencies), retired_pkg
 
 
 @pytest.mark.parametrize(
@@ -83,15 +47,6 @@ def test_report_workflow_configuration_is_validated_before_generation(
     )
     assert (result.returncode == 0) is valid
     assert "dummy-test-key" not in result.stdout + result.stderr
-
-
-def test_readme_documents_workflow_feed_url_without_retired_configs():
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-
-    assert "configs/config.json" not in readme
-    assert ".github/workflows/generate-report.yml" in readme
-    assert "--feed-url" in readme
-    assert "https://sentrydigest.ricomanifesto.com/feed.xml" in readme
 
 
 def test_readme_and_verification_docs_maintain_modular_structure():

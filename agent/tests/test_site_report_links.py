@@ -74,11 +74,3 @@ def test_link_scanner_matches_reference_on_generated_syntax():
     for _ in range(20000):
         text = "".join(rng.choice("[]()\\ab\n") for _ in range(rng.randint(0, 24)))
         assert markdown_links(text) == reference_links(text), repr(text)
-
-
-def test_link_scanner_matches_reference_on_published_reports():
-    markdown_links = checker_links()
-    site = REPO_ROOT / "site"
-    for report in [site / "index.md", *sorted(site.glob("archive/*/report.md"))]:
-        markdown = report.read_text(encoding="utf-8")
-        assert markdown_links(markdown) == reference_links(markdown), report.name

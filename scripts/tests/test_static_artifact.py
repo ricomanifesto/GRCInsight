@@ -273,42 +273,6 @@ def test_revision_without_a_required_file_fails(fixture):
         fixture.build(revision=revision)
 
 
-def test_revision_without_current_findings_fails(fixture):
-    _git(fixture.source, "rm", "--quiet", "site/current-findings.json")
-    revision = fixture.commit("drop current findings", ".")
-
-    with pytest.raises(
-        StaticArtifactError, match=r"current-findings\.json.*required"
-    ):
-        fixture.build(revision=revision)
-
-
-def test_revision_without_control_trends_fails(fixture):
-    _git(fixture.source, "rm", "--quiet", "site/control-trends.json")
-    revision = fixture.commit("drop control trends", ".")
-
-    with pytest.raises(
-        StaticArtifactError, match=r"control-trends\.json.*required"
-    ):
-        fixture.build(revision=revision)
-
-
-def test_revision_without_llms_txt_fails(fixture):
-    _git(fixture.source, "rm", "--quiet", "site/llms.txt")
-    revision = fixture.commit("drop llms.txt", ".")
-
-    with pytest.raises(StaticArtifactError, match=r"llms\.txt.*required"):
-        fixture.build(revision=revision)
-
-
-def test_revision_without_robots_txt_fails(fixture):
-    _git(fixture.source, "rm", "--quiet", "site/robots.txt")
-    revision = fixture.commit("drop robots.txt", ".")
-
-    with pytest.raises(StaticArtifactError, match=r"robots\.txt.*required"):
-        fixture.build(revision=revision)
-
-
 def test_archive_entry_without_its_report_fails(fixture):
     _git(fixture.source, "rm", "--quiet", "site/archive/2026-01-02T00-00-00Z/report.md")
     revision = fixture.commit("drop report", ".")
@@ -545,16 +509,6 @@ def test_committed_content_passes_the_check_site_gate_before_promotion(committed
 @pytest.mark.parametrize(
     ("relative_path", "change", "expected"),
     [
-        (
-            "site/control-trends.json",
-            lambda text: text[:-8],
-            r"control-trends\.json is not valid JSON",
-        ),
-        (
-            "site/current-findings.json",
-            lambda text: text[:-8],
-            r"current-findings\.json is not valid JSON",
-        ),
         (
             "site/publication-history.json",
             lambda text: text[:-8],

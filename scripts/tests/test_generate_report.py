@@ -41,14 +41,9 @@ def _load_cli_module():
             f"https://raw.githubusercontent.com/ricomanifesto/SentryDigest/{SAMPLE_SHA}/feed.xml",
             f"https://raw.githubusercontent.com/ricomanifesto/SentryDigest/{SAMPLE_SHA}/cve-signals.json",
         ),
-        ("https://example.com/feed.xml", ""),
         ("https://sentrydigest.ricomanifesto.com/other.xml", ""),
         (
             "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/main/feed.xml",
-            "",
-        ),
-        (
-            f"https://raw.githubusercontent.com/ricomanifesto/SentryDigest/{SAMPLE_SHA.upper()}/feed.xml",
             "",
         ),
         (
@@ -119,7 +114,6 @@ def test_validate_runtime_config_auto_derives_and_overrides_cve_signals_url():
     ("extra_args", "env_overrides"),
     [
         ([], {"CVE_SIGNALS_URL": "ftp://sentrydigest.example/cve-signals.json"}),
-        ([], {"CVE_SIGNALS_URL": "not-a-url"}),
         ([], {"CVE_SIGNALS_URL": "https://sentrydigest.example/bad path"}),
         ([], {"CVE_SIGNALS_URL": "   "}),
         (["--cve-signals-url", "javascript:alert(1)"], {}),

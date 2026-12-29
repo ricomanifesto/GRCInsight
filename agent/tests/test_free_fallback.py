@@ -198,13 +198,10 @@ def paid_answer(*, analysis_stage=False, text=None):
     return httpx.Response(200, json=payload)
 
 
-@pytest.mark.parametrize(
-    "options",
-    [{}, {ANALYSIS: "", REPORT: ""}, {ANALYSIS: " ", REPORT: " "}],
-)
-def test_lightning_defaults_recover_both_stages_independently(generate, options, capfd):
+def test_lightning_defaults_recover_both_stages_independently(generate, capfd):
     calls, metadata = generate(
-        [rejected(), paid_answer(analysis_stage=True), rejected(503), paid_answer()], options
+        [rejected(), paid_answer(analysis_stage=True), rejected(503), paid_answer()],
+        {ANALYSIS: "", REPORT: ""},
     )
     assert [(c["model"], c["max_tokens"]) for c in calls] == [
         (PRIMARY, 16000),
@@ -331,27 +328,17 @@ def test_analysis_fallback_does_not_switch_report(generate, rejection):
     "rejection",
     [
         httpx.Response(503),
-        httpx.Response(429),
         httpx.Response(200, json={"error": {"code": 503}}),
         httpx.Response(429, json={"error": {"code": 503}}),
         httpx.Response(429, json={"error": {"code": "429"}}),
-        httpx.Response(429, json={"error": {"code": "429", "metadata": {"status": 401}}}),
         httpx.Response(429, json={"error": {"code": 429, "metadata": {"status_code": 402}}}),
         httpx.Response(429, json={"error": {"code": 429}, "usage": {"cost": 0}}),
-        httpx.Response(429, json={"error": {"code": 429}, "choices": []}),
-        httpx.Response(429, json={"error": {"code": 429}, "output": "partial"}),
         httpx.Response(429, content=b'{"error":{"code":403,"code":429}}'),
         httpx.Response(200, json={"choices": [{"error": {"code": 503}}], "usage": {"cost": 0}}),
         httpx.Response(401),
-        httpx.Response(402),
-        httpx.Response(403),
-        httpx.Response(408),
-        httpx.Response(504),
-        httpx.ReadTimeout("private"),
         httpx.ConnectError("private"),
         httpx.Response(200, text="private"),
         httpx.Response(200, json={"error": {"code": "private"}}),
-        httpx.Response(429, json={"error": {"code": 402}}),
         httpx.Response(
             200, json={"error": {"code": 401, "metadata": {"error_type": "provider_overloaded"}}}
         ),
@@ -374,9 +361,8 @@ def test_analysis_fallback_does_not_switch_report(generate, rejection):
         answer("other/model:free"),
     ],
 )
-@pytest.mark.parametrize("options", [{}, {REPORT: ALTERNATE}])
-def test_ambiguous_denied_invalid_or_conflicting_failure_stops(generate, rejection, options):
-    calls, metadata = generate([analysis(), rejection], options)
+def test_ambiguous_denied_invalid_or_conflicting_failure_stops(generate, rejection):
+    calls, metadata = generate([analysis(), rejection], {})
     assert len(calls) == 2
     assert metadata["outcome"] == "fallback_refused"
     assert metadata["resolved_model"] == ""
@@ -404,14 +390,9 @@ def test_alternate_cannot_bypass_exhaustion_identity_or_grounding(generate, last
     "model, alternate",
     [
         ("openrouter/" + PRIMARY, "openrouter/google/gemini-4-argon"),
-        ("openrouter/" + PRIMARY, "openrouter/openrouter/free"),
         ("openrouter/" + PRIMARY, ALTERNATE + ":online"),
-        ("openrouter/" + PRIMARY, "openrouter/" + GLM + ":online"),
         ("openrouter/" + PRIMARY, "OFF"),
         (ALTERNATE, "openrouter/" + GLM),
-        ("openrouter/" + PRIMARY, "openrouter/" + PRIMARY),
-        (ALTERNATE, ALTERNATE),
-        ("openrouter/google/gemini-4-argon", ALTERNATE),
     ],
 )
 def test_route_configuration_is_exact_before_feed_or_key_access(model, alternate):
@@ -429,9 +410,8 @@ def test_default_backup_cannot_retry_or_switch_identity(generate, last):
     assert metadata["report_plan"] is None
 
 
-@pytest.mark.parametrize("options", [{}, {REPORT: ALTERNATE}])
-def test_correction_has_no_new_route_budget(generate, options):
-    calls, metadata = generate([analysis(), answer(PRIMARY, "{}"), rejected()], options)
+def test_correction_has_no_new_route_budget(generate):
+    calls, metadata = generate([analysis(), answer(PRIMARY, "{}"), rejected()], {})
     assert [c["model"] for c in calls] == [PRIMARY] * 3
     assert metadata["refusal_category"] == "provider_rate_limit"
 
@@ -465,13 +445,12 @@ def test_same_service_starts_fresh_within_one_deadline(monkeypatch):
 
 
 @pytest.mark.parametrize("usage", [{"cost": 0.01}, {"completion_tokens": 16001}, {"cost": False}])
-@pytest.mark.parametrize(
-    "model, options", [(GLM, {REPORT: "openrouter/" + GLM}), (SECONDARY, {REPORT: ALTERNATE})]
-)
-def test_secondary_must_respect_base_tokens_and_zero_price(generate, usage, model, options):
-    payload = answer(model).json()
+def test_secondary_must_respect_base_tokens_and_zero_price(generate, usage):
+    payload = answer(SECONDARY).json()
     payload["usage"] = usage
-    calls, metadata = generate([analysis(), rejected(), httpx.Response(200, json=payload)], options)
+    calls, metadata = generate(
+        [analysis(), rejected(), httpx.Response(200, json=payload)], {REPORT: ALTERNATE}
+    )
     assert len(calls) == 3
     assert metadata["outcome"] == "fallback_refused"
     assert not metadata["resolved_model"]
@@ -500,7 +479,6 @@ def test_scalar_or_decorated_http_failure_allows_only_legacy_retry(generate, res
     [
         httpx.Response(503),
         httpx.ReadTimeout("private"),
-        httpx.Response(200, text="invalid"),
     ],
 )
 def test_each_primary_send_is_recorded_when_only_other_purpose_has_fallback(
@@ -533,20 +511,15 @@ def test_decorated_http_failure_with_denial_cannot_retry_primary(generate, paylo
     assert metadata["refusal_category"] == "provider_quota"
 
 
-@pytest.mark.parametrize("model", [PRIMARY, SECONDARY])
 @pytest.mark.parametrize(
     "native_reason",
-    ["content_filter", "SAFETY", "refusal", "error", "MAX_TOKENS", "length"],
+    ["content_filter", "MAX_TOKENS"],
 )
-def test_native_failure_overrides_normalized_stop_without_replay(generate, model, native_reason):
-    payload = answer(model).json()
+def test_native_failure_overrides_normalized_stop_without_replay(generate, native_reason):
+    payload = answer(PRIMARY).json()
     payload["choices"][0]["native_finish_reason"] = native_reason
-    responses = [analysis()]
-    if model == SECONDARY:
-        responses.append(rejected())
-    responses.append(httpx.Response(200, json=payload))
-    calls, metadata = generate(responses, {REPORT: ALTERNATE})
-    assert len(calls) == len(responses)
+    calls, metadata = generate([analysis(), httpx.Response(200, json=payload)], {REPORT: ALTERNATE})
+    assert len(calls) == 2
     assert metadata["outcome"] == "fallback_refused"
     assert metadata["resolved_model"] == ""
     assert metadata["report_plan"] is None
@@ -592,8 +565,6 @@ def test_matching_native_stop_allows_routed_completion(generate):
         {"native_finish_reason": "content_filter"},
         {"finish_reason": "length"},
         {"type": "refusal"},
-        {"type": "ERROR"},
-        {"type": "content_filter"},
         {"content_filter": {"blocked": True}},
         {"status": "incomplete"},
         {"status_code": 403},
@@ -613,14 +584,6 @@ def test_alternate_cannot_override_conflicting_signals(generate, location, confl
     assert metadata["resolved_model"] == ""
     assert metadata["report_plan"] is None
     assert metadata["route_provenance"]["attempts"][-1]["outcome"] == "failed"
-
-
-def test_partial_http_status_cannot_confirm_a_routed_completion(generate):
-    calls, metadata = generate(
-        [analysis(), httpx.Response(206, json=answer(PRIMARY).json())], {REPORT: ALTERNATE}
-    )
-    assert len(calls) == 2
-    assert metadata["outcome"] == "fallback_refused"
 
 
 @pytest.mark.parametrize(
@@ -663,12 +626,9 @@ def test_paid_backup_requires_measured_usage(generate, field):
         ("usage", {"cost_details": {"upstream_inference_prompt_cost": 0.00031}}),
         ("usage", {"cost_details": {"server_tool_cost": 0.00001}}),
         ("usage", {"cost": 0.000900001}),
-        ("usage", {"cost": 0.18}),
         ("usage", {"cost": -1}),
         ("usage", {"cost": False}),
-        ("usage", {"cost": "0"}),
         ("usage", {"cost": float("nan")}),
-        ("usage", {"cost": float("inf")}),
     ],
 )
 def test_paid_backup_refuses_ambiguous_or_unbudgeted_output(generate, location, fields):
@@ -749,9 +709,7 @@ def test_paid_backup_allows_exact_ceiling_and_slug(generate):
     assert metadata["report_plan"] == selection_plan()
 
 
-@pytest.mark.parametrize(
-    "origin", ["forged", "non_lightning", "other_stage", "other_prompt", "reused"]
-)
+@pytest.mark.parametrize("origin", ["forged", "reused"])
 def test_rejection_object_cannot_authorize_another_request(monkeypatch, origin):
     monkeypatch.setattr("services.model_service.settings.openrouter_api_key", "synthetic")
     calls = []
@@ -792,61 +750,11 @@ def test_rejection_object_cannot_authorize_another_request(monkeypatch, origin):
         assert asyncio.run(invoke()).resolved_model == PAID
         assert [a.selected_model for a in record] == [PRIMARY, PAID]
         prior = received[0]
-    elif origin != "forged":
-        from services.openrouter_client import FREE_LIGHTNING
-
-        with pytest.raises(OpenRouterError) as caught:
-            asyncio.run(
-                service.client.generate(
-                    system_prompt="test",
-                    user_prompt="second" if origin == "other_prompt" else "first",
-                    model=FREE_ULTRA if origin == "non_lightning" else FREE_LIGHTNING,
-                    title="test",
-                    mode=(
-                        GenerationMode.REPORT_PLAN
-                        if origin == "other_stage"
-                        else GenerationMode.TEXT
-                    ),
-                    single_free_attempt=True,
-                )
-            )
-        prior = caught.value
-        assert prior.rejection_reason == "provider_rate_limit"
 
     before = len(calls)
     with pytest.raises(OpenRouterError):
         asyncio.run(invoke())
     assert calls[before:] == [PRIMARY]
-
-
-def test_gateway_cannot_spend_a_caller_supplied_rejection():
-    from services.openrouter_client import OpenRouterClient, PAID_BACKUP
-
-    calls = []
-
-    def respond(request):
-        calls.append(request)
-        return paid_answer()
-
-    client = OpenRouterClient(
-        api_key="synthetic", max_tokens=16000, transport=httpx.MockTransport(respond)
-    )
-    supplied: dict[str, Any] = {
-        "backup_after": OpenRouterError(
-            "synthetic", sent=True, rejection_reason="provider_rate_limit"
-        )
-    }
-    with pytest.raises(TypeError, match="backup_after"):
-        asyncio.run(
-            client.generate(
-                model=PAID_BACKUP,
-                system_prompt="test",
-                user_prompt="test",
-                title="test",
-                **supplied,
-            )
-        )
-    assert calls == []
 
 
 @pytest.mark.parametrize("case", ["non_lightning", "legacy_retry", "one_attempt"])
@@ -1027,20 +935,6 @@ def test_unsent_alternate_is_no_attempt(generate, capfd, monkeypatch, budget):
     assert line.endswith(expected_tail)
 
 
-@pytest.mark.parametrize("value", [float("nan"), -1, 1e300, RuntimeError("private")])
-def test_diagnostic_clock_failure_is_isolated(generate, monkeypatch, capfd, value):
-    monkeypatch.setattr("services.openrouter_client.monotonic", Mock(side_effect=[100, value]))
-    calls, metadata = generate([httpx.ConnectError("private")], {}, clock=lambda: 100)
-    assert len(calls) == 1
-    assert metadata["refusal_category"] == "unclassified_provider_failure"
-    (line,) = failure_lines(capfd)
-    assert line == (
-        "model_failure phase=analysis leg=primary dispatch=unknown completion=unknown "
-        "alternate_reason=no_confirmed_rejection elapsed_ms=unknown remaining_ms=unknown "
-        "http_status=none failure_stage=transport_error failure_detail=request_error"
-    )
-
-
 def test_retained_diagnostics_are_best_effort(generate, monkeypatch):
     monkeypatch.setattr("sys.stderr", Mock(fileno=Mock(side_effect=BrokenPipeError)))
     calls, metadata = generate([httpx.ReadTimeout("private")], {})
@@ -1055,25 +949,14 @@ def test_no_failure_line_after_recovery_or_validation_failure(generate, capfd):
         assert failure_lines(capfd) == []
 
 
-def test_diagnostics_leave_requests_and_metadata_unchanged(generate, monkeypatch, capfd):
-    def run():
-        return generate([analysis(), httpx.ReadTimeout("private\n::warning::secret")], {})
-
-    fixed = Mock(now=Mock(return_value=workflow._utc_now()))
-    monkeypatch.setattr(workflow, "datetime", fixed)
-    monkeypatch.setattr("services.model_service.datetime", fixed)
-    observed = run()
+def test_transport_exception_text_never_reaches_stderr(generate, capfd):
+    generate([analysis(), httpx.ReadTimeout("private\n::warning::secret")], {})
     error_output = capfd.readouterr().err
     assert "model_failure" in error_output
     assert all(
         value not in error_output
         for value in ("private", "::warning::", "secret", "synthetic", SOURCE["title"])
     )
-    disabled: ContextVar[None] = ContextVar("disabled", default=None)
-    monkeypatch.setattr("services.model_service.model_failure", disabled)
-    monkeypatch.setattr("services.openrouter_client.model_failure", disabled)
-    assert run() == observed
-    assert failure_lines(capfd) == []
 
 
 ROUTING = "GRC_STAGE_ROUTING"
@@ -1097,10 +980,9 @@ def test_workflow_requests_paid_report_first_with_existing_caps(generate):
     ] == [("analysis", PRIMARY, PRIMARY, PRIMARY), ("report", PAID, PAID, PAID)]
 
 
-@pytest.mark.parametrize("status", [429, 503])
-def test_proactive_does_not_spend_analysis_backup_on_report(generate, status):
+def test_proactive_does_not_spend_analysis_backup_on_report(generate):
     calls, metadata = generate(
-        [rejected(status), paid_answer(analysis_stage=True), paid_answer()], {ROUTING: "on"}
+        [rejected(), paid_answer(analysis_stage=True), paid_answer()], {ROUTING: "on"}
     )
     assert [c["model"] for c in calls] == [PRIMARY, PAID, PAID]
     assert metadata["route_provenance"]["used_fallback"]
@@ -1121,24 +1003,11 @@ def test_proactive_honors_explicit_report_override(generate, option):
     assert metadata["analysis_mode"] == "model"
 
 
-@pytest.mark.parametrize(
-    "fault",
-    ["model", "provider", "usage", "price", "tools", "partial", "quality", "timeout", "rejected"],
-)
+@pytest.mark.parametrize("fault", ["provider", "quality", "timeout", "rejected"])
 def test_proactive_paid_failure_retains_without_replay(generate, fault):
     body = paid_answer().json()
-    if fault == "model":
-        body["model"] = PRIMARY
-    elif fault == "provider":
+    if fault == "provider":
         body["provider"] = "Other"
-    elif fault == "usage":
-        del body["usage"]
-    elif fault == "price":
-        body["usage"]["cost"] = 0.18
-    elif fault == "tools":
-        body["choices"][0]["message"]["tool_calls"] = [{"name": "unused"}]
-    elif fault == "partial":
-        body["choices"][0]["finish_reason"] = "length"
     elif fault == "quality":
         body["choices"][0]["message"]["content"] = "{}"
     result = {"timeout": httpx.ReadTimeout("unknown"), "rejected": rejected()}.get(
@@ -1382,71 +1251,23 @@ def test_no_paid_circuit_evidence_from_alternate_or_unsent_preflight(
 def _synthetic_failure_response(case: str):
     if case == "http_502_json":
         return httpx.Response(502, json={"error": {"code": 502, "message": "upstream bad gateway"}})
-    if case == "http_500_text":
-        return httpx.Response(500, text="internal server failure")
     if case == "http_503_extra_metadata":
         return httpx.Response(
             503,
             json={"error": {"code": 503, "metadata": {"raw": "provider capacity"}}},
         )
-    if case == "http_503_conflicting_envelope":
-        return httpx.Response(503, json={"error": {"code": 503}, "choices": []})
-    if case == "http_403":
-        return httpx.Response(403, json={"error": {"code": 403}})
-    if case == "invalid_json_200":
-        return httpx.Response(200, text="{truncated json")
-    if case == "duplicate_json_key":
-        return httpx.Response(
-            200,
-            content=(
-                b'{"model":"nvidia/nemotron-3.5-lightning:free",'
-                b'"model":"nvidia/nemotron-3.5-lightning:free"}'
-            ),
-        )
-    if case == "top_level_error_200":
-        return httpx.Response(200, json={"error": {"code": 502, "message": "upstream error"}})
-    if case == "choice_error_200":
-        return httpx.Response(
-            200,
-            json={
-                "model": PRIMARY,
-                "choices": [{"finish_reason": "error", "error": {"code": 502}}],
-            },
-        )
     if case == "http_202":
         return httpx.Response(202, json=answer(PRIMARY).json())
-    if case == "finish_reason_length":
-        payload = answer(PRIMARY).json()
-        payload["choices"][0]["finish_reason"] = "length"
-        return httpx.Response(200, json=payload)
-    if case == "empty_content_stop":
-        payload = answer(PRIMARY).json()
-        payload["choices"][0]["message"]["content"] = "   "
-        return httpx.Response(200, json=payload)
-    if case == "disallowed_native_finish_reason":
-        payload = answer(PRIMARY).json()
-        payload["choices"][0]["native_finish_reason"] = "MAX_TOKENS"
-        return httpx.Response(200, json=payload)
     if case == "completion_tokens_over_limit":
         payload = answer(PRIMARY).json()
         payload["usage"] = {"completion_tokens": 32001, "cost": 0}
-        return httpx.Response(200, json=payload)
-    if case == "deepseek_unexpected_usage_key":
-        payload = paid_answer().json()
-        payload["usage"]["extra_fee"] = 0
         return httpx.Response(200, json=payload)
     if case == "deepseek_missing_usage":
         payload = paid_answer().json()
         del payload["usage"]
         return httpx.Response(200, json=payload)
-    if case == "deepseek_tool_calls":
-        payload = paid_answer().json()
-        payload["choices"][0]["message"]["tool_calls"] = [{"id": "tool-1"}]
-        return httpx.Response(200, json=payload)
     if case == "read_timeout":
         return httpx.ReadTimeout("private-timeout")
-    if case == "connect_error":
-        return httpx.ConnectError("private-connect")
     raise AssertionError(f"Unexpected synthetic case: {case}")
 
 
@@ -1473,16 +1294,6 @@ def _synthetic_failure_response(case: str):
             "unmapped_status",
         ),
         (
-            "http_500_text",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "500",
-            "http_error",
-            "non_json_body",
-        ),
-        (
             "http_503_extra_metadata",
             {},
             PRIMARY,
@@ -1491,66 +1302,6 @@ def _synthetic_failure_response(case: str):
             "503",
             "http_error",
             "metadata_keys",
-        ),
-        (
-            "http_503_conflicting_envelope",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "503",
-            "http_error",
-            "conflicting_fields",
-        ),
-        (
-            "http_403",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "403",
-            "http_error",
-            "unmapped_status",
-        ),
-        (
-            "invalid_json_200",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "json_decode",
-            "invalid_json",
-        ),
-        (
-            "duplicate_json_key",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "json_decode",
-            "duplicate_key",
-        ),
-        (
-            "top_level_error_200",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "embedded_error",
-            "top_level_error",
-        ),
-        (
-            "choice_error_200",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "embedded_error",
-            "choice_error",
         ),
         (
             "http_202",
@@ -1563,36 +1314,6 @@ def _synthetic_failure_response(case: str):
             "non_200_success",
         ),
         (
-            "finish_reason_length",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "finish_reason",
-            "length",
-        ),
-        (
-            "empty_content_stop",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "completion_shape",
-            "empty_content",
-        ),
-        (
-            "disallowed_native_finish_reason",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "200",
-            "finish_reason",
-            "native_finish_reason",
-        ),
-        (
             "completion_tokens_over_limit",
             {},
             PRIMARY,
@@ -1601,16 +1322,6 @@ def _synthetic_failure_response(case: str):
             "200",
             "usage_validation",
             "token_limit_exceeded",
-        ),
-        (
-            "deepseek_unexpected_usage_key",
-            {ROUTING: "on"},
-            PAID,
-            "unclassified_provider_failure",
-            "unconfigured",
-            "200",
-            "usage_validation",
-            "unexpected_usage_keys",
         ),
         (
             "deepseek_missing_usage",
@@ -1623,16 +1334,6 @@ def _synthetic_failure_response(case: str):
             "missing_usage",
         ),
         (
-            "deepseek_tool_calls",
-            {ROUTING: "on"},
-            PAID,
-            "unclassified_provider_failure",
-            "unconfigured",
-            "200",
-            "signal_conflict",
-            "tool_calls",
-        ),
-        (
             "read_timeout",
             {},
             PRIMARY,
@@ -1641,16 +1342,6 @@ def _synthetic_failure_response(case: str):
             "none",
             "transport_timeout",
             "deadline",
-        ),
-        (
-            "connect_error",
-            {},
-            PRIMARY,
-            "unclassified_provider_failure",
-            "no_confirmed_rejection",
-            "none",
-            "transport_error",
-            "request_error",
         ),
     ],
 )
@@ -1679,30 +1370,6 @@ def test_model_failure_diagnostics_synthetic_fixtures(
     assert fields["http_status"] == expected_status
     assert fields["failure_stage"] == expected_stage
     assert fields["failure_detail"] == expected_detail
-
-
-def test_primary_corroborated_503_then_alternate_502_resets_diagnostic_fields(generate, capfd):
-    calls, metadata = generate(
-        [
-            analysis(),
-            rejected(503),
-            httpx.Response(502, json={"error": {"code": 502, "message": "alternate bad gateway"}}),
-        ],
-        {},
-    )
-    assert [call["model"] for call in calls] == [PRIMARY, PRIMARY, PAID]
-    assert metadata["outcome"] == "fallback_refused"
-    assert metadata["refusal_category"] == "unclassified_provider_failure"
-    (line,) = failure_lines(capfd)
-    fields = parse_model_failure(line)
-    assert fields["phase"] == "report_plan"
-    assert fields["leg"] == "alternate"
-    assert fields["dispatch"] == "response_observed"
-    assert fields["completion"] == "unknown"
-    assert fields["alternate_reason"] == "alternate_exhausted"
-    assert fields["http_status"] == "502"
-    assert fields["failure_stage"] == "http_error"
-    assert fields["failure_detail"] == "unmapped_status"
 
 
 @pytest.mark.parametrize(

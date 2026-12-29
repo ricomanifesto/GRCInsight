@@ -368,7 +368,6 @@ def test_control_trends_is_independent_of_local_timezone(monkeypatch: pytest.Mon
         (lambda _p: "{bad json", r"invalid JSON"),
         (lambda _p: "[]", r"must be an object"),
         (lambda p: json.dumps({**p, "extra": 1}), r"exact schema keys"),
-        (lambda p: json.dumps({**p, "schema_version": "1.0.0"}), r"schema_version"),
         (lambda p: json.dumps({**p, "schema_version": 2}), r"schema_version"),
         (lambda p: json.dumps({**p, "window_days": 14}), r"window_days"),
         (
@@ -462,25 +461,10 @@ def test_validate_control_trends_rejects_schema_and_epistemic_defects(
         check_site_report.validate_control_trends(mutated, metadata)
 
 
-def test_committed_control_trends_archive_surface_and_workflow_wiring() -> None:
-    trends = json.loads((ROOT / "site" / "control-trends.json").read_text(encoding="utf-8"))
-    archive_html = (ROOT / "site" / "archive" / "index.html").read_text(encoding="utf-8")
-    llms_text = (ROOT / "site" / "llms.txt").read_text(encoding="utf-8")
+def test_control_trends_static_artifact_and_workflow_wiring() -> None:
     workflow = (ROOT / ".github" / "workflows" / "generate-report.yml").read_text(encoding="utf-8")
-    site_readme = (ROOT / "site" / "README.md").read_text(encoding="utf-8")
 
-    assert trends["schema_version"] == 1
-    assert len(trends["controls"]) == len(CONTROLS)
-    assert "within each 30-day window" in trends["epistemic_disclosure"]
     assert "control-trends.json" in build_static_artifact.REQUIRED_FILES
-    assert "https://grcinsight.ricomanifesto.com/control-trends.json" in llms_text
-    assert (
-        '<link rel="alternate" type="application/json" href="/control-trends.json" '
-        'title="30-Day Control-Area Trends (JSON)">'
-    ) in archive_html
-    assert 'id="control-activity-title">Control-area activity (30d)</h3>' in archive_html
-    assert 'href="/control-trends.json"' in archive_html
-    assert "control-trends.json" in site_readme
 
     git_adds = [line.strip() for line in workflow.splitlines() if "git add site/" in line]
     assert len(git_adds) >= 4

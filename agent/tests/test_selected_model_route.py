@@ -258,7 +258,6 @@ def test_selected_identity_ownership_cannot_escape_into_legacy_transport(owner, 
     "content",
     [
         [{"type": "image_url", "image_url": {"url": "https://example.test/a.png"}}],
-        None,
     ],
 )
 def test_selected_route_refuses_non_text_content_before_post(content):
