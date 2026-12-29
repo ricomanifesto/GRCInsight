@@ -69,7 +69,7 @@ uv run --project agent python scripts/generate_report.py \
   --output report-data.json
 ```
 
-**The workflow defaults to free Lightning analysis and paid DeepSeek report planning.** Set `GRC_STAGE_ROUTING=off` to start both stages on Lightning, as the standalone CLI does.
+**The workflow defaults to free Lightning analysis and paid DeepSeek report planning.** With relevance decisions enabled, the analysis stage runs only when they are unavailable. Set `GRC_STAGE_ROUTING=off` to start both stages on Lightning, as the standalone CLI does.
 
 The paid route pins `deepseek/deepseek-v4.1-flash-1214` to DigitalOcean via OpenRouter, requires zero data retention and denies data collection. Limits are $0.17 per stage and $0.34 per run, excluding the relevance pilot.
 

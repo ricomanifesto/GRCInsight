@@ -2,7 +2,7 @@
 
 import asyncio
 from decimal import Decimal
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import json
 import re
@@ -218,11 +218,42 @@ def _named_regulations(line: str) -> list[str]:
     return [reg for reg in ["GDPR", "SOX", "PCI-DSS", "ISO 27001", "NIST", "CCPA"] if reg in line]
 
 
+# Characters of each article the analysis prompt includes.
+ANALYSIS_EXCERPT_CHARS = 500
+
+# The names _named_regulations can report, matched as whole words in source text.
+_SOURCE_REGULATION_NAMES = {
+    "GDPR": re.compile(r"\bGDPR\b"),
+    "SOX": re.compile(r"\bSOX\b"),
+    "PCI-DSS": re.compile(r"\bPCI(?:\s+|-)DSS\b"),
+    "ISO 27001": re.compile(r"\bISO(?:/IEC)?(?:\s+|-)27001\b"),
+    "NIST": re.compile(r"\bNIST\b"),
+    "CCPA": re.compile(r"\bCCPA\b"),
+}
+
+
+def _source_regulation_notes(articles: List[ArticleInput]) -> dict[str, list[str]]:
+    """Framework names in the text the notes call would read, in the shape of its notes."""
+    text = "\n".join(
+        f"{item.title}\n{(item.content or item.summary or '')[:ANALYSIS_EXCERPT_CHARS]}"
+        for item in articles
+    )
+    names = [name for name, pattern in _SOURCE_REGULATION_NAMES.items() if pattern.search(text)]
+    return {
+        "regulations_mentioned": names,
+        "frameworks_referenced": [name for name in names if name in ("ISO 27001", "NIST")],
+    }
+
+
 class GRCModelService:
     """Service for model-powered GRC analysis."""
 
     fallback_models: FallbackModels = NO_FALLBACKS
     stage_routing: StageRouting | None = None
+    # Ask the generative model for category notes on articles the decisions
+    # already keep. The notes never change selection. When off, framework names
+    # come from the text of those articles instead.
+    enrich_uncertain: bool = True
 
     def __init__(
         self,
@@ -448,11 +479,16 @@ class GRCModelService:
             return self._wrap_analysis_result(legacy)
         result, failure = await self._try_relevance(articles)
         plan = self._plan(articles, result, failure)
-        if plan.model_selected is None:
+        selected = plan.model_selected
+        if selected is None:
             legacy = await self._analyze_articles_with_model(articles)
             self._record_legacy_selection(articles, plan, legacy)
             return self._wrap_analysis_result(legacy)
         fallback: dict[str, Any] = {}
+        if not self.enrich_uncertain:
+            uncertain = [articles[index] for index in plan.fallback_indices]
+            fallback = {"analysis": _source_regulation_notes(uncertain)}
+            plan = replace(plan, fallback_indices=())
         if plan.fallback_indices:
             # Uncertain positions are already selected. This call only enriches
             # aggregates; its prose selections never change article selection.
@@ -472,9 +508,7 @@ class GRCModelService:
                 )
         self._record_selection(articles, plan, fallback if plan.fallback_indices else None)
         return self._wrap_analysis_result(
-            self._analysis_from_selection(
-                articles, list(plan.model_selected), fallback.get("analysis", {})
-            )
+            self._analysis_from_selection(articles, list(selected), fallback.get("analysis", {}))
         )
 
     def relevance_summary(self) -> dict[str, Any] | None:
@@ -901,7 +935,7 @@ The application checks every narrative field against the sources it cites, then 
 Article {i}:
 Title: {article.title}
 URL: {article.url}
-Content: {content[:500]}...
+Content: {content[:ANALYSIS_EXCERPT_CHARS]}...
 Published: {article.published}
 ---"""
 
