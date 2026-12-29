@@ -15,5 +15,7 @@ def isolated_ssl_context() -> ssl.SSLContext:
     directly keeps certificate and hostname checks on without reading that variable.
     """
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    # Match host names against subjectAltName only, never the older common name.
+    context.hostname_checks_common_name = False
     context.load_verify_locations(cafile=certifi.where())
     return context

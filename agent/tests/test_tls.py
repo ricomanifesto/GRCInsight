@@ -9,6 +9,20 @@ import pytest
 from core.tls import isolated_ssl_context
 from services import jev_gateway, public_fetch, regulatory_sources
 
+# A throwaway public certificate that is not in the bundled CA list.
+UNTRUSTED_CA = """\
+-----BEGIN CERTIFICATE-----
+MIIBcjCCARigAwIBAgIUdrMGn+OE2ZeMUA8HGsctEQOkkk4wCgYIKoZIzj0EAwIw
+HzEdMBsGA1UEAwwUVW50cnVzdGVkIEV4YW1wbGUgQ0EwHhcNMjYxMjI5MTc1NjUy
+WhcNMzYxMjI2MTc1NjUyWjAfMR0wGwYDVQQDDBRVbnRydXN0ZWQgRXhhbXBsZSBD
+QTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABHS1/Qrh3NajhStyvdGwgHr0Peeo
+h7StAGK6hPmLZgWBN70qBZCndI6DqnXQrkMhn9qFf0yZS1kxdlaZonEEm5mjMjAw
+MB0GA1UdDgQWBBR3V580nk2AeJ2CLJa7s6s2YFnYUDAPBgNVHRMBAf8EBTADAQH/
+MAoGCCqGSM49BAMCA0gAMEUCIQCPtLe9mDYMgWbdr1hB/g/ITIVHBXKAnDRnl3Jc
+keqx+gIgddpf5mqNWytlas0qHoQWi7aAAR2Ba5CYfl8vkoYtTC8=
+-----END CERTIFICATE-----
+"""
+
 
 class ClientBuiltError(Exception):
     """Stop a call once its client exists, before any network use."""
@@ -54,5 +68,19 @@ def test_isolated_context_still_verifies_servers():
 
     assert context.verify_mode is ssl.CERT_REQUIRED
     assert context.check_hostname is True
+    assert context.hostname_checks_common_name is False
     assert context.minimum_version >= ssl.TLSVersion.TLSv1_2
     assert context.get_ca_certs()
+
+
+def test_isolated_context_ignores_ca_settings_from_the_environment(monkeypatch, tmp_path):
+    ca_file = tmp_path / "ca.pem"
+    ca_file.write_text(UNTRUSTED_CA)
+    monkeypatch.setenv("SSL_CERT_FILE", str(ca_file))
+
+    def names(context):
+        return [value for ca in context.get_ca_certs() for ((_, value),) in ca["subject"]]
+
+    # The variable works for a default context, so the next check means something.
+    assert "Untrusted Example CA" in names(ssl.create_default_context())
+    assert "Untrusted Example CA" not in names(isolated_ssl_context())
