@@ -47,7 +47,8 @@ def server_address(tmp_path: Path) -> Iterator[tuple[str, int]]:
     server = create_artifact_server(
         root=root, site="GRCInsight", inventory_digest=DIGEST, port=0
     )
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    # shutdown() waits for the next poll, and the default interval is 0.5 seconds.
+    thread = threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True)
     thread.start()
     try:
         yield server.server_address[0], server.server_address[1]
