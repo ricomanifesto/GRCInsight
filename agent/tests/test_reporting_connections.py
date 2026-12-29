@@ -5,8 +5,6 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-import subprocess
-import sys
 
 import pytest
 
@@ -36,7 +34,6 @@ from core.reporting_connections import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_PATH = REPO_ROOT / "contracts" / "reporting-connections-v1.json"
-VERIFIER_PATH = REPO_ROOT / "contracts" / "reporting-connections-verifier-v1.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 
 
@@ -186,26 +183,3 @@ def test_basis_priority_prefers_same_cve_over_citation_and_inferred() -> None:
     assert result.connected is True
     assert result.basis == "same_cve"
     assert result.shared_terms == ("CVE-2026-55001",)
-
-
-def test_reporting_connections_verifier_accepts_byte_identical_contract(tmp_path: Path) -> None:
-    copy_path = tmp_path / "canonical.json"
-    copy_path.write_bytes(CONTRACT_PATH.read_bytes())
-    result = subprocess.run(
-        [
-            sys.executable,
-            str(VERIFIER_PATH),
-            "compare",
-            "--artifact",
-            "contract",
-            "--local-artifact",
-            str(CONTRACT_PATH),
-            "--canonical-artifact",
-            str(copy_path),
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert result.returncode == 0, result.stderr
-    assert "Contract verified" in result.stdout

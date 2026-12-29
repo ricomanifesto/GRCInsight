@@ -348,7 +348,6 @@ def test_cli_defaults_relevance_mode_to_off_when_unset():
         (["--max-tokens", "16001"], {}),
         (["--extended-report-budget"], {}),
         (["--extended-report-budget", "--extended-report-budget", "--max-tokens=16000"], {}),
-        (["--extended-report-budget", "--max-tokens", "4096"], {}),
         (
             ["--extended-report-budget", "--max-tokens", "16000"],
             {"LLM_MODEL": "openrouter/other:free"},

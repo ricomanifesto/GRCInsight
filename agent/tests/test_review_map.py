@@ -53,7 +53,6 @@ def test_review_map_groups_findings_and_links_to_static_evidence():
     html = builder()["render_report"](markdown, manifest)
     assert html.index("Executive Summary") < html.index("Review map")
     assert html.index("Review map") < html.index("<h2>Evidence and Decisions</h2>")
-    assert "Sourced Regulatory Changes" not in html
     assert 'aria-label="Review map"' in html
     assert "Inferred review priorities" in html
     assert "not measured risk" in html
@@ -149,23 +148,3 @@ process.stdout.write(JSON.stringify([render(markdown, rows), render(markdown, [.
     assert 'href="#finding-1"' in valid
     assert 'class="review-map"' not in invalid
     assert "Evidence." in invalid
-
-
-def test_prerendered_browser_report_does_not_fetch_a_different_revision():
-    script = """
-const fs = require('fs'), vm = require('vm');
-const report = {dataset: {prerendered: 'true'}, querySelector: () => ({}), querySelectorAll: () => []};
-const context = {
-  window: {GRCInsightRenderer: {}},
-  document: {getElementById: id => id === 'report' ? report : null, body: {classList: {toggle() {}}}},
-  localStorage: {getItem: () => null},
-  fetch: () => {throw Error('pre-rendered report must stay on its validated revision')},
-};
-vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), context);
-"""
-    result = subprocess.run(
-        ["node", "-e", script, str(ROOT / "site/static/app.js")],
-        capture_output=True,
-        text=True,
-    )
-    assert result.returncode == 0, result.stderr

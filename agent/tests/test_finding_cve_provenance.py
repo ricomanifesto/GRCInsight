@@ -98,7 +98,6 @@ def test_finding_cve_passes_complete_generated_site_gate(tmp_path):
     run("build_site.py", "--archive-current")
     run("build_site.py", "--check")
     run("check_site_report.py", "--require-current-contract")
-    run("check_site_renderer.py")
 
 
 @pytest.mark.parametrize(

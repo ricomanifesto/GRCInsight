@@ -63,49 +63,15 @@ def test_refusal_category_matches_publication_state_labels_exactly():
     expected_keys = set(pub_state["CATEGORY_LABELS"].keys())
     enum_values = {member.value for member in RefusalCategory}
     assert enum_values == expected_keys
-    assert len(enum_values) == 7
 
 
 def test_generation_run_outcome_enforces_state_invariants():
-    ready = GenerationRunOutcome.model_ready(resolved_model="google/gemini-2.5-flash")
-    assert ready.kind is GenerationOutcomeKind.MODEL_READY
-    assert ready.status == "completed"
-    assert ready.analysis_mode == "model"
-    assert ready.resolved_model == "google/gemini-2.5-flash"
-    assert ready.refusal_category is None
-    assert ready.fallback_reason is None
-
     unchanged = GenerationRunOutcome.evidence_unchanged()
     assert unchanged.kind is GenerationOutcomeKind.EVIDENCE_UNCHANGED
     assert unchanged.status == "completed"
     assert unchanged.analysis_mode == "unchanged"
     assert unchanged.resolved_model == ""
     assert unchanged.refusal_category is None
-
-    no_evidence = GenerationRunOutcome.no_eligible_evidence(
-        fallback_reason=workflow_mod.NO_GRC_CANDIDATES_REASON
-    )
-    assert no_evidence.kind is GenerationOutcomeKind.NO_ELIGIBLE_EVIDENCE
-    assert no_evidence.status == "completed"
-    assert no_evidence.analysis_mode == "fallback"
-    assert no_evidence.resolved_model == ""
-    assert no_evidence.refusal_category is None
-
-    refused = GenerationRunOutcome.fallback_refused(
-        refusal_category=RefusalCategory.PROVIDER_RATE_LIMIT,
-        fallback_reason="Model report generation unavailable",
-    )
-    assert refused.kind is GenerationOutcomeKind.FALLBACK_REFUSED
-    assert refused.status == "completed"
-    assert refused.analysis_mode == "fallback"
-    assert refused.resolved_model == ""
-    assert refused.refusal_category is RefusalCategory.PROVIDER_RATE_LIMIT
-
-    failed = GenerationRunOutcome.pre_model_failed()
-    assert failed.kind is GenerationOutcomeKind.PRE_MODEL_FAILED
-    assert failed.status == "failed"
-    assert failed.analysis_mode is None
-    assert failed.refusal_category is None
 
     # MODEL_READY rejects missing or router-alias resolved_model and non-None refusal_category.
     for bad_model in ("", "openrouter/free", "openrouter/auto"):

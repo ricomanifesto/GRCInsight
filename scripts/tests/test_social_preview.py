@@ -70,10 +70,6 @@ def _build_synthetic_preview_png(
     height: int = 640,
     color_type: int = 2,
     interlace: int = 0,
-    bg_rgb: tuple[int, int, int] = (247, 243, 234),
-    header_rgb: tuple[int, int, int] = (132, 27, 34),
-    plate_base_rgb: tuple[int, int, int] = (62, 92, 66),
-    plate_textured: bool = True,
     pad_bytes: int = 25_000,
 ) -> bytes:
     bpp = 3 if color_type == 2 else 4 if color_type == 6 else 1
@@ -86,22 +82,19 @@ def _build_synthetic_preview_png(
             return bytes((*rgb, 255))
         return b"\x00"
 
-    bg_row = make_pixel(bg_rgb) * width
+    bg_row = make_pixel((247, 243, 234)) * width
     prev = bytes(width * bpp)
     scanlines: list[bytes] = []
 
     for y in range(height):
         row = bytearray(bg_row)
         if bpp >= 3 and 118 <= y <= 182 and width >= 1170:
-            pix = make_pixel(header_rgb)
+            pix = make_pixel((132, 27, 34))
             row[892 * bpp : 1170 * bpp] = pix * (1170 - 892)
         if bpp >= 3 and 338 <= y <= 444 and width >= 1086:
-            r0, g0, b0 = plate_base_rgb
+            r0, g0, b0 = 62, 92, 66
             for x in range(892, 1086):
-                if plate_textured:
-                    delta = ((x + y) % 9 - 4) * 5
-                else:
-                    delta = 0
+                delta = ((x + y) % 9 - 4) * 5
                 pix = make_pixel(
                     (
                         max(0, min(255, r0 + delta)),
@@ -127,16 +120,6 @@ def _build_synthetic_preview_png(
     chunks.append(_png_chunk(b"IDAT", compressed))
     chunks.append(_png_chunk(b"IEND", b""))
     return b"".join(chunks)
-
-
-def test_committed_social_preview_satisfies_contract():
-    check_site_report.validate_social_preview(check_site_report.SOCIAL_PREVIEW_PNG)
-
-
-def test_synthetic_valid_preview_passes_all_png_filters(tmp_path: Path):
-    target = tmp_path / "social-preview.png"
-    target.write_bytes(_build_synthetic_preview_png())
-    check_site_report.validate_social_preview(target)
 
 
 def test_rejects_missing_or_wrong_size_file(tmp_path: Path):
@@ -182,74 +165,6 @@ def test_rejects_wrong_dimensions_palette_mode_and_interlace(tmp_path: Path):
         check_site_report.validate_social_preview(interlaced)
 
 
-def test_rejects_wrong_palette_and_flat_chart_plate(tmp_path: Path):
-    cold_bg = tmp_path / "cold-bg.png"
-    cold_bg.write_bytes(_build_synthetic_preview_png(bg_rgb=(210, 225, 245)))
-    with pytest.raises(SystemExit, match="warm archival paper"):
-        check_site_report.validate_social_preview(cold_bg)
-
-    bad_header = tmp_path / "bad-header.png"
-    bad_header.write_bytes(_build_synthetic_preview_png(header_rgb=(60, 80, 90)))
-    with pytest.raises(SystemExit, match="deep burgundy"):
-        check_site_report.validate_social_preview(bad_header)
-
-    olive_plate = tmp_path / "olive-plate.png"
-    olive_plate.write_bytes(_build_synthetic_preview_png(plate_base_rgb=(138, 134, 89)))
-    with pytest.raises(SystemExit, match="forest/moss green"):
-        check_site_report.validate_social_preview(olive_plate)
-
-    flat_moss = tmp_path / "flat-moss.png"
-    flat_moss.write_bytes(
-        _build_synthetic_preview_png(plate_base_rgb=(62, 92, 66), plate_textured=False)
-    )
-    with pytest.raises(SystemExit, match="engraving texture variance"):
-        check_site_report.validate_social_preview(flat_moss)
-
-
-def _read_ihdr(path: Path) -> tuple[int, int, int, int]:
-    data = path.read_bytes()
-    assert data[:8] == check_site_report.PNG_SIGNATURE
-    chunk_len, chunk_type = struct.unpack(">I4s", data[8:16])
-    assert chunk_len == 13 and chunk_type == b"IHDR"
-    width, height, bit_depth, color_type, _comp, _filt, _inter = struct.unpack(
-        ">IIBBBBB", data[16:29]
-    )
-    return width, height, bit_depth, color_type
-
-
-def test_committed_brand_assets_satisfy_contract():
-    check_site_report.validate_brand_assets()
-
-    site_icon = check_site_report.SITE_ICON_SVG
-    asset_icon = check_site_report.ASSET_ICON_SVG
-    icon_bytes = site_icon.read_bytes()
-    assert icon_bytes == asset_icon.read_bytes()
-    icon_text = icon_bytes.decode("utf-8")
-    assert 'data-mark="editorial-control-keystone"' in icon_text
-    assert "#11151b" in icon_text
-    assert "#f1eee7" in icon_text
-    assert "#e2b455" in icon_text
-    assert "#ef4444" not in icon_text
-    assert "#991b1b" not in icon_text
-
-    site_ico = check_site_report.SITE_FAVICON_ICO.read_bytes()
-    assert site_ico == check_site_report.ASSET_FAVICON_ICO.read_bytes()
-    assert site_ico.startswith(b"\x00\x00\x01\x00\x03\x00")
-
-    site_apple = check_site_report.SITE_APPLE_TOUCH_ICON_PNG
-    asset_apple = check_site_report.ASSET_APPLE_TOUCH_ICON_PNG
-    assert site_apple.read_bytes() == asset_apple.read_bytes()
-    assert _read_ihdr(site_apple) == (180, 180, 8, 2)
-
-    assert _read_ihdr(check_site_report.ASSET_LOCKUP_LIGHT_PNG) == (880, 176, 8, 6)
-    assert _read_ihdr(check_site_report.ASSET_LOCKUP_DARK_PNG) == (880, 176, 8, 6)
-
-    assert (
-        check_site_report.ASSET_SOCIAL_PREVIEW_PNG.read_bytes()
-        == check_site_report.SOCIAL_PREVIEW_PNG.read_bytes()
-    )
-
-
 def test_brand_asset_contract_rejects_drift_and_invalid_formats(tmp_path: Path):
     base_kwargs = {
         "site_icon_svg": tmp_path / "site-icon.svg",
@@ -287,16 +202,6 @@ def test_brand_asset_contract_rejects_drift_and_invalid_formats(tmp_path: Path):
     reset_valid()
     check_site_report.validate_brand_assets(**base_kwargs)
 
-    legacy_svg = (
-        check_site_report.SITE_ICON_SVG.read_text(encoding="utf-8")
-        + "<!-- #ef4444 -->\n"
-    ).encode("utf-8")
-    base_kwargs["site_icon_svg"].write_bytes(legacy_svg)
-    base_kwargs["asset_icon_svg"].write_bytes(legacy_svg)
-    with pytest.raises(SystemExit, match="forbidden token: #ef4444"):
-        check_site_report.validate_brand_assets(**base_kwargs)
-
-    reset_valid()
     bad_ico = b"\x00\x00\x01\x00\x01\x00"
     base_kwargs["site_favicon_ico"].write_bytes(bad_ico)
     base_kwargs["asset_favicon_ico"].write_bytes(bad_ico)

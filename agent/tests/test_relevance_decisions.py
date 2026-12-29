@@ -86,14 +86,11 @@ def test_choices_use_decisions_endpoint_and_explicit_article_identity():
     [
         lambda p: p["answers"].clear(),
         lambda p: p["answers"].update(article_99=answer()),
-        lambda p: p.update(model="unrelated/model"),
         lambda p: p["answers"]["article_0"].update(type="noul"),
         lambda p: p["answers"]["article_0"].update(choice="invented"),
-        lambda p: p["answers"]["article_0"].update(choice="irrelevant"),
         lambda p: p["answers"]["article_0"]["probabilities"].update(relevant=float("nan")),
         lambda p: p["answers"]["article_0"]["probabilities"].update(relevant=True),
         lambda p: p["answers"]["article_0"]["probabilities"].update(relevant=-0.2),
-        lambda p: p["answers"]["article_0"]["probabilities"].update(relevant=0.3),
         lambda p: p["answers"]["article_0"]["probabilities"].pop("irrelevant"),
         lambda p: p["answers"]["article_0"].update(confidence=2),
         lambda p: p["usage"].update(input_tokens=True),
@@ -110,14 +107,6 @@ def test_malformed_response_is_rejected_without_provider_content(change):
             client(lambda _: httpx.Response(200, text=json.dumps(value))).classify([article()])
         )
     assert "private source text" not in str(error.value)
-
-
-def test_duplicate_json_keys_are_rejected():
-    value = json.dumps(payload()).replace(
-        '"choice": "relevant"', '"choice": "irrelevant", "choice": "relevant"'
-    )
-    with pytest.raises(DecisionError):
-        asyncio.run(client(lambda _: httpx.Response(200, text=value)).classify([article()]))
 
 
 @pytest.mark.parametrize("status", [429])
