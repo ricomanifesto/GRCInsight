@@ -731,6 +731,24 @@ def test_source_evidence_is_identical_between_off_and_enabled(monkeypatch):
     assert {item["url"] for item in evidence["enabled"]} == {item.url for item in inputs}
 
 
+def test_skipping_the_notes_keeps_framework_names_from_uncertain_articles(monkeypatch):
+    model = service(monkeypatch, "enabled")
+    model.enrich_uncertain = False
+    model.relevance_client.classify = AsyncMock(
+        return_value=result(labels=("irrelevant", "insufficient_evidence", "insufficient_evidence"))
+    )
+    inputs = articles() + articles()[:1]
+    inputs[0].title = "CCPA settlement"
+    inputs[1].title = "Fine Over GDPR Violations"
+    inputs[1].summary = "PCI DSS and ISO/IEC 27001 audits. FEDERAL ADMINISTRATION news."
+    inputs[2].content = "A CISO wants to improve SOX compliance."
+    analysis = asyncio.run(model.analyze_articles_for_grc(inputs))["analysis"]
+    # Whole names only, and only from articles the notes call would have read.
+    assert analysis["regulations_mentioned"] == ["GDPR", "ISO 27001", "PCI-DSS", "SOX"]
+    assert analysis["frameworks_referenced"] == ["ISO 27001"]
+    model._analyze_articles_with_model.assert_not_called()
+
+
 @pytest.mark.parametrize("decisions_available", [True, False])
 def test_report_workflow_makes_the_generative_call_only_without_decisions(
     monkeypatch, decisions_available

@@ -218,13 +218,37 @@ def _named_regulations(line: str) -> list[str]:
     return [reg for reg in ["GDPR", "SOX", "PCI-DSS", "ISO 27001", "NIST", "CCPA"] if reg in line]
 
 
+# The names _named_regulations can report, matched as whole words in source text.
+_SOURCE_REGULATION_NAMES = {
+    "GDPR": re.compile(r"\bGDPR\b"),
+    "SOX": re.compile(r"\bSOX\b"),
+    "PCI-DSS": re.compile(r"\bPCI[ -]DSS\b"),
+    "ISO 27001": re.compile(r"\bISO(?:/IEC)?[ -]27001\b"),
+    "NIST": re.compile(r"\bNIST\b"),
+    "CCPA": re.compile(r"\bCCPA\b"),
+}
+
+
+def _source_regulation_notes(articles: List[ArticleInput]) -> dict[str, list[str]]:
+    """The framework names these articles contain, in the shape of the category notes."""
+    text = "\n".join(
+        part for item in articles for part in (item.title, item.summary, item.content) if part
+    )
+    names = [name for name, pattern in _SOURCE_REGULATION_NAMES.items() if pattern.search(text)]
+    return {
+        "regulations_mentioned": names,
+        "frameworks_referenced": [name for name in names if name in ("ISO 27001", "NIST")],
+    }
+
+
 class GRCModelService:
     """Service for model-powered GRC analysis."""
 
     fallback_models: FallbackModels = NO_FALLBACKS
     stage_routing: StageRouting | None = None
     # Ask the generative model for category notes on articles the decisions
-    # already keep. The notes never change selection.
+    # already keep. The notes never change selection. When off, framework names
+    # come from the text of those articles instead.
     enrich_uncertain: bool = True
 
     def __init__(
@@ -456,9 +480,11 @@ class GRCModelService:
             legacy = await self._analyze_articles_with_model(articles)
             self._record_legacy_selection(articles, plan, legacy)
             return self._wrap_analysis_result(legacy)
-        if not self.enrich_uncertain:
-            plan = replace(plan, fallback_indices=())
         fallback: dict[str, Any] = {}
+        if not self.enrich_uncertain:
+            uncertain = [articles[index] for index in plan.fallback_indices]
+            fallback = {"analysis": _source_regulation_notes(uncertain)}
+            plan = replace(plan, fallback_indices=())
         if plan.fallback_indices:
             # Uncertain positions are already selected. This call only enriches
             # aggregates; its prose selections never change article selection.
