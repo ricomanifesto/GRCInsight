@@ -49,7 +49,7 @@ A `Makefile` provides the standard verification commands:
 make setup
 make check
 
-# The same checks side by side, as CI runs them (GNU Make 4 or later)
+# The same checks side by side (GNU Make 4 or later)
 make -j4 --output-sync=target check
 
 # Focused checks
