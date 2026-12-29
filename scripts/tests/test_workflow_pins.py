@@ -27,12 +27,14 @@ def test_ci_checks_main_after_report_generation_without_consuming_run_data():
     assert generator.startswith("name: Generate GRC Report\n")
     ci = (workflows / "ci.yml").read_text()
     triggers, jobs = ci.split("\njobs:\n")
-    assert "  workflow_dispatch:\n" in triggers
-    for event in ("push", "pull_request"):
-        assert f"  {event}:\n    branches: [ main, master ]" in triggers
-    assert "  workflow_run:\n" in triggers
-    event = triggers.split("  workflow_run:\n", 1)[1].split("\n\n", 1)[0]
-    assert event.splitlines() == [
+    # Compare the whole block: a path filter would let some changes start no checks.
+    assert _triggers("ci.yml") == [
+        "  workflow_dispatch:",
+        "  push:",
+        "    branches: [ main, master ]",
+        "  pull_request:",
+        "    branches: [ main, master ]",
+        "  workflow_run:",
         '    workflows: ["Generate GRC Report"]',
         "    types: [completed]",
         "    branches: [main]",
@@ -44,6 +46,49 @@ def test_ci_checks_main_after_report_generation_without_consuming_run_data():
     assert not re.search(r"^\s*(permissions|ref|repository):", jobs, re.M)
     for forbidden in ("secrets.", "github.event.", "github.head_ref", "download-artifact"):
         assert forbidden not in jobs
+
+
+def test_every_change_starts_the_workflow_lint():
+    assert _triggers("workflow-lint.yml") == [
+        "  pull_request:",
+        "  push:",
+        "    branches: [main]",
+        "  merge_group:",
+    ]
+
+
+def test_only_the_final_ci_job_has_a_setting_that_can_skip_or_hide_a_result():
+    # A skipped step or job counts as passing, so a new condition needs a decision here.
+    ci = (ROOT / ".github/workflows/ci.yml").read_text()
+    assert _overrides(ci) == ["if: always()"]
+    assert _overrides(_ci_jobs()["checks"]) == ["if: always()"]
+    assert _overrides((ROOT / ".github/workflows/workflow-lint.yml").read_text()) == []
+
+
+@pytest.mark.parametrize(
+    "setting",
+    ["if: false", '"if": false', "if : false", "if:", "continue-on-error: true", "shell: bash {0}"],
+)
+def test_a_setting_on_the_check_step_is_found_however_it_is_written(setting):
+    step = "      - name: Run checks\n"
+    ci = (ROOT / ".github/workflows/ci.yml").read_text()
+    assert ci.count(step) == 1
+    changed = ci.replace(step, f"{step}        {setting}\n")
+    assert _overrides(changed) == [setting, "if: always()"]
+
+
+def _overrides(workflow: str) -> list[str]:
+    """Each line that can skip work or hide a failure."""
+    pattern = r"""\b(?:if|continue-on-error|shell|defaults)["']?\s*:|\|\|\s*(?:true|:)"""
+    lines = [line.strip() for line in workflow.splitlines()]
+    return [line for line in lines if line[:1] != "#" and re.search(pattern, line)]
+
+
+def _triggers(name: str) -> list[str]:
+    """The lines of a workflow's ``on`` block, without comments."""
+    source = (ROOT / ".github/workflows" / name).read_text()
+    block = source.split("\non:\n", 1)[1].split("\npermissions:\n", 1)[0]
+    return [line for line in block.splitlines() if line.strip() and line.lstrip()[0] != "#"]
 
 
 def _ci_jobs() -> dict[str, str]:
