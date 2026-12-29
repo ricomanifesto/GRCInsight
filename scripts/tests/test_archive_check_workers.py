@@ -82,5 +82,5 @@ if __name__ == "__main__":
         # The output closes only when the workers holding it have stopped too.
         check.communicate(timeout=15)
     finally:
-        with contextlib.suppress(ProcessLookupError):
+        with contextlib.suppress(ProcessLookupError, PermissionError):
             os.killpg(check.pid, signal.SIGKILL)
