@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Validate the committed GitHub Pages report artifact."""
 
+from concurrent.futures import ProcessPoolExecutor
 import hashlib
 from html import escape
 import json
+import multiprocessing
+import os
 import re
 import struct
+import threading
 import xml.etree.ElementTree as ET
 import zlib
 from datetime import datetime, timedelta, timezone
@@ -736,102 +740,128 @@ def validate_required_report_sections(markdown: str, artifact: str) -> None:
         fail(f"{artifact} repeats report section: " + sorted(repeated)[0])
 
 
-def validate_archive_history(archive_dir: Path, archive_html: str) -> None:
+def validate_archived_report(snapshot: Path, linked: bool) -> None:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z", snapshot.name):
+        fail(f"archive contains invalid snapshot directory: {snapshot.name}")
+    required = {
+        "report": snapshot / "report.md",
+        "manifest": snapshot / "evidence-manifest.json",
+        "page": snapshot / "index.html",
+    }
+    missing_files = [name for name, path in required.items() if not path.is_file()]
+    if missing_files:
+        fail(f"archive {snapshot.name} missing {sorted(missing_files)[0]} file")
+
+    archived_markdown = required["report"].read_text(encoding="utf-8")
+    archived_manifest = required["manifest"].read_text(encoding="utf-8")
+    archived_page = required["page"].read_text(encoding="utf-8")
+    metadata = report_metadata(archived_markdown)
+    try:
+        archived_manifest_data = json.loads(archived_manifest)
+    except json.JSONDecodeError as error:
+        fail(f"evidence-manifest.json is invalid JSON: {error}")
+    if not isinstance(archived_manifest_data, dict):
+        fail("evidence-manifest.json must be an object")
+    manifest_schema = parse_manifest_schema_version(archived_manifest_data)
+    required_metadata = (
+        REQUIRED_PUBLIC_METADATA
+        if manifest_schema in {2, 3}
+        else LEGACY_REQUIRED_PUBLIC_METADATA
+    )
+    missing_metadata = required_metadata - metadata.keys()
+    if missing_metadata:
+        fail(
+            f"archive {snapshot.name} missing provenance metadata: "
+            + ", ".join(sorted(missing_metadata))
+        )
+    if metadata["analysis mode"].lower() != "model-backed":
+        fail(f"archive {snapshot.name} is not model-backed")
+    try:
+        generated = datetime.fromisoformat(
+            metadata["generated"].replace("Z", "+00:00")
+        )
+        if generated.tzinfo is None:
+            generated = generated.replace(tzinfo=timezone.utc)
+    except ValueError:
+        fail(f"archive {snapshot.name} has an invalid Generated timestamp")
+    expected_name = generated.astimezone(timezone.utc).strftime(
+        "%Y-%m-%dT%H-%M-%SZ"
+    )
+    if snapshot.name != expected_name:
+        fail(f"archive {snapshot.name} does not match its Generated timestamp")
+    validate_required_report_sections(
+        archived_markdown, f"archive {snapshot.name}/report.md"
+    )
+    validated_manifest = validate_evidence_manifest(
+        archived_markdown, metadata, archived_manifest
+    )
+    if defect := find_reader_surface_defect(
+        archived_markdown, manifest=validated_manifest
+    ):
+        fail(f"archive {snapshot.name} contains reader-surface defect: {defect}")
+    if integrity := find_public_report_integrity_failure(archived_markdown):
+        fail(
+            f"archive {snapshot.name} contains report-integrity failure: {integrity}"
+        )
+    if '<main class="container archive-report">' not in archived_page:
+        fail(f"archive {snapshot.name} page is not pre-rendered")
+    if generated < DATED_DIGEST_HANDOFF_BOUNDARY:
+        if (
+            archived_page.count(ARCHIVE_CONTEXT_START) != 1
+            or archived_page.count(ARCHIVE_CONTEXT_END) != 1
+            or "publication-era rolling SentryDigest links" not in archived_page
+            or 'href="../">Read the archive history</a>' not in archived_page
+        ):
+            fail(f"archive {snapshot.name} page is missing historical-link chrome")
+        if archived_page.index(ARCHIVE_CONTEXT_START) > archived_page.index(
+            '<main class="container archive-report">'
+        ):
+            fail(
+                f"archive {snapshot.name} historical-link note is inside its report body"
+            )
+    elif (
+        ARCHIVE_CONTEXT_START in archived_page
+        or ARCHIVE_CONTEXT_END in archived_page
+    ):
+        fail(
+            f"archive {snapshot.name} page has inapplicable historical-link chrome"
+        )
+    if 'class="card report-provenance"' not in archived_page:
+        fail(f"archive {snapshot.name} page is missing provenance")
+    if 'href="evidence-manifest.json"' not in archived_page:
+        fail(f"archive {snapshot.name} page does not link its evidence manifest")
+    if not linked:
+        fail(f"archive index does not link snapshot {snapshot.name}")
+
+
+def _exit_with_parent() -> None:
+    """Stop this worker if the check is killed, so its caller is not left waiting."""
+
+    def wait() -> None:
+        multiprocessing.parent_process().join()
+        os._exit(1)
+
+    threading.Thread(target=wait, daemon=True).start()
+
+
+def validate_archive_history(
+    archive_dir: Path, archive_html: str, *, workers: int | None = None
+) -> None:
     snapshots = sorted(path for path in archive_dir.iterdir() if path.is_dir())
     if not snapshots:
         fail("archive contains no timestamped report snapshots")
-    for snapshot in snapshots:
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z", snapshot.name):
-            fail(f"archive contains invalid snapshot directory: {snapshot.name}")
-        required = {
-            "report": snapshot / "report.md",
-            "manifest": snapshot / "evidence-manifest.json",
-            "page": snapshot / "index.html",
-        }
-        missing_files = [name for name, path in required.items() if not path.is_file()]
-        if missing_files:
-            fail(f"archive {snapshot.name} missing {sorted(missing_files)[0]} file")
-
-        archived_markdown = required["report"].read_text(encoding="utf-8")
-        archived_manifest = required["manifest"].read_text(encoding="utf-8")
-        archived_page = required["page"].read_text(encoding="utf-8")
-        metadata = report_metadata(archived_markdown)
-        try:
-            archived_manifest_data = json.loads(archived_manifest)
-        except json.JSONDecodeError as error:
-            fail(f"evidence-manifest.json is invalid JSON: {error}")
-        if not isinstance(archived_manifest_data, dict):
-            fail("evidence-manifest.json must be an object")
-        manifest_schema = parse_manifest_schema_version(archived_manifest_data)
-        required_metadata = (
-            REQUIRED_PUBLIC_METADATA
-            if manifest_schema in {2, 3}
-            else LEGACY_REQUIRED_PUBLIC_METADATA
-        )
-        missing_metadata = required_metadata - metadata.keys()
-        if missing_metadata:
-            fail(
-                f"archive {snapshot.name} missing provenance metadata: "
-                + ", ".join(sorted(missing_metadata))
-            )
-        if metadata["analysis mode"].lower() != "model-backed":
-            fail(f"archive {snapshot.name} is not model-backed")
-        try:
-            generated = datetime.fromisoformat(
-                metadata["generated"].replace("Z", "+00:00")
-            )
-            if generated.tzinfo is None:
-                generated = generated.replace(tzinfo=timezone.utc)
-        except ValueError:
-            fail(f"archive {snapshot.name} has an invalid Generated timestamp")
-        expected_name = generated.astimezone(timezone.utc).strftime(
-            "%Y-%m-%dT%H-%M-%SZ"
-        )
-        if snapshot.name != expected_name:
-            fail(f"archive {snapshot.name} does not match its Generated timestamp")
-        validate_required_report_sections(
-            archived_markdown, f"archive {snapshot.name}/report.md"
-        )
-        validated_manifest = validate_evidence_manifest(
-            archived_markdown, metadata, archived_manifest
-        )
-        if defect := find_reader_surface_defect(
-            archived_markdown, manifest=validated_manifest
-        ):
-            fail(f"archive {snapshot.name} contains reader-surface defect: {defect}")
-        if integrity := find_public_report_integrity_failure(archived_markdown):
-            fail(
-                f"archive {snapshot.name} contains report-integrity failure: {integrity}"
-            )
-        if '<main class="container archive-report">' not in archived_page:
-            fail(f"archive {snapshot.name} page is not pre-rendered")
-        if generated < DATED_DIGEST_HANDOFF_BOUNDARY:
-            if (
-                archived_page.count(ARCHIVE_CONTEXT_START) != 1
-                or archived_page.count(ARCHIVE_CONTEXT_END) != 1
-                or "publication-era rolling SentryDigest links" not in archived_page
-                or 'href="../">Read the archive history</a>' not in archived_page
-            ):
-                fail(f"archive {snapshot.name} page is missing historical-link chrome")
-            if archived_page.index(ARCHIVE_CONTEXT_START) > archived_page.index(
-                '<main class="container archive-report">'
-            ):
-                fail(
-                    f"archive {snapshot.name} historical-link note is inside its report body"
-                )
-        elif (
-            ARCHIVE_CONTEXT_START in archived_page
-            or ARCHIVE_CONTEXT_END in archived_page
-        ):
-            fail(
-                f"archive {snapshot.name} page has inapplicable historical-link chrome"
-            )
-        if 'class="card report-provenance"' not in archived_page:
-            fail(f"archive {snapshot.name} page is missing provenance")
-        if 'href="evidence-manifest.json"' not in archived_page:
-            fail(f"archive {snapshot.name} page does not link its evidence manifest")
-        if f'href="{snapshot.name}/"' not in archive_html:
-            fail(f"archive index does not link snapshot {snapshot.name}")
+    linked = [f'href="{snapshot.name}/"' in archive_html for snapshot in snapshots]
+    if workers is None:
+        workers = min(4, os.cpu_count() or 1, len(snapshots) // 50)
+    if workers < 2:
+        for snapshot, is_linked in zip(snapshots, linked, strict=True):
+            validate_archived_report(snapshot, is_linked)
+        return
+    # Each report is checked on its own. Results come back in archive order, so
+    # the first bad report is the one that fails the check.
+    with ProcessPoolExecutor(workers, initializer=_exit_with_parent) as pool:
+        for _ in pool.map(validate_archived_report, snapshots, linked, chunksize=20):
+            pass
 
 
 def validate_current_findings(
