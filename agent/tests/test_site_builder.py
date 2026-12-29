@@ -191,6 +191,63 @@ def test_batch_rendering_matches_isolated_rendering():
     assert 'href="https://example.com/a?x=$&amp;y=1"' in batched[0]
 
 
+def track_node_batches(namespace: dict, monkeypatch, batch_size: int) -> list[int]:
+    """Set the batch size and record how many reports each Node process receives."""
+    monkeypatch.setitem(namespace["render_reports"].__globals__, "RENDER_BATCH_SIZE", batch_size)
+    real_run = namespace["subprocess"].run
+    batches = []
+
+    def tracking_run(*args, **kwargs):
+        batches.append(len(json.loads(kwargs["input"])["reports"]))
+        return real_run(*args, **kwargs)
+
+    monkeypatch.setattr(namespace["subprocess"], "run", tracking_run)
+    return batches
+
+
+def test_render_batches_keep_order_and_review_maps(monkeypatch):
+    namespace = builder_namespace()
+    reports = [(f"# Report {n}\n\n## Summary\n\nBody {n}.\n", None) for n in range(5)]
+    whole = namespace["render_reports"](reports)
+    batches = track_node_batches(namespace, monkeypatch, 2)
+
+    assert namespace["render_reports"](reports) == whole
+    assert batches == [2, 2, 1]
+    assert [f"Body {n}." in html for n, html in enumerate(whole)] == [True] * 5
+
+    # Each report keeps its own review map across the batch boundary.
+    received = []
+    globals_ = namespace["render_reports"].__globals__
+
+    def capture(_origins, batch, maps, first_index):
+        received.append((first_index, list(maps)))
+        return ["" for _ in batch]
+
+    monkeypatch.setitem(globals_, "_render_batch", capture)
+    maps = [[{"focus": str(n)}] for n in range(5)]
+    namespace["render_reports"](reports, maps)
+    assert received == [(0, maps[0:2]), (2, maps[2:4]), (4, maps[4:5])]
+
+
+def test_a_failure_in_a_later_batch_names_the_report_by_its_overall_index(tmp_path, monkeypatch):
+    namespace = builder_namespace()
+    batches = track_node_batches(namespace, monkeypatch, 2)
+    renderer = tmp_path / "renderer.js"
+    renderer.write_text(
+        "window.GRCInsightRenderer = { renderReportDocument(markdown) {\n"
+        "  if (markdown === 'bad') throw new Error('cannot render');\n"
+        "  return markdown;\n"
+        "} };\n"
+    )
+    monkeypatch.setitem(namespace["render_reports"].__globals__, "RENDERER_JS", renderer)
+    reports = [("one", None), ("two", None), ("three", None), ("bad", None), ("five", None)]
+
+    with pytest.raises(SystemExit, match="report 3: cannot render"):
+        namespace["render_reports"](reports)
+    # The failed batch stops the build; no later batch starts.
+    assert batches == [2, 2]
+
+
 # ----- Source history: earlier coverage and sources by control -----
 
 import json  # noqa: E402
