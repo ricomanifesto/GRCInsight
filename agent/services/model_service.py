@@ -451,7 +451,8 @@ class GRCModelService:
             return self._wrap_analysis_result(legacy)
         result, failure = await self._try_relevance(articles)
         plan = self._plan(articles, result, failure)
-        if plan.model_selected is None:
+        selected = plan.model_selected
+        if selected is None:
             legacy = await self._analyze_articles_with_model(articles)
             self._record_legacy_selection(articles, plan, legacy)
             return self._wrap_analysis_result(legacy)
@@ -477,9 +478,7 @@ class GRCModelService:
                 )
         self._record_selection(articles, plan, fallback if plan.fallback_indices else None)
         return self._wrap_analysis_result(
-            self._analysis_from_selection(
-                articles, list(plan.model_selected), fallback.get("analysis", {})
-            )
+            self._analysis_from_selection(articles, list(selected), fallback.get("analysis", {}))
         )
 
     def relevance_summary(self) -> dict[str, Any] | None:
