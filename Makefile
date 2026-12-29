@@ -39,9 +39,12 @@ setup:
 	uv sync --locked --project agent
 	npm ci --ignore-scripts --no-audit --no-fund
 
+# Report runs replace this with the stricter form for new reports.
+SITE_REPORT_CHECK = $(PYTHON) scripts/check_site_report.py
+
 check-site:
 	$(PYTHON) scripts/build_site.py --check
-	$(PYTHON) scripts/check_site_report.py
+	$(SITE_REPORT_CHECK)
 	$(PYTHON) scripts/check_site_renderer.py
 	$(PYTHON) contracts/portfolio-primitives-verifier-v4.py verify-publication-kit --repo-root .
 
