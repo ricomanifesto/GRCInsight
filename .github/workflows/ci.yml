@@ -116,5 +116,9 @@ jobs:
         run: make setup
       - name: Run repository checks
         run: make check
+        env:
+          # The check targets do not depend on each other. Each target's log
+          # prints as one block when that target ends.
+          MAKEFLAGS: -j4 --output-sync=target
       - name: Audit locked dependencies
         run: make audit
