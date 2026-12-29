@@ -56,6 +56,7 @@ from publication_state import (  # noqa: E402
 SITE_DIR = REPO_ROOT / "site"
 INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
+STYLE_CSS = SITE_DIR / "static" / "style.css"
 LLMS_TXT = SITE_DIR / "llms.txt"
 CONTROL_TRENDS = SITE_DIR / "control-trends.json"
 ROBOTS_TXT = SITE_DIR / "robots.txt"
@@ -598,7 +599,9 @@ def current_index_html(
         f"          {PUBLICATION_NOTICE_END}"
     )
     built = notice_region.sub(lambda _match: notice_node, built)
-    return with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
+    return with_root_styles(
+        with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
+    )
 
 
 def _serialize_json_ld(payload: dict[str, object]) -> str:
@@ -694,6 +697,30 @@ def portfolio_footer_links_html() -> str:
         '<a href="https://ricomanifesto.com/">Rico Manifesto</a>'
         f"{_portfolio_link_tags()}"
         "</nav>"
+    )
+
+
+def page_styles_html(static_path: str) -> str:
+    """The shared stylesheet inside the page, so text does not wait for a second download.
+
+    Dated reports still link the file. The prefetch keeps it ready for them.
+    """
+    css = read_text(STYLE_CSS)
+    if "</" in css or "url(" in css:
+        fail("style.css has text that cannot be placed inside a page")
+    return (
+        f"<style>\n{css.rstrip()}\n    </style>\n"
+        f'    <link rel="prefetch" href="{static_path}style.css" as="style">'
+    )
+
+
+def with_root_styles(html: str) -> str:
+    return re.sub(
+        r'(?:<style>.*?</style>\s*)?<link rel="(?:stylesheet|prefetch)" href="static/style\.css"[^>]*>',
+        lambda _match: page_styles_html("static/"),
+        html,
+        count=1,
+        flags=re.DOTALL,
     )
 
 
@@ -1226,7 +1253,7 @@ def _secondary_page_html(
     <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
-    <link rel="stylesheet" href="../static/style.css">
+    {page_styles_html("../static/")}
   </head>
   <body>
     <script data-saved-theme>document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
