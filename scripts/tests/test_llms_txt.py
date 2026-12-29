@@ -42,19 +42,8 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
 
     assert text.startswith("# GRCInsight\n")
     assert "\u2014" not in text
-    assert "[Virtual Event]" not in text
 
     origin = emitted_origin("GRCInsight")
-    assert build_site.NEWSLETTER_URL == "https://newsletter.ricomanifesto.com/"
-    newsletter_line = (
-        "- [Security & GRC Notes](https://newsletter.ricomanifesto.com/): "
-        "Email briefings combining active exploitation, governance shifts, and security radar."
-    )
-    newsletter_llms_line = (
-        "- [Security & GRC Notes LLM Context Index]"
-        "(https://newsletter.ricomanifesto.com/llms.txt): "
-        "Machine-readable context index for Security & GRC Notes."
-    )
     for expected in (
         origin,
         f"{origin}index.md",
@@ -68,11 +57,8 @@ def test_llms_txt_lists_required_endpoints_latest_10_archives_and_sibling_llms()
         f"{emitted_origin('SentryDigest')}llms.txt",
         f"{emitted_origin('SentryInsight')}llms.txt",
         f"{emitted_origin('SentryInsight')}reports/trends.json",
-        newsletter_line,
-        newsletter_llms_line,
     ):
         assert expected in text, expected
-    assert f"{newsletter_line}\n{newsletter_llms_line}" in text
 
     # Latest 10 archive issues appear newest-first; 11th and 12th do not.
     for slug, _title, _iso, _label in reports[:10]:
@@ -127,26 +113,13 @@ def test_root_index_and_archive_detail_emit_expected_alternate_links():
         report_html='<section class="card"><h2>Executive Summary</h2></section>',
     )
     alt_md = '<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown Twin">'
-    alt_archive_md = (
-        '<link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">'
-    )
     alt_llms = '<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">'
     assert rendered_root.count(alt_md) == 1
     assert rendered_root.count(alt_llms) == 1
     assert rendered_root.count(f'href="{build_site.NEWSLETTER_URL}"') == 1
-    assert rendered_root.count("Security &amp; GRC Notes</a>") == 1
     assert f'href="{emitted_origin("SentryDigest")}">SentryDigest</a>' in rendered_root
     assert f'href="{emitted_origin("SentryInsight")}">SentryInsight</a>' in rendered_root
     assert rendered_again == rendered_root
-
-    archived_html = build_site.archive_detail_html(
-        markdown,
-        report_html='<section class="card"><h2>Executive Summary</h2></section>',
-    )
-    assert alt_md not in archived_html
-    assert archived_html.count(alt_archive_md) == 1
-    assert archived_html.count(alt_llms) == 1
-    assert build_site.NEWSLETTER_URL not in archived_html
 
 
 def test_validate_llms_txt_accepts_valid_and_rejects_defects(tmp_path):

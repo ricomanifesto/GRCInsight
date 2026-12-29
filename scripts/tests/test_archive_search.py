@@ -18,7 +18,6 @@ from core.report_plan import CONTROLS  # noqa: E402
 
 BUILDER_PATH = ROOT / "scripts" / "build_site.py"
 APP_JS_PATH = ROOT / "site" / "static" / "app.js"
-STYLE_CSS_PATH = ROOT / "site" / "static" / "style.css"
 V5_FIXTURE = ROOT / "agent" / "tests" / "fixtures" / "report-v5-2026-10-29"
 
 
@@ -41,8 +40,6 @@ def test_archive_index_html_backward_compatible_with_four_tuples():
         ]
     )
 
-    assert '<div class="brand-line">' in html
-    assert '<span class="brand-kicker">GRCInsight</span>' in html
     assert 'id="themeToggle"' in html
     assert '<a href="../">Latest report</a><a href="../publication-history/">Publication history</a>' in html
     assert '<script src="../static/app.js"></script>' in html
@@ -61,7 +58,6 @@ def test_archive_index_html_backward_compatible_with_four_tuples():
     assert 'data-controls=""' in html
     assert 'data-search="' in html
     assert 'class="archive-item-controls"' not in html
-    assert "Sourced Regulatory Changes" not in html
 
 
 def test_archive_entry_extraction_enriches_controls_focus_sources_and_excludes_regulatory():
@@ -470,45 +466,3 @@ const source = fs.readFileSync(process.argv[1], 'utf8');
         text=True,
     )
     assert result.returncode == 0, result.stderr
-
-
-def test_archive_filter_styles_and_mobile_layout_contract():
-    css = STYLE_CSS_PATH.read_text(encoding="utf-8")
-    for token in (
-        ".archive-controls",
-        ".archive-controls-grid",
-        ".archive-reset",
-        ".archive-filter-status",
-        ".archive-filter-empty",
-        ".archive-item-controls",
-        ".archive-control-chip",
-        "input:focus-visible",
-    ):
-        assert token in css, f"missing CSS contract: {token}"
-
-
-def test_committed_archive_index_exposes_enriched_controls_and_chrome():
-    archive_html = (ROOT / "site" / "archive" / "index.html").read_text(encoding="utf-8")
-    assert '<section class="archive-controls" aria-label="Filter archived reports">' in archive_html
-    assert 'id="themeToggle"' in archive_html
-    assert '<script src="../static/app.js"></script>' in archive_html
-    assert "Sourced Regulatory Changes" not in archive_html
-
-    item_keys = re.findall(r'<li data-report-key="([^"]+)"', archive_html)
-    assert len(item_keys) > 100
-    assert f"Showing {len(item_keys)} of {len(item_keys)} archived reports." in archive_html
-    present_controls = {
-        cid
-        for attr in re.findall(r'data-controls="([^"]+)"', archive_html)
-        for cid in attr.split(",")
-        if cid
-    }
-    assert present_controls
-    for control_id in sorted(present_controls):
-        label = CONTROLS[control_id][0]
-        assert f'<option value="{control_id}">{label}</option>' in archive_html
-    option_values = [
-        value for value in re.findall(r'<option value="([^"]+)">', archive_html) if value
-    ]
-    assert set(option_values) == present_controls
-

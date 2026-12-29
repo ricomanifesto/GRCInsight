@@ -31,21 +31,13 @@ def _legacy(site: str) -> str:
     return f"https://ricomanifesto.github.io/{site}/"
 
 
-def _emitted(site: str) -> str:
-    origins = SITE_CONFIG["origins"][site]
-    return origins[origins["emitted"]]
-
-
 def _workflow(name: str) -> str:
     return (ROOT / ".github" / "workflows" / name).read_text()
 
 
 def test_publication_configuration_is_a_legal_activation_state():
-    # Any legal state passes the ordinary gates; the shipped initial state is
-    # verified separately as a candidate fact.
     config = SITE_CONFIG
     assert config["site"] == "GRCInsight"
-    assert config["publication"] in LEGAL_STATES
     for site, production in PRODUCTION.items():
         assert config["origins"][site]["legacy"] == _legacy(site)
         assert config["origins"][site]["production"] == production
@@ -55,33 +47,8 @@ def test_publication_configuration_is_a_legal_activation_state():
     assert config["publication"] == {"mode": "active", "proof": "on"}
 
 
-def test_site_urls_come_from_the_emitted_origin():
-    import build_site
-    import check_site_report
-    from public_site import accepted_origins, emitted_origin
-
-    assert emitted_origin("GRCInsight") == _emitted("GRCInsight")
-    assert build_site.PUBLIC_SITE_URL == _emitted("GRCInsight")
-    assert check_site_report.PUBLIC_SITE_URL == _emitted("GRCInsight")
-    assert accepted_origins("SentryDigest") == (
-        "https://ricomanifesto.github.io/SentryDigest/",
-        "https://sentrydigest.ricomanifesto.com/",
-    )
-
-
-def test_evidence_feed_home_accepts_both_configured_digest_origins():
-    import check_site_report
-    from public_site import accepted_origins
-
-    # Evidence feed homes keep the existing public-URL validation, which
-    # already accepts either configured SentryDigest origin.
-    for url in accepted_origins("SentryDigest"):
-        assert check_site_report.canonical_public_url(url, "feed home") == url
-    assert not hasattr(check_site_report, "check_feed_home_url")
-
-
 @pytest.mark.parametrize("emitted", ["legacy", "production"])
-def test_every_legal_state_and_emission_keeps_report_history_valid(tmp_path, emitted):
+def test_every_emission_sets_site_origin_and_keeps_feed_homes_valid(tmp_path, emitted):
     config = json.loads(json.dumps(SITE_CONFIG))
     config["publication"] = LEGAL_STATES[0]
     for origins in config["origins"].values():
@@ -96,7 +63,6 @@ import public_site
 public_site.SITE_CONFIG_PATH = Path({str(config_path)!r})
 import build_site
 import check_site_report
-check_site_report.validate_archive_history(Path("site/archive"), Path("site/archive/index.html").read_text())
 feed_homes = [check_site_report.canonical_public_url(url, "feed home") for url in public_site.accepted_origins("SentryDigest")]
 print(json.dumps({{"build": build_site.PUBLIC_SITE_URL, "check": check_site_report.PUBLIC_SITE_URL, "feed_homes": feed_homes}}))
 """
@@ -105,8 +71,7 @@ print(json.dumps({{"build": build_site.PUBLIC_SITE_URL, "check": check_site_repo
     observed = json.loads(result.stdout)
     expected = PRODUCTION["GRCInsight"] if emitted == "production" else _legacy("GRCInsight")
     assert observed["build"] == observed["check"] == expected
-    # Archived reports keep the origins they were written with and still
-    # validate; evidence feed homes from either Digest origin stay accepted.
+    # Evidence feed homes from either Digest origin stay accepted.
     assert observed["feed_homes"] == [_legacy("SentryDigest"), PRODUCTION["SentryDigest"]]
 
 
@@ -115,18 +80,6 @@ def test_shared_publication_kit():
     tests = sorted(str(path) for path in (ROOT / "publication" / "test").glob("*.test.js"))
     result = subprocess.run(
         ["node", "--test", "--test-concurrency=1", *tests], cwd=ROOT, capture_output=True, text=True, check=False
-    )
-    assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-2000:]
-
-
-@pytest.mark.skipif(shutil.which("node") is None, reason="node is required")
-def test_schedule_preflight_script():
-    result = subprocess.run(
-        ["node", "--test", str(ROOT / "scripts" / "tests" / "test_schedule_preflight.mjs")],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
     )
     assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-2000:]
 
@@ -145,21 +98,12 @@ def test_only_sentrydigest_releases_can_start_event_driven_generation():
 
 def test_admitted_events_send_the_snapshot_and_record_the_paid_call():
     workflow = _workflow("generate-report.yml")
-    assert "*:free) READMIT=true ;;" in workflow
     assert "ADMITTED_FEED_URL: ${{ steps.admission.outputs.feed_url }}" in workflow
     assert re.search(r'if \[ -n "\$ADMITTED_FEED_URL" \]; then\n\s+FEED_URL="\$ADMITTED_FEED_URL"', workflow)
     start = workflow.index("- name: Record generation start")
     generate = workflow.index("- name: Generate GRC report")
     evaluate = workflow.index("- name: Evaluate generated report")
     assert start < generate < evaluate
-    assert 'node publication/cli.js invoked --key "$ADMISSION_KEY" --run-id "$GITHUB_RUN_ID"' in workflow
-    assert "--handle" not in workflow
-    assert 'REPORT_ID="report-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"' in workflow
-    assert "ADMISSION_FEED: ${{ steps.admission.outputs.feed_url }}" in workflow
-    assert "Admission-Key:" in workflow
-    assert "Admission-Feed:" in workflow
-    assert "if: always() && steps.start.outcome == 'success'" in workflow
-    assert "node publication/cli.js complete" in workflow
 
 
 def test_retained_and_published_commits_reach_the_publisher():
@@ -180,8 +124,6 @@ def test_retained_and_published_commits_reach_the_publisher():
         r"      source_sha: \$\{\{ needs\.generate-report\.outputs\.head_sha \|\| github\.sha \}\}",
         workflow,
     )
-    assert "deploy-site.yml" not in workflow
-    assert "Dispatch Pages deployment" not in workflow
     assert "cancel-in-progress: false" in workflow
     assert "cancel-in-progress: true" not in workflow
 

@@ -2,18 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://grcinsight.ricomanifesto.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://grcinsight.ricomanifesto.com/archive/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://grcinsight.ricomanifesto.com/publication-history/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://grcinsight.ricomanifesto.com/archive/2026-12-29T15-19-50Z/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://grcinsight.ricomanifesto.com/archive/2026-12-28T21-17-55Z/</loc>
@@ -126,9 +130,5 @@
   <url>
     <loc>https://grcinsight.ricomanifesto.com/archive/2026-11-30T21-18-06Z/</loc>
     <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://grcinsight.ricomanifesto.com/archive/2026-11-29T18-22-10Z/</loc>
-    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

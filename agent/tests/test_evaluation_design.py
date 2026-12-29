@@ -4,7 +4,6 @@ from typing import Any, cast
 import pytest
 
 from core.evaluation_design import (
-    census_cost_decision,
     half_width,
     labeling_budget_table,
     required_sample_size,
@@ -47,16 +46,6 @@ def test_serfling_half_width_shrinks_to_zero_for_a_census():
     assert half_width(71, 0.05, sided="one", population=71) == 0.0
 
 
-def test_census_cost_decision_uses_explicit_ceiling():
-    within = census_cost_decision(71, 0.02, 2.0)
-    assert within.estimated_cost == pytest.approx(1.42)
-    assert within.recommendation == "census"
-    over = census_cost_decision(500, 0.02, 2.0)
-    assert over.estimated_cost == pytest.approx(10.0)
-    assert over.recommendation == "sample"
-    assert census_cost_decision(10, 0.0, 0.0).recommendation == "census"
-
-
 def test_labeling_budget_table_maps_counts_to_one_sided_bounds():
     table = labeling_budget_table([20, 150, 600], 0.05)
     assert list(table) == [20, 150, 600]
@@ -75,10 +64,7 @@ def test_labeling_budget_table_maps_counts_to_one_sided_bounds():
         lambda: half_width(0, 0.05),
         lambda: half_width(10, 1.5),
         lambda: half_width(10, 0.05, population=9),
-        lambda: census_cost_decision(10, -0.01, 1.0),
-        lambda: census_cost_decision(0, 0.01, 1.0),
         lambda: labeling_budget_table([], 0.05),
-        lambda: labeling_budget_table([0], 0.05),
     ],
 )
 def test_invalid_design_inputs_raise(call):

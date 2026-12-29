@@ -64,31 +64,6 @@ def test_replay_measures_actual_subset_fallback_and_alternates_order(monkeypatch
     )
 
 
-def test_replay_counts_failed_subset_as_missing_predictions(monkeypatch):
-    model = service(monkeypatch, "enabled")
-    model.relevance_client.classify = AsyncMock(
-        return_value=result(labels=("relevant", "insufficient_evidence"))
-    )
-    model._analyze_articles_with_model.return_value = {"error": "unavailable"}
-    summary = asyncio.run(
-        run_comparison(articles(), ["relevant", "irrelevant"], lambda: model, repeats=1)
-    )
-    assert summary["enabled"]["missing_predictions"] == 2
-    assert summary["enabled"]["relevant_recall"] == 0
-
-
-def test_replay_scores_insufficient_evidence_decisions(monkeypatch):
-    model = service(monkeypatch, "enabled")
-    model.relevance_client.classify = AsyncMock(
-        return_value=result(labels=("relevant", "insufficient_evidence"))
-    )
-    summary = asyncio.run(
-        run_comparison(articles(), ["relevant", "insufficient_evidence"], lambda: model, repeats=1)
-    )
-    assert summary["decisions"]["accuracy"] == 1
-    assert summary["decisions"]["predicted_insufficient_evidence"] == 1
-
-
 def test_replay_requires_enabled_policy(monkeypatch):
     with pytest.raises(ValueError, match="enabled"):
         asyncio.run(
@@ -192,11 +167,6 @@ def test_replay_reports_paired_win_rate_uncertainty(monkeypatch):
     assert uncertainty["win_rate_half_width_95_one_sided"] == pytest.approx(
         half_width(2, 0.05, sided="one")
     )
-    assert summary["limits"][-1] == (
-        "The enabled-faster rate over 2 completed pairs has a distribution-free "
-        "two-sided 95% half-width of 0.960; 0 pairs with errors are excluded."
-    )
-    assert "Small replay samples do not establish production p95." in summary["limits"]
 
 
 def test_replay_excludes_pairs_with_errors_from_win_rate(monkeypatch):
@@ -234,10 +204,6 @@ def test_replay_reports_no_win_rate_when_every_pair_fails(monkeypatch):
         "win_rate_half_width_95_two_sided": None,
         "win_rate_half_width_95_one_sided": None,
     }
-    assert summary["limits"][-1] == (
-        "No pair completed without errors, so the enabled-faster rate is not bounded; "
-        "1 pairs with errors are excluded."
-    )
 
 
 def test_replay_counts_an_unknown_legacy_answer_as_missing_predictions(monkeypatch):

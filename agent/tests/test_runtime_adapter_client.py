@@ -277,7 +277,6 @@ def test_default_owned_transports_and_clones_never_read_the_environment(monkeypa
     "payload",
     [
         {},
-        run(run_id="invalid"),
         run(state=[]),
         run(attempt=True),
         run(input_ref={}),

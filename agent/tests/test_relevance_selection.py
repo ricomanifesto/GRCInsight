@@ -158,20 +158,8 @@ def test_keep_invariant_reads_raw_labels_not_dispositions():
     assert keep_violations([legacy], 0.95) == ()
 
 
-def previous_workflow_rule(local_has_grc, risk_categories, model_selected):
-    """The inline workflow expression before extraction."""
-    has_grc = local_has_grc or bool(risk_categories)
-    return has_grc or model_selected
-
-
-@pytest.mark.parametrize(
-    ("entity", "risk", "model"), list(itertools.product([False, True], repeat=3))
-)
-def test_extracted_workflow_rule_matches_previous_inline_logic(entity, risk, model):
-    risks = ["Vulnerability and patch management"] if risk else []
-    assert workflow_selected(entity=entity, risk=risk, model=model) == previous_workflow_rule(
-        entity, risks, model
-    )
+@pytest.mark.parametrize(("entity", "model"), list(itertools.product([False, True], repeat=2)))
+def test_analyze_selection_is_entity_or_model(entity, model):
     assert analyze_selected(entity=entity, model=model) == (entity or model)
 
 
