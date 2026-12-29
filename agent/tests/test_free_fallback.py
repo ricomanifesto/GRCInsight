@@ -7,9 +7,12 @@ from typing import Any
 from unittest.mock import Mock
 
 import httpx
+from loguru import logger
 import pytest
 
 from core import workflow
+from core.quality_rules import quality_rule
+from core.report_plan import parse_report_plan
 from services.model_service import GRCModelService
 from services.openrouter_client import FREE_ULTRA, GenerationMode, OpenRouterError
 from test_generate_report_cli import load_cli_module
@@ -1453,3 +1456,132 @@ def test_model_failure_redacts_sentinels_and_preserves_bytes_when_disabled(
     assert json.dumps(disabled_metadata, sort_keys=True) == json.dumps(
         enabled_metadata, sort_keys=True
     )
+
+
+PRIVATE = "Zyxquorv"
+
+
+def refused_plan(case):
+    """A model answer that the report quality check refuses for one known reason."""
+    whole_answers = {
+        "invalid_json": f"{PRIVATE} is not JSON",
+        "plan_too_large": json.dumps(PRIVATE * 9000),
+        "duplicate_json_fields": f'{{"{PRIVATE}": 1, "{PRIVATE}": 2}}',
+        "plan_not_an_object": json.dumps([PRIVATE]),
+    }
+    if case in whole_answers:
+        return whole_answers[case]
+    plan = selection_plan()
+    paragraph = plan["executive_brief"]["paragraphs"][0]
+    if case == "figure_not_in_sources":
+        paragraph["text"] = "Owners should review the 918273 records exposed at the vendor."
+    elif case == "figure_not_in_sources (in words)":
+        paragraph["text"] = "Owners should review the millions of records exposed at the vendor."
+    elif case == "brief_is_a_list":
+        paragraph["text"] = "- Owners should review the final reporting rule this week."
+    elif case == "name_not_in_sources":
+        paragraph["text"] = f"Owners should review the exposure at {PRIVATE} this week."
+    elif case == "obligation_not_in_sources":
+        paragraph["text"] = "Owners are legally required to review this exposure."
+    elif case == "no_usable_finding:not_an_object":
+        plan["regulatory_changes"], plan["control_implications"] = [], [PRIVATE]
+    elif case.startswith("no_usable_finding:"):
+        plan["regulatory_changes"] = []
+        plan["control_implications"][0].update(
+            {
+                "no_usable_finding:control_unknown": {"control_id": PRIVATE},
+                "no_usable_finding:source_missing": {"source_ids": [PRIVATE]},
+                "no_usable_finding:excerpt_missing": {"evidence_excerpt": " "},
+                "no_usable_finding:excerpt_or_focus_length": {
+                    "evidence_excerpt": "final reporting rule"
+                },
+                "no_usable_finding:excerpt_not_in_source": {
+                    "evidence_excerpt": f"{PRIVATE} said at https://{PRIVATE}.example/ that it failed"
+                },
+            }[case]
+        )
+    elif case == "no_supported_finding":
+        plan["regulatory_changes"] = plan["control_implications"] = []
+    return json.dumps(plan)
+
+
+@pytest.fixture
+def warnings_logged():
+    lines: list[str] = []
+    sink = logger.add(lines.append, level="DEBUG", format="{message}")
+    yield lines
+    logger.remove(sink)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "invalid_json",
+        "figure_not_in_sources",
+        "figure_not_in_sources (in words)",
+        "brief_is_a_list",
+        "name_not_in_sources",
+        "obligation_not_in_sources",
+        "no_supported_finding",
+        "plan_too_large",
+        "duplicate_json_fields",
+        "plan_not_an_object",
+        "no_usable_finding:not_an_object",
+        "no_usable_finding:control_unknown",
+        "no_usable_finding:source_missing",
+        "no_usable_finding:excerpt_missing",
+        "no_usable_finding:excerpt_or_focus_length",
+        "no_usable_finding:excerpt_not_in_source",
+    ],
+)
+def test_a_refused_report_logs_only_the_name_of_its_rule(generate, warnings_logged, capfd, case):
+    calls, metadata = generate([analysis(), paid_answer(text=refused_plan(case))], {ROUTING: "on"})
+    assert [line for line in warnings_logged if "refused by rule" in line] == [
+        f"Report plan refused by rule: {case.removesuffix(' (in words)')}\n"
+    ]
+    captured = capfd.readouterr()
+    logged = "".join(warnings_logged) + captured.out + captured.err
+    assert not any(text in logged for text in (PRIVATE, "918273", SOURCE["title"]))
+    # The refusal itself: one paid request, the same category, and its full reason kept.
+    assert [call["model"] for call in calls] == [PRIMARY, PAID]
+    assert metadata["refusal_category"] == "report_quality"
+    assert metadata["fallback_reason"].startswith("Report quality validation failed: ")
+
+
+def test_an_unlisted_refusal_logs_a_fixed_name(generate, warnings_logged, monkeypatch):
+    def refuse(*_args, **_kwargs):
+        raise ValueError(f"{PRIVATE} at https://{PRIVATE}.example/\n::warning::{SOURCE['title']}")
+
+    monkeypatch.setattr("services.model_service.parse_report_plan", refuse)
+    _calls, metadata = generate([analysis(), paid_answer()], {ROUTING: "on"})
+    assert metadata["refusal_category"] == "report_quality"
+    assert "Report plan refused by rule: unknown\n" in warnings_logged
+    assert PRIVATE not in "".join(warnings_logged)
+
+
+def source_saying(text, title):
+    evidence = {"origin": "summary", "text": text, "raw_text": text, "extraction_version": 1}
+    return {**SOURCE, "title": title, "snippet": text, "article_evidence": [evidence]}
+
+
+def test_refusals_that_depend_on_the_source_have_a_rule_name():
+    headline = "A vendor published a security advisory for deployed gateways"
+    only_headline = selection_plan()
+    only_headline["regulatory_changes"] = []
+    only_headline["control_implications"][0]["evidence_excerpt"] = headline
+
+    clause = "final reporting rule for the United States" + " and its listed companies" * 16
+    long_change = selection_plan()
+    long_change["regulatory_changes"][0].update(change=clause, evidence_excerpt=f"The {clause}.")
+
+    for plan, source, rule in (
+        (
+            only_headline,
+            source_saying(headline, headline),
+            "no_usable_finding:excerpt_only_headline",
+        ),
+        (long_change, source_saying(f"The {clause}.", SOURCE["title"]), "regulatory_field_length"),
+    ):
+        with pytest.raises(ValueError) as refusal:
+            parse_report_plan(json.dumps(plan), [source])
+        assert quality_rule(refusal.value) == rule

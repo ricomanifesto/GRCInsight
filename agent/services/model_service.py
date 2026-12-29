@@ -22,6 +22,7 @@ from core.article_selection import selected_article_mask
 from core.entities import analyze_article_grc_content, detect_risk_categories
 from core.exploitation_signals import ExploitationSignalsSnapshot, has_active_exploitation_cue
 from core.prior_coverage import format_prior_coverage_block
+from core.quality_rules import quality_rule
 from core.report_plan import (
     CONTROLS,
     CONTROL_REVIEWS,
@@ -873,6 +874,7 @@ class GRCModelService:
                             and generation.resolved_model == alternate.model_id
                         )
                     ):
+                        logger.warning("Report plan refused by rule: {}", quality_rule(error))
                         raise ReportQualityError(
                             "Report quality validation failed: model did not return a valid report plan"
                             f"{' after retry' if attempt else ''}; {last_validation_error}"
