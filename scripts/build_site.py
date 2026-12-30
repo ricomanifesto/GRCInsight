@@ -56,6 +56,7 @@ from publication_state import (  # noqa: E402
 SITE_DIR = REPO_ROOT / "site"
 INDEX_MD = SITE_DIR / "index.md"
 INDEX_HTML = SITE_DIR / "index.html"
+STYLE_CSS = SITE_DIR / "static" / "style.css"
 LLMS_TXT = SITE_DIR / "llms.txt"
 CONTROL_TRENDS = SITE_DIR / "control-trends.json"
 ROBOTS_TXT = SITE_DIR / "robots.txt"
@@ -697,6 +698,37 @@ def portfolio_footer_links_html() -> str:
     )
 
 
+def page_styles_html(static_path: str) -> str:
+    """The shared stylesheet inside the page, so text does not wait for a second download.
+
+    Dated reports still link the file. The prefetch keeps it ready for them.
+    """
+    css = read_text(STYLE_CSS)
+    # Relative addresses would resolve against the page instead of static/.
+    if "</" in css or re.search(r"url\(|@import|image-set\(", css, re.IGNORECASE):
+        fail("style.css has text that cannot be placed inside a page")
+    return (
+        f"<style>\n{css.rstrip()}\n    </style>\n"
+        f'    <link rel="prefetch" href="{static_path}style.css" as="style">'
+    )
+
+
+def with_root_styles(html: str) -> str:
+    """Refresh the styles in the home page, which is its own template."""
+    built, count = re.subn(
+        r'(?:<style>(?:(?!</style>).)*</style>\s*)?'
+        r'<link rel="(?:stylesheet|prefetch)" href="static/style\.css"[^>]*>',
+        lambda _match: page_styles_html("static/"),
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    head = built.partition("</head>")[0]
+    if count != 1 or head.count("<style") != 1 or 'rel="stylesheet"' in head:
+        fail("index.html must carry the shared styles exactly once")
+    return built
+
+
 def with_root_footer_links(html: str) -> str:
     """Ensure root index.html exposes report and sibling portfolio footer links."""
     footer_links_pattern = re.compile(
@@ -1226,7 +1258,7 @@ def _secondary_page_html(
     <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
-    <link rel="stylesheet" href="../static/style.css">
+    {page_styles_html("../static/")}
   </head>
   <body>
     <script data-saved-theme>document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
@@ -2008,13 +2040,15 @@ def expected_outputs(
 
     current_history, archive_history = source_history_html(corpus)
     outputs = {
-        INDEX_HTML: current_index_html(
-            template,
-            markdown,
-            publication_state,
-            publication_history,
-            report_html=current_entry.report_html,
-            history_html=current_history,
+        INDEX_HTML: with_root_styles(
+            current_index_html(
+                template,
+                markdown,
+                publication_state,
+                publication_history,
+                report_html=current_entry.report_html,
+                history_html=current_history,
+            )
         ),
         CURRENT_FINDINGS: current_findings_json(markdown, current_manifest, current_plan),
         PUBLICATION_HISTORY_INDEX: publication_history_html(publication_history),

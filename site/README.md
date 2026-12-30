@@ -24,7 +24,7 @@ Publication event times come from `python3 scripts/publication_state.py timestam
 | `sitemap.xml` | Sitemaps 0.9 index listing the canonical root routes and up to 30 rolling daily-representative archive editions (newest UTC timestamp per day). |
 | `static/renderer.js` | Shared Markdown-to-report-card renderer and URL sanitizer. |
 | `static/app.js` | Optional navigation, date, and theme enhancements. |
-| `static/style.css` | Editorial report layout, responsive tables, and print styles. |
+| `static/style.css` | Editorial report layout, responsive tables, and print styles. The build copies it into the home, archive index and publication history pages, so rebuild after editing it. |
 
 ## Publication Path
 
