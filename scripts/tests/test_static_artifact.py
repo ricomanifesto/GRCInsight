@@ -531,24 +531,16 @@ def test_invalid_committed_content_fails_and_keeps_the_accepted_build(
 ):
     # A self-deleting directory: each copy holds about 54 MB of site and store.
     with tempfile.TemporaryDirectory(prefix="grc-invalid-") as temp_dir:
-        _assert_invalid_content_keeps_accepted_build(
-            committed, Path(temp_dir), relative_path, change, expected
-        )
+        fixture = committed.copy(Path(temp_dir) / "copy")
+        before = _snapshot(fixture.output)
+        target = fixture.source / relative_path
+        target.write_text(change(target.read_text()))
+        revision = fixture.commit(f"invalid {relative_path}", relative_path)
 
-
-def _assert_invalid_content_keeps_accepted_build(
-    committed, workspace, relative_path, change, expected
-):
-    fixture = committed.copy(workspace / "copy")
-    before = _snapshot(fixture.output)
-    target = fixture.source / relative_path
-    target.write_text(change(target.read_text()))
-    revision = fixture.commit(f"invalid {relative_path}", relative_path)
-
-    with pytest.raises(StaticArtifactError, match=expected):
-        fixture.build(revision=revision)
-    assert _snapshot(fixture.output) == before
-    assert _current_digest(fixture) == committed.accepted.inventory_digest
+        with pytest.raises(StaticArtifactError, match=expected):
+            fixture.build(revision=revision)
+        assert _snapshot(fixture.output) == before
+        assert _current_digest(fixture) == committed.accepted.inventory_digest
 
 def test_candidate_cannot_supply_executable_site_checks(fixture):
     _write(fixture.source / "scripts/build_site.py", "raise SystemExit(1)\n")

@@ -57,7 +57,6 @@ REQUIRED_FILES = (
 )
 ARCHIVE_ENTRY = re.compile(r"^archive/([^/]+)/[^/]+$")
 ARCHIVE_ENTRY_FILES = ("evidence-manifest.json", "index.html", "report.md")
-ALLOWED_DOT_FILES: frozenset[str] = frozenset()
 # The repository's `make check-site` gate, run from the trusted builder checkout.
 GATE_COMMANDS = (
     ("scripts/build_site.py", "--check"),
@@ -194,7 +193,7 @@ def check_public_path(relative_path: str) -> None:
     for segment in segments:
         if segment in {"", ".", ".."}:
             raise StaticArtifactError(f"{relative_path} escapes the artifact root")
-        if segment.startswith(".") and relative_path not in ALLOWED_DOT_FILES:
+        if segment.startswith("."):
             raise StaticArtifactError(
                 f"{relative_path} is a dot path and must not be published"
             )
@@ -274,11 +273,6 @@ def _inventory_of(
             f"{limits['max_total_bytes']}-byte ceiling"
         )
     return inventory, total, _inventory_digest(inventory)
-
-
-def check_public_tree(root: Path, limits: Mapping[str, int] = DEFAULT_LIMITS) -> str:
-    """Validate a staged public tree and return its inventory digest."""
-    return _inventory_of(root, limits)[2]
 
 
 def _check_content_syntax(root: Path, inventory: list[dict[str, object]]) -> None:
@@ -433,7 +427,6 @@ def _stage_artifact(
     revision: str,
     object_format: str,
     stage: Path,
-    commands: list[dict[str, object]],
 ) -> dict[str, object]:
     entries = _select_site_entries(_read_tree(git, revision), revision)
     files = _read_pinned_bytes(
@@ -620,7 +613,11 @@ def read_current_build(store: Path, *, verify: bool = False) -> CurrentBuild:
         artifact_dir=build_dir / "artifact",
         deploy_dir=build_dir / "deploy",
     )
-    if verify and check_public_tree(current.artifact_dir) != current.inventory_digest:
+    if (
+        verify
+        and _inventory_of(current.artifact_dir, DEFAULT_LIMITS)[2]
+        != current.inventory_digest
+    ):
         raise StaticArtifactError(
             f"{current.artifact_dir} no longer matches {current.inventory_digest}"
         )
@@ -683,7 +680,6 @@ def build_static_artifact(
             revision=revision,
             object_format=object_format,
             stage=stage,
-            commands=commands,
         )
         if sorted(path.name for path in stage.iterdir()) != ["artifact"]:
             raise StaticArtifactError("staging left unexpected files in the stage")
