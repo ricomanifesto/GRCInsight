@@ -77,7 +77,3 @@ make e2e
 The script performs:
 - `GET /api/v1/health?deep=true`
 - `POST /api/v1/workflow/run`
-
-## Notes
-- Default model is `openrouter/nvidia/nemotron-3.5-lightning:free`.
-- Scheduled and event-driven report generation runs directly inside `.github/workflows/generate-report.yml` via `scripts/generate_report.py`.
