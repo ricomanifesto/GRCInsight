@@ -220,10 +220,14 @@ def test_all_jobs_are_bounded_and_checkout_does_not_store_credentials():
 def test_report_job_installs_only_runtime_packages():
     # `uv run` syncs the development group again unless it is told not to.
     source = (ROOT / ".github/workflows/generate-report.yml").read_text()
-    assert re.findall(r"\buv (?:sync|run|pip|add|tool)\b.*", source) == [
+    assert re.findall(r"\b(?:uvx? |make setup).*", source) == [
         "uv sync --locked --no-dev --project agent",
         "uv run --no-sync --project agent python scripts/generate_report.py \\",
     ]
+    assert "UV_" not in source
+    # CI saves its package cache after running the development packages.
+    setup = source.split("uses: astral-sh/setup-uv@")[1].split("- name:")[0]
+    assert re.search(r"^        enable-cache: false$", setup, re.M)
 
 
 def test_report_code_imports_only_runtime_packages():
