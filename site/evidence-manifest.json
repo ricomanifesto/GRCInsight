@@ -8,105 +8,129 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          1
+          11
         ],
-        "focus": "Citrix NetScaler endpoints",
+        "focus": "PaperCut",
         "evidence_origin": "summary",
-        "evidence_excerpt": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…",
-        "headline": "Citrix NetScaler endpoints issue valid sessions without a login",
-        "significance": "A bypass that Citrix had fixed four months earlier still yielded valid sessions without a login, which weakens confidence that remediation is complete and authenticated access is enforced. The accountable owner should confirm the affected asset scope, remediation status and a review of pre-patch exposure."
+        "evidence_excerpt": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…",
+        "headline": "PaperCut patches seven flaws exploited against internet-exposed servers",
+        "significance": "Emergency updates for print management software place remediation evidence with product and platform owners rather than the supplier alone. Accountable owners should confirm affected-asset scope, installed versions and whether internet-exposed servers were patched or isolated, and retain that evidence."
       },
       {
-        "control_id": "ai_and_agentic_governance",
+        "control_id": "data_protection",
         "priority": "high",
         "source_ids": [
-          3
+          5
         ],
-        "focus": "ByteDance UI-TARS",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.",
-        "headline": "ByteDance UI-TARS lacks authentication for a critical function under active exploitation",
-        "significance": "An open-source agent with missing authentication for a critical function leaves owners without a permission boundary to rely on for assurance. The accountable owner should confirm the agent permission scope and whether pre-deployment evaluation evidence covers command execution."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "Citrix Endpoint Management (CEM) service",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification.",
-        "headline": "Citrix Endpoint Management (CEM) service exposes customer credentials and keys",
-        "significance": "A supplier cloud service that holds credentials, access tokens, certificates and keys concentrates exposure across every customer that configured it, including those that received no breach notification. The supplier risk owner should confirm supplier access scope, assurance of remediation and evidence that credentials configured through the service were rotated."
+        "focus": "Citrix Endpoint Management",
+        "evidence_origin": "content",
+        "evidence_excerpt": "a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys.",
+        "headline": "Citrix Endpoint Management breach exposes credentials and keys",
+        "significance": "A supplier-operated service holding credentials, access tokens, certificates and keys changes the evidence owners need for data protection and cryptographic material. Accountable owners should confirm which secrets were configured through the service, whether rotation covered every affected item, and how completion is evidenced."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          2
+          6
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "SSH service",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited vulnerabilities",
-        "significance": "Additions based on evidence of active exploitation shift the remediation baseline, since the catalog is described as a frequent attack vector that poses significant risks to the federal enterprise. The accountable owner should confirm whether any listed product is deployed and whether remediation or a mitigating control is recorded."
+        "evidence_excerpt": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month.",
+        "headline": "SSH service becomes reachable despite IPv6 firewall rules",
+        "significance": "Filtering assumptions used to shield management services no longer fully support the control narrative, and the researchers describe the flaw as needing its own fix separate from an earlier bypass. Vulnerability and platform owners should confirm whether filtering controls still hold and evidence remediation or compensating controls for affected hosts."
       },
       {
         "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
-          12
+          8
         ],
-        "focus": "employee credential",
+        "focus": "Apache Syncope",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models.",
-        "headline": "Employee credential exposes standalone cloud testing environment hosting Gemini models",
-        "significance": "A single employee credential was enough to reach a testing environment and remove Gemini model code, which tests whether access to testing environments is bounded and monitored. The identity and access owner should confirm access scope, authentication coverage and session revocation evidence."
+        "evidence_excerpt": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for…",
+        "headline": "Apache Syncope demo gives visitors administrator credentials",
+        "significance": "Demonstration environments that issue administrator credentials extend the access boundary beyond production systems into backups and stored credentials. Accountable owners should confirm whether any public demo or test instance still holds privileged credentials, how such instances are reviewed, and what evidence records their removal or restriction."
       },
       {
-        "control_id": "incident_response",
+        "control_id": "access_management",
         "priority": "medium",
         "source_ids": [
-          11
+          7
         ],
-        "focus": "State of Wyoming",
+        "focus": "Azure Arc SQL Server Extension",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…",
-        "headline": "State of Wyoming declares a state of emergency after multiple cyberattacks",
-        "significance": "Repeated attacks that reach government systems and prompt a state of emergency call for evidence that response ownership and escalation paths hold beyond a single incident. The incident response lead should confirm containment responsibilities, retained logs and the most recent response exercise."
+        "evidence_excerpt": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.",
+        "headline": "Azure Arc SQL Server Extension exposes local elevation of privilege",
+        "significance": "An extension that accepts an unsigned auth token and permits browser-reachable requests extends the trust boundary to websites a user visits, shifting assurance from configuration review to design-level controls. Accountable owners should confirm token validation, the CORS policy and service-account permissions, with evidence of any fix or mitigation."
+      },
+      {
+        "control_id": "governance",
+        "priority": "low",
+        "source_ids": [
+          9
+        ],
+        "focus": "Global AI strategies",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
+        "headline": "Global AI strategies fall short in the Asia-Pacific region",
+        "significance": "A claim that region-specific conditions change what AI governance needs limits how far a centrally defined policy can be relied on as assurance evidence. AI governance owners should confirm whether localized governance, edge AI and data sovereignty are reflected in current risk decisions and recorded with an accountable owner."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation dominated the period and tested remediation assurance rather than patch availability. Citrix NetScaler endpoints issued valid sessions without a login after a fix had been available, ByteDance UI-TARS came under active exploitation, and a breach of the Citrix Endpoint Management cloud service exposed customer credentials, access tokens, certificates and keys. Control owners should expect to evidence patch completeness, pre-patch exposure review and supplier assurance for credentials configured through a hosted service.",
+          "text": "Emergency remediation dominated the period: PaperCut released emergency security updates for its NG and MF print management software addressing seven flaws, some exploited against internet-exposed servers, and Citrix advised all Citrix Endpoint Management cloud customers to rotate credentials configured through that service after a breach exposed credentials, access tokens, certificates and keys. A Linux kernel flaw was also demonstrated to reach an SSH service that the server's own firewall blocks. Accountable owners should confirm exposed-asset scope, patch or mitigation status and credential rotation evidence.",
           "source_ids": [
-            1,
-            3,
-            4
+            11,
+            5,
+            6
           ]
         },
         {
-          "text": "Oversight triggers and access boundaries also moved into scope. CISA added four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, an employee credential was exploited to breach a Google cloud testing environment and steal Gemini model code, and the State of Wyoming declared a state of emergency after multiple cyberattacks affecting government systems. Accountable owners should confirm remediation baselines, bounded access to testing environments and incident escalation that holds under repeated pressure.",
+          "text": "Identity and governance assumptions also came under review: an intruder reached some Apache Software Foundation internal systems, backups and stored credentials through a public demo of Apache Syncope that gave visitors administrator credentials, while a missing signature check on an auth token in the Azure Arc SQL Server Extension led to a local elevation of privilege that a permissive CORS policy made reachable from the browser. A separate commentary argued that global AI strategies fall short in the Asia-Pacific region, where localized governance, edge AI and data sovereignty matter. Owners should confirm access boundaries for demonstration environments and whether AI governance is localized.",
           "source_ids": [
-            2,
-            12,
-            11
+            8,
+            7,
+            9
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-30T03:18:32.010390Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/77bf175ef6e939a49e0ddf53af9c2b89ff6a270c/site/feed.xml",
+  "generated_at": "2026-12-30T06:20:31.849875Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/dc9642c2534e9cccbaa941efebbecc28ad61b19c/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-30",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
+    {
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-08226f8f9e10",
+      "cves": [
+        "CVE-2020-15175"
+      ],
+      "snippet": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (K",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "CVE-2026-19490 Mass Exploitation Hits 94 NetScaler Endpoints",
       "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
@@ -255,6 +279,28 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-fcefd9a3dd7a",
+      "cves": [],
+      "snippet": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for… An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public d",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for…",
+          "text": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for…",
+          "text": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
       "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-f082ecd6a78e",
@@ -340,50 +386,6 @@
           "extraction_version": 1,
           "raw_text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
           "text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Wyoming declares state of emergency after flood of cyberattacks",
-      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-207195024306",
-      "cves": [],
-      "snippet": "Wyoming declares state of emergency after flood of cyberattacks The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month… The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…",
-          "text": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…",
-          "text": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-c31ad91e91a5",
-      "cves": [],
-      "snippet": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee… Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on ",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee…",
-          "text": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee…",
-          "text": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee…"
         }
       ],
       "effective_date_evidence": null
