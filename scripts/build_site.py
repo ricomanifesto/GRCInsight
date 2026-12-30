@@ -289,15 +289,13 @@ def discover_archive_editions(archive_dir: Path) -> list[tuple[str, datetime]]:
 
 def select_daily_sitemap_editions(
     editions: Sequence[tuple[str, datetime]],
-    *,
-    window_days: int = SITEMAP_WINDOW_DAYS,
 ) -> list[tuple[str, str]]:
     """Select at most one latest-UTC edition per UTC calendar day across a rolling window.
 
     Returns (slug, YYYY-MM-DD) pairs sorted newest UTC date first.
     Anchored deterministically to the newest valid edition's UTC date.
     """
-    if window_days < 1 or not editions:
+    if not editions:
         return []
     normalized = [
         (
@@ -311,7 +309,7 @@ def select_daily_sitemap_editions(
         for slug, generated in editions
     ]
     max_utc_date = max(ts.date() for _slug, ts in normalized)
-    min_utc_date = max_utc_date - timedelta(days=window_days - 1)
+    min_utc_date = max_utc_date - timedelta(days=SITEMAP_WINDOW_DAYS - 1)
 
     latest_by_day: dict[date, tuple[datetime, str]] = {}
     for slug, ts in normalized:
@@ -331,12 +329,10 @@ def select_daily_sitemap_editions(
 
 def sitemap_xml(
     editions: Sequence[tuple[str, datetime]],
-    *,
-    window_days: int = SITEMAP_WINDOW_DAYS,
 ) -> str:
     """Build deterministic Sitemaps 0.9 XML for root routes and rolling daily archive editions."""
     origin = PUBLIC_SITE_URL
-    daily_editions = select_daily_sitemap_editions(editions, window_days=window_days)
+    daily_editions = select_daily_sitemap_editions(editions)
     latest_date = daily_editions[0][1] if daily_editions else None
 
     lines = [
@@ -419,13 +415,6 @@ def plan_review_rows(plan) -> list[dict[str, str]]:
 def review_map_rows(markdown: str, manifest: object) -> list[dict[str, str]]:
     """Project only a v5, v6 or v7 plan that exactly reproduces this report's body."""
     return plan_review_rows(eligible_plan(markdown, manifest))
-
-
-def read_manifest(path: Path) -> object:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        return None
 
 
 RENDER_BATCH_SCRIPT = r"""
@@ -807,7 +796,7 @@ def current_index_html(
     )
     built = notice_region.sub(lambda _match: notice_node, built)
     return with_root_theme_chrome(
-        with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
+        with_root_footer_links(with_root_json_ld(built))
     )
 
 
@@ -851,28 +840,6 @@ def with_root_json_ld(html: str) -> str:
             count=1,
         )
     return html
-
-
-def with_root_alternate_links(html: str) -> str:
-    """Ensure root index.html exposes Markdown and llms.txt alternate links."""
-    if html.count("</head>") != 1:
-        return html
-    for href in ("/index.md", "/llms.txt"):
-        if f'href="{href}"' not in html:
-            continue
-        html = re.sub(
-            rf'[ \t]*<link\b[^>]*\brel="alternate"[^>]*\bhref="{re.escape(href)}"[^>]*>[ \t]*\n?',
-            "",
-            html,
-        )
-    alternate_links = (
-        '    <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown Twin">\n'
-        '    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">\n'
-    )
-    canonical_pattern = re.compile(r'([ \t]*<link\b[^>]*\brel="canonical"[^>]*>[ \t]*\n?)')
-    if canonical_pattern.search(html):
-        return canonical_pattern.sub(lambda m: f"{m.group(1)}{alternate_links}", html, count=1)
-    return re.sub(r"[ \t]*</head>", f"{alternate_links}  </head>", html, count=1)
 
 
 def _portfolio_link_tags() -> str:
@@ -1096,36 +1063,7 @@ def historical_context_note(archive_href: str | None = None) -> str:
       </aside>"""
 
 
-def with_site_icons(html: str, static_prefix: str) -> str:
-    favicon_href = f'{static_prefix}/favicon.ico'
-    if html.count("</head>") != 1:
-        return html
-
-    icon_hrefs = (
-        favicon_href,
-        f"{static_prefix}/icon.svg",
-        f"{static_prefix}/apple-touch-icon.png",
-    )
-    for href in icon_hrefs:
-        # The pattern needs this literal attribute; skip the whole-page scan
-        # when it is absent (archive pages never carry these links).
-        if f'href="{href}"' not in html:
-            continue
-        html = re.sub(
-            rf'[ \t]*<link\b[^>]*\bhref="{re.escape(href)}"[^>]*>[ \t]*\n?',
-            "",
-            html,
-        )
-    icon_links = (
-        f'    <link rel="icon" href="{favicon_href}" sizes="48x48">\n'
-        f'    <link rel="icon" type="image/svg+xml" href="{static_prefix}/icon.svg">\n'
-        f'    <link rel="apple-touch-icon" href="{static_prefix}/apple-touch-icon.png">\n'
-    )
-    return re.sub(r"[ \t]*</head>", f"{icon_links}  </head>", html, count=1)
-
-
 def with_archive_detail_chrome(html: str, generated: datetime) -> str:
-    html = with_site_icons(html, "../../static")
     region = re.compile(
         rf"{re.escape(ARCHIVE_CONTEXT_START)}.*?{re.escape(ARCHIVE_CONTEXT_END)}",
         re.DOTALL,
@@ -1176,15 +1114,11 @@ def _social_meta_tags_html(
     title: str,
     description: str,
     canonical_url: str,
-    image_url: str | None = None,
 ) -> str:
-    resolved_image_url = (
-        f"{PUBLIC_SITE_URL}static/social-preview.png" if image_url is None else image_url
-    )
     escaped_title = escape(title, quote=True)
     escaped_description = escape(description, quote=True)
     escaped_url = escape(canonical_url, quote=True)
-    escaped_image = escape(resolved_image_url, quote=True)
+    escaped_image = escape(f"{PUBLIC_SITE_URL}static/social-preview.png", quote=True)
     return (
         f'    <meta property="og:type" content="{escape(og_type, quote=True)}">\n'
         '    <meta property="og:site_name" content="GRCInsight">\n'
@@ -1268,6 +1202,9 @@ def archive_detail_html(
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">
 {social_meta_html}    <script type="application/ld+json">{json_ld}</script>
 {THEME_META_TAGS}    <link rel="stylesheet" href="../../static/style.css">
+    <link rel="icon" href="../../static/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="../../static/icon.svg">
+    <link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">
   </head>
   <body>
     {SAVED_THEME_SCRIPT}
@@ -1435,43 +1372,6 @@ def archive_report_entry(
     )
 
 
-def _coerce_archive_entry(
-    entry: tuple[str, str, str, str] | ArchiveReportEntry,
-) -> ArchiveReportEntry:
-    if isinstance(entry, ArchiveReportEntry):
-        controls = tuple(sorted({cid for cid in entry.controls if cid in CONTROLS}))
-        search_text = entry.search_text or _normalize_search_text(
-            [
-                entry.report_key,
-                entry.generated_at[:10],
-                entry.title,
-                entry.label,
-                *controls,
-                *(CONTROLS[cid][0] for cid in controls),
-            ]
-        )
-        return ArchiveReportEntry(
-            entry.report_key,
-            entry.title,
-            entry.generated_at,
-            entry.label,
-            controls,
-            search_text,
-            entry.finding_count,
-            entry.high_priority_count,
-            entry.lead_headline,
-        )
-    report_key, title, generated_at, label = entry
-    return ArchiveReportEntry(
-        report_key=report_key,
-        title=title,
-        generated_at=generated_at,
-        label=label,
-        controls=(),
-        search_text=_normalize_search_text([report_key, generated_at[:10], title, label]),
-    )
-
-
 def _archive_row_summary(entry: ArchiveReportEntry) -> str:
     if entry.lead_headline:
         return entry.lead_headline
@@ -1578,10 +1478,9 @@ def _secondary_page_html(
 
 
 def archive_index_html(
-    reports: Sequence[tuple[str, str, str, str] | ArchiveReportEntry],
+    entries: Sequence[ArchiveReportEntry],
     history_html: str = "",
 ) -> str:
-    entries = [_coerce_archive_entry(item) for item in reports]
     present_controls = sorted(
         {cid for entry in entries for cid in entry.controls},
         key=lambda cid: (CONTROLS[cid][0].lower(), cid),
@@ -1722,16 +1621,6 @@ def publication_history_html(history: dict[str, object]) -> str:
     )
 
 
-def _history_report(key: str, generated: datetime, plan, sources: list, html: str):
-    findings = source_history.findings_from_plan(report_finding_groups(plan), sources)
-    return source_history.Report(
-        key=key,
-        generated=generated,
-        findings=findings,
-        anchors=frozenset(f.number for f in findings if f'id="finding-{f.number}"' in html),
-    )
-
-
 class HistoryCorpus(NamedTuple):
     anchor: datetime
     current: object  # source_history.Report, or None when the current plan is not comparable
@@ -1741,40 +1630,6 @@ class HistoryCorpus(NamedTuple):
 
 def _omitted(surface: str, error: BaseException) -> None:
     print(f"site build: optional {surface} omitted ({type(error).__name__})", file=sys.stderr)
-
-
-def history_corpus(
-    markdown: str,
-    current_manifest: object,
-    current_plan,
-    current_html: str,
-    archived: list,
-    archived_plans: list,
-    archived_html: list[str],
-) -> HistoryCorpus:
-    """The comparable reports shared by every history surface; raises on unreadable input."""
-    anchor = parse_generated(report_fields(markdown).get("generated", ""))
-    reports, excluded = [], []
-    for (report_md, _markdown, manifest, _fields, generated), plan, html in zip(
-        archived, archived_plans, archived_html
-    ):
-        key = report_md.parent.name
-        if plan is None:
-            excluded.append(
-                source_history.Excluded(
-                    key=key,
-                    generated=generated,
-                    reason=source_history.exclusion_reason(manifest),
-                )
-            )
-        else:
-            reports.append(_history_report(key, generated, plan, manifest["sources"], html))
-    current = None
-    if current_plan is not None:
-        current = _history_report(
-            archive_slug(anchor), anchor, current_plan, current_manifest["sources"], current_html
-        )
-    return HistoryCorpus(anchor, current, reports, excluded)
 
 
 def source_history_html(corpus: HistoryCorpus | None) -> tuple[str, str]:

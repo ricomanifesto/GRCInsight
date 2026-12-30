@@ -10,8 +10,8 @@ def builder_namespace() -> dict:
     return runpy.run_path(str(SITE_BUILDER))
 
 
-def report_tuple(namespace: dict, generated) -> tuple[str, str, str, str]:
-    return (
+def archive_entry(namespace: dict, generated):
+    return namespace["archive_report_entry"](
         namespace["archive_slug"](generated),
         "GRC Intelligence Report",
         generated.isoformat().replace("+00:00", "Z"),
@@ -25,8 +25,8 @@ def test_archive_index_discloses_pre_pin_context_links():
 
     html = namespace["archive_index_html"](
         [
-            report_tuple(namespace, boundary),
-            report_tuple(namespace, boundary - timedelta(seconds=1)),
+            archive_entry(namespace, boundary),
+            archive_entry(namespace, boundary - timedelta(seconds=1)),
         ]
     )
 
@@ -41,7 +41,7 @@ def test_archive_index_omits_note_when_all_reports_use_dated_handoffs():
     namespace = builder_namespace()
     boundary = namespace["DATED_DIGEST_HANDOFF_BOUNDARY"]
 
-    html = namespace["archive_index_html"]([report_tuple(namespace, boundary)])
+    html = namespace["archive_index_html"]([archive_entry(namespace, boundary)])
 
     assert "Historical context note" not in html
     assert "publication-era rolling SentryDigest links" not in html

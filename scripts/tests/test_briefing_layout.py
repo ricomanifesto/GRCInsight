@@ -623,13 +623,13 @@ def test_de_echoed_archive_rows_lead_with_timestamp_summary_and_quiet_controls()
         "# GRC Intelligence Report - 2026-12-30\n",
         manifest,
     )
-    legacy_tuple = (
+    legacy_entry = BUILDER["archive_report_entry"](
         "2026-08-14T03-10-14Z",
         "GRC Intelligence Report - 2026-08-14",
         "2026-08-14T03:10:14Z",
         "August 14, 2026 at 3:10:14 AM UTC",
     )
-    archive_html = BUILDER["archive_index_html"]([modern_entry, legacy_tuple])
+    archive_html = BUILDER["archive_index_html"]([modern_entry, legacy_entry])
 
     assert '<span class="archive-date-day">2026-12-30</span>' in archive_html
     assert '<span class="archive-date-time">00:28 UTC</span>' in archive_html

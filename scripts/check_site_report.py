@@ -389,8 +389,7 @@ def validate_sitemap_xml(
         )
 
     expected_daily = select_daily_sitemap_editions(
-        discover_archive_editions(resolved_archive_dir),
-        window_days=SITEMAP_WINDOW_DAYS,
+        discover_archive_editions(resolved_archive_dir)
     )
     expected_latest_date = expected_daily[0][1] if expected_daily else None
     for root_loc, root_lastmod in entries[:3]:

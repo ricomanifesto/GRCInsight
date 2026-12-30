@@ -25,13 +25,13 @@ def _builder() -> dict:
     return runpy.run_path(str(BUILDER_PATH))
 
 
-def test_archive_index_html_backward_compatible_with_four_tuples():
+def test_archive_index_html_renders_an_entry_without_findings():
     ns = _builder()
     generated = datetime(2026, 12, 16, 15, 18, 48, tzinfo=timezone.utc)
     slug = ns["archive_slug"](generated)
     html = ns["archive_index_html"](
         [
-            (
+            ns["archive_report_entry"](
                 slug,
                 "GRC Intelligence Report - 2026-12-16",
                 "2026-12-16T15:18:48Z",

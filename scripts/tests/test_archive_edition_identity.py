@@ -122,7 +122,7 @@ def test_secondary_pages_emit_footer_authorship_and_deterministic_json_ld():
     generated = datetime(2026, 12, 23, 19, 33, 40, tzinfo=timezone.utc)
     archive_html = build_site.archive_index_html(
         [
-            (
+            build_site.archive_report_entry(
                 build_site.archive_slug(generated),
                 "GRC Intelligence Report - 2026-12-23",
                 "2026-12-23T19:33:40Z",
