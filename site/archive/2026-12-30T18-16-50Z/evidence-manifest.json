@@ -1,0 +1,394 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 7,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Citrix NetScaler endpoints",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+        "headline": "Citrix NetScaler endpoints face mass exploitation campaign",
+        "significance": "Exploitation at this scale against internet-facing endpoints means patch availability alone is not assurance that exposure has ended. The accountable owner should confirm exposed-asset scope, patch or mitigation status and pre-patch compromise checks for affected endpoints."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          5
+        ],
+        "focus": "SonicWall SMA 1000 remote access appliances",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWall released the fix on December 17, it had only suspected attempts to report. On…",
+        "headline": "SonicWall SMA 1000 remote access appliances face confirmed exploitation",
+        "significance": "An exploited authentication bypass on a remote access appliance undermines the boundary that access reviews and session controls assume. The accountable owner should confirm appliance exposure, remediation status and whether earlier suspected attempts were reviewed as incident evidence."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "high",
+        "source_ids": [
+          6
+        ],
+        "focus": "CEM cloud service",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification.",
+        "headline": "CEM cloud service exposes customer credentials, access tokens and keys",
+        "significance": "A supplier-operated service holding credentials, access tokens, certificates and keys creates an assurance dependency that extends beyond the organization's own patching. The accountable owner should confirm supplier assurance on credential rotation and exposure assessment, including for customers that received no breach notification."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "UniFi OS",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+        "headline": "UniFi OS exposes sensitive information and authentication bypass flaws",
+        "significance": "Remediation evidence for unified networking platforms is often asserted rather than verified against installed versions. The accountable owner should confirm which devices run the affected release and whether remediation was validated after rollout, including any exception owner."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "UI-TARS",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
+        "headline": "UI-TARS exposes command execution without authentication",
+        "significance": "Open-source AI agent components can be adopted outside central review, so agent inventories and tool permissions may not reflect real exposure. The accountable owner should confirm whether agents building on this project are deployed and what permission scope and pre-deployment evaluation evidence exists."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          3
+        ],
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog expands with four actively exploited flaws",
+        "significance": "Catalog additions shift remediation priority toward evidence of exploitation rather than severity scoring alone and carry relevance for the federal enterprise the source describes. The accountable owner should confirm whether affected products appear in asset inventories and how remediation or accepted exceptions are recorded."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "The most important development for control owners is confirmed exploitation of authentication bypass flaws in internet-facing access appliances, alongside a supplier breach that exposed customer credentials, access tokens, certificates and keys and fresh vendor updates for networking platforms. Exposed-asset scope, patch status and pre-patch compromise checks carry the highest review priority, because issuing a fix does not establish that exposure has ended.",
+          "source_ids": [
+            1,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "text": "Two further signals change prioritization rather than immediate containment. Exploited command execution in an open-source AI agent project shows that agent components can sit outside central review, so agent inventories and permission evidence are the assurance gap to test. Additions to the Known Exploited Vulnerabilities (KEV) Catalog change the basis for remediation priority and belong in recorded risk decisions rather than severity scores alone.",
+          "source_ids": [
+            7,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-30T18:16:50.052492Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/70afaa9e8eabebfeda9c71e13f5982baccaad3dc/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-30",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/",
+  "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
+  "sources": [
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-730228ec4da3",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "snippet": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by… A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took plac",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-08226f8f9e10",
+      "cves": [
+        "CVE-2020-15175"
+      ],
+      "snippet": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (K",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-9a277e787e17",
+      "cves": [
+        "CVE-2020-15175",
+        "CVE-2026-52728",
+        "CVE-2026-149358",
+        "CVE-2026-161211"
+      ],
+      "snippet": "CISA Adds Four Known Exploited Vulnerabilities to Catalog CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding O",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-ba716f0bd7e7",
+      "cves": [
+        "CVE-2026-162355"
+      ],
+      "snippet": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the… UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and hi",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CVE-2026-152654: SonicWall SMA 1000 Flaw Exploited for Auth Bypass",
+      "url": "https://socradar.io/blog/sonicwall-sma-1000-cve-2026-152654-exploited/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-e68fc42ec220",
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "snippet": "CVE-2026-152654: SonicWall SMA 1000 Flaw Exploited for Auth Bypass Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWall released the fix on December 17, it had only suspected attempts to report. On… Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWal",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWall released the fix on December 17, it had only suspected attempts to report. On…",
+          "text": "Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWall released the fix on December 17, it had only suspected attempts to report. On…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWall released the fix on December 17, it had only suspected attempts to report. On…",
+          "text": "Attackers are exploiting a critical authentication bypass in SonicWall SMA 1000 remote access appliances. On December 28, 2026, CISA added the flaw, tracked as CVE-2026-152654, to its list of vulnerabilities known to be exploited. That listing raises the stakes. When SonicWall released the fix on December 17, it had only suspected attempts to report. On…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Apache Axis flaw exploited in Citrix Endpoint Management",
+      "url": "https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-ad52328d8122",
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "snippet": "Apache Axis flaw exploited in Citrix Endpoint Management At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification. XenMobile Server versions earlier than 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 are vulnerable. Citrix h",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification. XenMobile Server versions earlier than 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 are vulnerable. Citrix has released security updates and confirmed exploitation against unpatched installations.",
+          "text": "At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification. XenMobile Server versions earlier than 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 are vulnerable. Citrix has released security updates and confirmed exploitation"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification. XenMobile Server versions earlier than 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 are vulnerable. Citrix has released security updates and confirmed exploitation against unpatched installations.",
+          "text": "At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification. XenMobile Server versions earlier than 10.15 Rolling Patch 15 and 10.16 Rolling Patch 10 are vulnerable. Citrix has released security updates and confirmed exploitation"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-eaf74871c5d0",
+      "cves": [
+        "CVE-2026-81735"
+      ],
+      "snippet": "Hackers exploit critical RCE flaw in ByteDance AI agent A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication… A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
+          "text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
+          "text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-de7af41a0586",
+      "cves": [
+        "CVE-2026-157642"
+      ],
+      "snippet": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's… A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterda",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…",
+          "text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…",
+          "text": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month. The demonstration stopped at SSH's…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-629a24309f39",
+      "cves": [],
+      "snippet": "Princess Cruises phishing emails use real customer booking data Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information… Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
+          "text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
+          "text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+      "url": "https://isc.sans.edu/diary/rss/33662",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-abab90d6b6bc",
+      "cves": [],
+      "snippet": "People Remember how you Make them Feel, (Wed, Dec 30th) All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done... All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for,",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
+          "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
+          "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-57c79ee1ef3b",
+      "cves": [],
+      "snippet": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes… An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
+          "text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
+          "text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-694fa6073bd0",
+      "cves": [],
+      "snippet": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week. The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+          "text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+          "text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
