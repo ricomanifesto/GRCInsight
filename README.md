@@ -93,7 +93,7 @@ RSS feeds and optional publisher-page enrichment accept HTTP or HTTPS on their d
 
 ## Agentic Evaluations
 
-Self-contained offline task packages under `evals/tasks/` verify GRCInsight's direct-quote grounding, metadata-only effective dates, batch retention discipline, and machine-surface archive comprehension using a zero-dependency standard-library harness (`evals/task_harness.py`) with separate `no-network` verifiers.
+Self-contained offline task packages under `evals/tasks/` verify GRCInsight's direct-quote grounding, metadata-only effective dates, batch retention discipline, and machine-surface archive comprehension using a zero-dependency standard-library harness (`evals/task_harness.py`). Each package declares a separate `no-network` verifier for a container runtime, and `lint` checks that declaration. The harness starts no container: it runs the package's scripts directly on your machine, so run only packages you trust.
 
 - `evals/tasks/grc-quote-and-effective-date-grounding/`: Tests HTML-tokenized quote extraction, `"Unknown"` effective dates whenever primary publisher metadata `effective_on` is `null`, ISO/IEC 27001:2022 and NIST CSF 2.0 control catalog conformance, `keep-uncertain-v2` zero-drop handling on all-uncertain batches, promotional virtual-event exclusion, and fail-closed `not-published` retention on noise-only batches.
 - `evals/tasks/grc-archive-coverage-agent/`: Consumer-agent comprehension task over frozen `llms.txt`, `current-findings.json`, `evidence-manifest.json`, and 30-day archive history checking sources-by-control first citations across comparable v5/v6 reports, conditional review-aid framing for reference controls, and explicit reporting of unmeasured UTC interval gaps.
