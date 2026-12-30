@@ -363,18 +363,7 @@ def test_run_grc_analysis_endpoint_skips_entries_without_linked_evidence(monkeyp
             "effective_date_evidence": None,
         }
     ]
-    assert response.metadata.source_articles == [
-        {
-            "title": source["title"],
-            "url": source["url"],
-            "digest_url": source["digest_url"],
-            "cves": source["cves"],
-            "snippet": source["snippet"],
-            "article_evidence": source["article_evidence"],
-            "effective_date_evidence": source["effective_date_evidence"],
-        }
-        for source in generated_from_sources
-    ]
+    assert response.metadata.source_articles == generated_from_sources
 
 
 def test_run_grc_analysis_endpoint_passes_request_model_config(monkeypatch):

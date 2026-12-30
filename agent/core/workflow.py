@@ -1,6 +1,5 @@
 """LangGraph workflow for FastAPI service."""
 
-from collections import Counter
 from collections.abc import Callable, Mapping
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -56,7 +55,6 @@ from core.run_outcome import (
     classify_model_exception,
 )
 
-# Initialize services
 rss_service = RSSService()
 
 SOURCE_EVIDENCE_LIMIT = 12
@@ -71,19 +69,6 @@ NO_GRC_CANDIDATES_REASON = (
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
-
-
-def _build_article_reason(local: Dict[str, Any], risk_categories: List[str]) -> str:
-    """Create a compact reviewer-facing reason for article relevance."""
-    if local.get("regulations"):
-        return f"Regulation references: {', '.join(local['regulations'][:2])}"
-    if local.get("frameworks"):
-        return f"Framework references: {', '.join(local['frameworks'][:2])}"
-    if local.get("regulatory_bodies"):
-        return f"Regulatory bodies: {', '.join(local['regulatory_bodies'][:2])}"
-    if risk_categories:
-        return f"Risk themes: {', '.join(risk_categories[:2])}"
-    return "Operational and compliance monitoring signal"
 
 
 def _extract_cves(text: str) -> List[str]:
@@ -269,7 +254,6 @@ def _build_local_analysis(enriched_articles: List[ArticleInput]):
     frameworks = set()
     industries = set()
     regulatory_bodies = set()
-    risk_counter: Counter[str] = Counter()
     local_signals: List[Dict[str, Any]] = []
     grc_articles = []
 
@@ -288,30 +272,25 @@ def _build_local_analysis(enriched_articles: List[ArticleInput]):
         frameworks.update(local.get("frameworks", []))
         industries.update(local.get("industries", []))
         regulatory_bodies.update(local.get("regulatory_bodies", []))
-        risk_counter.update(risk_categories)
 
         if has_grc:
             grc_articles.append(
                 {
                     "title": article.title,
                     "url": article.url,
-                    "reason": _build_article_reason(local, risk_categories),
                 }
             )
 
-    grc_count = sum(1 for signal in local_signals if signal.get("has_grc_content"))
     analysis = {
         "grc_articles": grc_articles,
         "summary": {
-            "total_articles": len(enriched_articles),
-            "grc_relevant_count": grc_count,
+            "grc_relevant_count": len(grc_articles),
         },
         "analysis": {
             "regulations_mentioned": sorted(regulations),
             "frameworks_referenced": sorted(frameworks),
             "industries_affected": sorted(industries),
             "regulatory_bodies": sorted(regulatory_bodies),
-            "risk_categories": [name for name, _ in risk_counter.most_common(6)],
         },
     }
     return local_signals, analysis
@@ -543,13 +522,9 @@ async def run_grc_analysis_endpoint(
     fallback_models: FallbackModels = NO_FALLBACKS,
     stage_routing: StageRouting | None = None,
 ) -> WorkflowResponse:
-    """
-    Main workflow endpoint that orchestrates the complete GRC analysis.
-    """
     logger.info("Starting GRC analysis workflow")
 
     try:
-        # Step 1: Fetch RSS feed
         logger.info("Step 1: Fetching RSS feed")
         feed_data = await _call_with_optional_deadline(
             rss_service.fetch_feed, feed_url, model_deadline
@@ -566,7 +541,6 @@ async def run_grc_analysis_endpoint(
                 ),
             )
 
-        # Step 2: Convert entries to ArticleInput format
         logger.info("Step 2: Processing feed entries")
         try:
             feed_home_url = _feed_home(feed_url, str(feed_data.get("link") or ""))
@@ -638,7 +612,6 @@ async def run_grc_analysis_endpoint(
                 ),
             )
 
-        # Step 3: Enrich articles with full content
         logger.info("Step 3: Enriching articles with full content")
         enriched_articles = await _call_with_optional_deadline(
             rss_service.enrich_articles, articles, model_deadline
@@ -647,7 +620,6 @@ async def run_grc_analysis_endpoint(
         # Build local analysis upfront, used as fallback if model output is unavailable.
         local_signals, local_analysis = _build_local_analysis(enriched_articles)
 
-        # Step 4: Initialize model service
         logger.info("Step 4: Initializing model service")
         fallback_reason = ""
         refusal_category: RefusalCategory | None = None
@@ -677,7 +649,6 @@ async def run_grc_analysis_endpoint(
             refusal_category = classify_model_exception(e)
             logger.warning(f"Model service unavailable, falling back to local analysis: {e}")
 
-        # Step 5: Analyze articles for GRC content with the configured model
         logger.info("Step 5: Analyzing articles for GRC content")
         if model_service is not None:
             # The notes would add only framework names to one prompt line, and the
@@ -719,7 +690,6 @@ async def run_grc_analysis_endpoint(
         if exploitation_signals is not None:
             analysis_results["exploitation_signals"] = exploitation_signals
 
-        # Build per-article output
         selected = selected_article_mask(enriched_articles, analysis_results)
 
         articles_out: List[ArticleRecord] = []
@@ -754,7 +724,6 @@ async def run_grc_analysis_endpoint(
             analysis_results["summary"]["grc_relevant_count"] = grc_article_count
         logger.info(f"Found {grc_article_count} articles with GRC content")
 
-        # Step 6: Generate comprehensive report
         logger.info("Step 6: Generating comprehensive GRC report")
         report_content = ""
         resolved_model = ""
@@ -837,7 +806,6 @@ async def run_grc_analysis_endpoint(
                     report_content = ""
                     resolved_model = ""
 
-        # Step 7: Create response
         logger.info("Step 7: Creating workflow response")
 
         generated_at = _utc_now()
