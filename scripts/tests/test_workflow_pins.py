@@ -1,11 +1,14 @@
 """PR tokens are bounded and workflow dependencies are immutable."""
 
+import ast
+from importlib.metadata import packages_distributions
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 from textwrap import dedent
+import tomllib
 
 import pytest
 
@@ -212,6 +215,54 @@ def test_all_jobs_are_bounded_and_checkout_does_not_store_credentials():
             assert (
                 "persist-credentials: false" in checkout.split("\n      - ")[0].split("\n    - ")[0]
             ), path
+
+
+def test_report_job_installs_only_runtime_packages():
+    # `uv run` syncs the development group again unless it is told not to.
+    source = (ROOT / ".github/workflows/generate-report.yml").read_text()
+    assert re.findall(r"\buv (?:sync|run|pip|add|tool)\b.*", source) == [
+        "uv sync --locked --no-dev --project agent",
+        "uv run --no-sync --project agent python scripts/generate_report.py \\",
+    ]
+
+
+def test_report_code_imports_only_runtime_packages():
+    # Tests run with the development group installed, so they cannot notice this.
+    packages = {
+        package["name"]: package
+        for package in tomllib.loads((ROOT / "agent/uv.lock").read_text())["package"]
+    }
+    runtime, pending = set(), ["grcinsight-agent"]
+    while pending:
+        name = pending.pop()
+        if name not in runtime:
+            runtime.add(name)
+            pending += [item["name"] for item in packages[name].get("dependencies", [])]
+    assert "httpx" in runtime and "pytest" not in runtime
+
+    installed = packages_distributions()
+    files = [ROOT / "scripts/generate_report.py"] + [
+        path
+        for path in (ROOT / "agent").rglob("*.py")
+        if not {"tests", ".venv"} & set(path.relative_to(ROOT / "agent").parts)
+    ]
+    outside = {
+        (path.relative_to(ROOT).as_posix(), module)
+        for path in files
+        for node in ast.walk(ast.parse(path.read_text()))
+        for module in (
+            [alias.name for alias in node.names]
+            if isinstance(node, ast.Import)
+            else (
+                [node.module]
+                if isinstance(node, ast.ImportFrom) and node.module and not node.level
+                else []
+            )
+        )
+        for name in installed.get(module.split(".")[0], [])
+        if re.sub(r"[-_.]+", "-", name).lower() not in runtime
+    }
+    assert not outside
 
 
 def test_git_credentials_are_limited_to_publication_writes():

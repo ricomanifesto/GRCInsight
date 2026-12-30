@@ -172,7 +172,7 @@ jobs:
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
     - name: Sync Python dependencies
-      run: uv sync --locked --project agent
+      run: uv sync --locked --no-dev --project agent
 
     - name: Set up Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -329,7 +329,7 @@ jobs:
         if [ "$LLM_MODEL" = "openrouter/nvidia/nemotron-3.5-lightning:free" ]; then
           BUDGET_ARGS=(--extended-report-budget --deadline-seconds 1680)
         fi
-        uv run --project agent python scripts/generate_report.py \
+        uv run --no-sync --project agent python scripts/generate_report.py \
           --feed-url "$FEED_URL" \
           --model "$LLM_MODEL" \
           --max-tokens 16000 \
