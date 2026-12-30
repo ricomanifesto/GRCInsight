@@ -89,11 +89,6 @@ fabricated relevance score or confidence float. The result also includes
 `grc_article_indices`, `analysis_rows` and `selection_known`. Category notes
 (regulations and frameworks) are read from lines that are not selection claims,
 and from skipped claims inside a regulations section.
-This correction does not migrate to JSON analysis or change the report-plan schema,
-model routing, limits, privacy, grounding or retry policy.
 
 `tests/test_analysis_text_contract.py` covers the prompt, the grammar and a
-regression matrix of earlier counterexamples. The separate nonpublishing test
-executor additionally compares the real parser with its strict observer.
-Passing synthetic tests does not identify the discarded answer or exact refusal in
-an earlier run.
+regression matrix of earlier counterexamples.

@@ -52,7 +52,6 @@ Thumbs.db
 
 # Logs
 *.log
-grc-analysis.log
 
 # Project docs (private notes)
 docs/notes/
@@ -67,7 +66,6 @@ data/
 *.temp
 
 # Local test outputs
-lambda-response.json
 report-response.json
 report-data.json
 response-*.json
@@ -123,9 +121,6 @@ agent-instructions.md
 agent_instructions.md
 assistant-instructions.md
 assistant_instructions.md
-
-# Local build binaries
-/server
 
 # Local quality checks
 node_modules/
