@@ -60,8 +60,8 @@ def test_every_change_starts_the_workflow_lint():
 def test_only_the_final_ci_job_has_a_setting_that_can_skip_or_hide_a_result():
     # A skipped step or job counts as passing, so a new condition needs a decision here.
     ci = (ROOT / ".github/workflows/ci.yml").read_text()
-    assert _overrides(ci) == ["if: always()"]
-    assert _overrides(_ci_jobs()["checks"]) == ["if: always()"]
+    assert _overrides(ci) == ["needs: parts", "if: always()"]
+    assert _overrides(_ci_jobs()["checks"]) == ["needs: parts", "if: always()"]
     assert _overrides((ROOT / ".github/workflows/workflow-lint.yml").read_text()) == []
 
 
@@ -74,14 +74,37 @@ def test_a_setting_on_the_check_step_is_found_however_it_is_written(setting):
     ci = (ROOT / ".github/workflows/ci.yml").read_text()
     assert ci.count(step) == 1
     changed = ci.replace(step, f"{step}        {setting}\n")
-    assert _overrides(changed) == [setting, "if: always()"]
+    assert [entry for entry in _overrides(changed) if entry not in _overrides(ci)] == [setting]
+
+
+def test_a_condition_is_read_to_its_last_line():
+    job = _ci_jobs()["checks"]
+    condition = "    if: always()\n"
+    changed = job.replace(condition, f"{condition}      && github.event_name == 'push'\n")
+    assert _overrides(changed) == ["needs: parts", "if: always() && github.event_name == 'push'"]
 
 
 def _overrides(workflow: str) -> list[str]:
-    """Each line that can skip work or hide a failure."""
-    pattern = r"""\b(?:if|continue-on-error|shell|defaults)["']?\s*:|\|\|\s*(?:true|:)"""
-    lines = [line.strip() for line in workflow.splitlines()]
-    return [line for line in lines if line[:1] != "#" and re.search(pattern, line)]
+    """Each setting that can skip work or hide a failure.
+
+    A setting is an ``if``, ``needs``, ``continue-on-error``, ``shell``, ``defaults`` or
+    ``|| true``, joined with the lines that continue it.
+    """
+    pattern = r"""\b(?:if|needs|continue-on-error|shell|defaults)["']?\s*:|\|\|\s*(?:true|:)"""
+    found: list[str] = []
+    column = None
+    for line in workflow.splitlines():
+        text = line.strip()
+        if not text or text.startswith("#"):
+            continue
+        if column is not None and len(line) - len(line.lstrip()) > column:
+            found[-1] += f" {text}"
+            continue
+        column = None
+        if re.search(pattern, line):
+            found.append(text)
+            column = len(line) - len(line.lstrip(" -"))
+    return found
 
 
 def _triggers(name: str) -> list[str]:
