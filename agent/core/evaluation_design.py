@@ -32,15 +32,6 @@ class SampleSizeDesign:
     recommendation: Recommendation
 
 
-@dataclass(frozen=True)
-class CensusCostDecision:
-    population: int
-    unit_cost: float
-    ceiling: float
-    estimated_cost: float
-    recommendation: Recommendation
-
-
 def _log_term(delta: float, sided: str) -> float:
     if sided not in ("one", "two"):
         raise ValueError("sided must be 'one' or 'two'")
@@ -109,21 +100,6 @@ def required_sample_size(
         hoeffding_n=hoeffding_n,
         serfling_n=serfling_n,
         recommendation="census" if census else "sample",
-    )
-
-
-def census_cost_decision(population: int, unit_cost: float, ceiling: float) -> CensusCostDecision:
-    """Estimate census cost against an explicit ceiling; nothing is spent."""
-    _check_population(population)
-    if unit_cost < 0 or ceiling < 0:
-        raise ValueError("unit_cost and ceiling must be nonnegative")
-    estimated_cost = population * unit_cost
-    return CensusCostDecision(
-        population=population,
-        unit_cost=unit_cost,
-        ceiling=ceiling,
-        estimated_cost=estimated_cost,
-        recommendation="census" if estimated_cost <= ceiling else "sample",
     )
 
 

@@ -13,8 +13,6 @@ class ModelRoutePurpose(str, Enum):
 
     ANALYSIS = "analysis"
     REPORT = "report"
-    RELEVANCE = "relevance"
-    GENERATION = "generation"
 
 
 class ModelRouteAttemptOutcome(str, Enum):
@@ -62,37 +60,6 @@ class ModelRouteAttemptObservation:
         return payload
 
 
-@dataclass(frozen=True)
-class ModelRouteObservation:
-    """A completed model route observation."""
-
-    requested_model: str
-    selected_model: str
-    actual_model: str | None = None
-    provider: str | None = None
-    purpose: ModelRoutePurpose = ModelRoutePurpose.GENERATION
-
-    def __post_init__(self) -> None:
-        if not isinstance(self.purpose, ModelRoutePurpose):
-            object.__setattr__(self, "purpose", ModelRoutePurpose(self.purpose))
-
-    @property
-    def used_fallback(self) -> bool:
-        return self.selected_model != self.requested_model
-
-    def to_attempt(self) -> ModelRouteAttemptObservation:
-        return ModelRouteAttemptObservation(
-            requested_model=self.requested_model,
-            selected_model=self.selected_model,
-            actual_model=self.actual_model,
-            provider=self.provider,
-            outcome=ModelRouteAttemptOutcome.SUCCEEDED,
-            error_code=None,
-            retryable=False,
-            purpose=self.purpose,
-        )
-
-
 def _dedupe(values: Sequence[str | None]) -> tuple[str, ...]:
     return tuple(dict.fromkeys(value for value in values if value))
 
@@ -116,14 +83,9 @@ class ModelRouteProvenance:
         *,
         requested_models: Sequence[str] = (),
         requested_providers: Sequence[str] = (),
-        observations: Sequence[ModelRouteObservation] = (),
         attempts: Sequence[ModelRouteAttemptObservation] = (),
     ) -> ModelRouteProvenance:
-        recorded_attempts = (
-            tuple(attempts)
-            if attempts
-            else tuple(observation.to_attempt() for observation in observations)
-        )
+        recorded_attempts = tuple(attempts)
         succeeded = [
             attempt
             for attempt in recorded_attempts
@@ -156,12 +118,6 @@ class ModelRouteProvenance:
             request_count=len(succeeded),
             attempts=recorded_attempts,
         )
-
-    def generation_fallback_state(self) -> str:
-        """Summarize whether generation stayed on primary route, fell back, or failed."""
-        if self.request_count == 0:
-            return "failed" if self.attempts else "unattempted"
-        return "fallback" if self.used_fallback else "primary"
 
     def to_dict(self) -> dict[str, Any]:
         return {

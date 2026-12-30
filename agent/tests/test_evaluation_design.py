@@ -10,13 +10,9 @@ from core.evaluation_design import (
 )
 
 
-@pytest.mark.parametrize(
-    ("epsilon", "delta", "two_sided", "one_sided"),
-    [(0.05, 0.05, 738, 600)],
-)
-def test_hoeffding_sample_sizes_match_pinned_values(epsilon, delta, two_sided, one_sided):
-    assert required_sample_size(epsilon, delta).hoeffding_n == two_sided
-    assert required_sample_size(epsilon, delta, sided="one").hoeffding_n == one_sided
+def test_hoeffding_sample_sizes_match_pinned_values():
+    assert required_sample_size(0.05, 0.05).hoeffding_n == 738
+    assert required_sample_size(0.05, 0.05, sided="one").hoeffding_n == 600
 
 
 def test_small_population_recommends_census():
