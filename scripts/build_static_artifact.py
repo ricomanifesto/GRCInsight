@@ -30,10 +30,12 @@ from pathlib import Path
 SITE = "GRCInsight"
 DEPLOY_CONFIG: dict[str, int] = {"version": 3}
 # Tripwires against accidental inclusion (node_modules, caches, evidence), not
-# hosting limits. The measured site/ tree is about 18 MB across 976 files.
+# hosting limits. The archive grows with every report, so check_size_headroom.py
+# warns before one is reached. The publisher cannot check a file over 10 MiB or a
+# release over 512 MiB.
 DEFAULT_LIMITS: dict[str, int] = {
-    "max_file_bytes": 4 * 1024 * 1024,
-    "max_total_bytes": 96 * 1024 * 1024,
+    "max_file_bytes": 8 * 1024 * 1024,
+    "max_total_bytes": 256 * 1024 * 1024,
 }
 SOURCE_PREFIX = "site/"
 REQUIRED_FILES = (
