@@ -4,7 +4,6 @@ from typing import Any, cast
 import httpx
 import pytest
 
-# Import the FastAPI app
 from main import app
 
 

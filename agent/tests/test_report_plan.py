@@ -66,15 +66,10 @@ def test_report_plan_renders_only_owned_text_and_retained_source_identity():
     assert render_report_plan(plan, SOURCES) == body
 
 
-@pytest.mark.parametrize(
-    "claim",
-    [
-        "Any arbitrary assertion, without timing vocabulary.",
-    ],
-)
-def test_report_plan_rejects_any_added_narrative_independent_of_phrasing(claim):
+def test_report_plan_rejects_any_added_narrative_independent_of_phrasing():
     from core.report_plan import render_report_plan, validate_rendered_report
 
+    claim = "Any arbitrary assertion, without timing vocabulary."
     body = render_report_plan(load_report_plan(PLAN, SOURCES), SOURCES)
     for heading in (
         "Executive Summary",

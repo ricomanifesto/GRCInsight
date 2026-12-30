@@ -44,9 +44,8 @@ def test_non_article_content_cannot_supply_finding_evidence(raw):
             parse_report_plan(json.dumps(plan(text)), [item])
 
 
-@pytest.mark.parametrize("reference", ["&quot;"])
-def test_attribute_entities_cannot_change_markup_tokenization(reference):
-    raw = TITLE + '<span title="' + reference + "> new evidence words</span>"
+def test_attribute_entities_cannot_change_markup_tokenization():
+    raw = TITLE + '<span title="&quot;> new evidence words</span>'
     item = source(summary=raw)
     assert item["article_evidence"] == []
     assert eligible_article_segments(item) == {}

@@ -119,26 +119,17 @@ def test_finding_must_be_bound_to_one_source_and_its_exact_evidence(field, value
 
 
 @pytest.mark.parametrize(
-    "title,excerpt",
+    "excerpt",
     [
-        ("Critical vulnerability in enterprise gateway permits remote code execution", suffix)
-        for suffix in (
-            "Critical vulnerability in enterprise gateway permits remote code execution",
-            "critical vulnerability in enterprise gateway permits remote code execution.",
-        )
-    ]
-    + [
-        (
-            "Critical vulnerability in enterprise gateway permits remote code execution",
-            "Critical vulnerability in enterprise gateway—permits remote code execution.",
-        ),
+        "Critical vulnerability in enterprise gateway permits remote code execution",
+        "critical vulnerability in enterprise gateway permits remote code execution.",
+        "Critical vulnerability in enterprise gateway—permits remote code execution.",
     ],
 )
-def test_title_only_evidence_cannot_be_promoted_to_a_finding(title, excerpt):
-    excerpt = " ".join(excerpt.split())
+def test_title_only_evidence_cannot_be_promoted_to_a_finding(excerpt):
     source = {
         **SOURCE,
-        "title": title,
+        "title": "Critical vulnerability in enterprise gateway permits remote code execution",
         "snippet": excerpt,
         "article_evidence": [
             {"origin": "summary", "text": excerpt, "extraction_version": 1, "raw_text": excerpt}

@@ -28,13 +28,11 @@ def _load_cli_module():
     return module
 
 
-def _feed_payload(
-    entries: list[dict[str, str]], *, last_updated: str = "Thu, 20 Mar 2026 01:00:00 GMT"
-):
+def _feed_payload(entries: list[dict[str, str]]):
     return {
         "title": "SentryDigest",
         "link": "https://digest.example/",
-        "last_updated": last_updated,
+        "last_updated": "Thu, 20 Mar 2026 01:00:00 GMT",
         "entries": entries,
     }
 
@@ -327,7 +325,6 @@ def test_generate_report_cli_forwards_current_manifest_and_serializes_unchanged_
     async def fake_workflow(
         feed_url, config, model_deadline=None, archive_dir=None, current_manifest_path=None
     ):
-        observed["feed_url"] = feed_url
         observed["current_manifest_path"] = current_manifest_path
         return WorkflowResponse(
             status="completed",

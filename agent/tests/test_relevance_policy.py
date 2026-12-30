@@ -446,13 +446,8 @@ def test_high_probability_insufficient_evidence_is_kept(monkeypatch):
     assert record.probabilities["insufficient_evidence"] == 0.99
 
 
-@pytest.mark.parametrize(
-    "code",
-    [
-        "timeout",
-    ],
-)
-def test_each_decision_error_maps_to_a_legacy_full_reason(monkeypatch, code):
+def test_each_decision_error_maps_to_a_legacy_full_reason(monkeypatch):
+    code = "timeout"
     model = service(monkeypatch, "enabled")
     model.relevance_client.classify = AsyncMock(side_effect=DecisionError(code))
     model._analyze_articles_with_model.return_value = {
