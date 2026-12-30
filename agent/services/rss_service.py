@@ -124,8 +124,6 @@ def _normalized_host(url: str) -> str:
 
 
 class RSSService:
-    """Service for handling RSS feed operations."""
-
     def __init__(self, *, clock: Callable[[], float] | None = None):
         self.timeout = float(settings.rss_timeout)
         self._clock = clock
@@ -134,7 +132,6 @@ class RSSService:
         return time.monotonic() if self._clock is None else self._clock()
 
     async def fetch_feed(self, feed_url: str, *, deadline: float | None = None) -> Dict[str, Any]:
-        """Fetch and parse an RSS feed."""
         logger.info("Fetching RSS feed")
         now = self._now()
         effective_deadline = earliest_deadline(now + self.timeout, deadline)
@@ -269,7 +266,6 @@ class RSSService:
     async def enrich_articles(
         self, articles: List[ArticleInput], *, deadline: float | None = None
     ) -> List[ArticleInput]:
-        """Enrich articles with additional content."""
         validate_article_batch(articles)
         eligible = [article for article in articles if not article.content and article.url]
         if not eligible:
@@ -343,11 +339,3 @@ class RSSService:
                     task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
         return articles
-
-    async def __aenter__(self):
-        """Async context manager entry."""
-        return self
-
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
-        """Async context manager exit."""
-        return None

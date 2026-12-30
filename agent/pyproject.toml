@@ -90,4 +90,4 @@ files = [
 paths = ["api", "config", "core", "models", "runtime_adapter", "services", "main.py"]
 min_confidence = 100
 # Required by the context-manager protocol.
-ignore_names = ["exc_info", "exc_type", "exc_val", "exc_tb"]
+ignore_names = ["exc_info"]

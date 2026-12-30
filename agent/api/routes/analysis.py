@@ -11,7 +11,7 @@ from models.api import (
     APIError,
 )
 from services.model_service import GRCModelService
-from core.entities import analyze_article_grc_content
+from core.entities import analyze_article_grc_content, extract_entities as entities_from_text
 from core.article_selection import selected_article_mask
 from api.security import require_api_key, require_work_budget
 from core.runtime import (
@@ -158,10 +158,7 @@ async def extract_entities(text: str = Body(embed=True, max_length=100_000)):
     logger.info("Extracting entities from text")
 
     try:
-        # Import here to avoid circular imports
-        from core.entities import extract_entities
-
-        entities = extract_entities(text)
+        entities = entities_from_text(text)
 
         return {"status": "success", "entities": entities}
 
