@@ -5,28 +5,64 @@
     "regulatory_changes": [],
     "control_implications": [
       {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "ByteDance UI-TARS",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.",
+        "headline": "ByteDance UI-TARS exposes server command execution through missing authentication",
+        "significance": "An open-source AI agent under active exploitation, still unpatched in npm packages, challenges assurance over how AI components are inventoried and maintained. The accountable owner should confirm whether deployed agents rely on the affected packages and whether remediation is complete."
+      },
+      {
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          11
+          2
         ],
-        "focus": "PaperCut",
+        "focus": "Citrix NetScaler endpoints",
         "evidence_origin": "summary",
-        "evidence_excerpt": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…",
-        "headline": "PaperCut patches seven flaws exploited against internet-exposed servers",
-        "significance": "Emergency updates for print management software place remediation evidence with product and platform owners rather than the supplier alone. Accountable owners should confirm affected-asset scope, installed versions and whether internet-exposed servers were patched or isolated, and retain that evidence."
+        "evidence_excerpt": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login",
+        "headline": "Citrix NetScaler endpoints issue valid sessions without a login",
+        "significance": "Endpoints that issue valid sessions without a login after an authentication bypass was fixed four months earlier weaken assurance that remediation is complete across the estate. Vulnerability and platform owners should confirm exposed-asset scope, emergency patch or mitigation status and whether sessions issued without a login were reviewed."
       },
       {
-        "control_id": "data_protection",
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2020-15175 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability CVE-2026-52728 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability CVE-2026-149358 CAREL boss Supervisors Use of Weak Credentials Vulnerability CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four vulnerabilities on exploitation evidence",
+        "significance": "A catalog listing grounded in evidence of active exploitation signals significant risk to the federal enterprise and shifts these vulnerabilities from routine patching to emergency response. Vulnerability and platform owners should confirm whether any listed products are deployed and what emergency remediation or mitigation evidence exists."
+      },
+      {
+        "control_id": "third_party_risk",
         "priority": "high",
         "source_ids": [
           5
         ],
-        "focus": "Citrix Endpoint Management",
+        "focus": "CEM cloud service",
         "evidence_origin": "content",
-        "evidence_excerpt": "a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys.",
-        "headline": "Citrix Endpoint Management breach exposes credentials and keys",
-        "significance": "A supplier-operated service holding credentials, access tokens, certificates and keys changes the evidence owners need for data protection and cryptographic material. Accountable owners should confirm which secrets were configured through the service, whether rotation covered every affected item, and how completion is evidenced."
+        "evidence_excerpt": "On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification.",
+        "headline": "CEM cloud service exposes customer credentials and keys",
+        "significance": "A supplier-hosted service holding customer credentials, tokens, certificates and keys makes assurance dependent on the supplier's own controls and on customer-side credential rotation. The supplier risk owner should confirm the access granted to the service, notification coverage and evidence that credentials configured through it were rotated."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "Apache Syncope",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8.",
+        "headline": "Apache Syncope demo exposes internal systems and stored credentials",
+        "significance": "Reaching internal systems, backups and stored credentials through a public demo of identity management software challenges assurance over how demonstration environments are separated from production access. The identity and access owner should confirm whether comparable demos are exposed and whether credentials held in backups have been reviewed."
       },
       {
         "control_id": "vulnerability_management",
@@ -34,73 +70,37 @@
         "source_ids": [
           6
         ],
-        "focus": "SSH service",
+        "focus": "Linux kernel",
         "evidence_origin": "summary",
         "evidence_excerpt": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month.",
-        "headline": "SSH service becomes reachable despite IPv6 firewall rules",
-        "significance": "Filtering assumptions used to shield management services no longer fully support the control narrative, and the researchers describe the flaw as needing its own fix separate from an earlier bypass. Vulnerability and platform owners should confirm whether filtering controls still hold and evidence remediation or compensating controls for affected hosts."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "medium",
-        "source_ids": [
-          8
-        ],
-        "focus": "Apache Syncope",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for…",
-        "headline": "Apache Syncope demo gives visitors administrator credentials",
-        "significance": "Demonstration environments that issue administrator credentials extend the access boundary beyond production systems into backups and stored credentials. Accountable owners should confirm whether any public demo or test instance still holds privileged credentials, how such instances are reviewed, and what evidence records their removal or restriction."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "medium",
-        "source_ids": [
-          7
-        ],
-        "focus": "Azure Arc SQL Server Extension",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.",
-        "headline": "Azure Arc SQL Server Extension exposes local elevation of privilege",
-        "significance": "An extension that accepts an unsigned auth token and permits browser-reachable requests extends the trust boundary to websites a user visits, shifting assurance from configuration review to design-level controls. Accountable owners should confirm token validation, the CORS policy and service-account permissions, with evidence of any fix or mitigation."
-      },
-      {
-        "control_id": "governance",
-        "priority": "low",
-        "source_ids": [
-          9
-        ],
-        "focus": "Global AI strategies",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
-        "headline": "Global AI strategies fall short in the Asia-Pacific region",
-        "significance": "A claim that region-specific conditions change what AI governance needs limits how far a centrally defined policy can be relied on as assurance evidence. AI governance owners should confirm whether localized governance, edge AI and data sovereignty are reflected in current risk decisions and recorded with an accountable owner."
+        "headline": "Linux kernel exposes SSH services blocked by IPv6 firewall rules",
+        "significance": "A flaw that reaches services the server's own firewall blocks weakens assurance that network boundary controls hold for IPv6 traffic, and it needs its own fix separate from an earlier patch. Vulnerability and asset owners should confirm IPv6 exposure, patch status and whether interim mitigations cover services blocked by host firewalls."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Emergency remediation dominated the period: PaperCut released emergency security updates for its NG and MF print management software addressing seven flaws, some exploited against internet-exposed servers, and Citrix advised all Citrix Endpoint Management cloud customers to rotate credentials configured through that service after a breach exposed credentials, access tokens, certificates and keys. A Linux kernel flaw was also demonstrated to reach an SSH service that the server's own firewall blocks. Accountable owners should confirm exposed-asset scope, patch or mitigation status and credential rotation evidence.",
+          "text": "Active exploitation this period centres on exposed services and AI agent tooling. A maximum-severity flaw in ByteDance UI-TARS, an open-source AI agent, is under active exploitation and remains unpatched in npm packages, leaving owners of agent deployments to confirm whether the exposure applies. Citrix NetScaler endpoints issued valid sessions without a login to a scanning operator, and CISA added four vulnerabilities to its Known Exploited Vulnerabilities catalog on evidence of active exploitation. Control owners should treat emergency patching, mitigation and post-exposure verification evidence as the priority review.",
           "source_ids": [
-            11,
-            5,
-            6
+            4,
+            2,
+            3
           ]
         },
         {
-          "text": "Identity and governance assumptions also came under review: an intruder reached some Apache Software Foundation internal systems, backups and stored credentials through a public demo of Apache Syncope that gave visitors administrator credentials, while a missing signature check on an auth token in the Azure Arc SQL Server Extension led to a local elevation of privilege that a permissive CORS policy made reachable from the browser. A separate commentary argued that global AI strategies fall short in the Asia-Pacific region, where localized governance, edge AI and data sovereignty matter. Owners should confirm access boundaries for demonstration environments and whether AI governance is localized.",
+          "text": "Supplier and boundary assurance dominate the second theme. A threat actor breached the cloud-hosted Citrix Endpoint Management (CEM) service and stole customer data including credentials, access tokens, certificates and keys, with all cloud customers advised to rotate credentials configured through the service. The Apache Software Foundation reported an intruder reached internal systems, backups and stored credentials through a public demo of Apache Syncope. A Linux kernel flaw lets public IPv6 traffic reach an SSH service that the server's own firewall blocks. Owners should confirm supplier assurance evidence, credential rotation records and firewall control validation.",
           "source_ids": [
-            8,
-            7,
-            9
+            5,
+            10,
+            6
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-30T06:20:31.849875Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/dc9642c2534e9cccbaa941efebbecc28ad61b19c/site/feed.xml",
+  "generated_at": "2026-12-30T09:16:23.959885Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/460f80c1f5ec5888cabf2592cab7a1a9ed638e84/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-30",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/",
@@ -279,6 +279,50 @@
       "effective_date_evidence": null
     },
     {
+      "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+      "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-587a6d821979",
+      "cves": [],
+      "snippet": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access… A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access…",
+          "text": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access…",
+          "text": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+      "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-66b76588d560",
+      "cves": [],
+      "snippet": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers… An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and ter",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers…",
+          "text": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers…",
+          "text": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026. The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
       "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-fcefd9a3dd7a",
@@ -340,52 +384,6 @@
           "extraction_version": 1,
           "raw_text": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of eyeballs in 2026. So thank you for your readership -- long-timers, newcomers and drive-by critics alike.",
           "text": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of eyeballs in 2026. So thank you for your readership -- long-timers, newcomers and drive-by critics alike."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-4366badecf79",
-      "cves": [],
-      "snippet": "PaperCut patches seven flaws exploited in zero-day attacks PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers… PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…",
-          "text": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…",
-          "text": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-eaf74871c5d0",
-      "cves": [
-        "CVE-2026-81735"
-      ],
-      "snippet": "Hackers exploit critical RCE flaw in ByteDance AI agent A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication… A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
-          "text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…",
-          "text": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication…"
         }
       ],
       "effective_date_evidence": null
