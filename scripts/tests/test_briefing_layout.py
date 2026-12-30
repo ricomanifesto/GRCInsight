@@ -648,3 +648,60 @@ def test_de_echoed_archive_rows_lead_with_timestamp_summary_and_quiet_controls()
     assert '<span class="archive-row-summary">GRC Intelligence Report' not in committed_archive
     assert 'class="archive-row-date"' in committed_archive
     assert 'class="archive-meta-sep"' in committed_archive
+
+
+def test_mobile_sticky_topbar_scroll_margin_clears_all_anchor_targets():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+
+    # Compute the minimum sticky .topbar height from CSS (padding-top + padding-bottom + select min-height + border).
+    topbar_css = _css_block(css, ".topbar")
+    assert "position: sticky;" in topbar_css
+    mobile_toc_css = _css_block(css, ".mobile-toc")
+    select_height = int(re.search(r"min-height:\s*(\d+)px;", mobile_toc_css).group(1))
+    topbar_pad = int(re.search(r"padding:\s*(\d+)px\s+0;", topbar_css).group(1))
+    min_topbar_height = select_height + (2 * topbar_pad) + 1
+    assert min_topbar_height >= 65
+
+    # Desktop baseline gives all report anchors breathing room.
+    desktop_anchor_margin = int(
+        re.search(
+            r"scroll-margin-top:\s*(\d+)px;",
+            _css_block(css, ".report [id], .archive-report [id]"),
+        ).group(1)
+    )
+    assert desktop_anchor_margin >= 24
+
+    # Mobile/tablet (<=900px) shows sticky .topbar and must clear it for cards, headings, findings, and inline anchors.
+    mobile_media = re.search(
+        r"@media\s*\(max-width:\s*900px\)\s*\{([\s\S]*?)\n\}",
+        css,
+    )
+    assert mobile_media is not None, "missing @media (max-width: 900px) block"
+    mobile_block = mobile_media.group(1)
+    assert ".topbar { display: block; }" in mobile_block
+
+    card_and_anchor_match = re.search(
+        r"\.report \[id\],\s*\.archive-report \[id\],\s*\.card\[id\],\s*\.card h2\s*\{[^}]*scroll-margin-top:\s*(\d+)px;",
+        mobile_block,
+    )
+    assert card_and_anchor_match is not None, "missing mobile scroll-margin-top override for cards and anchors"
+    mobile_card_margin = int(card_and_anchor_match.group(1))
+    assert mobile_card_margin >= min_topbar_height + 13
+
+    finding_match = re.search(
+        r'\.report h3\[id\^="finding-"\],\s*\.archive-report h3\[id\^="finding-"\]\s*\{[^}]*scroll-margin-top:\s*(\d+)px;',
+        mobile_block,
+    )
+    assert finding_match is not None, "missing mobile scroll-margin-top override for finding headings"
+    mobile_finding_margin = int(finding_match.group(1))
+    assert mobile_finding_margin >= min_topbar_height + 55
+
+    # Every pre-rendered #toc target in site/index.html is inside #report so it inherits the mobile clearance.
+    committed_index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    toc_match = re.search(r'<nav id="toc"[^>]*>([\s\S]*?)</nav>', committed_index)
+    assert toc_match is not None
+    report_html = committed_index.split('<div id="report"', 1)[1].split("<!-- REPORT_CONTENT_END -->", 1)[0]
+    toc_hrefs = re.findall(r'href="#([^"]+)"', toc_match.group(1))
+    assert toc_hrefs, "expected pre-rendered #toc anchor hrefs"
+    for target_id in toc_hrefs:
+        assert f'id="{target_id}"' in report_html, f"#{target_id} is outside #report"

@@ -185,6 +185,7 @@ body {
 
 /* Report */
 .report { padding: 0 0 28px; }
+.report [id], .archive-report [id] { scroll-margin-top: 24px; }
 .card { padding: 24px 0 28px; border-bottom: 1px solid var(--rule); }
 .card[id] { scroll-margin-top: 24px; }
 .report-provenance { padding-top: 24px; }
@@ -538,6 +539,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   .layout { grid-template-columns: 1fr; }
   .sidebar { display: none; }
   .topbar { display: block; }
+  .report [id], .archive-report [id], .card[id], .card h2 { scroll-margin-top: 78px; }
+  .report h3[id^="finding-"], .archive-report h3[id^="finding-"] { scroll-margin-top: 128px; }
   .report-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
