@@ -31,6 +31,7 @@ if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
 from config.settings import settings  # noqa: E402
+from core.focus_areas import validate_focus_areas  # noqa: E402
 from core.run_outcome import GenerationOutcomeKind, RefusalCategory  # noqa: E402
 from core.runtime import (  # noqa: E402
     reset_model_deadline,
@@ -65,7 +66,6 @@ from services.model_route_provenance import (  # noqa: E402
 
 DEFAULT_LLM_MODEL = "openrouter/nvidia/nemotron-3.5-lightning:free"
 DEFAULT_MAX_TOKENS = 8000
-DEFAULT_FOCUS_AREAS = ("governance", "compliance", "risk")
 VALID_RELEVANCE_MODES = frozenset({"off", "shadow", "enabled"})
 _SENTRYDIGEST_PUBLIC_FEED_URL = "https://sentrydigest.ricomanifesto.com/feed.xml"
 _SENTRYDIGEST_PUBLIC_SIGNALS_URL = "https://sentrydigest.ricomanifesto.com/cve-signals.json"
@@ -283,7 +283,7 @@ def validate_runtime_config(
     elif "CVE_SIGNALS_URL" not in env:
         resolved_signals_url = default_cve_signals_url(feed_url or "")
 
-    areas = tuple(focus_areas) if focus_areas is not None else DEFAULT_FOCUS_AREAS
+    areas = validate_focus_areas(focus_areas or ())
     return RuntimeConfig(
         model=validated_model,
         fallback_models=MappingProxyType(fallback_models),
@@ -609,8 +609,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--focus-areas",
         nargs="+",
-        default=list(DEFAULT_FOCUS_AREAS),
-        help="Analysis focus areas (default: governance compliance risk)",
+        default=None,
+        help="Analysis focus areas that replace the configured list for this report",
     )
     parser.add_argument(
         "--report-id",

@@ -7,6 +7,7 @@ from typing import Any
 
 import httpx
 
+from core.focus_areas import MAX_FOCUS_TEXT_LENGTH
 from models.api import ArticleInput
 from services.jev_gateway import (
     DECISION_ERROR_CODES,
@@ -91,7 +92,7 @@ class RelevanceClient:
         self.api_key = api_key
         self.timeout = timeout
         self.deadline = deadline
-        self.focus_areas = ", ".join(focus_areas)[:1000]
+        self.focus_areas = ", ".join(focus_areas)[:MAX_FOCUS_TEXT_LENGTH]
         self.transport = transport
 
     def _batches(self, articles: list[ArticleInput]) -> list[tuple[bytes, tuple[int, ...]]]:

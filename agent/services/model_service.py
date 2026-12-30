@@ -21,6 +21,7 @@ from core.article_evidence import eligible_article_segments
 from core.article_selection import selected_article_mask
 from core.entities import analyze_article_grc_content, detect_risk_categories
 from core.exploitation_signals import ExploitationSignalsSnapshot, has_active_exploitation_cue
+from core.focus_areas import validate_focus_areas
 from core.prior_coverage import format_prior_coverage_block
 from core.quality_rules import quality_rule
 from core.report_plan import (
@@ -255,6 +256,8 @@ class GRCModelService:
     # already keep. The notes never change selection. When off, framework names
     # come from the text of those articles instead.
     enrich_uncertain: bool = True
+    # The caller's focus areas; empty means the configured list.
+    focus_areas: tuple[str, ...] = ()
 
     def __init__(
         self,
@@ -267,8 +270,10 @@ class GRCModelService:
         stage_routing: StageRouting | None = None,
         activation: RouteActivation = RouteActivation.DISABLED,
         transport: httpx.AsyncBaseTransport | None = None,
+        focus_areas: tuple[str, ...] = (),
     ):
         """Initialize model service."""
+        self.focus_areas = validate_focus_areas(focus_areas)
         configured_model = model_name or settings.llm_model
         self.model = parse_openrouter_model(configured_model)
         if fallback_models and self.model != FREE_LIGHTNING:
@@ -315,7 +320,7 @@ class GRCModelService:
                 api_key=settings.openrouter_api_key,
                 timeout=settings.grc_relevance_timeout_seconds,
                 deadline=model_deadline,
-                focus_areas=tuple(settings.analysis_focus_areas),
+                focus_areas=self.focus_areas or tuple(settings.analysis_focus_areas),
             )
             if self.relevance_mode != "off"
             else None
@@ -904,7 +909,7 @@ class GRCModelService:
 
     def _get_system_prompt(self) -> str:
         """Get the system prompt for GRC analysis."""
-        focus_areas = ", ".join(settings.analysis_focus_areas)
+        focus_areas = ", ".join(self.focus_areas or settings.analysis_focus_areas)
 
         return f"""You are a GRC (Governance, Risk, and Compliance) intelligence analyst specializing in identifying regulatory and compliance-related content in news articles and industry reports.
 

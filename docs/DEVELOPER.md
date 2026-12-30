@@ -28,9 +28,14 @@ uv run --project agent python scripts/generate_report.py \
   --feed-url "https://sentrydigest.ricomanifesto.com/feed.xml" \
   --model "${LLM_MODEL:-openrouter/nvidia/nemotron-3.5-lightning:free}" \
   --max-tokens 8000 \
-  --focus-areas governance compliance risk \
   --output report-data.json
 ```
+
+Add `--focus-areas "third-party assurance" "audit evidence"` to replace the configured
+focus areas in the analysis prompt and the relevance request for one report. API requests
+take the same list in `config.focus_areas`. Without it, or with an empty list, both use
+`analysis_focus_areas` from the settings, as scheduled runs do. A list holds at most
+16 areas, each one printable line of up to 128 characters.
 
 ## Run the FastAPI Service Locally
 

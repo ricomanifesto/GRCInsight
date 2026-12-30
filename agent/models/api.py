@@ -5,6 +5,7 @@ from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from config.settings import settings
+from core.focus_areas import validate_focus_areas
 from core.run_outcome import GenerationOutcomeKind, RefusalCategory
 from core.versioning import REPORT_CONTRACT_VERSION, resolve_source_revision
 
@@ -26,6 +27,7 @@ class GRCAnalysisConfig(BaseModel):
 
     model: str = Field(default_factory=lambda: settings.llm_model, max_length=200)
     max_tokens: int = Field(default=16000, strict=True, ge=1, le=16000)
+    # Replaces the server's focus areas for this request; empty keeps them.
     focus_areas: List[str] = Field(default_factory=list)
 
     @field_validator("model")
@@ -34,6 +36,11 @@ class GRCAnalysisConfig(BaseModel):
         if model and model != settings.llm_model:
             raise ValueError("Requested model is not enabled by the server")
         return model or settings.llm_model
+
+    @field_validator("focus_areas")
+    @classmethod
+    def bounded_focus_areas(cls, areas: List[str]) -> List[str]:
+        return list(validate_focus_areas(areas))
 
 
 class ArticleInput(BaseModel):

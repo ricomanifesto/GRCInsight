@@ -58,7 +58,7 @@ def test_cli_model_completed_output_is_compatible_with_site_composer(tmp_path, m
         assert feed_url == "https://digest.example/feed.xml"
         assert config.model == "openrouter/example/model"
         assert config.max_tokens == 8000
-        assert config.focus_areas == ["governance", "compliance", "risk"]
+        assert config.focus_areas == []
         return WorkflowResponse(
             status="completed",
             report=Report(
@@ -332,7 +332,7 @@ def test_cli_defaults_relevance_mode_to_off_when_unset():
     cfg = cli.validate_runtime_config({}, feed_url="https://digest.example/feed.xml")
     assert cfg.model == "openrouter/nvidia/nemotron-3.5-lightning:free"
     assert cfg.max_tokens == 8000
-    assert cfg.focus_areas == ("governance", "compliance", "risk")
+    assert cfg.focus_areas == ()
     assert cfg.relevance_mode == "off"
     assert cfg.relevance_min_probability == 0.95
     assert cfg.relevance_timeout_seconds == 4.0

@@ -1,4 +1,5 @@
 import asyncio
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import sqlite3
@@ -57,12 +58,12 @@ def env(tmp_path):
     store.close()
 
 
-def submit(env, fixture_id="model-plan", **kwargs):
+def submit(env, fixture_id="model-plan", *, config=CONFIG, **kwargs):
     return submit_report(
         env.store,
         env.runtime,
         feed_url=FEED_URL,
-        config=CONFIG,
+        config=config,
         fixture_dir=env.fixtures,
         fixture_id=fixture_id,
         **kwargs,
@@ -86,6 +87,32 @@ def counts(env, report_id):
 
 def steps(receipt, name):
     return [step["result"] for step in receipt["steps"] if step["step"] == name]
+
+
+def test_submitted_focus_areas_reach_the_model_service(env, monkeypatch):
+    from core import workflow
+    from runtime_adapter import worker as worker_mod
+
+    observed = []
+    install = worker_mod.install_boundaries
+
+    @contextmanager
+    def observing(*args, **kwargs):
+        with install(*args, **kwargs):
+            service = workflow.GRCModelService
+
+            def build(**options):
+                observed.append(options.get("focus_areas"))
+                return service(**options)
+
+            with monkeypatch.context() as patch:
+                patch.setattr(workflow, "GRCModelService", build)
+                yield
+
+    monkeypatch.setattr(worker_mod, "install_boundaries", observing)
+    submit(env, config={**CONFIG, "focus_areas": ["third-party assurance"]})
+    assert worker(env).execute_one()["outcome"] == "completed"
+    assert observed == [("third-party assurance",)]
 
 
 def test_model_mode_report_completes_with_exact_output_binding_and_is_publishable(env):

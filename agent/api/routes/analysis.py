@@ -41,6 +41,7 @@ async def analyze_ar(request: AnalysisRequest, http_request: Request):
                 model_name=request.config.model or None,
                 max_tokens=request.config.max_tokens,
                 model_deadline=model_deadline,
+                focus_areas=tuple(request.config.focus_areas),
             )
         except ValueError as init_err:
             logger.error(f"Model service initialization failed: {init_err}")

@@ -554,6 +554,7 @@ class _ModelServiceOptions(TypedDict, total=False):
     stage_routing: StageRouting
     fallback_models: FallbackModels
     extended_report_budget: bool
+    focus_areas: tuple[str, ...]
 
 
 async def run_grc_analysis_endpoint(
@@ -688,6 +689,8 @@ async def run_grc_analysis_endpoint(
             options["fallback_models"] = fallback_models
         if extended_report_budget is True:
             options["extended_report_budget"] = True
+        if config.focus_areas:
+            options["focus_areas"] = tuple(config.focus_areas)
         try:
             model_service = GRCModelService(
                 model_name=config.model,

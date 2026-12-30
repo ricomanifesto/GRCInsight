@@ -345,7 +345,6 @@ jobs:
           --feed-url "$FEED_URL" \
           --model "$LLM_MODEL" \
           --max-tokens 16000 \
-          --focus-areas governance compliance risk \
           --report-id "$REPORT_ID" \
           "${BUDGET_ARGS[@]}" \
           "${ARCHIVE_ARGS[@]}" \

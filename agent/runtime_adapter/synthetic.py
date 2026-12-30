@@ -196,7 +196,9 @@ def install_boundaries(
         return articles
 
     class SyntheticPlanModelService:
-        def __init__(self, model_name=None, max_tokens=None, model_deadline=None):
+        def __init__(
+            self, model_name=None, max_tokens=None, model_deadline=None, *, focus_areas=()
+        ):
             record("model_init")
 
         async def analyze_articles_for_grc(self, articles):

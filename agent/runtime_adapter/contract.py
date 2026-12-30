@@ -23,6 +23,8 @@ from typing import Any, Mapping
 from urllib.parse import urlsplit
 import uuid
 
+from core.focus_areas import validate_focus_areas
+
 PRODUCT = "grcinsight"
 WORKFLOW_NAME = "generate_report"
 WORKFLOW_VERSION = "grc-report-runtime-v1"
@@ -37,8 +39,6 @@ RESULT_SCHEMA = "grcinsight.report-result.v1"
 MAX_FROZEN_INPUT_BYTES = 16 * 1024
 MAX_ATTEMPTS_LIMIT = 10
 MAX_TOKENS_LIMIT = 200_000
-MAX_FOCUS_AREAS = 16
-MAX_FOCUS_AREA_LENGTH = 128
 MAX_FEED_URL_LENGTH = 2048
 MAX_ERROR_SUMMARY = 512
 
@@ -161,16 +161,10 @@ def _config(value: Any) -> dict[str, Any]:
     model = value["model"]
     if not isinstance(model, str) or not MODEL_IDENTITY.fullmatch(model):
         raise SubmissionError("config.model is not a usable model identity")
-    focus_areas = value["focus_areas"]
-    if (
-        not isinstance(focus_areas, (list, tuple))
-        or len(focus_areas) > MAX_FOCUS_AREAS
-        or any(
-            not isinstance(area, str) or not area or len(area) > MAX_FOCUS_AREA_LENGTH
-            for area in focus_areas
-        )
-    ):
-        raise SubmissionError("config.focus_areas must be a short list of short strings")
+    try:
+        focus_areas = validate_focus_areas(value["focus_areas"])
+    except ValueError as error:
+        raise SubmissionError(f"config.focus_areas is invalid: {error}") from error
     return {
         "model": model,
         "max_tokens": _strict_int(value["max_tokens"], "config.max_tokens", 1, MAX_TOKENS_LIMIT),
