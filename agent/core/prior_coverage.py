@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
@@ -32,39 +31,6 @@ ARCHIVE_ID_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z$")
 CVE_PATTERN = re.compile(r"^CVE-\d{4}-\d{4,}$", re.IGNORECASE)
 COMPATIBLE_SCHEMA_VERSIONS = frozenset({2, 3})
 COMPATIBLE_CONTRACT_VERSIONS = frozenset({5, 6, 7})
-
-
-@dataclass(frozen=True)
-class PriorCoverageEntry:
-    """Bounded structured metadata linking current-run evidence to a prior snapshot."""
-
-    archive_id: str
-    published_at: str
-    matched_source_ids: tuple[int, ...]
-    matched_urls: tuple[str, ...]
-    matched_cves: tuple[str, ...]
-    control_ids: tuple[str, ...]
-    finding_count: int
-    match_basis: str | None = None
-    days_apart: int | None = None
-    shared_terms: tuple[str, ...] = ()
-
-    def as_dict(self) -> dict[str, Any]:
-        payload: dict[str, Any] = {
-            "archive_id": self.archive_id,
-            "published_at": self.published_at,
-            "matched_source_ids": list(self.matched_source_ids),
-            "matched_urls": list(self.matched_urls),
-            "matched_cves": list(self.matched_cves),
-            "control_ids": list(self.control_ids),
-            "finding_count": self.finding_count,
-        }
-        if self.match_basis is not None:
-            payload["match_basis"] = self.match_basis
-            if self.days_apart is not None:
-                payload["days_apart"] = self.days_apart
-            payload["shared_terms"] = list(self.shared_terms)
-        return payload
 
 
 def _parse_utc_timestamp(value: datetime | str | None) -> datetime | None:
@@ -182,7 +148,7 @@ def _match_snapshot(
     manifest: Mapping[str, Any],
     url_to_ids: Mapping[str, set[int]],
     cve_to_ids: Mapping[str, set[int]],
-) -> PriorCoverageEntry | None:
+) -> dict[str, Any] | None:
     """Match cited prior findings strictly against current-run URLs and CVEs."""
     raw_sources = manifest.get("sources")
     report_plan = manifest.get("report_plan")
@@ -274,15 +240,15 @@ def _match_snapshot(
     if finding_count == 0 or not (cited_urls or cited_cves):
         return None
 
-    return PriorCoverageEntry(
-        archive_id=archive_id,
-        published_at=published_at,
-        matched_source_ids=tuple(sorted(cited_current_ids)),
-        matched_urls=tuple(sorted(cited_urls)),
-        matched_cves=tuple(sorted(cited_cves)),
-        control_ids=tuple(sorted(control_ids)),
-        finding_count=finding_count,
-    )
+    return {
+        "archive_id": archive_id,
+        "published_at": published_at,
+        "matched_source_ids": sorted(cited_current_ids),
+        "matched_urls": sorted(cited_urls),
+        "matched_cves": sorted(cited_cves),
+        "control_ids": sorted(control_ids),
+        "finding_count": finding_count,
+    }
 
 
 def _source_summary_text(item: Mapping[str, Any]) -> str:
@@ -420,7 +386,7 @@ def _match_snapshot_related(
     before_dt: datetime | None,
     corpus_size: int,
     anchor_doc_counts: Mapping[str, int],
-) -> PriorCoverageEntry | None:
+) -> dict[str, Any] | None:
     """Match cited prior findings via bounded 30-day distinct-URL thread rules."""
     if not prior_items or not current_profiles:
         return None
@@ -479,18 +445,20 @@ def _match_snapshot_related(
     if best_basis == "inferred_30d_thread" and not shared_terms_ordered:
         return None
 
-    return PriorCoverageEntry(
-        archive_id=archive_id,
-        published_at=published_at,
-        matched_source_ids=tuple(sorted(matched_current_ids)),
-        matched_urls=(),
-        matched_cves=(),
-        control_ids=tuple(sorted(control_ids)),
-        finding_count=matched_findings,
-        match_basis=best_basis,
-        days_apart=days_apart,
-        shared_terms=tuple(shared_terms_ordered[:MAX_CONNECTIONS_PER_ITEM]),
-    )
+    entry: dict[str, Any] = {
+        "archive_id": archive_id,
+        "published_at": published_at,
+        "matched_source_ids": sorted(matched_current_ids),
+        "matched_urls": [],
+        "matched_cves": [],
+        "control_ids": sorted(control_ids),
+        "finding_count": matched_findings,
+        "match_basis": best_basis,
+    }
+    if days_apart is not None:
+        entry["days_apart"] = days_apart
+    entry["shared_terms"] = shared_terms_ordered[:MAX_CONNECTIONS_PER_ITEM]
+    return entry
 
 
 def load_prior_coverage(
@@ -498,7 +466,6 @@ def load_prior_coverage(
     source_evidence: Sequence[Mapping[str, Any]],
     *,
     before_timestamp: datetime | str | None = None,
-    max_reports: int = MAX_PRIOR_REPORTS,
 ) -> list[dict[str, Any]]:
     """Lookup bounded prior-archive coverage across up to 30 comparable snapshots.
 
@@ -507,7 +474,7 @@ def load_prior_coverage(
     CVE matching, and adds bounded 30-day distinct-URL related-thread orientation
     without exposing prior prose, foreign URLs, or prior-only entities.
     """
-    if archive_dir is None or max_reports <= 0 or not source_evidence:
+    if archive_dir is None or not source_evidence:
         return []
 
     root = Path(archive_dir)
@@ -519,8 +486,6 @@ def load_prior_coverage(
     current_profiles = _index_current_profiles(source_evidence, published_at=before_dt)
     if not url_to_ids and not cve_to_ids and not current_profiles:
         return []
-
-    bounded_limit = min(int(max_reports), MAX_PRIOR_REPORTS)
 
     candidates: list[tuple[datetime, str, Path]] = []
     try:
@@ -542,7 +507,7 @@ def load_prior_coverage(
 
     inspected_snapshots: list[tuple[str, str, datetime, dict[str, Any]]] = []
     for _dir_ts, archive_id, snapshot_dir in candidates:
-        if len(inspected_snapshots) >= bounded_limit:
+        if len(inspected_snapshots) >= MAX_PRIOR_REPORTS:
             break
         loaded = _load_compatible_manifest(snapshot_dir, before_dt=before_dt)
         if loaded is None:
@@ -593,7 +558,7 @@ def load_prior_coverage(
                 anchor_doc_counts=anchor_counts,
             )
         if matched is not None:
-            results.append(matched.as_dict())
+            results.append(matched)
 
     return results
 

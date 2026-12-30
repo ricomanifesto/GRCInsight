@@ -40,15 +40,12 @@ def _write_snapshot(
     schema_version: int = 3,
     report_contract_version: int = 6,
     slug_override: str | None = None,
-    generated_at_override: str | None = None,
     omit_plan: bool = False,
-) -> Path:
+) -> None:
     slug = slug_override or _archive_slug(ts)
     snap_dir = archive_dir / slug
     snap_dir.mkdir(parents=True, exist_ok=True)
-    generated_at = generated_at_override or ts.astimezone(timezone.utc).isoformat().replace(
-        "+00:00", "Z"
-    )
+    generated_at = ts.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     manifest: dict = {
         "schema_version": schema_version,
         "report_contract_version": report_contract_version,
@@ -65,7 +62,6 @@ def _write_snapshot(
     (snap_dir / "evidence-manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
-    return snap_dir
 
 
 def _finding(
