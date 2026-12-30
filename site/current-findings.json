@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_date": "2026-12-30",
-  "generated_at": "2026-12-30T09:16:23.959885Z",
+  "generated_at": "2026-12-30T12:18:59.389820Z",
   "report_url": "https://grcinsight.ricomanifesto.com/",
   "finding_count": 6,
   "controls": [
@@ -17,7 +17,7 @@
     "reporting-8eb9afe2ab7f",
     "reporting-9a277e787e17",
     "reporting-ad52328d8122",
-    "reporting-de7af41a0586",
-    "reporting-fcefd9a3dd7a"
+    "reporting-bc2c0b78f3c5",
+    "reporting-f22b9c861a61"
   ]
 }
