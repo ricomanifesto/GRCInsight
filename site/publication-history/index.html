@@ -20,7 +20,604 @@
     <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
-    <link rel="stylesheet" href="../static/style.css">
+    <style>
+:root {
+  --paper: #f7f3ea;
+  --paper-raised: #fffdf8;
+  --ink: #1d2420;
+  --muted: #64675f;
+  --accent: #27513a;
+  --accent-soft: #dfe8df;
+  --rule: #cbc4b6;
+  --rule-strong: #79776e;
+  --note: #eee7d9;
+  --warning: #875e25;
+}
+
+body.dark {
+  --paper: #171a18;
+  --paper-raised: #1e221f;
+  --ink: #eee9de;
+  --muted: #b9b4a9;
+  --accent: #9bc6a9;
+  --accent-soft: #283a2f;
+  --rule: #434740;
+  --rule-strong: #8c9188;
+  --note: #28271f;
+  --warning: #ddb675;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+.container { width: min(1180px, 100%); margin: 0 auto; padding-inline: 28px; }
+
+/* Masthead */
+.app-header { padding: 22px 0 18px; border-bottom: 1px solid var(--rule); }
+.app-header .container { position: relative; }
+.brand-line { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.brand-kicker { color: var(--accent); font-size: 14px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+.brand-note { color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-style: italic; }
+.app-header .title {
+  max-width: 940px;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.app-header .subtitle { display: block; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.header-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; font-size: 14px; }
+.header-links a { position: relative; color: var(--ink); }
+.header-links a::after { content: ""; position: absolute; inset: -8px -6px; }
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.theme-toggle::after { content: ""; position: absolute; inset: -8px; }
+.theme-toggle:hover { color: var(--accent); }
+
+/* Reading layout */
+.layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: start; }
+.content, .report, .card { min-width: 0; }
+.sidebar { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; padding: 24px 0; }
+.sidebar-title {
+  margin: 0 0 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.sidebar nav { display: grid; }
+.sidebar nav a {
+  display: block;
+  padding: 6px 0 6px 11px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.sidebar nav a:hover { color: var(--ink); }
+.sidebar nav a.active { border-left-color: var(--accent); color: var(--accent); }
+.toc-list { margin: 0; padding: 0; list-style: none; }
+.toc-item { margin: 0; }
+.toc-item + .toc-item { margin-top: 2px; }
+.sidebar nav a.toc-section-link {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+.toc-num {
+  color: var(--accent);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.toc-findings {
+  margin: 2px 0 6px 18px;
+  padding: 2px 0 2px 12px;
+  list-style: none;
+  border-left: 1px solid var(--rule);
+}
+.toc-findings li { margin: 0; }
+.sidebar nav a.toc-finding-link {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 0 4px 10px;
+  margin-left: -13px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.toc-finding-num { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.toc-finding-label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sidebar nav a.toc-finding-link.active .toc-finding-num { color: var(--accent); font-weight: 650; }
+
+.topbar { display: none; position: sticky; top: 0; z-index: 5; padding: 10px 0; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.mobile-toc {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+/* Report */
+.report { padding: 0 0 28px; }
+.report [id], .archive-report [id] { scroll-margin-top: 24px; }
+.card { padding: 24px 0 28px; border-bottom: 1px solid var(--rule); }
+.card[id] { scroll-margin-top: 24px; }
+.report-provenance { padding-top: 24px; }
+.report-status { color: var(--muted); }
+.publication-notice { margin-top: 28px; padding: 18px 0 18px 20px; border-left: 3px solid var(--warning); color: var(--muted); }
+.publication-notice h2 { margin: 0 0 4px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
+.publication-notice p { margin: 0; font-size: 15px; }
+.publication-notice time { color: var(--ink); }
+.publication-notice details { margin-top: 8px; font-size: 14px; }
+.publication-notice summary { cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+.publication-notice details p { margin-top: 8px; }
+.report-citation {
+  position: relative;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  padding: 0.15em 0.1em;
+  border-radius: 2px;
+  transition: background-color 120ms ease;
+}
+.report-citation::after { content: ""; position: absolute; inset: -5px -2px; }
+.report-citation:hover, .report-citation:focus-visible { background: var(--accent-soft); }
+.source-number { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Executive briefing. Section numbers, figures and exhibits are presentation
+   only; every value comes from the validated report and its evidence plan. */
+.report, .archive-report { counter-reset: briefing-section; }
+.report > .card > h2::before, .archive-report > .card > h2::before {
+  counter-increment: briefing-section;
+  content: counter(briefing-section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.14em;
+}
+.exhibit-label {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font: 700 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.small-caps-label, .key-messages-title, .glance-label, .finding-evidence figcaption, .finding-actions dt, .findings-table th, .coverage-table thead th {
+  color: var(--muted);
+  font: 650 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 22px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); }
+.glance-item { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; min-width: 0; padding: 12px 16px 14px 0; }
+.glance-item + .glance-item { padding-left: 16px; border-left: 1px solid var(--rule); }
+.glance-value { margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.glance-label { margin: 0; }
+.glance-breakdown {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+.glance-breakdown-body { display: grid; gap: 6px; margin: 0; min-width: 0; }
+.glance-bar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 6px;
+  background: var(--note);
+  border-radius: 0;
+  overflow: hidden;
+}
+.glance-bar-segment { display: block; height: 100%; min-width: 4px; border-radius: 0; }
+.glance-bar-segment.priority-high, .glance-legend-item.priority-high .glance-swatch { background: var(--accent); }
+.glance-bar-segment.priority-medium, .glance-legend-item.priority-medium .glance-swatch {
+  background: color-mix(in srgb, var(--accent) 45%, var(--paper-raised));
+  border: 1px solid var(--accent);
+}
+.glance-bar-segment.priority-low, .glance-legend-item.priority-low .glance-swatch {
+  background: var(--rule);
+  border: 1px solid var(--rule-strong);
+}
+.glance-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.glance-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.glance-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 0; flex: 0 0 auto; }
+
+.card h3.key-messages-title { margin: 0 0 4px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; }
+.key-messages { max-width: 82ch; margin: 0; padding: 0; list-style: none; counter-reset: key-message; }
+.key-message { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); counter-increment: key-message; }
+.key-message + .key-message { margin-top: 0; }
+.key-message::before { content: counter(key-message); color: var(--accent); font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.key-message p { margin: 0; }
+.key-lead { display: block; margin-bottom: 5px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 18.5px; font-weight: 500; line-height: 1.35; }
+.summary-scope { max-width: 82ch; margin: 6px 0 0; padding: 10px 0 0 52px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+/* Exhibits keep the report's rule-led tables; only meaning-bearing cells take tone. */
+.review-map { display: grid; gap: 26px; }
+.exhibit { margin: 0; }
+.card h3.exhibit-title { max-width: 60ch; margin: 0 0 12px; font-size: 22px; line-height: 1.25; text-wrap: balance; }
+.exhibit-table { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); }
+.exhibit-table table { min-width: 0; }
+.exhibit-note { max-width: 86ch; margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.findings-table td { vertical-align: baseline; }
+.findings-table th:first-child, .findings-table td:first-child { width: 54px; }
+.finding-index { color: var(--accent); font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-variant-numeric: lining-nums tabular-nums; }
+.finding-cell a { color: var(--ink); font-weight: 650; text-decoration-color: var(--rule-strong); }
+.finding-cell a:hover { color: var(--accent); }
+.findings-table td:nth-child(3), .findings-table td:nth-child(5) { color: var(--muted); font-size: 14px; }
+
+.priority-pill { display: inline-block; padding: 1px 9px; border: 1px solid var(--accent); color: var(--accent); font: 650 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.02em; white-space: nowrap; }
+.priority-high .priority-pill { border-color: var(--accent); background: var(--accent); color: var(--paper-raised); }
+.priority-medium .priority-pill { background: var(--accent-soft); }
+.priority-low .priority-pill { border-color: var(--rule-strong); color: var(--muted); }
+
+.coverage-table th, .coverage-table td { text-align: center; }
+.coverage-table th:first-child, .coverage-table tbody th { width: 46%; text-align: left; }
+.coverage-table tbody th { padding: 12px 16px 12px 0; border-bottom: 0; color: var(--ink); font-weight: 600; }
+.coverage-table tbody tr + tr th { border-top: 1px solid var(--rule); }
+.coverage-table td { padding: 12px 8px; font-variant-numeric: tabular-nums; }
+.coverage-cell { font-weight: 700; }
+.coverage-cell.level-1 { background: var(--accent-soft); color: var(--accent); }
+.coverage-cell.level-2 { background: color-mix(in srgb, var(--accent) 55%, var(--paper-raised)); color: var(--paper-raised); }
+.coverage-cell.level-3 { background: var(--accent); color: var(--paper-raised); }
+.coverage-cell.is-empty::before { content: "–"; color: var(--rule-strong); font-weight: 400; }
+.coverage-total { color: var(--ink); font-weight: 650; }
+.coverage-table tr.is-quiet th, .coverage-table tr.is-quiet .coverage-total { color: var(--muted); font-weight: 400; }
+
+/* Findings read as numbered briefing blocks: takeaway, evidence, then the owner's decision. */
+.section-dek { max-width: 78ch; margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.finding { margin: 20px 0 0; padding: 18px 0 4px; border-top: 2px solid var(--ink); }
+.finding-header { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: start; }
+.finding-number { color: var(--accent); font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-variant-numeric: lining-nums tabular-nums; line-height: 0.92; }
+.finding-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.finding-area { font-weight: 600; letter-spacing: 0.02em; }
+.card .finding h3 { max-width: 46ch; margin: 0; font-size: 23px; line-height: 1.22; text-wrap: balance; }
+.finding-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr); gap: 28px; margin: 16px 0 0; }
+.finding-lead { margin: 0 0 14px; font-size: 16.5px; line-height: 1.6; }
+.finding-evidence { margin: 0; padding: 12px 16px 14px; border-left: 3px solid var(--accent); background: var(--note); }
+.finding-evidence blockquote { margin: 6px 0 0; padding: 0; border: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; font-style: italic; line-height: 1.55; }
+.finding-actions { padding-left: 22px; border-left: 1px solid var(--rule); }
+.finding-actions dl { margin: 0; }
+.finding-actions dt { margin: 0 0 3px; }
+.finding-actions dd { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; }
+.finding-actions dd:last-child { margin-bottom: 0; }
+
+.report h3[id^="finding-"], .archive-report h3[id^="finding-"] { scroll-margin-top: 90px; }
+.report h3[id^="finding-"]:target, .archive-report h3[id^="finding-"]:target { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.report-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 26px; margin: 18px 0 0; }
+.report-meta-item { min-width: 0; }
+.report-meta dt { margin-bottom: 3px; color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: 0.01em; text-transform: none; }
+.report-meta dd { margin: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; }
+.report-meta-model dd {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.report-meta-evidence { grid-column: auto; }
+.provenance-explanation { max-width: 76ch; margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+
+.card h2, .card h3, .card h4 { color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.card h2 { margin: 0 0 18px; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; scroll-margin-top: 78px; }
+.card h3 { margin: 26px 0 8px; font-size: 21px; line-height: 1.25; }
+.card h4 { margin: 22px 0 6px; font-size: 18px; line-height: 1.3; }
+.card > p { max-width: 78ch; margin: 0 0 18px; }
+.card > ul, .card > ol { max-width: 78ch; margin-top: 0; }
+ul, ol { margin: 10px 0 18px 23px; padding: 0; }
+li + li { margin-top: 8px; }
+
+/* Tables use rules where they carry meaning, not boxes around every surface. */
+.table-wrap { overflow-x: auto; margin: 26px 0 12px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); }
+table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; }
+th { padding: 12px 16px 11px 0; border-bottom: 1px solid var(--rule-strong); color: var(--ink); font-weight: 700; text-align: left; vertical-align: bottom; }
+td { padding: 13px 16px 14px 0; line-height: 1.5; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+tbody tr + tr td { border-top: 1px solid var(--rule); }
+.table-wrap th:first-child, .table-wrap td:first-child { width: 24%; min-width: 160px; font-weight: 650; }
+
+/* Supporting content */
+blockquote { margin: 20px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); color: var(--muted); }
+hr { margin: 28px 0; border: 0; border-top: 1px solid var(--rule); }
+code { padding: 2px 5px; background: var(--note); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+pre { overflow-x: auto; margin: 22px 0; padding: 18px; background: var(--note); font-size: 14px; line-height: 1.55; }
+pre code { padding: 0; background: transparent; font-size: inherit; }
+
+.evidence-note, .evidence-inline { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.evidence-note { margin: 12px 0 18px; padding-left: 14px; border-left: 2px solid var(--warning); }
+.evidence-inline { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--warning); }
+.evidence-label { margin-right: 8px; color: var(--warning); font-weight: 650; letter-spacing: 0.01em; text-transform: none; }
+.digest-handoff, .manifest-link { font-weight: 650; white-space: nowrap; }
+.digest-handoff::after, .manifest-link::after { content: " ↗"; }
+
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--warning); outline-offset: 3px; }
+
+/* Footer and secondary pages */
+.app-footer { padding: 28px 0 34px; color: var(--muted); font-size: 14px; }
+.app-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+.archive-shell, .publication-history-shell { padding: 24px 0 36px; }
+.archive-context { padding-top: 26px; }
+.archive-note { max-width: 82ch; margin: 22px 0; padding-left: 18px; border-left: 3px solid var(--warning); color: var(--muted); }
+.archive-note strong, .archive-note time { color: var(--ink); }
+.history-section { overflow-wrap: anywhere; }
+.history-findings { margin: 0 0 18px; padding-left: 20px; max-width: 78ch; }
+.history-findings > li { margin: 8px 0; color: var(--ink); }
+.history-related { margin: 22px 0 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.history-related h3 { margin: 0 0 8px; font-size: 19px; }
+.history-disclosure { max-width: 78ch; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.history-threads { margin: 0; padding-left: 20px; max-width: 78ch; }
+.history-threads > li { margin: 8px 0; color: var(--ink); }
+.history-basis { color: var(--ink); font-weight: 600; }
+.history-trajectory { color: var(--accent); font-weight: 600; }
+.history-sources { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.history-section time, .history-shell time { color: var(--ink); }
+.history-shell h2 { margin: 0 0 6px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
+.history-scope { max-width: 82ch; margin: 0 0 10px; font-size: 15px; }
+.history-shell { margin: 22px 0 28px; color: var(--muted); overflow-wrap: anywhere; }
+.history-control { border-top: 1px solid var(--rule); padding: 10px 0; }
+.history-control summary { cursor: pointer; padding: 4px 0; color: var(--ink); font-weight: 600; }
+.history-control ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.history-control li { margin: 6px 0; }
+.history-meta { display: block; color: var(--muted); }
+.control-activity { margin: 18px 0 22px; }
+.control-activity-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+.control-activity-header h3 { margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 500; }
+.control-activity-json { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.control-activity-note { max-width: 82ch; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.control-activity-wrap { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong); }
+.control-activity-table { min-width: 0; font-size: 14px; }
+.control-activity-table thead th { color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: 0.01em; text-transform: none; }
+.control-activity-table th, .control-activity-table td { padding: 10px 14px 10px 0; font-variant-numeric: tabular-nums; }
+.control-activity-table tbody th { border-bottom: 0; color: var(--ink); font-weight: 600; }
+.control-activity-table tbody tr + tr th { border-top: 1px solid var(--rule); }
+.control-activity-table td { color: var(--ink); }
+.control-activity-row.is-quiet th, .control-activity-row.is-quiet td { color: var(--muted); font-weight: 400; }
+.control-activity-state, .control-activity-unmeasured { color: var(--muted); font-size: 13px; }
+.archive-controls { margin: 20px 0 0; padding: 14px 0 14px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.archive-controls-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr) auto; gap: 14px 16px; align-items: end; }
+.archive-field { display: grid; gap: 6px; min-width: 0; }
+.archive-field label { color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: 0.01em; text-transform: none; }
+.archive-field input, .archive-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.archive-field input::placeholder { color: var(--muted); }
+.archive-reset {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.archive-reset:hover { border-color: var(--accent); color: var(--accent); }
+.archive-reset[data-active="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.archive-filter-status { margin: 12px 0 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.archive-filter-empty { margin: 14px 0 0; padding: 12px 16px; border-left: 3px solid var(--warning); background: var(--note); color: var(--ink); font-size: 15px; }
+.archive-filter-empty[hidden] { display: none; }
+.archive-list, .publication-history-list { margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.archive-controls + .archive-list { margin-top: 0; border-top: 0; }
+.archive-list > li, .publication-history-entry { list-style: none; border-bottom: 1px solid var(--rule); }
+/* Not displayed as list items: hiding numbered rows makes the browser renumber them all. */
+.archive-list > li { display: block; padding: 11px 0; }
+.archive-list > li[hidden] { display: none; }
+.archive-list a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  align-items: baseline;
+  padding: 2px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.archive-list a::after { content: ""; position: absolute; inset: -4px 0; }
+.archive-list a:hover .archive-row-summary,
+.archive-list a:hover .archive-date-day { color: var(--accent); text-decoration: underline; }
+.archive-row-date {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.archive-date-day { color: var(--ink); font-weight: 650; }
+.archive-date-time { color: var(--muted); }
+.archive-row-summary { color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.4; }
+.archive-item-counts { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.archive-item-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 4px 0 0 174px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.archive-control-chip {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.archive-meta-sep { color: var(--rule-strong); }
+.archive-report { padding: 0 28px 36px; }
+.publication-history-shell > p { max-width: 82ch; color: var(--muted); }
+.publication-history-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 17px 0; }
+.publication-history-entry time { font-variant-numeric: tabular-nums; }
+.publication-history-entry div { display: grid; gap: 2px; }
+.publication-history-entry strong { color: var(--ink); font-weight: 650; }
+.publication-history-entry time { color: var(--muted); font-size: 14px; }
+.publication-history-entry > a { font-size: 14px; text-align: right; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .topbar { display: block; }
+  .report [id], .archive-report [id], .card[id], .card h2 { scroll-margin-top: 78px; }
+  .report h3[id^="finding-"], .archive-report h3[id^="finding-"] { scroll-margin-top: 128px; }
+  .report-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glance-item, .glance-item + .glance-item { padding: 14px 12px 14px 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .glance-item:nth-child(-n + 2) { border-top: 0; }
+  .glance-item:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+  .glance-value { font-size: 30px; }
+  .glance-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .glance-breakdown { grid-template-columns: 1fr; gap: 6px; }
+  .key-message { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+  .key-message::before { font-size: 24px; }
+  .key-lead { font-size: 18px; }
+  .summary-scope { padding-left: 0; }
+  .card h3.exhibit-title { font-size: 20px; }
+  .findings-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .findings-table, .findings-table tbody, .findings-table tr, .findings-table td { display: block; }
+  .findings-table tr { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px 10px; padding: 14px 0; }
+  .findings-table tbody tr + tr { border-top: 1px solid var(--rule); }
+  .findings-table td, .findings-table tbody tr + tr td { padding: 0; border-top: 0; }
+  .findings-table td:first-child { grid-row: span 4; width: auto; }
+  .findings-table td:nth-child(n + 3) { grid-column: 2; }
+  .coverage-table th:first-child, .coverage-table tbody th { width: auto; }
+  .coverage-table td { padding: 10px 4px; }
+  .finding-header { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .finding-number { font-size: 30px; }
+  .card .finding h3 { font-size: 21px; }
+  .finding-body { grid-template-columns: 1fr; gap: 18px; margin-left: 0; }
+  .finding-actions { padding: 14px 0 0; border-top: 1px solid var(--rule); border-left: 0; }
+  .container { padding-inline: 18px; }
+  .app-header { padding: 18px 0 16px; }
+  .brand-line { display: grid; gap: 2px; margin-bottom: 10px; }
+  .app-header .title { max-width: 330px; font-size: 32px; line-height: 1.05; }
+  .app-header .subtitle { margin-top: 10px; }
+  .theme-toggle { top: 1px; right: 18px; }
+  .report-meta { grid-template-columns: 1fr; gap: 14px; }
+  .card { padding: 22px 0 24px; }
+  .card h2 { font-size: 25px; }
+  .table-wrap { margin-inline: -18px; padding-inline: 18px; }
+  table { min-width: 680px; }
+  .archive-controls-grid { grid-template-columns: 1fr; }
+  .archive-reset { width: 100%; }
+  .archive-list a { grid-template-columns: 1fr; gap: 4px; }
+  .archive-item-controls { margin-left: 0; }
+  .publication-history-entry { grid-template-columns: 1fr; gap: 7px; }
+  .publication-history-entry > a { text-align: left; }
+  .app-footer .container { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .report-citation { transition: none; }
+}
+
+/* Print: report only */
+@media print {
+  .exhibit, .finding, .key-message { break-inside: avoid; }
+  .glance { break-inside: avoid; }
+  .priority-high .priority-pill, .coverage-cell.level-2, .coverage-cell.level-3, .glance-bar-segment, .glance-swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #aaa; --rule-strong: #555; --accent: #000; }
+  body { background: #fff; color: #000; font-size: 10pt; }
+  .app-header, .topbar, .sidebar, .app-footer, .theme-toggle, .archive-controls { display: none !important; }
+  .layout { display: block; }
+  .report { padding: 0; }
+  .card { break-inside: avoid; padding: 18pt 0; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0; }
+  a { color: #000; }
+}
+    </style>
+    <link rel="prefetch" href="../static/style.css" as="style">
   </head>
   <body>
     <script data-saved-theme>document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
@@ -38,7 +635,7 @@
     </header>
     <main class="container publication-history-shell">
       <p>This bounded journal begins <time datetime="2026-08-14T19:25:23Z">August 14, 2026 at 7:25:23 PM UTC</time> and retains the newest 30 terminal outcomes. Earlier outcomes were not reconstructed. The next regular attempt runs daily at 13:00 UTC.</p>
-      <ol class="publication-history-list"><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-30T00:28:33.692509Z">December 30, 2026 at 12:28:33 AM UTC</time></div><a href="../archive/2026-12-30T00-28-33Z/">Report generated December 30, 2026 at 12:28:33 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T21:15:22.996290Z">December 29, 2026 at 9:15:22 PM UTC</time></div><a href="../archive/2026-12-29T21-15-22Z/">Report generated December 29, 2026 at 9:15:22 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T18:22:11.250270Z">December 29, 2026 at 6:22:11 PM UTC</time></div><a href="../archive/2026-12-29T18-22-10Z/">Report generated December 29, 2026 at 6:22:10 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T15:19:50.751015Z">December 29, 2026 at 3:19:50 PM UTC</time></div><a href="../archive/2026-12-29T15-19-50Z/">Report generated December 29, 2026 at 3:19:50 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T12:22:06.962675Z">December 29, 2026 at 12:22:06 PM UTC</time></div><a href="../archive/2026-12-29T12-22-06Z/">Report generated December 29, 2026 at 12:22:06 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T09:20:07.386827Z">December 29, 2026 at 9:20:07 AM UTC</time></div><a href="../archive/2026-12-29T09-20-07Z/">Report generated December 29, 2026 at 9:20:07 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-29T06:25:09Z">December 29, 2026 at 6:25:09 AM UTC</time></div><a href="../archive/2026-12-28T21-17-55Z/">Report generated December 28, 2026 at 9:17:55 PM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-29T00:35:38Z">December 29, 2026 at 12:35:38 AM UTC</time></div><a href="../archive/2026-12-28T21-17-55Z/">Report generated December 28, 2026 at 9:17:55 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-28T21:17:55.940817Z">December 28, 2026 at 9:17:55 PM UTC</time></div><a href="../archive/2026-12-28T21-17-55Z/">Report generated December 28, 2026 at 9:17:55 PM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a report quality validation refusal.</strong><time datetime="2026-12-28T18:22:05Z">December 28, 2026 at 6:22:05 PM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a report quality validation refusal.</strong><time datetime="2026-12-28T15:21:48Z">December 28, 2026 at 3:21:48 PM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-28T13:17:10Z">December 28, 2026 at 1:17:10 PM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-28T09:23:23Z">December 28, 2026 at 9:23:23 AM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-28T06:28:28.210747Z">December 28, 2026 at 6:28:28 AM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-27T18:23:08.542754Z">December 27, 2026 at 6:23:08 PM UTC</time></div><a href="../archive/2026-12-27T18-23-08Z/">Report generated December 27, 2026 at 6:23:08 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-27T13:13:24.795690Z">December 27, 2026 at 1:13:24 PM UTC</time></div><a href="../archive/2026-12-27T13-13-24Z/">Report generated December 27, 2026 at 1:13:24 PM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a report quality validation refusal.</strong><time datetime="2026-12-26T18:24:03Z">December 26, 2026 at 6:24:03 PM UTC</time></div><a href="../archive/2026-12-26T15-20-25Z/">Report generated December 26, 2026 at 3:20:25 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-26T15:20:25.709894Z">December 26, 2026 at 3:20:25 PM UTC</time></div><a href="../archive/2026-12-26T15-20-25Z/">Report generated December 26, 2026 at 3:20:25 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-26T12:24:13.459925Z">December 26, 2026 at 12:24:13 PM UTC</time></div><a href="../archive/2026-12-26T12-24-13Z/">Report generated December 26, 2026 at 12:24:13 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-26T09:24:19.472586Z">December 26, 2026 at 9:24:19 AM UTC</time></div><a href="../archive/2026-12-26T09-24-19Z/">Report generated December 26, 2026 at 9:24:19 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-26T00:33:06Z">December 26, 2026 at 12:33:06 AM UTC</time></div><a href="../archive/2026-12-25T21-20-48Z/">Report generated December 25, 2026 at 9:20:48 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T21:20:49.224805Z">December 25, 2026 at 9:20:49 PM UTC</time></div><a href="../archive/2026-12-25T21-20-48Z/">Report generated December 25, 2026 at 9:20:48 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T18:24:31.578738Z">December 25, 2026 at 6:24:31 PM UTC</time></div><a href="../archive/2026-12-25T18-24-31Z/">Report generated December 25, 2026 at 6:24:31 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T12:23:14.410933Z">December 25, 2026 at 12:23:14 PM UTC</time></div><a href="../archive/2026-12-25T12-23-14Z/">Report generated December 25, 2026 at 12:23:14 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T09:23:40.041532Z">December 25, 2026 at 9:23:40 AM UTC</time></div><a href="../archive/2026-12-25T09-23-39Z/">Report generated December 25, 2026 at 9:23:39 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T21:22:52.610729Z">December 24, 2026 at 9:22:52 PM UTC</time></div><a href="../archive/2026-12-24T21-22-52Z/">Report generated December 24, 2026 at 9:22:52 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T18:23:22.542800Z">December 24, 2026 at 6:23:22 PM UTC</time></div><a href="../archive/2026-12-24T18-23-22Z/">Report generated December 24, 2026 at 6:23:22 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T15:22:21.455593Z">December 24, 2026 at 3:22:21 PM UTC</time></div><a href="../archive/2026-12-24T15-22-21Z/">Report generated December 24, 2026 at 3:22:21 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T12:26:20.265801Z">December 24, 2026 at 12:26:20 PM UTC</time></div><a href="../archive/2026-12-24T12-26-19Z/">Report generated December 24, 2026 at 12:26:19 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T09:25:43.771438Z">December 24, 2026 at 9:25:43 AM UTC</time></div><a href="../archive/2026-12-24T09-25-43Z/">Report generated December 24, 2026 at 9:25:43 AM UTC</a></li></ol>
+      <ol class="publication-history-list"><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-30T03:18:32.226351Z">December 30, 2026 at 3:18:32 AM UTC</time></div><a href="../archive/2026-12-30T03-18-32Z/">Report generated December 30, 2026 at 3:18:32 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-30T00:28:33.692509Z">December 30, 2026 at 12:28:33 AM UTC</time></div><a href="../archive/2026-12-30T00-28-33Z/">Report generated December 30, 2026 at 12:28:33 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T21:15:22.996290Z">December 29, 2026 at 9:15:22 PM UTC</time></div><a href="../archive/2026-12-29T21-15-22Z/">Report generated December 29, 2026 at 9:15:22 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T18:22:11.250270Z">December 29, 2026 at 6:22:11 PM UTC</time></div><a href="../archive/2026-12-29T18-22-10Z/">Report generated December 29, 2026 at 6:22:10 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T15:19:50.751015Z">December 29, 2026 at 3:19:50 PM UTC</time></div><a href="../archive/2026-12-29T15-19-50Z/">Report generated December 29, 2026 at 3:19:50 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T12:22:06.962675Z">December 29, 2026 at 12:22:06 PM UTC</time></div><a href="../archive/2026-12-29T12-22-06Z/">Report generated December 29, 2026 at 12:22:06 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-29T09:20:07.386827Z">December 29, 2026 at 9:20:07 AM UTC</time></div><a href="../archive/2026-12-29T09-20-07Z/">Report generated December 29, 2026 at 9:20:07 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-29T06:25:09Z">December 29, 2026 at 6:25:09 AM UTC</time></div><a href="../archive/2026-12-28T21-17-55Z/">Report generated December 28, 2026 at 9:17:55 PM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-29T00:35:38Z">December 29, 2026 at 12:35:38 AM UTC</time></div><a href="../archive/2026-12-28T21-17-55Z/">Report generated December 28, 2026 at 9:17:55 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-28T21:17:55.940817Z">December 28, 2026 at 9:17:55 PM UTC</time></div><a href="../archive/2026-12-28T21-17-55Z/">Report generated December 28, 2026 at 9:17:55 PM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a report quality validation refusal.</strong><time datetime="2026-12-28T18:22:05Z">December 28, 2026 at 6:22:05 PM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a report quality validation refusal.</strong><time datetime="2026-12-28T15:21:48Z">December 28, 2026 at 3:21:48 PM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-28T13:17:10Z">December 28, 2026 at 1:17:10 PM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-28T09:23:23Z">December 28, 2026 at 9:23:23 AM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-28T06:28:28.210747Z">December 28, 2026 at 6:28:28 AM UTC</time></div><a href="../archive/2026-12-28T06-28-27Z/">Report generated December 28, 2026 at 6:28:27 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-27T18:23:08.542754Z">December 27, 2026 at 6:23:08 PM UTC</time></div><a href="../archive/2026-12-27T18-23-08Z/">Report generated December 27, 2026 at 6:23:08 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-27T13:13:24.795690Z">December 27, 2026 at 1:13:24 PM UTC</time></div><a href="../archive/2026-12-27T13-13-24Z/">Report generated December 27, 2026 at 1:13:24 PM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a report quality validation refusal.</strong><time datetime="2026-12-26T18:24:03Z">December 26, 2026 at 6:24:03 PM UTC</time></div><a href="../archive/2026-12-26T15-20-25Z/">Report generated December 26, 2026 at 3:20:25 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-26T15:20:25.709894Z">December 26, 2026 at 3:20:25 PM UTC</time></div><a href="../archive/2026-12-26T15-20-25Z/">Report generated December 26, 2026 at 3:20:25 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-26T12:24:13.459925Z">December 26, 2026 at 12:24:13 PM UTC</time></div><a href="../archive/2026-12-26T12-24-13Z/">Report generated December 26, 2026 at 12:24:13 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-26T09:24:19.472586Z">December 26, 2026 at 9:24:19 AM UTC</time></div><a href="../archive/2026-12-26T09-24-19Z/">Report generated December 26, 2026 at 9:24:19 AM UTC</a></li><li class="publication-history-entry" data-outcome="retained"><div><strong>Current model-backed report retained because of a unclassified provider failure refusal.</strong><time datetime="2026-12-26T00:33:06Z">December 26, 2026 at 12:33:06 AM UTC</time></div><a href="../archive/2026-12-25T21-20-48Z/">Report generated December 25, 2026 at 9:20:48 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T21:20:49.224805Z">December 25, 2026 at 9:20:49 PM UTC</time></div><a href="../archive/2026-12-25T21-20-48Z/">Report generated December 25, 2026 at 9:20:48 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T18:24:31.578738Z">December 25, 2026 at 6:24:31 PM UTC</time></div><a href="../archive/2026-12-25T18-24-31Z/">Report generated December 25, 2026 at 6:24:31 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T12:23:14.410933Z">December 25, 2026 at 12:23:14 PM UTC</time></div><a href="../archive/2026-12-25T12-23-14Z/">Report generated December 25, 2026 at 12:23:14 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-25T09:23:40.041532Z">December 25, 2026 at 9:23:40 AM UTC</time></div><a href="../archive/2026-12-25T09-23-39Z/">Report generated December 25, 2026 at 9:23:39 AM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T21:22:52.610729Z">December 24, 2026 at 9:22:52 PM UTC</time></div><a href="../archive/2026-12-24T21-22-52Z/">Report generated December 24, 2026 at 9:22:52 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T18:23:22.542800Z">December 24, 2026 at 6:23:22 PM UTC</time></div><a href="../archive/2026-12-24T18-23-22Z/">Report generated December 24, 2026 at 6:23:22 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T15:22:21.455593Z">December 24, 2026 at 3:22:21 PM UTC</time></div><a href="../archive/2026-12-24T15-22-21Z/">Report generated December 24, 2026 at 3:22:21 PM UTC</a></li><li class="publication-history-entry" data-outcome="published"><div><strong>Model-backed report published.</strong><time datetime="2026-12-24T12:26:20.265801Z">December 24, 2026 at 12:26:20 PM UTC</time></div><a href="../archive/2026-12-24T12-26-19Z/">Report generated December 24, 2026 at 12:26:19 PM UTC</a></li></ol>
     </main>
     <footer class="app-footer"><div class="container"><span>GRCInsight publication history · A Rico Manifesto project by <a href="https://ricomanifesto.com/">Michael Rico</a>.</span><nav class="footer-links" aria-label="Portfolio links"><a href="https://ricomanifesto.com/">Rico Manifesto</a><a href="https://sentrydigest.ricomanifesto.com/">SentryDigest</a><a href="https://sentryinsight.ricomanifesto.com/">SentryInsight</a><a href="https://newsletter.ricomanifesto.com/" title="Email briefings combining active exploitation, governance shifts, and security radar">Security &amp; GRC Notes</a></nav></div></footer>
     <script src="../static/app.js"></script>

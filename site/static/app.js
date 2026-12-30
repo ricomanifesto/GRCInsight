@@ -80,9 +80,19 @@
     return Array.from(reportEl.querySelectorAll('.card h2'));
   }
 
+  function sectionTargetId(heading) {
+    if (heading.id) return heading.id;
+    const parent = heading.parentElement;
+    if (parent && parent.id) return parent.id;
+    return slugify(heading.textContent);
+  }
+
   function prepareSections() {
     sectionHeadings().forEach(heading => {
-      heading.id = heading.id || slugify(heading.textContent);
+      const parent = heading.parentElement;
+      if (!heading.id && !(parent && parent.id)) {
+        heading.id = slugify(heading.textContent);
+      }
     });
   }
 
@@ -91,32 +101,48 @@
     const headings = sectionHeadings();
     if (!toc || !headings.length) return;
 
-    toc.innerHTML = headings
-      .map(heading => `<a href="#${heading.id}">${escapeHtml(heading.textContent.trim())}</a>`)
-      .join('');
+    const prerenderedLinks = Array.from(toc.querySelectorAll('a'));
+    const hasPrerenderedToc = (
+      typeof toc.getAttribute === 'function' && toc.getAttribute('data-prerendered') === 'true'
+    ) || prerenderedLinks.length > 0;
+
+    if (!hasPrerenderedToc) {
+      toc.innerHTML = headings
+        .map(heading => `<a href="#${sectionTargetId(heading)}">${escapeHtml(heading.textContent.trim())}</a>`)
+        .join('');
+    }
 
     const links = Array.from(toc.querySelectorAll('a'));
-    const linkForHeading = new Map(
-      headings.map(heading => [
-        heading.id,
-        links.find(link => link.getAttribute('href') === `#${heading.id}`),
-      ]),
+    const linkByHref = new Map(
+      links.map(link => [link.getAttribute('href'), link]),
     );
+    const linkByTarget = new Map();
+    headings.forEach(heading => {
+      const link = linkByHref.get(`#${sectionTargetId(heading)}`);
+      if (link) linkByTarget.set(heading, link);
+    });
+    const findingHeadings = typeof reportEl.querySelectorAll === 'function'
+      ? Array.from(reportEl.querySelectorAll('h3[id^="finding-"]'))
+      : [];
+    findingHeadings.forEach(findingHeading => {
+      const link = linkByHref.get(`#${findingHeading.id}`);
+      if (link) linkByTarget.set(findingHeading, link);
+    });
 
     if (sectionObserver) sectionObserver.disconnect();
     sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        const link = linkForHeading.get(entry.target.id);
+        const link = linkByTarget.get(entry.target);
         if (!link || !entry.isIntersecting) return;
         links.forEach(item => item.classList.remove('active'));
         link.classList.add('active');
       });
     }, { rootMargin: '0px 0px -70% 0px', threshold: 0.1 });
-    headings.forEach(heading => sectionObserver.observe(heading));
+    linkByTarget.forEach((_link, targetEl) => sectionObserver.observe(targetEl));
 
     if (mobileToc) {
       mobileToc.innerHTML = '<option value="">Jump to section</option>' + headings
-        .map(heading => `<option value="${heading.id}">${escapeHtml(heading.textContent.trim())}</option>`)
+        .map(heading => `<option value="${sectionTargetId(heading)}">${escapeHtml(heading.textContent.trim())}</option>`)
         .join('');
       mobileToc.onchange = event => {
         const target = document.getElementById(event.target.value);

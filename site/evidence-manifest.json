@@ -5,31 +5,7 @@
     "regulatory_changes": [],
     "control_implications": [
       {
-        "control_id": "data_protection",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "Citrix Endpoint Management (CEM) service",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification.",
-        "headline": "Citrix Endpoint Management (CEM) service exposes customer credentials and keys",
-        "significance": "The hosted service breach exposes customer credentials, access tokens, certificates and keys, so data protection assurance depends on demonstrable credential rotation and exposure assessment. The accountable owner should confirm which customer data was accessed and whether rotation covered every credential configured through the service."
-      },
-      {
         "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
-          8
-        ],
-        "focus": "PaperCut",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers…",
-        "headline": "PaperCut patches seven flaws exploited against internet-exposed servers",
-        "significance": "Emergency updates for internet-exposed print management software indicate that some flaws were exploited in attacks, so exposure inventory and emergency remediation evidence are central to assurance. The accountable owner should confirm which internet-exposed servers run affected versions and whether emergency updates were applied and verified."
-      },
-      {
-        "control_id": "vulnerability_management",
         "priority": "high",
         "source_ids": [
           1
@@ -37,70 +13,94 @@
         "focus": "Citrix NetScaler endpoints",
         "evidence_origin": "summary",
         "evidence_excerpt": "On the morning of December 24, 2026, an operator scanned 9,337 Citrix NetScaler endpoints in 69 countries for CVE-2026-19490, an authentication bypass that Citrix had fixed four months earlier. Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login…",
-        "headline": "Citrix NetScaler endpoints expose valid sessions after earlier fix",
-        "significance": "Endpoints still reachable after Citrix had fixed the flaw four months earlier show that asset visibility and remediation evidence remain weak controls. The accountable owner should confirm the affected endpoint inventory, installed versions and remediation or compensating control status."
+        "headline": "Citrix NetScaler endpoints issue valid sessions without a login",
+        "significance": "A bypass that Citrix had fixed four months earlier still yielded valid sessions without a login, which weakens confidence that remediation is complete and authenticated access is enforced. The accountable owner should confirm the affected asset scope, remediation status and a review of pre-patch exposure."
       },
       {
         "control_id": "ai_and_agentic_governance",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          12
+          3
         ],
-        "focus": "Claude Desktop app",
+        "focus": "ByteDance UI-TARS",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial intelligence (AI) company said it discontinued what it described as a \"fraud prevention test\" that was run on less than 10% of Free, Pro, Max, and Ultra accounts.",
-        "headline": "Claude Desktop app reveals hidden fingerprinting module",
-        "significance": "The disclosure of an intrusive module quietly slipped into an AI desktop app raises oversight questions about application changes and user transparency. The accountable owner should confirm whether similar code exists in deployed AI applications and what pre-deployment review and disclosure evidence supports their use."
+        "evidence_excerpt": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.",
+        "headline": "ByteDance UI-TARS lacks authentication for a critical function under active exploitation",
+        "significance": "An open-source agent with missing authentication for a critical function leaves owners without a permission boundary to rely on for assurance. The accountable owner should confirm the agent permission scope and whether pre-deployment evaluation evidence covers command execution."
       },
       {
-        "control_id": "incident_response",
-        "priority": "medium",
+        "control_id": "third_party_risk",
+        "priority": "high",
         "source_ids": [
-          10
+          4
         ],
-        "focus": "State of Wyoming",
+        "focus": "Citrix Endpoint Management (CEM) service",
         "evidence_origin": "summary",
-        "evidence_excerpt": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…",
-        "headline": "State of Wyoming declares state of emergency after cyberattacks",
-        "significance": "Multiple cyberattacks affecting government systems prompted a state of emergency declaration, so incident response assurance should cover escalation and containment evidence. The accountable owner should confirm response ownership, affected system scope and retained incident evidence for the most recent event."
+        "evidence_excerpt": "At a glance: CVE-2026-90436, a vulnerability in Apache Axis, has been exploited in both the cloud-hosted Citrix Endpoint Management (CEM) service and self-hosted XenMobile Server deployments. On December 24, 2026, a threat actor breached the CEM cloud service and stole customer data, including credentials, access tokens, certificates, and keys. Citrix has secured the service. All CEM cloud customers are advised to rotate credentials configured through the service, including those who have not received a breach notification.",
+        "headline": "Citrix Endpoint Management (CEM) service exposes customer credentials and keys",
+        "significance": "A supplier cloud service that holds credentials, access tokens, certificates and keys concentrates exposure across every customer that configured it, including those that received no breach notification. The supplier risk owner should confirm supplier access scope, assurance of remediation and evidence that credentials configured through the service were rotated."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          5
+          2
         ],
-        "focus": "Linux kernel",
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called BunkerBuster and tracked as CVE-2026-157642, needs its own fix, separate from an earlier IPv6 firewall bypass patched this month.",
-        "headline": "Linux kernel lets traffic reach an SSH service blocked by IPv6 firewall rules",
-        "significance": "A kernel flaw that reaches an SSH service blocked by IPv6 firewall rules undermines assumptions that firewall policy alone prevents reachability. The accountable owner should confirm whether affected Linux assets depend on IPv6 firewall rules for isolation and whether the separate fix has been applied."
+        "evidence_excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds four actively exploited vulnerabilities",
+        "significance": "Additions based on evidence of active exploitation shift the remediation baseline, since the catalog is described as a frequent attack vector that poses significant risks to the federal enterprise. The accountable owner should confirm whether any listed product is deployed and whether remediation or a mitigating control is recorded."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "employee credential",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models.",
+        "headline": "Employee credential exposes standalone cloud testing environment hosting Gemini models",
+        "significance": "A single employee credential was enough to reach a testing environment and remove Gemini model code, which tests whether access to testing environments is bounded and monitored. The identity and access owner should confirm access scope, authentication coverage and session revocation evidence."
+      },
+      {
+        "control_id": "incident_response",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "State of Wyoming",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month…",
+        "headline": "State of Wyoming declares a state of emergency after multiple cyberattacks",
+        "significance": "Repeated attacks that reach government systems and prompt a state of emergency call for evidence that response ownership and escalation paths hold beyond a single incident. The incident response lead should confirm containment responsibilities, retained logs and the most recent response exercise."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "A breach of a hosted endpoint management service exposed customer credentials, access tokens, certificates and keys, making credential rotation and supplier assurance the leading review priority. Emergency updates for internet-exposed print management software and observed valid sessions on Citrix NetScaler endpoints fixed four months earlier reinforce that exposure inventory and patch evidence remain material.",
+          "text": "Active exploitation dominated the period and tested remediation assurance rather than patch availability. Citrix NetScaler endpoints issued valid sessions without a login after a fix had been available, ByteDance UI-TARS came under active exploitation, and a breach of the Citrix Endpoint Management cloud service exposed customer credentials, access tokens, certificates and keys. Control owners should expect to evidence patch completeness, pre-patch exposure review and supplier assurance for credentials configured through a hosted service.",
           "source_ids": [
-            4,
-            8,
-            1
+            1,
+            3,
+            4
           ]
         },
         {
-          "text": "An AI vendor removed an intrusive module from its desktop app and plans similar removals from mobile apps, affecting oversight of AI application changes and disclosure. Separately, the State of Wyoming declared a state of emergency after multiple cyberattacks affecting government systems, while a Linux kernel flaw was demonstrated to reach services blocked by IPv6 firewall rules.",
+          "text": "Oversight triggers and access boundaries also moved into scope. CISA added four vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog based on evidence of active exploitation, an employee credential was exploited to breach a Google cloud testing environment and steal Gemini model code, and the State of Wyoming declared a state of emergency after multiple cyberattacks affecting government systems. Accountable owners should confirm remediation baselines, bounded access to testing environments and incident escalation that holds under repeated pressure.",
           "source_ids": [
+            2,
             12,
-            10,
-            5
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-30T00:28:33.495687Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/84b5ce88e29350070c9c03afaa898cbead940376/site/feed.xml",
+  "generated_at": "2026-12-30T03:18:32.010390Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/77bf175ef6e939a49e0ddf53af9c2b89ff6a270c/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-30",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/",
@@ -255,6 +255,28 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
+      "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-f082ecd6a78e",
+      "cves": [],
+      "snippet": "Why One-Size-Fits-All AI Governance Fails in APAC Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach. Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
+          "text": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
+          "text": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Happy 17th Birthday to KrebsOnSecurity.com",
       "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-f58461bea72b",
@@ -362,28 +384,6 @@
           "extraction_version": 1,
           "raw_text": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee…",
           "text": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
-      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-30/#reporting-de87d45eda48",
-      "cves": [],
-      "snippet": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial intelligence (AI) company said it discontinued what it described as a \"fraud prevention test\" that was run on less than 10% of Free, Pro, Max, and Ultra accounts. Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial intelligence (AI) company said it discontinued what it described as a \"fraud prevention test\" that was run on less than 10% of Free, Pro, Max, and Ultra accounts.",
-          "text": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial intelligence (AI) company said it discontinued what it described as a \"fraud prevention test\" that was run on less than 10% of Free, Pro, Max, and Ultra accounts."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial intelligence (AI) company said it discontinued what it described as a \"fraud prevention test\" that was run on less than 10% of Free, Pro, Max, and Ultra accounts.",
-          "text": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial intelligence (AI) company said it discontinued what it described as a \"fraud prevention test\" that was run on less than 10% of Free, Pro, Max, and Ultra accounts."
         }
       ],
       "effective_date_evidence": null
