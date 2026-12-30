@@ -14,13 +14,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # Server configuration
     host: str = "127.0.0.1"
     port: int = 8081
     reload: bool = True
     log_level: str = "INFO"
 
-    # Model configuration
     llm_model: str = "openrouter/nvidia/nemotron-3.5-lightning:free"
     llm_max_tokens: int = 16000
     openrouter_api_key: str = ""
@@ -29,12 +27,10 @@ class Settings(BaseSettings):
     grc_relevance_min_probability: float = Field(default=0.95, ge=0.5, le=1, allow_inf_nan=False)
     grc_relevance_timeout_seconds: float = Field(default=4, gt=0, le=10, allow_inf_nan=False)
 
-    # RSS configuration
     rss_timeout: int = 30
     rss_max_retries: int = 3
     cve_signals_url: str = ""
 
-    # Analysis configuration
     analysis_focus_areas: List[str] = [
         "governance frameworks",
         "compliance requirements",
@@ -45,7 +41,6 @@ class Settings(BaseSettings):
         "industry standards",
     ]
 
-    # CORS configuration
     cors_allowed_origins: List[str] = ["https://grcinsight.ricomanifesto.com"]
 
     @field_validator("cors_allowed_origins")
@@ -69,5 +64,4 @@ class Settings(BaseSettings):
         return origins
 
 
-# Global settings instance
 settings = Settings()

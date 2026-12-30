@@ -21,7 +21,6 @@ def validate_article_batch(articles) -> None:
         raise ValueError("Article batch text exceeds the server limit")
 
 
-# Request Models
 class GRCAnalysisConfig(BaseModel):
     """Configuration for GRC analysis."""
 
@@ -89,7 +88,6 @@ class AnalysisRequest(BaseModel):
         return self
 
 
-# Response Models
 class APIError(BaseModel):
     """Error response model."""
 

@@ -21,7 +21,6 @@ async def lifespan(app: FastAPI):
     logger.info("Shutting down GRCInsight Python Agent Service")
 
 
-# Create FastAPI application
 app = FastAPI(
     title="GRCInsight Python Agent",
     description="AI-powered GRC analysis service using LangGraph workflows",
@@ -30,7 +29,6 @@ app = FastAPI(
 )
 app.add_middleware(RequestSizeLimitMiddleware)
 
-# Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_allowed_origins,
@@ -39,14 +37,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers
 app.include_router(health.router, prefix="/api/v1", tags=["health"])
 app.include_router(workflow.router, prefix="/api/v1", tags=["workflow"])
 app.include_router(analysis.router, prefix="/api/v1", tags=["analysis"])
 app.include_router(rss.router, prefix="/api/v1", tags=["rss"])
 
 
-# Root endpoint
 @app.get("/")
 async def root():
     """Root endpoint."""
