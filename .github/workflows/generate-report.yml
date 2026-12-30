@@ -263,6 +263,15 @@ jobs:
           exit 1
         fi
 
+    # A held run generates nothing, and later runs are held too, so it must not
+    # look like an ordinary skip. This only reports the hold. Ordinary skips
+    # leave later runs free and stay green.
+    - name: Fail a run held by an unresolved earlier generation
+      if: steps.admission.outputs.decision == 'uncertain'
+      env:
+        UNCERTAIN_KEY: ${{ steps.admission.outputs.uncertain_key }}
+      run: node scripts/report_generation_hold.mjs
+
     - name: Set feed URL
       id: feed-url
       if: steps.admission.outputs.decision == 'admitted'
