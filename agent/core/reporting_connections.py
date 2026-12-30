@@ -16,13 +16,8 @@ import re
 
 from core.reporting_identity import ReportingIdentityError, normalize_reporting_url
 
-SCHEMA_VERSION = 1
-CONTRACT_NAME = "reporting-connections"
-CONTRACT_VERSION = 1
-
 WINDOW_DAYS = 30
 MIN_DAYS_APART = 1
-EXCLUDE_SAME_SOURCE_URL = True
 MAX_CONNECTIONS_PER_ITEM = 3
 MAX_ANCHOR_DOC_COUNT = 10
 MAX_ANCHOR_DOC_RATIO = 0.025
@@ -980,8 +975,6 @@ def extract_cves(texts: Sequence[str], explicit: Iterable[str] = ()) -> frozense
             if CVE_FULL_PATTERN.fullmatch(normalized.lower()):
                 found.add(normalized)
     for text in texts:
-        if not text:
-            continue
         for match in CVE_PATTERN.finditer(text):
             found.add(match.group(0).upper())
     return frozenset(found)
@@ -999,8 +992,6 @@ def extract_referenced_urls(
         if canonical is not None and canonical != exclude_url:
             found.add(canonical)
     for text in texts:
-        if not text:
-            continue
         for match in HTTP_URL_PATTERN.finditer(text):
             raw = match.group(0).rstrip(".,;:!?)\"'")
             canonical = safe_canonical_url(raw)
@@ -1082,10 +1073,9 @@ def _is_plain_capitalized_proper_noun(token: str) -> bool:
 
 
 def _is_title_case(title: str) -> bool:
-    cleaned = _strip_possessives(title)
     words = [
         match.group(0)
-        for match in TOKEN_PATTERN.finditer(cleaned)
+        for match in TOKEN_PATTERN.finditer(title)
         if len(match.group(0)) >= 4 and match.group(0).isalpha()
     ]
     if len(words) < 3:
@@ -1131,8 +1121,6 @@ def _singularize_corroborating(word: str) -> str:
 def _extract_corroborating_terms(texts: Sequence[str]) -> frozenset[str]:
     terms: set[str] = set()
     for text in texts:
-        if not text:
-            continue
         cleaned = _strip_possessives(text)
         for match in TOKEN_PATTERN.finditer(cleaned):
             raw = match.group(0).lower()
@@ -1275,16 +1263,13 @@ def evaluate_connection(
     target_profile: AnchorProfile | None = None,
     corpus_size: int = 0,
     anchor_doc_counts: Mapping[str, int] | None = None,
-    window_days: int = WINDOW_DAYS,
-    min_days_apart: int = MIN_DAYS_APART,
 ) -> ConnectionEvaluation:
     """Evaluate whether ``source`` connects strictly backward to ``target``."""
     src = source_profile or extract_profile(source)
     tgt = target_profile or extract_profile(target)
 
     if (
-        EXCLUDE_SAME_SOURCE_URL
-        and src.canonical_url is not None
+        src.canonical_url is not None
         and tgt.canonical_url is not None
         and src.canonical_url == tgt.canonical_url
     ):
@@ -1298,14 +1283,14 @@ def evaluate_connection(
         delta = src_dt - tgt_dt
         if delta <= timedelta(0):
             return ConnectionEvaluation(connected=False, reason="not_strictly_earlier")
-        if delta > timedelta(days=window_days):
+        if delta > timedelta(days=WINDOW_DAYS):
             return ConnectionEvaluation(connected=False, reason="outside_30d_window")
 
     if src_date is not None and tgt_date is not None:
         days_apart = (src_date - tgt_date).days
-        if days_apart < min_days_apart:
+        if days_apart < MIN_DAYS_APART:
             return ConnectionEvaluation(connected=False, reason="not_strictly_earlier")
-        if days_apart > window_days:
+        if days_apart > WINDOW_DAYS:
             return ConnectionEvaluation(connected=False, reason="outside_30d_window")
 
     # 1. Shared CVE across distinct URLs.

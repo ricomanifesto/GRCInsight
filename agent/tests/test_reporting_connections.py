@@ -11,11 +11,8 @@ import pytest
 from core.reporting_connections import (
     ALLOWED_BASES,
     BASIS_PRIORITY,
-    CONTRACT_NAME,
-    CONTRACT_VERSION,
     EPISTEMIC_DISCLOSURE,
     EPISTEMIC_LABELS,
-    EXCLUDE_SAME_SOURCE_URL,
     GENERIC_SECURITY_TERMS,
     MAX_ANCHOR_DOC_COUNT,
     MAX_ANCHOR_DOC_RATIO,
@@ -24,7 +21,6 @@ from core.reporting_connections import (
     MIN_CORROBORATING_TERMS_FOR_SINGLE_TITLE_ANCHOR,
     MIN_DAYS_APART,
     MIN_DISTINCTIVE_ANCHORS_WITHOUT_TITLE_BOTH,
-    SCHEMA_VERSION,
     STOPWORDS,
     WINDOW_DAYS,
     ConnectionItem,
@@ -50,14 +46,14 @@ def _item_from_vector(payload: dict) -> ConnectionItem:
 
 
 def test_contract_parameters_and_lexicons_match_reporting_connections_v1() -> None:
-    assert SCHEMA_VERSION == CONTRACT["schema_version"]
-    assert CONTRACT_NAME == CONTRACT["contract"]
-    assert CONTRACT_VERSION == CONTRACT["version"]
+    assert CONTRACT["schema_version"] == 1
+    assert CONTRACT["contract"] == "reporting-connections"
+    assert CONTRACT["version"] == 1
 
     params = CONTRACT["parameters"]
     assert WINDOW_DAYS == params["window_days"]
     assert MIN_DAYS_APART == params["min_days_apart"]
-    assert EXCLUDE_SAME_SOURCE_URL is params["exclude_same_source_url"]
+    assert params["exclude_same_source_url"] is True
     assert MAX_CONNECTIONS_PER_ITEM == params["max_connections_per_item"]
     assert MAX_ANCHOR_DOC_COUNT == params["max_anchor_doc_count"]
     assert MAX_ANCHOR_DOC_RATIO == params["max_anchor_doc_ratio"]

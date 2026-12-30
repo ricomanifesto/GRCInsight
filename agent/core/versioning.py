@@ -6,11 +6,9 @@ from collections.abc import Mapping
 import os
 import re
 
-from core.article_evidence import EXTRACTION_VERSION
 from core.report_evidence import REPORT_CONTRACT_VERSION
 
 REPORT_DATA_SCHEMA_VERSION: int = 1
-EVIDENCE_MANIFEST_SCHEMA_VERSION: int = 3
 SOURCE_REVISION_ENV_VARS: tuple[str, ...] = (
     "GRCINSIGHT_SOURCE_REVISION",
     "VERCEL_GIT_COMMIT_SHA",
@@ -20,8 +18,6 @@ UNKNOWN_SOURCE_REVISION: str = "unknown"
 _SOURCE_REVISION_RE = re.compile(r"\A[0-9a-f]{7,40}\Z")
 
 __all__ = [
-    "EVIDENCE_MANIFEST_SCHEMA_VERSION",
-    "EXTRACTION_VERSION",
     "REPORT_CONTRACT_VERSION",
     "REPORT_DATA_SCHEMA_VERSION",
     "SOURCE_REVISION_ENV_VARS",
