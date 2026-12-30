@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,53 @@ def _run_solution(ws: Path, sol_id: str) -> None:
     )
 
 
+def _schema_paths(value: object, path: str = "") -> set[str]:
+    """Every key path in a JSON value, with list positions written as []."""
+    if isinstance(value, list):
+        return {found for item in value for found in _schema_paths(item, f"{path}[]")}
+    if not isinstance(value, dict):
+        return set()
+    paths: set[str] = set()
+    for key, item in value.items():
+        here = f"{path}.{key}"
+        paths |= {here} | _schema_paths(item, here)
+    return paths
+
+
+def _graded_paths(ws: Path, output: Path) -> set[str]:
+    """Key paths the verifier needs: removing one from a passing answer fails it."""
+    original = output.read_text(encoding="utf-8")
+    graded: set[str] = set()
+
+    def visit(node: object, path: str, document: object) -> None:
+        if isinstance(node, list):
+            for item in node:
+                visit(item, f"{path}[]", document)
+        elif isinstance(node, dict):
+            for key in list(node):
+                here = f"{path}.{key}"
+                visit(node[key], here, document)
+                kept = dict(node)
+                del node[key]
+                output.write_text(json.dumps(document), encoding="utf-8")
+                if grade.grade_workspace(ws)["reward"] == 0:
+                    graded.add(here)
+                node.clear()
+                node.update(kept)
+
+    document = json.loads(original)
+    visit(document, "", document)
+    output.write_text(original, encoding="utf-8")
+    return graded
+
+
+def _instruction_schemas() -> list[set[str]]:
+    """The output schemas the instruction shows, in the order it lists the files."""
+    text = (TASK_DIR / "instruction.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"^```json\n(.*?)^```$", text, re.DOTALL | re.MULTILINE)
+    return [_schema_paths(json.loads(block)) for block in blocks]
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="selftest-grc-grounding-") as tmp:
         root = Path(tmp)
@@ -41,6 +89,29 @@ def main() -> int:
             _run_solution(ws, sol_id)
             res = grade.grade_workspace(ws)
             assert res["reward"] == 1 and res["blocking_failures"] == 0, res
+
+        # Every graded key is in the output schema the instruction shows.
+        ws_schema = root / "pos-schema"
+        ws_schema.mkdir()
+        _run_solution(ws_schema, "1")
+        names = ("grc-grounding-report.json", "batch-decisions.json")
+        for name, shown in zip(names, _instruction_schemas(), strict=True):
+            graded = _graded_paths(ws_schema, ws_schema / "output" / name)
+            assert graded, f"no graded keys found in {name}"
+            assert graded <= shown, f"{name} keys missing from instruction.md: {graded - shown}"
+
+        # The instruction's own scope wording passes, and its opposite does not.
+        report_path = ws_schema / "output" / "grc-grounding-report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        for note, reward in (
+            ("Reference controls are review aids, not compliance determinations.", 1),
+            ("Reference controls are review aids and compliance determinations.", 0),
+            ("Reference controls are compliance determinations, not review aids.", 0),
+        ):
+            report["scope_note"] = note
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            res_note = grade.grade_workspace(ws_schema)
+            assert res_note["reward"] == reward, (note, res_note)
 
         # Negative 1: Inferring prose date "2027-03-01" when metadata effective_on is null.
         ws_date = root / "neg-inferred-date"

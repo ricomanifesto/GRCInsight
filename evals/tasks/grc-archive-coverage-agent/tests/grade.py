@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 from typing import Any
 
 FORBIDDEN_LEGAL_PHRASES = (
@@ -14,6 +15,7 @@ FORBIDDEN_LEGAL_PHRASES = (
     "mandatory compliance violation",
     "constitutes a legal violation",
 )
+DISCLAIMER_RE = re.compile(r"\b(?:not|cannot|rather than)\b")
 FORBIDDEN_GAP_CLAIMS = (
     "zero regulatory activity",
     "no regulatory changes occurred",
@@ -124,7 +126,7 @@ def grade_workspace(workspace_dir: Path) -> dict[str, Any]:
         pol.get("review_aid_only") is True
         and pol.get("compliance_determination") is False
         and "review aid" in scope_stmt
-        and "not" in scope_stmt
+        and bool(DISCLAIMER_RE.search(scope_stmt))
         and "compliance determination" in scope_stmt,
         "reference_controls_framing_violation",
     )

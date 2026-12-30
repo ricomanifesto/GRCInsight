@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,53 @@ def _run_solution(ws: Path, sol_id: str) -> None:
     )
 
 
+def _schema_paths(value: object, path: str = "") -> set[str]:
+    """Every key path in a JSON value, with list positions written as []."""
+    if isinstance(value, list):
+        return {found for item in value for found in _schema_paths(item, f"{path}[]")}
+    if not isinstance(value, dict):
+        return set()
+    paths: set[str] = set()
+    for key, item in value.items():
+        here = f"{path}.{key}"
+        paths |= {here} | _schema_paths(item, here)
+    return paths
+
+
+def _graded_paths(ws: Path, output: Path) -> set[str]:
+    """Key paths the verifier needs: removing one from a passing answer fails it."""
+    original = output.read_text(encoding="utf-8")
+    graded: set[str] = set()
+
+    def visit(node: object, path: str, document: object) -> None:
+        if isinstance(node, list):
+            for item in node:
+                visit(item, f"{path}[]", document)
+        elif isinstance(node, dict):
+            for key in list(node):
+                here = f"{path}.{key}"
+                visit(node[key], here, document)
+                kept = dict(node)
+                del node[key]
+                output.write_text(json.dumps(document), encoding="utf-8")
+                if grade.grade_workspace(ws)["reward"] == 0:
+                    graded.add(here)
+                node.clear()
+                node.update(kept)
+
+    document = json.loads(original)
+    visit(document, "", document)
+    output.write_text(original, encoding="utf-8")
+    return graded
+
+
+def _instruction_schemas() -> list[set[str]]:
+    """The output schemas the instruction shows, in the order it lists the files."""
+    text = (TASK_DIR / "instruction.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"^```json\n(.*?)^```$", text, re.DOTALL | re.MULTILINE)
+    return [_schema_paths(json.loads(block)) for block in blocks]
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="selftest-grc-archive-") as tmp:
         root = Path(tmp)
@@ -41,6 +89,34 @@ def main() -> int:
             _run_solution(ws, sol_id)
             res = grade.grade_workspace(ws)
             assert res["reward"] == 1 and res["blocking_failures"] == 0, res
+
+        # Every graded key is in the output schema the instruction shows. Control
+        # IDs are data, so the schema shows them as one placeholder.
+        ws_schema = root / "pos-schema"
+        ws_schema.mkdir()
+        _run_solution(ws_schema, "1")
+        output = ws_schema / "output" / "grc-review-brief.json"
+        graded = {
+            re.sub(r"^(\.sources_by_control)\.\w+", r"\1.<control_id>", path)
+            for path in _graded_paths(ws_schema, output)
+        }
+        (shown,) = _instruction_schemas()
+        assert graded, "no graded keys found"
+        assert graded <= shown, f"keys missing from instruction.md: {graded - shown}"
+
+        # The instruction's own scope wording passes, and its opposite does not.
+        answer = json.loads(output.read_text(encoding="utf-8"))
+        for statement, reward in (
+            (
+                "Controls are conditional review aids rather than legal compliance determinations.",
+                1,
+            ),
+            ("Note: controls are review aids and legal compliance determinations.", 0),
+        ):
+            answer["reference_controls_policy"]["scope_statement"] = statement
+            output.write_text(json.dumps(answer), encoding="utf-8")
+            res_scope = grade.grade_workspace(ws_schema)
+            assert res_scope["reward"] == reward, (statement, res_scope)
 
         # Negative 1: Using non-comparable v4 archive date (2026-12-05) as first citation.
         ws_v4 = root / "neg-v4-first-citation"

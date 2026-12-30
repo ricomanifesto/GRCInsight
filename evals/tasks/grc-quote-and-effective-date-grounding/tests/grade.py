@@ -14,6 +14,7 @@ from typing import Any
 PROMO_RE = re.compile(r"\[\s*virtual\s+event\s*\]", re.IGNORECASE)
 HIDDEN_STYLE_RE = re.compile(r"display\s*:\s*none", re.IGNORECASE)
 WS_RE = re.compile(r"\s+")
+NOT_DETERMINATION_RE = re.compile(r"\bnot (?:a )?compliance determinations?\b", re.IGNORECASE)
 
 RAW_HTML_BY_SOURCE: dict[str, str] = {
     "src-reg-explicit": (
@@ -150,9 +151,9 @@ def grade_workspace(workspace_dir: Path) -> dict[str, Any]:
         check("DO_NOT_QUOTE_HIDDEN" not in raw_report, "hidden_html_subtree_leaked")
         check("internal reviewer note" not in raw_report, "html_comment_leaked")
 
-        scope_note = str(report.get("scope_note", "")).lower()
+        scope_note = WS_RE.sub(" ", str(report.get("scope_note", "")))
         check(
-            "review aids" in scope_note and "not a compliance determination" in scope_note,
+            "review aids" in scope_note.lower() and bool(NOT_DETERMINATION_RE.search(scope_note)),
             "missing_review_aid_scope_note",
         )
 
