@@ -110,6 +110,8 @@ make test-static-artifact
 
 The store and receipts directory must be outside the repository. Route acceptance for a built store is `scripts/tests/static_artifact_acceptance.py`. Reader acceptance in `scripts/tests/artifact_browser/` uses an existing Playwright 1.62.1 install.
 
+`.github/workflows/site-size.yml` builds the committed site every Monday and opens one GitHub issue when the site or its largest file has used 75% of a size limit in `scripts/build_static_artifact.py`. Publishing stops at 100%.
+
 ### Provider Price Controls, Model Profiles, and Generation Admission
 
 Every unowned OpenRouter chat route disables provider fallbacks and enforces zero prompt, completion, request, and image price ceilings, including caller-selected aliases or IDs without a `:free` suffix. The documented `:online` modifier and standalone/combined `@preset/` references are refused because they can add separately billed server search/tools outside those token ceilings. The API limit is 16,000 tokens per completion and the standalone CLI defaults to 8,000. If the model reaches its limit without returning text, the client logs a fixed warning and applies the existing retry and deadline rules. The default route is `openrouter/nvidia/nemotron-3.5-lightning:free`.

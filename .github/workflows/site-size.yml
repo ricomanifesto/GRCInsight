@@ -1,0 +1,38 @@
+name: Site Size
+
+on:
+  schedule:
+    - cron: '40 15 * * 1'  # Mondays at 15:40 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-size
+  cancel-in-progress: false
+
+jobs:
+  headroom:
+    name: Warn before a size limit is reached
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      # No token here: this step runs the whole site build.
+      - name: Measure the site
+        run: python3 -B scripts/check_size_headroom.py measure "$RUNNER_TEMP/site-size.json"
+      - name: Open an issue when a limit is close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/check_size_headroom.py warn "$RUNNER_TEMP/site-size.json"
