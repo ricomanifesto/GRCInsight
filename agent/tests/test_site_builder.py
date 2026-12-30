@@ -600,7 +600,12 @@ def test_real_page_leads_with_the_summary_and_lists_coverage_before_about(real_b
     assert headings[0] == "Executive Summary"
     assert headings[-2:] == ["Earlier coverage", "About this report"]
     assert headings.count("Earlier coverage") == 1
-    assert "Earlier coverage" not in page.split('<div id="report"')[0]
+    before_report = page.split('<div id="report"')[0]
+    assert 'id="earlier-coverage-title"' not in before_report
+    before_report_outside_toc = re.sub(
+        r'<nav\b[^>]*\bid="toc"[^>]*>.*?</nav>', "", before_report, flags=re.DOTALL
+    )
+    assert "Earlier coverage" not in before_report_outside_toc
 
 
 # ----- Content-addressed archive build cache -----

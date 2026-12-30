@@ -10,7 +10,7 @@ from typing import NamedTuple
 
 import source_history
 
-SITE_BUILD_CACHE_VERSION = "site-build-cache/v3"
+SITE_BUILD_CACHE_VERSION = "site-build-cache/v4"
 
 
 class CachedReport(NamedTuple):
@@ -22,13 +22,24 @@ class CachedReport(NamedTuple):
     regulatory_rows: int
     archive_controls: tuple[str, ...] = ()
     archive_search_text: str = ""
+    archive_finding_count: int = 0
+    archive_high_priority_count: int = 0
+    archive_lead_headline: str = ""
 
 
 def _serialize_cache_entry(entry: CachedReport) -> dict[str, object]:
+    common: dict[str, object] = {
+        "report_html": entry.report_html,
+        "comparable": entry.comparable,
+        "archive_controls": list(entry.archive_controls),
+        "archive_search_text": entry.archive_search_text,
+        "archive_finding_count": entry.archive_finding_count,
+        "archive_high_priority_count": entry.archive_high_priority_count,
+        "archive_lead_headline": entry.archive_lead_headline,
+    }
     if entry.comparable:
         return {
-            "report_html": entry.report_html,
-            "comparable": True,
+            **common,
             "findings": [
                 {
                     "number": finding.number,
@@ -50,15 +61,10 @@ def _serialize_cache_entry(entry: CachedReport) -> dict[str, object]:
             ],
             "anchors": sorted(entry.anchors),
             "regulatory_rows": entry.regulatory_rows,
-            "archive_controls": list(entry.archive_controls),
-            "archive_search_text": entry.archive_search_text,
         }
     return {
-        "report_html": entry.report_html,
-        "comparable": False,
+        **common,
         "exclusion_reason": entry.exclusion_reason,
-        "archive_controls": list(entry.archive_controls),
-        "archive_search_text": entry.archive_search_text,
     }
 
 
@@ -73,12 +79,20 @@ def _deserialize_cache_entry(raw: object) -> CachedReport | None:
     comparable = raw.get("comparable")
     raw_archive_controls = raw.get("archive_controls")
     archive_search_text = raw.get("archive_search_text")
+    archive_finding_count = raw.get("archive_finding_count", 0)
+    archive_high_priority_count = raw.get("archive_high_priority_count", 0)
+    archive_lead_headline = raw.get("archive_lead_headline", "")
     if (
         not isinstance(report_html, str)
         or not isinstance(comparable, bool)
         or not isinstance(raw_archive_controls, list)
         or not all(isinstance(cid, str) for cid in raw_archive_controls)
         or not isinstance(archive_search_text, str)
+        or not _is_strict_int(archive_finding_count)
+        or archive_finding_count < 0
+        or not _is_strict_int(archive_high_priority_count)
+        or archive_high_priority_count < 0
+        or not isinstance(archive_lead_headline, str)
     ):
         return None
     archive_controls = tuple(raw_archive_controls)
@@ -158,6 +172,9 @@ def _deserialize_cache_entry(raw: object) -> CachedReport | None:
             regulatory_rows=regulatory_rows,
             archive_controls=archive_controls,
             archive_search_text=archive_search_text,
+            archive_finding_count=archive_finding_count,
+            archive_high_priority_count=archive_high_priority_count,
+            archive_lead_headline=archive_lead_headline,
         )
     reason = raw.get("exclusion_reason")
     if not isinstance(reason, str) or not reason:
@@ -171,6 +188,9 @@ def _deserialize_cache_entry(raw: object) -> CachedReport | None:
         regulatory_rows=0,
         archive_controls=archive_controls,
         archive_search_text=archive_search_text,
+        archive_finding_count=archive_finding_count,
+        archive_high_priority_count=archive_high_priority_count,
+        archive_lead_headline=archive_lead_headline,
     )
 
 
