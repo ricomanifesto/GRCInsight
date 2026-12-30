@@ -9,6 +9,7 @@
   --rule-strong: #79776e;
   --note: #eee7d9;
   --warning: #875e25;
+  color-scheme: light;
 }
 
 body.dark {
@@ -44,7 +45,7 @@ body {
 .app-header .container { position: relative; }
 .brand-line { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
 .brand-kicker { color: var(--accent); font-size: 14px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
-.brand-note { color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-style: italic; }
+.brand-note { color: var(--muted); font-size: 14px; font-style: normal; }
 .app-header .title {
   max-width: 940px;
   margin: 0;

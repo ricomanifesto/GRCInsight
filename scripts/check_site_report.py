@@ -1999,10 +1999,13 @@ def main() -> None:
         "collapse-toggle",
         "copy-link",
         "cardCollapsed",
-        "prefers-color-scheme",
     ):
         if retired_behavior in app_js:
             fail(f"app.js still exposes retired dashboard behavior: {retired_behavior}")
+    if "prefers-color-scheme: dark" not in app_js:
+        fail("app.js must honor prefers-color-scheme: dark when no theme is saved")
+    if 'meta[name="theme-color"]' not in app_js:
+        fail("app.js must keep meta[name=theme-color] synchronized with the active theme")
     for generic_finish in (
         "linear-gradient(",
         "box-shadow:",
