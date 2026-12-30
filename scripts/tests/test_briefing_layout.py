@@ -705,3 +705,40 @@ def test_mobile_sticky_topbar_scroll_margin_clears_all_anchor_targets():
     assert toc_hrefs, "expected pre-rendered #toc anchor hrefs"
     for target_id in toc_hrefs:
         assert f'id="{target_id}"' in report_html, f"#{target_id} is outside #report"
+
+
+def test_brand_note_upright_sans_and_color_scheme_tokens():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+
+    root_block = _css_block(css, ":root")
+    assert "color-scheme: light;" in root_block
+    dark_block = _css_block(css, "body.dark")
+    assert "color-scheme: dark;" in dark_block
+
+    brand_note = _css_block(css, ".brand-note")
+    assert "color: var(--muted);" in brand_note
+    assert "font-size: 14px;" in brand_note
+    assert "font-style: normal;" in brand_note
+    assert "Georgia" not in brand_note
+    assert "serif" not in brand_note
+    assert "italic" not in brand_note
+
+    evidence_quote = _css_block(css, ".finding-evidence blockquote")
+    assert 'font-family: Georgia, "Times New Roman", serif;' in evidence_quote
+    assert "font-style: italic;" in evidence_quote
+
+    italic_selectors: list[str] = []
+    for match in re.finditer(r"([^{}@]+)\{([^{}]+)\}", css):
+        selector_text = " ".join(match.group(1).split())
+        if re.search(r"font-style\s*:\s*italic\b", match.group(2)):
+            italic_selectors.extend(
+                part.strip() for part in selector_text.split(",") if part.strip()
+            )
+    assert italic_selectors == [".finding-evidence blockquote"]
+
+    for page in ("index.html", "archive/index.html", "publication-history/index.html"):
+        html = (ROOT / "site" / page).read_text(encoding="utf-8")
+        assert ".brand-note { color: var(--muted); font-size: 14px; font-style: normal; }" in html
+        assert "color-scheme: light;" in html
+        assert '<meta name="color-scheme" content="light dark">' in html
+        assert '<meta name="theme-color" content="#f7f3ea">' in html

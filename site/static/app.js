@@ -1,7 +1,7 @@
 // Progressive enhancements for the pre-rendered GRC briefing and archive index.
 // Pages are complete without JavaScript; this controller adds one contents index
-// on report pages, local archive filtering on the archive index, and an explicit
-// dark-theme preference across pages.
+// on report pages, local archive filtering on the archive index, and theme
+// preference synchronization across pages.
 (function () {
   const reportEl = document.getElementById('report');
   const generatedEl = document.getElementById('generated');
@@ -571,9 +571,37 @@
   }
   initArchiveFilter();
 
+  const themeColorDark = '#171a18';
+  const themeColorLight = '#f7f3ea';
+
+  function readStoredTheme() {
+    try {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || stored === 'light') return stored;
+    } catch {
+      // Ignore unavailable storage and fall back to the OS color-scheme preference.
+    }
+    return null;
+  }
+
+  function resolveInitialTheme() {
+    const stored = readStoredTheme();
+    if (stored) return stored;
+    const prefersDark = Boolean(
+      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
+    );
+    return prefersDark ? 'dark' : 'light';
+  }
+
   function applyTheme(mode) {
     const dark = mode === 'dark';
     document.body.classList.toggle('dark', dark);
+    const themeColorMeta = typeof document.querySelector === 'function'
+      ? document.querySelector('meta[name="theme-color"]')
+      : null;
+    if (themeColorMeta && typeof themeColorMeta.setAttribute === 'function') {
+      themeColorMeta.setAttribute('content', dark ? themeColorDark : themeColorLight);
+    }
     if (!themeBtn) return;
 
     const next = dark ? 'light' : 'dark';
@@ -582,10 +610,16 @@
     themeBtn.title = `Switch to ${next} theme`;
   }
 
-  applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
-  themeBtn && themeBtn.addEventListener('click', () => {
-    const next = document.body.classList.contains('dark') ? 'light' : 'dark';
-    localStorage.setItem('theme', next);
-    applyTheme(next);
-  });
+  applyTheme(resolveInitialTheme());
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Keep the toggled theme active for this page even if storage is unavailable.
+      }
+      applyTheme(next);
+    });
+  }
 })();

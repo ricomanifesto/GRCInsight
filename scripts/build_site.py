@@ -112,6 +112,24 @@ CANONICAL_AUTHOR: dict[str, object] = {
     ],
 }
 NEWSLETTER_URL = "https://newsletter.ricomanifesto.com/"
+THEME_COLOR_LIGHT = "#f7f3ea"
+THEME_COLOR_DARK = "#171a18"
+THEME_META_TAGS = (
+    '    <meta name="color-scheme" content="light dark">\n'
+    f'    <meta name="theme-color" content="{THEME_COLOR_LIGHT}">\n'
+)
+SAVED_THEME_SCRIPT = (
+    "<script data-saved-theme>"
+    "(function(){"
+    "var s=null;"
+    "try{s=localStorage.getItem('theme');}catch(e){}"
+    "var d=s==='dark'||(s!=='light'&&typeof window!=='undefined'&&Boolean(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));"
+    "document.body.classList.toggle('dark',d);"
+    "var m=document.querySelector&&document.querySelector('meta[name=\"theme-color\"]');"
+    f"if(m)m.setAttribute('content',d?'{THEME_COLOR_DARK}':'{THEME_COLOR_LIGHT}');"
+    "})();"
+    "</script>"
+)
 DATED_DIGEST_HANDOFF_BOUNDARY = datetime(
     2026, 8, 14, 4, 49, 12, 35_399, tzinfo=timezone.utc
 )
@@ -788,7 +806,9 @@ def current_index_html(
         f"          {PUBLICATION_NOTICE_END}"
     )
     built = notice_region.sub(lambda _match: notice_node, built)
-    return with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
+    return with_root_theme_chrome(
+        with_root_footer_links(with_root_json_ld(with_root_alternate_links(built)))
+    )
 
 
 def _serialize_json_ld(payload: dict[str, object]) -> str:
@@ -916,6 +936,31 @@ def with_root_styles(html: str) -> str:
     if count != 1 or head.count("<style") != 1 or 'rel="stylesheet"' in head:
         fail("index.html must carry the shared styles exactly once")
     return built
+
+
+def with_root_theme_chrome(html: str) -> str:
+    """Ensure root index.html exposes color-scheme, theme-color, and the saved-theme script."""
+    if html.count("</head>") == 1:
+        for meta_name in ("color-scheme", "theme-color"):
+            html = re.sub(
+                rf'[ \t]*<meta\b[^>]*\bname="{meta_name}"[^>]*>[ \t]*\n?',
+                "",
+                html,
+            )
+        style_anchor = re.compile(r"([ \t]*<style>)")
+        if style_anchor.search(html):
+            html = style_anchor.sub(lambda m: f"{THEME_META_TAGS}{m.group(1)}", html, count=1)
+        else:
+            html = re.sub(r"[ \t]*</head>", f"{THEME_META_TAGS}  </head>", html, count=1)
+    saved_theme_pattern = re.compile(
+        r"<script\b[^>]*\bdata-saved-theme\b[^>]*>.*?</script>",
+        re.DOTALL,
+    )
+    if saved_theme_pattern.search(html):
+        html = saved_theme_pattern.sub(lambda _m: SAVED_THEME_SCRIPT, html, count=1)
+    elif "<body>" in html:
+        html = html.replace("<body>", f"<body>\n    {SAVED_THEME_SCRIPT}", 1)
+    return html
 
 
 def with_root_footer_links(html: str) -> str:
@@ -1222,9 +1267,10 @@ def archive_detail_html(
     <link rel="alternate" type="text/markdown" href="report.md" title="Markdown Twin">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index">
 {social_meta_html}    <script type="application/ld+json">{json_ld}</script>
-    <link rel="stylesheet" href="../../static/style.css">
+{THEME_META_TAGS}    <link rel="stylesheet" href="../../static/style.css">
   </head>
   <body>
+    {SAVED_THEME_SCRIPT}
     <header class="app-header">
       <div class="container">
         <h1 class="title">{escape(title)}</h1>
@@ -1506,10 +1552,10 @@ def _secondary_page_html(
     <link rel="icon" href="../static/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="../static/icon.svg">
     <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
-    {page_styles_html("../static/")}
+{THEME_META_TAGS}    {page_styles_html("../static/")}
   </head>
   <body>
-    <script data-saved-theme>document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');</script>
+    {SAVED_THEME_SCRIPT}
     <header class="app-header">
       <div class="container">
         <div class="brand-line">
