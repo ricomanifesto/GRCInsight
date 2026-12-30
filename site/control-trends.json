@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T09:16:23.959885Z",
+  "generated_at": "2026-12-30T12:18:59.389820Z",
   "window_days": 30,
-  "window_start": "2026-11-30T09:16:23.959885Z",
-  "window_end": "2026-12-30T09:16:23.959885Z",
+  "window_start": "2026-11-30T12:18:59.389820Z",
+  "window_end": "2026-12-30T12:18:59.389820Z",
   "epistemic_disclosure": "Counts reflect distinct canonical source URLs cited under each control area within each 30-day window across archived reports whose structured v5/v6/v7 plan reproduces their published text. A source cited in both windows is counted in each; controls are review topics rather than single incidents, and missing UTC dates leave those intervals unknown rather than zero.",
   "coverage": {
     "comparable_reports_in_window": 139,
-    "comparable_reports_in_prior_window": 152,
+    "comparable_reports_in_prior_window": 153,
     "older_comparable_reports": 70,
     "excluded_counts": {
       "no_plan": 244,
@@ -61,9 +61,9 @@
     {
       "control_id": "third_party_risk",
       "control_label": "Third-party risk",
-      "distinct_sources_30d": 69,
-      "findings_30d": 110,
-      "prior_distinct_sources_30d": 82,
+      "distinct_sources_30d": 70,
+      "findings_30d": 109,
+      "prior_distinct_sources_30d": 83,
       "distinct_sources_delta": -13,
       "comparison_state": "partial_date_coverage",
       "unmeasured_reason": null
@@ -71,10 +71,10 @@
     {
       "control_id": "data_protection",
       "control_label": "Data protection",
-      "distinct_sources_30d": 39,
-      "findings_30d": 53,
+      "distinct_sources_30d": 38,
+      "findings_30d": 52,
       "prior_distinct_sources_30d": 41,
-      "distinct_sources_delta": -2,
+      "distinct_sources_delta": -3,
       "comparison_state": "partial_date_coverage",
       "unmeasured_reason": null
     },
@@ -91,10 +91,10 @@
     {
       "control_id": "monitoring",
       "control_label": "Monitoring and detection",
-      "distinct_sources_30d": 34,
-      "findings_30d": 47,
+      "distinct_sources_30d": 33,
+      "findings_30d": 46,
       "prior_distinct_sources_30d": 40,
-      "distinct_sources_delta": -6,
+      "distinct_sources_delta": -7,
       "comparison_state": "partial_date_coverage",
       "unmeasured_reason": null
     },
@@ -112,7 +112,7 @@
       "control_id": "active_exploitation_response",
       "control_label": "Active exploitation response",
       "distinct_sources_30d": 68,
-      "findings_30d": 205,
+      "findings_30d": 206,
       "prior_distinct_sources_30d": null,
       "distinct_sources_delta": null,
       "comparison_state": "unmeasured",
@@ -121,8 +121,8 @@
     {
       "control_id": "ai_and_agentic_governance",
       "control_label": "AI and agentic governance",
-      "distinct_sources_30d": 8,
-      "findings_30d": 14,
+      "distinct_sources_30d": 9,
+      "findings_30d": 16,
       "prior_distinct_sources_30d": null,
       "distinct_sources_delta": null,
       "comparison_state": "unmeasured",
