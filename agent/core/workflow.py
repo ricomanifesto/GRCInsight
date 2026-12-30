@@ -98,20 +98,10 @@ def _extract_cves(text: str) -> List[str]:
     return cves
 
 
-def _canonical_public_url(value: str, field: str) -> str:
-    """Normalize the WHATWG-aligned URL identity used by SentryDigest cards."""
-    if not str(value or "").strip():
-        raise ValueError(f"{field} must be a credential-free HTTP URL")
-    try:
-        return normalize_reporting_url(value)
-    except ReportingIdentityError as error:
-        raise ValueError(f"{field}: {error}") from error
-
-
 def _feed_home(feed_url: str, channel: str) -> str:
     """Accept a same-origin home or the public home of a pinned digest snapshot."""
-    feed = validate_public_url(_canonical_public_url(feed_url, "feed URL"))
-    home = validate_public_url(_canonical_public_url(channel, "feed home URL"))
+    feed = validate_public_url(normalize_reporting_url(feed_url))
+    home = validate_public_url(normalize_reporting_url(channel))
     if re.fullmatch(
         r"https://raw\.githubusercontent\.com/ricomanifesto/SentryDigest/[0-9a-f]{40}/(?:site/)?feed\.xml",
         str(feed),
@@ -121,22 +111,6 @@ def _feed_home(feed_url: str, channel: str) -> str:
     elif (feed.scheme, feed.host, feed.port) != (home.scheme, home.host, home.port):
         raise ValueError("Feed home differs from the feed origin")
     return str(home)
-
-
-def _sentrydigest_issue_date(feed_data: Dict[str, Any]) -> str:
-    """Return the UTC issue date attested by the fetched RSS channel."""
-    try:
-        return sentrydigest_issue_date(feed_data.get("last_updated"))
-    except ReportingIdentityError as error:
-        raise ValueError(str(error)) from error
-
-
-def _sentrydigest_issue_url(feed_home_url: str, issue_date: str) -> str:
-    """Build the retained issue URL owned by SentryDigest."""
-    try:
-        return sentrydigest_issue_url(feed_home_url, issue_date)
-    except ReportingIdentityError as error:
-        raise ValueError(str(error)) from error
 
 
 def _sentrydigest_item_url(feed_home_url: str, issue_date: str, article_url: str) -> str:
@@ -596,8 +570,8 @@ async def run_grc_analysis_endpoint(
         logger.info("Step 2: Processing feed entries")
         try:
             feed_home_url = _feed_home(feed_url, str(feed_data.get("link") or ""))
-            source_issue_date = _sentrydigest_issue_date(feed_data)
-            source_issue_url = _sentrydigest_issue_url(feed_home_url, source_issue_date)
+            source_issue_date = sentrydigest_issue_date(feed_data.get("last_updated"))
+            source_issue_url = sentrydigest_issue_url(feed_home_url, source_issue_date)
         except ValueError:
             failed_outcome = GenerationRunOutcome.pre_model_failed()
             return WorkflowResponse(

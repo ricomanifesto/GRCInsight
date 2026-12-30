@@ -55,15 +55,12 @@ from report_labels import (  # noqa: E402
     normalize_label_text,
 )
 from site_report_checks import (  # noqa: E402
-    canonical_public_url as canonical_public_url,
     fail,
     find_reader_surface_defect,
     has_http_scheme,
-    legacy_sentrydigest_item_url as legacy_sentrydigest_item_url,
     markdown_links,
     parse_manifest_schema_version,
     report_metadata,
-    sentrydigest_item_url as sentrydigest_item_url,
     validate_evidence_manifest,
 )
 

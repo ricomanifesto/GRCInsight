@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -25,7 +24,6 @@ from core.report_plan import (  # noqa: E402
 )
 from core.reporting_identity import (  # noqa: E402
     ReportingIdentityError,
-    normalize_reporting_url,
     sentrydigest_issue_url as build_sentrydigest_issue_url,
     sentrydigest_item_url as build_sentrydigest_item_url,
 )
@@ -75,14 +73,6 @@ def model_identity(value: object, field: str) -> str:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/+-]{1,255}", identity):
         fail(f"{field} is not a usable provider model identity")
     return identity
-
-
-def canonical_public_url(value: object, field: str) -> str:
-    raw_url = single_line(value, field)
-    try:
-        return normalize_reporting_url(raw_url)
-    except ReportingIdentityError as error:
-        fail(f"{field}: {error}")
 
 
 def sentrydigest_issue_url(feed_home_url: object, issue_date: object) -> str:
@@ -245,165 +235,6 @@ def markdown_inline_text(value: str) -> str:
     return re.sub(r"\\([\\[\]()|])", r"\1", value)
 
 
-def serialized_markdown_label(value: str) -> str:
-    """Serialize a trusted source title as a literal Markdown link label."""
-    return (
-        value.replace("\\", "\\\\")
-        .replace("[", "\\[")
-        .replace("]", "\\]")
-        .replace("(", "\\(")
-        .replace(")", "\\)")
-        .replace("|", "\\|")
-    )
-
-
-def canonicalize_evidence_links(body: str, sources: list[dict[str, object]]) -> str:
-    """Rebuild one-sided model mutations from the trusted source manifest."""
-    sources_by_url = {str(source["url"]): source for source in sources}
-    sources_by_title: dict[str, list[dict[str, object]]] = {}
-    for source in sources:
-        sources_by_title.setdefault(str(source["title"]), []).append(source)
-
-    replacements: dict[str, str] = {}
-    for label, destination in markdown_links(body):
-        decoded_label = markdown_inline_text(label)
-        decoded_destination = markdown_inline_text(destination)
-        decoded_url = (
-            http_url(decoded_destination, "report evidence URL")
-            if has_http_scheme(decoded_destination)
-            else None
-        )
-        title_matches = sources_by_title.get(decoded_label, [])
-        url_match = sources_by_url.get(decoded_url) if decoded_url is not None else None
-        canonical_source = None
-
-        if url_match is not None:
-            if title_matches and not any(
-                str(source["url"]) == str(url_match["url"]) for source in title_matches
-            ):
-                continue
-            canonical_source = url_match
-        elif len(title_matches) == 1:
-            canonical_source = title_matches[0]
-
-        if canonical_source is None:
-            continue
-        original = f"[{label}]({destination})"
-        canonical = (
-            f"[{serialized_markdown_label(str(canonical_source['title']))}]"
-            f"({canonical_source['url']})"
-        )
-        replacements[original] = canonical
-
-    for original, canonical in replacements.items():
-        body = body.replace(original, canonical)
-    return body
-
-
-def expand_ellipsized_evidence_references(
-    body: str, sources: list[dict[str, object]]
-) -> str:
-    """Link only unambiguous source-title abbreviations from trusted evidence."""
-
-    def replacement(match: re.Match[str]) -> str:
-        prefix = markdown_inline_text(match.group(1)).strip()
-        if len(re.findall(r"[A-Za-z0-9]+", prefix)) < 3:
-            return match.group(0)
-        candidates = [
-            source
-            for source in sources
-            if str(source["title"]).casefold().startswith(prefix.casefold())
-        ]
-        if len(candidates) != 1:
-            return match.group(0)
-        source = candidates[0]
-        return (
-            f"[{serialized_markdown_label(str(source['title']))}]" f"({source['url']})"
-        )
-
-    return re.sub(
-        r"(?<!\\)\[([^\[\]\n]{16,}?)(?:\.{3}|…)\](?!\s*\()",
-        replacement,
-        body,
-    )
-
-
-def expand_ordinal_evidence_references(
-    body: str, sources: list[dict[str, object]]
-) -> str:
-    """Replace parenthesized source ordinals with exact trusted links."""
-
-    def replacement(match: re.Match[str]) -> str:
-        source_number = int(match.group(1))
-        if not 1 <= source_number <= len(sources):
-            return match.group(0)
-        source = sources[source_number - 1]
-        return (
-            f"(Source: [{serialized_markdown_label(str(source['title']))}]"
-            f"({source['url']}))"
-        )
-
-    return re.sub(
-        r"\(\s*source\s*#\s*(\d{1,3})\s*\)",
-        replacement,
-        body,
-        flags=re.IGNORECASE,
-    )
-
-
-def add_missing_cve_source_links(body: str, sources: list[dict[str, object]]) -> str:
-    """Attach trusted evidence when the model omits a supported CVE citation."""
-    sources_for_cve: dict[str, list[dict[str, object]]] = {}
-    for source in sources:
-        for cve in source["cves"]:
-            sources_for_cve.setdefault(str(cve), []).append(source)
-
-    output_lines = []
-    for line in body.splitlines():
-        normalized_line = line.replace("‑", "-").replace("–", "-").replace("—", "-")
-        cited_cves = {
-            match.group(0).upper()
-            for match in re.finditer(
-                r"\bCVE-\d{4}-\d{4,}\b", normalized_line, re.IGNORECASE
-            )
-        }
-        linked_urls = {
-            http_url(markdown_inline_text(destination), "report evidence URL")
-            for _label, destination in markdown_links(line)
-            if has_http_scheme(destination)
-        }
-        supported_cves = {
-            str(cve)
-            for source in sources
-            if str(source["url"]) in linked_urls
-            for cve in source["cves"]
-        }
-        missing_cves = sorted(cited_cves - supported_cves)
-        added_sources = []
-        added_urls = set()
-        for cve in missing_cves:
-            candidates = sources_for_cve.get(cve, [])
-            if not candidates:
-                continue
-            source = candidates[0]
-            source_url = str(source["url"])
-            if source_url in linked_urls or source_url in added_urls:
-                continue
-            added_urls.add(source_url)
-            added_sources.append(
-                f"[{serialized_markdown_label(str(source['title']))}]({source_url})"
-            )
-
-        if added_sources:
-            citation = "**Evidence:** " + "; ".join(added_sources)
-            if line.rstrip().endswith("|"):
-                line = line.rstrip()[:-1].rstrip() + f" {citation} |"
-            else:
-                line = line.rstrip() + f" {citation}"
-        output_lines.append(line)
-    return "\n".join(output_lines)
-
-
 def source_articles(metadata: dict) -> list[dict[str, object]]:
     raw_sources = metadata.get("source_articles")
     if not isinstance(raw_sources, list) or not raw_sources:
@@ -476,25 +307,6 @@ def source_articles(metadata: dict) -> list[dict[str, object]]:
     if not sources:
         fail("metadata.source_articles contains no usable linked evidence")
     return sources
-
-
-def add_sentrydigest_handoffs(body: str, sources: list[dict[str, object]]) -> str:
-    """Add feed-card handoffs to exact source links in Source Highlights."""
-    match = re.search(
-        r"(?ms)(^##\s+Source Highlights\s*$)([\s\S]*?)(?=^##\s+|\Z)", body
-    )
-    if match is None:
-        fail("report has no Source Highlights section")
-    source_section = match.group(2)
-    for source in sources:
-        source_link = (
-            f"[{serialized_markdown_label(str(source['title']))}]" f"({source['url']})"
-        )
-        digest_link = f"[View in SentryDigest]({source['digest_url']})"
-        source_section = source_section.replace(
-            source_link, f"{source_link} · {digest_link}"
-        )
-    return body[: match.start(2)] + source_section + body[match.end(2) :]
 
 
 def validate_evidence_links(

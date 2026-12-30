@@ -15,7 +15,6 @@ from core.reporting_identity import (
     ReportingIdentityError,
     legacy_sentrydigest_item_url as build_legacy_sentrydigest_item_url,
     normalize_reporting_url,
-    reporting_fragment as build_reporting_fragment,
     sentrydigest_issue_url as build_sentrydigest_issue_url,
     sentrydigest_item_url as build_sentrydigest_item_url,
 )
@@ -249,13 +248,6 @@ def sentrydigest_issue_url(feed_home_url: str, issue_date: str) -> str:
         return build_sentrydigest_issue_url(feed_home_url, issue_date)
     except ReportingIdentityError as error:
         fail(f"evidence manifest digest issue date: {error}")
-
-
-def reporting_fragment(article_url: str) -> str:
-    try:
-        return build_reporting_fragment(article_url)
-    except ReportingIdentityError as error:
-        fail(f"evidence manifest source URL: {error}")
 
 
 def sentrydigest_item_url(feed_home_url: str, issue_date: str, article_url: str) -> str:

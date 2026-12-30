@@ -6,6 +6,7 @@ from pathlib import Path
 import runpy
 
 from core import workflow as workflow_mod
+from core.reporting_identity import normalize_reporting_url, sentrydigest_issue_date
 from models.api import ArticleInput
 from services.model_service import GRCModelService
 from services.openrouter_client import OpenRouterGeneration
@@ -16,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 REPORT_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "generate-report.yml"
 CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SITE_REPORT_CHECK = REPO_ROOT / "scripts" / "check_site_report.py"
+SITE_REPORT_CHECKS = REPO_ROOT / "scripts" / "site_report_checks.py"
 SITE_REPORT_COMPOSER = REPO_ROOT / "scripts" / "compose_site_report.py"
 SITE_BUILDER = REPO_ROOT / "scripts" / "build_site.py"
 REPORTING_IDENTITY_CONTRACT = REPO_ROOT / "contracts" / "reporting-identity-v1.json"
@@ -414,10 +416,9 @@ def test_source_evidence_preserves_distinct_cves_without_actor_priority():
 def test_all_grc_reporting_identities_satisfy_versioned_contract():
     contract = json.loads(REPORTING_IDENTITY_CONTRACT.read_text())
     composer = runpy.run_path(str(SITE_REPORT_COMPOSER))
-    checker = runpy.run_path(str(SITE_REPORT_CHECK))
+    checker = runpy.run_path(str(SITE_REPORT_CHECKS))
     normalizers = (
-        workflow_mod._canonical_public_url,
-        composer["canonical_public_url"],
+        lambda value, _field: normalize_reporting_url(value),
         checker["canonical_public_url"],
     )
     item_urls = (
@@ -450,18 +451,12 @@ def test_all_grc_reporting_identities_satisfy_versioned_contract():
 
 
 def test_sentrydigest_issue_date_is_owned_by_timezone_aware_feed_metadata():
-    assert (
-        workflow_mod._sentrydigest_issue_date({"last_updated": "Thu, 13 Aug 2026 22:42:08 GMT"})
-        == "2026-08-13"
-    )
-    assert (
-        workflow_mod._sentrydigest_issue_date({"last_updated": "2026-08-14T00:30:00+02:00"})
-        == "2026-08-13"
-    )
+    assert sentrydigest_issue_date("Thu, 13 Aug 2026 22:42:08 GMT") == "2026-08-13"
+    assert sentrydigest_issue_date("2026-08-14T00:30:00+02:00") == "2026-08-13"
 
     for invalid in ("", "2026-08-13T22:42:08"):
         try:
-            workflow_mod._sentrydigest_issue_date({"last_updated": invalid})
+            sentrydigest_issue_date(invalid)
         except ValueError:
             pass
         else:
@@ -1365,7 +1360,7 @@ def test_evidence_manifest_normalizes_parenthesized_urls():
 
 
 def test_evidence_manifest_v3_attests_model_and_dated_digest_item_identity():
-    namespace = runpy.run_path(str(SITE_REPORT_CHECK))
+    namespace = runpy.run_path(str(SITE_REPORT_CHECKS))
     validate_manifest = namespace["validate_evidence_manifest"]
     source_url = "https://example.com/advisory"
     digest_url = namespace["sentrydigest_item_url"](
@@ -1434,7 +1429,7 @@ def test_evidence_manifest_v3_attests_model_and_dated_digest_item_identity():
 
 
 def test_schema2_manifest_is_historical_only():
-    namespace = runpy.run_path(str(SITE_REPORT_CHECK))
+    namespace = runpy.run_path(str(SITE_REPORT_CHECKS))
     validate_manifest = namespace["validate_evidence_manifest"]
     source_url = "https://example.com/advisory"
     digest_url = namespace["legacy_sentrydigest_item_url"]("https://digest.example/", source_url)

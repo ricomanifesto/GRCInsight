@@ -63,7 +63,8 @@ import public_site
 public_site.SITE_CONFIG_PATH = Path({str(config_path)!r})
 import build_site
 import check_site_report
-feed_homes = [check_site_report.canonical_public_url(url, "feed home") for url in public_site.accepted_origins("SentryDigest")]
+import site_report_checks
+feed_homes = [site_report_checks.canonical_public_url(url, "feed home") for url in public_site.accepted_origins("SentryDigest")]
 print(json.dumps({{"build": build_site.PUBLIC_SITE_URL, "check": check_site_report.PUBLIC_SITE_URL, "feed_homes": feed_homes}}))
 """
     result = subprocess.run([sys.executable, "-B", "-c", script], cwd=ROOT, capture_output=True, text=True, check=False)
