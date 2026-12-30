@@ -11,15 +11,12 @@ REPORT_METADATA_TABLE_FIELDS = {
     "detail",
     "field",
     "grc relevant articles",
-    "grc-relevant articles",
     "report date",
     "source",
     "total articles analyzed",
 }
 PRIVATE_VALUE_TERMS = {
     "confidential",
-    "internal",
-    "non-public",
     "nonpublic",
     "private",
     "proprietary",
@@ -78,16 +75,10 @@ def table_row_has_metadata_header(cells: list[str]) -> bool:
 
 def table_row_has_report_metadata_context(cells: list[str]) -> bool:
     normalized = {cell.replace("-", " ") for cell in cells}
-    if "field" in normalized and "detail" in normalized:
-        return True
-
     if normalized & REPORT_METADATA_TABLE_FIELDS:
         return True
 
-    return {"date", "classification"} <= normalized or {
-        "classification",
-        "distribution",
-    } <= normalized
+    return {"classification", "distribution"} <= normalized
 
 
 def table_field_and_value(line: str) -> tuple[str, str] | None:
@@ -179,7 +170,6 @@ def is_private_prose_footer(line: str) -> bool:
 
 
 def field_value_is_forbidden(field: str, value: str) -> bool:
-    field = field.replace("-", " ")
     if field_matches_any(field, FORBIDDEN_METADATA_FIELDS, allow_prefixed_field=True):
         return True
 
@@ -197,7 +187,7 @@ def field_value_is_forbidden(field: str, value: str) -> bool:
     if "non public" in value_text:
         return True
 
-    if value_words & (PRIVATE_VALUE_TERMS - {"internal", "non-public"}):
+    if value_words & PRIVATE_VALUE_TERMS:
         return True
 
     return "internal" in value_words and "internal control" not in value_text

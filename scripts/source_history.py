@@ -107,12 +107,10 @@ class SourceStatus:
 class RelatedCoverage:
     report: Report
     finding: Finding
-    source: Source
     basis: str
     epistemic_label: str
     days_apart: int
     shared_terms: tuple[str, ...]
-    corroborating_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -135,10 +133,6 @@ class CurrentCoverage:
     @property
     def new_findings(self) -> int:
         return sum(1 for finding in self.findings if finding.has_new_source)
-
-    @property
-    def related_findings(self) -> int:
-        return sum(1 for finding in self.findings if finding.related)
 
 
 @dataclass(frozen=True)
@@ -172,9 +166,6 @@ class WindowView:
     older_reports: int
     newer_reports: int
     excluded_by_reason: dict[str, int]
-
-
-# ----- Building the corpus -----
 
 
 def _source_summary(entry: dict[str, Any]) -> str:
@@ -427,12 +418,10 @@ def _related_30d_for_current(
             rel = RelatedCoverage(
                 report=cand_report,
                 finding=cand_finding,
-                source=cand_source,
                 basis=evaluation.basis,
                 epistemic_label=evaluation.epistemic_label or evaluation.basis,
                 days_apart=evaluation.days_apart,
                 shared_terms=evaluation.shared_terms,
-                corroborating_terms=evaluation.corroborating_terms,
             )
             target_key = (cand_report.key, cand_finding.number)
             existing = matches_by_target.get(target_key)
@@ -732,9 +721,6 @@ def build_views(
     return current_html, sources_by_control_html(
         window_view(anchor, reports, excluded), trends=trends
     )
-
-
-# ----- Rendering -----
 
 
 def _iso(value: datetime) -> str:
