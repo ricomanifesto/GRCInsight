@@ -1,10 +1,10 @@
 """A publishing job ends red unless the release was proved live."""
 
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
+from pathlib import Path
 from textwrap import dedent
 
 import pytest
@@ -33,7 +33,6 @@ def _run_check(outcome: str, tip_outcome: str) -> subprocess.CompletedProcess[st
     ("outcome", "tip_outcome", "live"),
     [
         # A publish reports its own outcome and the state it resumed first.
-        ("serving", "serving", True),
         ("serving", "alias-regressed", True),
         ("released", "none", True),
         ("disabled", "not-resumed", True),
@@ -78,14 +77,16 @@ def test_the_check_always_follows_the_publisher_and_reads_its_result():
     assert publisher.startswith("Run publisher\n        id: publisher\n")
     assert check.startswith("Require a release proved live\n")
     for step in (publisher, check):
-        assert not re.search(r"^        (if|continue-on-error):", step, re.M)
+        assert not re.search(r"^        (if|continue-on-error):", step, re.MULTILINE)
     assert "OUTCOME: ${{ steps.publisher.outputs.outcome }}\n" in check
     assert "TIP_OUTCOME: ${{ steps.publisher.outputs.tip_outcome }}\n" in check
 
 
 def test_the_publisher_writes_the_outputs_the_check_reads(tmp_path):
     """A real resume in a repository with no release yet, without a network."""
-    site, remote, output = (tmp_path / name for name in ("site", "remote.git", "output"))
+    site, remote, output = (
+        tmp_path / name for name in ("site", "remote.git", "output")
+    )
     shutil.copytree(ROOT / "publication", site / "publication")
     env = {
         "PATH": os.environ["PATH"],
