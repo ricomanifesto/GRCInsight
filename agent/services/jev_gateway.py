@@ -24,7 +24,6 @@ MAX_REQUEST_BYTES = 24000
 MAX_RESPONSE_BYTES = 131072
 MAX_IN_FLIGHT = 3
 PROBABILITY_SUM_TOLERANCE = 0.001
-MIN_PROBABILITY_DEFAULT = 0.95
 INSUFFICIENT_LABEL = "insufficient_evidence"
 DECISION_ERROR_CODES = frozenset(
     {
@@ -75,11 +74,6 @@ class DecisionResult:
     cost: float | None
     elapsed_seconds: float
 
-    def usable(self, minimum_probability: float) -> bool:
-        return bool(self.decisions) and all(
-            item.usable(minimum_probability) for item in self.decisions
-        )
-
 
 def _number(value: Any, *, maximum: float | None = None) -> float:
     if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
@@ -106,14 +100,9 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def build_decision_batches(
     items: Sequence[tuple[int, dict[str, Any], dict[str, Any]]],
-    *,
-    model: str = MODEL,
-    max_articles: int = MAX_ARTICLES,
-    max_batch_articles: int = MAX_BATCH_ARTICLES,
-    max_request_bytes: int = MAX_REQUEST_BYTES,
 ) -> list[tuple[bytes, tuple[int, ...]]]:
     """Pack indexed (state_item, question) pairs into size- and count-bounded payloads."""
-    if len(items) > max_articles:
+    if len(items) > MAX_ARTICLES:
         raise DecisionError("input_limit")
     batches: list[tuple[bytes, tuple[int, ...]]] = []
     state: dict[str, Any] = {}
@@ -122,7 +111,7 @@ def build_decision_batches(
 
     def encode() -> bytes:
         return json.dumps(
-            {"model": model, "state": state, "questions": questions},
+            {"model": MODEL, "state": state, "questions": questions},
             ensure_ascii=False,
         ).encode("utf-8")
 
@@ -130,11 +119,11 @@ def build_decision_batches(
         key = f"article_{index}"
         previous = encode()
         state[key], questions[key] = item, question
-        if indices and (len(indices) >= max_batch_articles or len(encode()) > max_request_bytes):
+        if indices and (len(indices) >= MAX_BATCH_ARTICLES or len(encode()) > MAX_REQUEST_BYTES):
             batches.append((previous, tuple(indices)))
             state, questions, indices = {key: item}, {key: question}, []
         indices.append(index)
-        if len(encode()) > max_request_bytes:
+        if len(encode()) > MAX_REQUEST_BYTES:
             raise DecisionError("input_limit")
     if indices:
         batches.append((encode(), tuple(indices)))
@@ -215,8 +204,6 @@ def parse_decision_batch(
             cost,
             0.0,
         )
-    except DecisionError:
-        raise
     except (KeyError, TypeError, ValueError, UnicodeError, RecursionError, OverflowError) as error:
         raise DecisionError("invalid_response") from error
 
@@ -229,10 +216,6 @@ async def execute_decision_batches(
     timeout: float = 4.0,
     deadline: float | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
-    title: str = "GRCInsight relevance",
-    endpoint: str = ENDPOINT,
-    max_in_flight: int = MAX_IN_FLIGHT,
-    max_response_bytes: int = MAX_RESPONSE_BYTES,
 ) -> DecisionResult:
     """Execute decision batches with bounded concurrency, deadlines, and cancellation."""
     if not api_key or not math.isfinite(timeout) or timeout <= 0:
@@ -246,7 +229,7 @@ async def execute_decision_batches(
         remaining = min(remaining, deadline - time.monotonic() - 1.0)
         if remaining <= 0:
             raise DecisionError("deadline")
-    semaphore = asyncio.Semaphore(max_in_flight)
+    semaphore = asyncio.Semaphore(MAX_IN_FLIGHT)
     try:
         async with (
             asyncio.timeout(remaining),
@@ -259,19 +242,19 @@ async def execute_decision_batches(
                 headers={
                     "Authorization": f"Bearer {api_key}",
                     "Content-Type": "application/json",
-                    "X-Title": title,
+                    "X-Title": "GRCInsight relevance",
                 },
             ) as client,
         ):
 
             async def run(raw: bytes, indices: tuple[int, ...]) -> DecisionResult:
                 async with semaphore:
-                    async with client.stream("POST", endpoint, content=raw) as response:
+                    async with client.stream("POST", ENDPOINT, content=raw) as response:
                         if response.status_code != 200:
                             raise DecisionError("http_error")
                         body = bytearray()
                         async for chunk in response.aiter_bytes():
-                            if len(body) + len(chunk) > max_response_bytes:
+                            if len(body) + len(chunk) > MAX_RESPONSE_BYTES:
                                 raise DecisionError("response_limit")
                             body.extend(chunk)
                     return parse_decision_batch(bytes(body), indices, labels=labels)

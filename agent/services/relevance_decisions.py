@@ -10,22 +10,15 @@ import httpx
 from core.focus_areas import MAX_FOCUS_TEXT_LENGTH
 from models.api import ArticleInput
 from services.jev_gateway import (
-    DECISION_ERROR_CODES,
     ENDPOINT,
     MAX_ARTICLES,
-    MAX_BATCH_ARTICLES,
-    MAX_IN_FLIGHT,
-    MAX_REQUEST_BYTES,
     MAX_RESPONSE_BYTES,
     MODEL,
-    MODEL_PATTERN,
-    PROBABILITY_SUM_TOLERANCE,
     ArticleDecision,
     DecisionError,
     DecisionResult,
     build_decision_batches,
     execute_decision_batches,
-    parse_decision_batch,
 )
 
 LABELS = ("relevant", "irrelevant", "insufficient_evidence")
@@ -54,25 +47,15 @@ RelevanceResult = DecisionResult
 __all__ = [
     "ArticleDecision",
     "CRITERIA",
-    "DECISION_ERROR_CODES",
     "DecisionError",
     "ENDPOINT",
     "LABELS",
     "MAX_ARTICLES",
-    "MAX_BATCH_ARTICLES",
-    "MAX_IN_FLIGHT",
-    "MAX_REQUEST_BYTES",
     "MAX_RESPONSE_BYTES",
     "MODEL",
-    "MODEL_PATTERN",
-    "PROBABILITY_SUM_TOLERANCE",
     "RelevanceClient",
     "RelevanceResult",
 ]
-
-
-def _parse(raw: bytes, indices: tuple[int, ...]) -> RelevanceResult:
-    return parse_decision_batch(raw, indices, labels=LABELS)
 
 
 class RelevanceClient:
@@ -113,7 +96,7 @@ class RelevanceClient:
                 "criteria": CRITERIA,
             }
             items.append((index, item, question))
-        return build_decision_batches(items, model=MODEL)
+        return build_decision_batches(items)
 
     async def classify(self, articles: list[ArticleInput]) -> RelevanceResult:
         batches = self._batches(articles)
@@ -124,6 +107,4 @@ class RelevanceClient:
             timeout=self.timeout,
             deadline=self.deadline,
             transport=self.transport,
-            title="GRCInsight relevance",
-            endpoint=ENDPOINT,
         )
