@@ -18,11 +18,11 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 
 import build_static_artifact  # noqa: E402
 
-CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v4.json"
-VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v4.py"
+CONTRACT_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-v5.json"
+VERIFIER_PATH = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v5.py"
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
 EXPECTED_VERIFIER_SHA256 = (
-    "04de2703ae13deabd7514ef48632da564c73c69c3cff087e6333b0ca10a113ff"
+    "cecbf3aaf71101b7c6b24f1c39b9c84cfe13f3ba374199a2e0c98930205ad9ad"
 )
 
 
@@ -228,7 +228,7 @@ def test_portfolio_primitives_verifier_fetch_compare_and_publication_kit(
     shutil.copytree(REPO_ROOT / "publication", temp_repo / "publication")
     (temp_repo / "contracts").mkdir(parents=True)
     shutil.copy2(
-        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v4.json"
+        CONTRACT_PATH, temp_repo / "contracts" / "portfolio-primitives-v5.json"
     )
     (temp_repo / "publication" / "README.md").write_text("tampered\n", encoding="utf-8")
 
