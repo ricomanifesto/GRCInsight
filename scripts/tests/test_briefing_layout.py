@@ -5,12 +5,10 @@ from pathlib import Path
 import re
 import runpy
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 # The builder puts the agent package on the import path for the report contract.
 BUILDER = runpy.run_path(str(ROOT / "scripts/build_site.py"))
-sys.path.insert(0, str(ROOT / "agent" / "tests"))
 NARRATIVE = runpy.run_path(str(ROOT / "agent/tests/test_grc_narrative.py"))
 PLAN, SOURCES = NARRATIVE["PLAN"], NARRATIVE["SOURCES"]
 

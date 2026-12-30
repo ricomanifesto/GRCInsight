@@ -123,7 +123,6 @@ function makeNode(tag, opts = {}) {
     style: {},
     children,
     focused: false,
-    focusOptions: null,
     get firstChild() { return children[0] || null; },
     get className() { return Array.from(classes).join(' '); },
     set className(val) {
@@ -137,8 +136,6 @@ function makeNode(tag, opts = {}) {
         return active;
       },
       contains(name) { return classes.has(name); },
-      add(name) { classes.add(name); },
-      remove(name) { classes.delete(name); },
     },
     appendChild(child) {
       children.push(child);
@@ -152,11 +149,8 @@ function makeNode(tag, opts = {}) {
     },
     setAttribute(name, val) {
       attrs[name] = String(val);
-      if (name === 'id') node.id = String(val);
-      if (name === 'class') node.className = String(val);
     },
     getAttribute(name) {
-      if (name === 'id' && node.id) return node.id;
       return name in attrs ? attrs[name] : null;
     },
     addEventListener(type, fn) {
@@ -165,9 +159,8 @@ function makeNode(tag, opts = {}) {
     dispatch(type) {
       (listeners[type] || []).forEach(fn => fn({ target: node }));
     },
-    focus(options) {
+    focus() {
       node.focused = true;
-      node.focusOptions = options || null;
     },
     querySelector(sel) {
       return node.querySelectorAll(sel)[0] || null;
@@ -185,7 +178,6 @@ function makeNode(tag, opts = {}) {
         if (selector === 'td') return el.tagName === 'TD';
         if (selector === 'th') return el.tagName === 'TH';
         if (selector === 'a[href^="#finding-"]') return el.tagName === 'A' && (el.getAttribute('href') || '').startsWith('#finding-');
-        if (selector === 'option') return el.tagName === 'OPTION';
         return false;
       }
       function walk(el) {
@@ -268,11 +260,6 @@ function assert(cond, msg) {
       body,
       createElement: tag => {
         const el = makeNode(tag);
-        const origSetAttr = el.setAttribute.bind(el);
-        el.setAttribute = (name, val) => {
-          origSetAttr(name, val);
-          if (name === 'id') byId[String(val)] = el;
-        };
         return new Proxy(el, {
           set(target, prop, val) {
             target[prop] = val;

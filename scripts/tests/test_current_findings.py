@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(ROOT / "agent"))
-sys.path.insert(0, str(ROOT / "agent" / "tests"))
 
 import build_site  # noqa: E402
 import check_site_report  # noqa: E402

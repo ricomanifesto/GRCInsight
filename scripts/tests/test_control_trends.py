@@ -71,7 +71,6 @@ def test_full_comparable_prior_window_measures_all_nine_controls_and_preserves_z
         ("governance", [("https://example.test/older", "Older")]),
     )
 
-    # One report every day for 61 days starting at prior_start (covers prior_start through anchor).
     def make_day(offset: int, _ts: datetime) -> list[FindingSpec]:
         if offset < 30:
             # Prior window: 2 distinct access_management sources (one repeated with case/fragment),
