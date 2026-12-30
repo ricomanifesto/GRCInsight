@@ -24,9 +24,6 @@ from core.report_catalog import CATALOG, load_catalog, report_plan_schema
 from core.report_plan_types import (
     ExecutiveBrief,
     Finding,
-    IndustryImpact as IndustryImpact,
-    Paragraph as Paragraph,
-    RegulatoryRow as RegulatoryRow,
     ReportPlan,
     from_validated_plan,
 )

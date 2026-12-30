@@ -129,8 +129,6 @@ class _StaticText(HTMLParser):
             # could expose text that the publisher actually placed in a hidden node.
             self.invalid = True
         self.handle_starttag(tag, attrs)
-        if tag not in _VOID:
-            self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
         if not any(hidden for _, hidden in self.stack):
