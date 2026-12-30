@@ -528,13 +528,10 @@ async def execute_generation(
     runtime_config: RuntimeConfig,
     report_id: str,
     env: Mapping[str, str],
-    clock=None,
-    current_manifest_path: Path | str | None = None,
 ) -> WorkflowResponse:
     previous_settings = _apply_runtime_settings(runtime_config, env)
-    clock_fn = time.monotonic if clock is None else clock
     model_deadline = (
-        clock_fn() + runtime_config.deadline_seconds
+        time.monotonic() + runtime_config.deadline_seconds
         if runtime_config.deadline_seconds is not None
         else None
     )
@@ -555,13 +552,8 @@ async def execute_generation(
             workflow_kwargs["extended_report_budget"] = True
         if runtime_config.archive_dir is not None:
             workflow_kwargs["archive_dir"] = runtime_config.archive_dir
-        effective_manifest = (
-            current_manifest_path
-            if current_manifest_path is not None
-            else runtime_config.current_manifest
-        )
-        if effective_manifest is not None:
-            workflow_kwargs["current_manifest_path"] = effective_manifest
+        if runtime_config.current_manifest is not None:
+            workflow_kwargs["current_manifest_path"] = runtime_config.current_manifest
         return await run_grc_analysis_endpoint(
             feed_url,
             analysis_config,
