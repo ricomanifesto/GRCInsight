@@ -8252,6 +8252,17 @@
       "release_key": "3c465c4fe6921be98f00c397a97b385cbf089fc5b17db01d1075ba1ca11af242",
       "release_ref": "7416f6c42b0a0c2b593e9e51b026485b2b714dcb",
       "stage": "serving"
+    },
+    {
+      "at": "2026-12-30T03:19:43.154Z",
+      "kind": "release",
+      "payload_digest": "31055a1b981769c26da89b2349e111a6611f6d9acd594bae13822165a6842fc5",
+      "proof": "on",
+      "release_key": "f9df42151f41f54ae8fe148aa11dab16a5b8c081ce62b9e3955502975bb6070d",
+      "release_ref": "19c398d18f3c9c30c509d56c5fa25beabd7f2559",
+      "source_revision": "3ff33abe4a2ec34e3b813eb98bcb5708689eada4",
+      "stage": "released",
+      "tree_digest": "6d08196f0123c5c6566d8270fad1f953925a091d6fd82af9a454f410bbb8f6f2"
     }
   ],
   "schema_version": 2,
