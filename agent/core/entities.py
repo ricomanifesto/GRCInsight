@@ -59,16 +59,8 @@ def detect_risk_categories(text: str) -> List[str]:
 
 
 def extract_entities(text: str) -> Dict[str, Any]:
-    """
-    Extract GRC-related entities from text
-
-    Args:
-        text: Input text
-
-    Returns:
-        Dictionary with extracted entities
-    """
-    result = {
+    """Extract GRC-related entities from text"""
+    return {
         "regulations": extract_regulations(text),
         "frameworks": extract_frameworks(text),
         "compliance_requirements": extract_compliance_requirements(text),
@@ -76,11 +68,8 @@ def extract_entities(text: str) -> Dict[str, Any]:
         "regulatory_bodies": extract_regulatory_bodies(text),
     }
 
-    return result
-
 
 _REGULATION_PATTERNS: tuple[re.Pattern[str], ...] = (
-    # Common regulation patterns
     re.compile(r"\bSOX\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
     re.compile(r"\bSarbanes[-\s]?Oxley\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
     re.compile(r"\bGDPR\s+(?:Article\s+)?(\d+)", re.IGNORECASE),
@@ -215,14 +204,6 @@ _GRC_KEYWORDS_LOWER: tuple[str, ...] = tuple(
         "accountability",
         "transparency",
         "ethics",
-        "internal controls",
-        "risk management",
-        "compliance program",
-        "regulatory compliance",
-        "corporate governance",
-        "board oversight",
-        "risk assessment",
-        "control environment",
         "monitoring",
         "reporting",
         "disclosure",
@@ -242,14 +223,6 @@ _GRC_KEYWORDS_LOWER: tuple[str, ...] = tuple(
         "NIST",
         "COBIT",
         "COSO",
-        "audit committee",
-        "risk committee",
-        "compliance officer",
-        "chief risk officer",
-        "chief compliance officer",
-        "internal audit",
-        "external audit",
-        "regulatory examination",
         "supervisory review",
     )
 )
@@ -260,7 +233,6 @@ _GOVERNANCE_TERMS: tuple[str, ...] = (
     "executive",
     "officer",
     "committee",
-    "oversight",
 )
 
 # These count as GRC content without a full version: "MiFID rules", "a SOC 2 type", "Basel
@@ -289,7 +261,6 @@ _UNRELATED_WORDS = re.compile(
 
 
 def extract_regulations(text: str) -> List[str]:
-    """Extract regulation references from text"""
     regulations = []
 
     for pattern in _REGULATION_PATTERNS:
@@ -311,7 +282,6 @@ def extract_regulations(text: str) -> List[str]:
 
 
 def extract_frameworks(text: str) -> List[str]:
-    """Extract compliance framework references from text"""
     frameworks = []
 
     for pattern in _FRAMEWORK_PATTERNS:
@@ -330,7 +300,6 @@ def extract_frameworks(text: str) -> List[str]:
 
 
 def extract_compliance_requirements(text: str) -> List[str]:
-    """Extract compliance requirement keywords from text"""
     requirements = []
 
     for label, pattern in _REQUIREMENT_PATTERNS:
@@ -341,7 +310,6 @@ def extract_compliance_requirements(text: str) -> List[str]:
 
 
 def extract_industries(text: str) -> List[str]:
-    """Extract industry references from text"""
     industries = []
 
     for pattern in _INDUSTRY_PATTERNS:
@@ -352,7 +320,6 @@ def extract_industries(text: str) -> List[str]:
 
 
 def extract_regulatory_bodies(text: str) -> List[str]:
-    """Extract regulatory body references from text"""
     found_bodies = []
 
     for body, pattern in _REGULATORY_BODY_PATTERNS:
@@ -363,7 +330,6 @@ def extract_regulatory_bodies(text: str) -> List[str]:
 
 
 def extract_risk_levels(text: str) -> List[Dict[str, Any]]:
-    """Extract risk level assessments from text"""
     risks = []
 
     for pattern in _RISK_LEVEL_PATTERNS:
@@ -375,38 +341,16 @@ def extract_risk_levels(text: str) -> List[Dict[str, Any]]:
 
 
 def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Analyze an article to identify GRC-related content
+    """Analyze an article to identify GRC-related content"""
+    result: Dict[str, Any] = {"has_grc_content": False}
 
-    Args:
-        article: Article dictionary
-
-    Returns:
-        Dictionary with GRC analysis
-    """
-    result = {
-        "has_grc_content": False,
-        "regulations": [],
-        "frameworks": [],
-        "compliance_requirements": [],
-        "industries": [],
-        "regulatory_bodies": [],
-        "risk_levels": [],
-    }
-
-    # Construct the text to analyze
     text = article.get("title", "") + "\n" + article.get("summary", "")
     if "content" in article and article["content"]:
         text += "\n" + article["content"]
 
-    # Extract GRC entities
-    entities = extract_entities(text)
-    result.update(entities)
-
-    # Extract risk levels
+    result.update(extract_entities(text))
     result["risk_levels"] = extract_risk_levels(text)
 
-    # Check for GRC keywords
     content_lower = _UNRELATED_WORDS.sub(" ", text).lower()
 
     for keyword in _GRC_KEYWORDS_LOWER:
@@ -417,14 +361,12 @@ def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
     if _NAMED_FRAMEWORKS.search(text):
         result["has_grc_content"] = True
 
-    # Additional checks for GRC content
     if result["regulations"] or result["frameworks"] or result["regulatory_bodies"]:
         result["has_grc_content"] = True
 
     if result["compliance_requirements"]:
         result["has_grc_content"] = True
 
-    # Check for governance-related terms
     if any(term in content_lower for term in _GOVERNANCE_TERMS):
         result["has_grc_content"] = True
 
