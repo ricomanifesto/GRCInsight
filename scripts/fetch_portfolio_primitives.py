@@ -12,23 +12,23 @@ import sys
 import time
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_VERIFIER = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v4.py"
+DEFAULT_VERIFIER = REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v5.py"
 UNAVAILABLE_EXIT_CODE = 2
 DRIFT_EXIT_CODE = 3
 
 PINNED_ARTIFACTS: dict[str, tuple[Path, str]] = {
     "verifier": (
-        REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v4.py",
-        "04de2703ae13deabd7514ef48632da564c73c69c3cff087e6333b0ca10a113ff",
+        REPO_ROOT / "contracts" / "portfolio-primitives-verifier-v5.py",
+        "cecbf3aaf71101b7c6b24f1c39b9c84cfe13f3ba374199a2e0c98930205ad9ad",
     ),
     "contract": (
-        REPO_ROOT / "contracts" / "portfolio-primitives-v4.json",
-        "3e6ceace5edbcc5c134c4f69fd85927dd3059dc49a7c7b42bbf4f7676b12dc90",
+        REPO_ROOT / "contracts" / "portfolio-primitives-v5.json",
+        "859ba0c61b15b6af7b8f487b4a648b70568803073d1cf0bbf8437d62a6f3eb23",
     ),
 }
 
 SECONDARY_URLS: dict[str, str] = {
-    "contract": "https://sentrydigest.ricomanifesto.com/contracts/portfolio-primitives-v4.json",
+    "contract": "https://sentrydigest.ricomanifesto.com/contracts/portfolio-primitives-v5.json",
 }
 
 
