@@ -618,6 +618,12 @@
       "run_id": "52778367816",
       "source_revision": "1d211f8c1536b034fd15bbf48fc489c52c8cc182",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:1d211f8c1536b034fd15bbf48fc489c52c8cc182",
+      "at": "2026-12-30T15:15:17.924Z",
+      "run_id": "52778367816",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
