@@ -235,6 +235,9 @@ BACKUP_CONTEXT = 1_048_576
 BACKUP_CAP_USD = 0.17
 PROMPT_NANODOLLARS = 150
 COMPLETION_NANODOLLARS = 600
+# Billed costs arrive as floats, so a bill at the maximum rate can differ in the
+# last digits. Half the smallest price unit absorbs that and no real charge.
+ROUNDING_USD = 0.5e-9
 
 
 def _backup_limit(prompt: int, completion: int) -> float:
@@ -289,7 +292,7 @@ def validate_backup_usage(payload: dict, usage: dict | None) -> None:
         or completion <= 0
         or prompt + completion != usage["total_tokens"]
         or usage["total_tokens"] > BACKUP_CONTEXT
-        or usage["cost"] > min(BACKUP_CAP_USD, _backup_limit(prompt, completion))
+        or usage["cost"] > min(BACKUP_CAP_USD, _backup_limit(prompt, completion) + ROUNDING_USD)
     ):
         raise ModelRouteError(
             "Backup usage outside the allowed budget",
@@ -305,9 +308,9 @@ def validate_backup_usage(payload: dict, usage: dict | None) -> None:
     # Provider cost details break down the same inference. Discounts can
     # reduce the billed cost below upstream prices. No separate fees apply.
     costs = {
-        "upstream_inference_cost": _backup_limit(prompt, completion),
-        "upstream_inference_prompt_cost": _backup_limit(prompt, 0),
-        "upstream_inference_completions_cost": _backup_limit(0, completion),
+        "upstream_inference_cost": _backup_limit(prompt, completion) + ROUNDING_USD,
+        "upstream_inference_prompt_cost": _backup_limit(prompt, 0) + ROUNDING_USD,
+        "upstream_inference_completions_cost": _backup_limit(0, completion) + ROUNDING_USD,
         "server_tool_cost": 0,
     }
     details = raw.get("cost_details", {})

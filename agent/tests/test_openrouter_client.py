@@ -1130,3 +1130,68 @@ def test_validate_backup_usage_tags_static_route_error_diagnostics(mutator, expe
         validate_backup_usage(payload, usage)
     assert exc_info.value.diagnostic_stage == "usage_validation"
     assert exc_info.value.diagnostic_detail == expected_detail
+
+
+def _ceiling_payload(**usage) -> dict:
+    """15001 prompt and 2503 completion tokens cost exactly $0.00375195 at the maximum rates."""
+    payload = _valid_paid_payload()
+    payload["usage"].update(prompt_tokens=15001, completion_tokens=2503, total_tokens=17504)
+    payload["usage"].update(usage)
+    return payload
+
+
+@pytest.mark.parametrize(
+    "usage",
+    [
+        # Per-token rates summed as floats land just above the exact ceiling.
+        {"cost": 15001 * 0.15 / 1e6 + 2503 * 0.6 / 1e6},
+        {"cost": 0.00375195 + 4e-10},
+        {
+            "cost": 0.0037,
+            "cost_details": {
+                "upstream_inference_cost": 15001 * 0.15 / 1e6 + 2503 * 0.6 / 1e6,
+                "upstream_inference_prompt_cost": 15001 * 0.15 / 1e6,
+                "upstream_inference_completions_cost": 0.0015018 + 4e-10,
+                "server_tool_cost": 0,
+            },
+        },
+    ],
+)
+def test_backup_bill_at_the_price_ceiling_survives_rounding(usage):
+    payload = _ceiling_payload(**usage)
+    validate_backup_usage(payload, validate_completion(payload, PAID_BACKUP.model_id, 16000))
+
+
+@pytest.mark.parametrize(
+    ("usage", "expected_detail"),
+    [
+        ({"cost": 0.00375195 + 6e-10}, "usage_budget_exceeded"),
+        (
+            {"cost": 0.0037, "cost_details": {"upstream_inference_cost": 0.00375195 + 6e-10}},
+            "unexpected_charge",
+        ),
+        (
+            {"cost": 0.0037, "cost_details": {"upstream_inference_prompt_cost": 0.0022501506}},
+            "unexpected_charge",
+        ),
+        ({"cost": 0.0037, "cost_details": {"server_tool_cost": 1e-12}}, "unexpected_charge"),
+        (
+            {"cost": 0.0037, "cost_details": {"upstream_inference_cost": -1e-12}},
+            "unexpected_charge",
+        ),
+    ],
+)
+def test_backup_bill_above_rounding_is_refused(usage, expected_detail):
+    payload = _ceiling_payload(**usage)
+    completed = validate_completion(payload, PAID_BACKUP.model_id, 16000)
+    with pytest.raises(ModelRouteError) as exc_info:
+        validate_backup_usage(payload, completed)
+    assert exc_info.value.diagnostic_detail == expected_detail
+
+
+def test_rounding_allowance_does_not_raise_the_stage_cap(monkeypatch):
+    monkeypatch.setattr("services.model_route.BACKUP_CAP_USD", 0.003)
+    payload = _ceiling_payload(cost=0.003 + 1e-12)
+    completed = validate_completion(payload, PAID_BACKUP.model_id, 16000)
+    with pytest.raises(ModelRouteError):
+        validate_backup_usage(payload, completed)
