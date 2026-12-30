@@ -29,6 +29,7 @@ async def fetch_rss_feed(feed_url: str = Body(embed=True, max_length=4096)):
             last_updated=feed_data.get("last_updated", ""),
             entry_count=feed_data.get("entry_count", 0),
             entries=feed_data.get("entries", []),
+            error=feed_data.get("error"),
         )
 
     except Exception as e:

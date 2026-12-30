@@ -383,6 +383,31 @@ def test_http_errors_hide_internal_failure_detail(monkeypatch):
         assert "fictional-private-service-diagnostic" not in response.text
 
 
+def test_rss_fetch_reports_a_failed_fetch(monkeypatch):
+    from api.routes import rss
+    from services import rss_service
+    from services.public_fetch import PublicFetchError
+
+    async def unreachable(*_args, **_kwargs):
+        raise PublicFetchError("fictional-private-fetch-diagnostic", reason="http_404")
+
+    monkeypatch.setenv("API_KEY", "synthetic-api-key")
+    monkeypatch.setattr(rss_service, "fetch_public_text", unreachable)
+    path, body = "/api/v1/rss/fetch", {"feed_url": "https://publisher.example/rss"}
+    failed = request(app, "POST", path, headers=AUTH, json=body)
+    assert failed.json()["error"] == "RSS feed fetch failed"
+    assert failed.json()["entries"] == []
+    assert "fictional-private-fetch-diagnostic" not in failed.text
+
+    async def empty(_feed_url):
+        return {"title": "Fictional feed", "entry_count": 0, "entries": []}
+
+    monkeypatch.setattr(rss.rss_service, "fetch_feed", empty)
+    fetched = request(app, "POST", path, headers=AUTH, json=body)
+    assert fetched.json()["title"] == "Fictional feed"
+    assert fetched.json()["error"] is None
+
+
 @pytest.mark.parametrize("stage", ["init", "analysis", "raise"])
 def test_analysis_errors_are_application_owned(monkeypatch, stage):
     monkeypatch.setenv("API_KEY", "synthetic-api-key")
