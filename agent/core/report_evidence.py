@@ -4,7 +4,6 @@ This checks publication structure and correspondence to supplied primary-source
 excerpts. It does not establish the legal meaning of a rule or its applicability.
 """
 
-from dataclasses import dataclass
 import re
 from typing import Any
 from urllib.parse import quote, urlsplit
@@ -34,15 +33,6 @@ REPORT_SECTION_TITLES = (
 # Bounded primary-publisher policy. A publisher's presence permits an evidenced
 # row, never automatically classifies an article as a regulatory development.
 REGULATORY_PUBLISHERS: tuple[str, ...] = tuple(CATALOG["regulatory_publishers"])
-
-
-@dataclass(frozen=True)
-class RegulatoryChange:
-    change: str
-    jurisdiction: str | None
-    document_effective_date: str | None
-    source_url: str
-    evidence_excerpt: str
 
 
 def is_regulatory_publisher(url: str) -> bool:
@@ -98,8 +88,8 @@ def _table_cells(line: str) -> list[str]:
 
 def validate_regulatory_evidence(
     markdown: str, sources: list[dict[str, Any]], *, contract_version: int = 3
-) -> list[RegulatoryChange]:
-    """Reject unsourced legal-change rows; unknown facts remain explicit nulls."""
+) -> None:
+    """Reject unsourced legal-change rows; unknown facts must be written as Unknown."""
     for source in sources:
         document_effective_date(source)
     inference_section = "Evidence and Decisions" if contract_version >= 5 else INFERENCE_SECTION
@@ -112,7 +102,7 @@ def validate_regulatory_evidence(
     assert match is not None
     text = match.group(1).strip()
     if text == NO_REGULATORY_CHANGES:
-        return []
+        return
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     header = ["Change", "Jurisdiction", "Document effective date", "Source", "Evidence excerpt"]
     if (
@@ -126,7 +116,6 @@ def validate_regulatory_evidence(
     by_url: dict[str, list[dict[str, Any]]] = {}
     for source in sources:
         by_url.setdefault(_markdown_link_destination(str(source["url"])), []).append(source)
-    changes = []
     for line in lines[2:]:
         cells = _table_cells(line)
         if len(cells) != 5 or not all(cells):
@@ -152,16 +141,5 @@ def validate_regulatory_evidence(
         dates = {document_effective_date(source) for source in candidates}
         if not any(effective_date == (date or "Unknown") for date in dates):
             raise ValueError("document effective date must match publisher metadata or be Unknown")
-        attested_date = None if effective_date == "Unknown" else effective_date
         if jurisdiction != "Unknown" and not _contains_complete_phrase(excerpt, jurisdiction):
             raise ValueError("regulatory jurisdiction must be evidenced or Unknown")
-        changes.append(
-            RegulatoryChange(
-                change,
-                None if jurisdiction == "Unknown" else jurisdiction,
-                attested_date,
-                url,
-                excerpt,
-            )
-        )
-    return changes

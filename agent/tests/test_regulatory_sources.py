@@ -70,8 +70,7 @@ Check applicability.
 
 
 def test_document_date_is_selected_from_retained_provider_field_not_prose():
-    changes = validate_regulatory_evidence(report(), [SOURCE])
-    assert changes[0].document_effective_date == "2026-11-04"
+    validate_regulatory_evidence(report("2026-11-04"), [SOURCE])
     for claimed in ("2026-10-05", "2027-01-01", "Unknown"):
         with pytest.raises(ValueError, match="effective date"):
             validate_regulatory_evidence(report(claimed), [SOURCE])
@@ -136,9 +135,7 @@ def test_ingestion_fetches_fixed_endpoint_and_does_not_trust_supplied_attestatio
     assert evidence["api_url"] == API_URL
     assert evidence["retrieved_at"]
     assert sources[1]["effective_date_evidence"] is None
-    assert (
-        validate_regulatory_evidence(report(), sources)[0].document_effective_date == "2026-11-04"
-    )
+    validate_regulatory_evidence(report("2026-11-04"), sources)
 
 
 @pytest.mark.parametrize(
@@ -154,9 +151,7 @@ def test_unavailable_or_unusable_provider_record_leaves_date_unknown(monkeypatch
     enrich = install_http(monkeypatch, lambda request: response)
     sources = asyncio.run(enrich([SOURCE]))
     assert sources[0]["effective_date_evidence"] is None
-    assert (
-        validate_regulatory_evidence(report("Unknown"), sources)[0].document_effective_date is None
-    )
+    validate_regulatory_evidence(report("Unknown"), sources)
 
 
 def test_expired_deadline_and_unsupported_urls_never_make_requests(monkeypatch):

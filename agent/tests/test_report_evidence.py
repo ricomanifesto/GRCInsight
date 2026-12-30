@@ -28,7 +28,7 @@ SOURCE: dict[str, Any] = {
 def validate(body, sources):
     from core.report_evidence import validate_regulatory_evidence
 
-    return validate_regulatory_evidence(body, sources)
+    validate_regulatory_evidence(body, sources)
 
 
 def body(row=None):
@@ -56,10 +56,7 @@ def row(
 
 
 def test_regulatory_change_requires_grounded_primary_evidence():
-    changes = validate(body(row(date="Unknown")), [SOURCE])
-    assert changes[0].jurisdiction == "United States"
-    assert changes[0].document_effective_date is None
-    assert changes[0].source_url == SOURCE["url"]
+    validate(body(row(date="Unknown")), [SOURCE])
 
 
 def test_regulatory_change_retains_date_first_excerpt_without_inferring_a_date():
@@ -73,23 +70,18 @@ def test_regulatory_change_retains_date_first_excerpt_without_inferring_a_date()
     }
     with pytest.raises(ValueError, match="effective date"):
         validate(body(row(quote=excerpt)), [source])
-    changes = validate(body(row(date="Unknown", quote=excerpt)), [source])
-    assert changes[0].document_effective_date is None
-    assert changes[0].evidence_excerpt == excerpt
+    validate(body(row(date="Unknown", quote=excerpt)), [source])
 
 
 def test_regulatory_change_matches_prompt_encoded_source_url():
     source = {**SOURCE, "url": "https://www.sec.gov/rules/final/example_(test)"}
     encoded_url = "https://www.sec.gov/rules/final/example_%28test%29"
-    changes = validate(body(row(date="Unknown", url=encoded_url)), [source])
-    assert changes[0].source_url == encoded_url
+    validate(body(row(date="Unknown", url=encoded_url)), [source])
 
 
 def test_no_sourced_change_preserves_inference_and_unknown_dates():
-    assert validate(body(), [SOURCE]) == []
-    changes = validate(body(row("Unknown", "Unknown")), [SOURCE])
-    assert changes[0].jurisdiction is None
-    assert changes[0].document_effective_date is None
+    validate(body(), [SOURCE])
+    validate(body(row("Unknown", "Unknown")), [SOURCE])
 
 
 def test_short_jurisdiction_matches_a_complete_evidenced_token():
@@ -101,15 +93,14 @@ def test_short_jurisdiction_matches_a_complete_evidenced_token():
             {"origin": "summary", "text": excerpt, "extraction_version": 1, "raw_text": excerpt}
         ],
     }
-    changes = validate(body(row(jurisdiction="US", date="Unknown", quote=excerpt)), [source])
-    assert changes[0].jurisdiction == "US"
+    validate(body(row(jurisdiction="US", date="Unknown", quote=excerpt)), [source])
 
 
 def test_unrelated_dated_prose_is_allowed_outside_sourced_table():
     report = "## Executive Summary\nThe regulator published the rule on 2027-01-01.\n\n" + body(
         row(date="Unknown")
     )
-    assert validate(report, [SOURCE])[0].document_effective_date is None
+    validate(report, [SOURCE])
 
 
 def test_timing_guard_preserves_exact_source_titles_and_unrelated_analysis():
