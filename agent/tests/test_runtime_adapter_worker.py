@@ -399,7 +399,7 @@ def test_attempt_already_known_to_be_fenced_never_commits(env):
             lease_owner="raw-claimant",
             lease_seconds=30,
         )
-        assert ctx.heartbeat_now() == "lease_fenced"
+        assert ctx.heartbeat.beat() == "lease_fenced"
 
     a = worker(env, hooks=WorkerHooks(before_commit=a_before_commit)).execute_one()
     assert a["outcome"] == "stale_known_fenced"

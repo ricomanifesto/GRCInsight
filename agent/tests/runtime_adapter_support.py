@@ -34,21 +34,15 @@ TERMINAL = {"invalid_input", "invalid_result", "unsupported_workflow", "side_eff
 class FakeRuntime:
     """In-memory model of the Runtime run/lease/event contract with a manual clock."""
 
-    def __init__(self, *, retry_delay: float = 0.0):
+    def __init__(self):
         self.lock = threading.RLock()
         self.now = 1_800_000_000.0
-        self.retry_delay = retry_delay
         self.runs: dict[str, dict] = {}
         self.events: dict[str, list[dict]] = {}
         self.keys: dict[tuple[str, str, str], tuple[str, str]] = {}
         self.calls: list[tuple[str, dict]] = []
-        self.closed = False
 
     # Test controls -----------------------------------------------------
-    def advance(self, seconds: float) -> None:
-        with self.lock:
-            self.now += seconds
-
     def expire_lease(self, run_id: str) -> None:
         with self.lock:
             run = self.runs[run_id]
@@ -58,11 +52,11 @@ class FakeRuntime:
     def calls_named(self, name: str) -> list[dict]:
         return [args for call, args in self.calls if call == name]
 
-    def event_types(self, run_id: str, *, include_heartbeats: bool = False) -> list[str]:
+    def event_types(self, run_id: str) -> list[str]:
         return [
             event["event_type"]
             for event in self.events[run_id]
-            if include_heartbeats or event["event_type"] != "heartbeat_recorded"
+            if event["event_type"] != "heartbeat_recorded"
         ]
 
     # Contract ----------------------------------------------------------
@@ -99,9 +93,6 @@ class FakeRuntime:
                 "occurred_at": self._iso(self.now),
             }
         )
-
-    def ready(self) -> bool:
-        return True
 
     def submit(
         self,
@@ -312,7 +303,7 @@ class FakeRuntime:
                     state="retry_wait",
                     lease_owner="",
                     _lease_expires=None,
-                    _next_available=self.now + self.retry_delay,
+                    _next_available=self.now,
                     error_code=error_code,
                     error_summary=error_summary,
                 )
@@ -345,9 +336,6 @@ class FakeRuntime:
                 )
             return self._view(run)
 
-    def close(self) -> None:
-        self.closed = True
-
     def clone(self) -> "FakeRuntimeHandle":
         """A second client (the heartbeat's) for the same in-memory Runtime."""
         return FakeRuntimeHandle(self)
@@ -364,9 +352,6 @@ class FakeRuntimeHandle:
         if self.closed:
             raise RuntimeError("fake runtime client used after close")
         return getattr(self._runtime, name)
-
-    def clone(self) -> "FakeRuntimeHandle":
-        return FakeRuntimeHandle(self._runtime)
 
     def close(self) -> None:
         self.closed = True

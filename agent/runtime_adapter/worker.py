@@ -37,7 +37,7 @@ a lease expires before the commit.
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import os
 import socket
 import threading
@@ -180,11 +180,8 @@ class _Heartbeat(threading.Thread):
 class AttemptContext:
     run: dict[str, Any]
     report_id: str | None
-    lease_owner: str
     receipt: dict[str, Any]
     heartbeat: _Heartbeat | None = None
-    fixture_dir: Path | None = None
-    extra: dict[str, Any] = field(default_factory=dict)
 
     @property
     def run_id(self) -> str:
@@ -204,19 +201,9 @@ class AttemptContext:
         assert self.report_id is not None
         return self.report_id
 
-    def heartbeat_now(self) -> str:
-        """Heartbeat synchronously, as the heartbeat thread would on its next tick."""
-        if self.heartbeat is None:
-            return "not_started"
-        return self.heartbeat.beat()
-
     def suspend_heartbeat(self) -> None:
         if self.heartbeat is not None:
             self.heartbeat.suspend()
-
-    def resume_heartbeat(self) -> None:
-        if self.heartbeat is not None:
-            self.heartbeat.resume()
 
 
 def default_lease_owner() -> str:
@@ -256,7 +243,6 @@ class GRCWorker:
         assert record is not None, "verified report record disappeared"
         return record
 
-    # Receipts ------------------------------------------------------------------
     @staticmethod
     def _step(ctx: AttemptContext, step: str, result: str, **detail: Any) -> None:
         ctx.receipt["steps"].append({"step": step, "result": result, "at": time.time(), **detail})
@@ -265,15 +251,12 @@ class GRCWorker:
         self, ctx: AttemptContext, outcome: str, attempt_id: int | None = None, **fields: Any
     ) -> dict[str, Any]:
         ctx.receipt.update(outcome=outcome, **fields)
-        if ctx.heartbeat is not None:
-            ctx.receipt["heartbeats"] = list(ctx.heartbeat.results)
         if attempt_id is not None:
             self.store.finish_attempt(attempt_id, outcome, fields.get("runtime_error_code"))
         if ctx.report_id is not None:
             ctx.receipt["boundary_counts"] = dict(self.store.boundary_counts(ctx.report_id))
         return ctx.receipt
 
-    # Runtime calls -------------------------------------------------------------
     def _fail(
         self, ctx: AttemptContext, error_code: str, domain_code: str
     ) -> dict[str, Any] | None:
@@ -350,7 +333,6 @@ class GRCWorker:
             )
             self._step(ctx, "product_failed", result)
 
-    # Attempt -------------------------------------------------------------------
     def execute_one(self) -> dict[str, Any]:
         ensure_offline_configuration()
         receipt: dict[str, Any] = {
@@ -376,9 +358,7 @@ class GRCWorker:
         ctx = AttemptContext(
             run=run,
             report_id=None,
-            lease_owner=self.lease_owner,
             receipt=receipt,
-            fixture_dir=self.fixture_dir,
         )
         self._step(ctx, "claim", "leased")
 
@@ -631,7 +611,7 @@ class GRCWorker:
         except LeaseExpiredError:
             return self._finish(ctx, "stale_known_fenced", attempt_id)
         self._step(ctx, "commit", committed.outcome, result_digest=committed.result_digest)
-        ctx.resume_heartbeat()
+        heartbeat.resume()
         if committed.outcome == "committed":
             ctx.receipt["result_digest"] = committed.result_digest
             if self.hooks.after_commit:
