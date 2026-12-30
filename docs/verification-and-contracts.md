@@ -31,7 +31,7 @@ The decision rubric includes concrete security and operational events, control o
 
 The decision path handles up to 64 articles in batches of at most 12, with at most three requests in flight. Each request is capped at 24,000 UTF-8 bytes and each response at 128 KiB. It sees at most 200 title characters and the first 500 characters of content, or summary when content is empty. Its total timeout is `GRC_RELEVANCE_TIMEOUT_SECONDS` (default four, maximum ten), further bounded by the caller deadline with one second reserved for fallback. Failed or uncertain decisions add overhead; the existing fallback is not guaranteed to finish within the remaining caller budget. No decision requests remain running after fallback.
 
-Article positions preserve identity even when titles repeat. Existing local entity signals remain positive; the workflow also retains its existing local risk signals. Counts reflect the effective selection. Relevance probabilities are not relevance scores, legal applicability, or incident severity. Report authoring, retained evidence, and publication validation stay on their existing paths, and no source is dropped from report evidence by this pilot.
+Article positions preserve identity even when titles repeat. Existing local entity signals remain positive, except where a term only occurs inside an unrelated word such as keyboard or directory; the workflow also retains its existing local risk signals. Counts reflect the effective selection. Relevance probabilities are not relevance scores, legal applicability, or incident severity. Report authoring, retained evidence, and publication validation stay on their existing paths, and no source is dropped from report evidence by this pilot.
 
 ### Offline Replay and Sample-Size Design
 

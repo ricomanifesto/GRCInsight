@@ -6,9 +6,14 @@ import pytest
 
 from core.article_selection import local_overrides, workflow_selected
 from core.entities import (
+    analyze_article_grc_content,
     detect_risk_categories,
+    extract_compliance_requirements,
     extract_frameworks,
+    extract_industries,
+    extract_regulations,
     extract_regulatory_bodies,
+    extract_risk_levels,
 )
 from models.api import ArticleInput
 
@@ -186,3 +191,151 @@ def test_hot_path_entity_analysis_extracts_grc_content():
     assert results[4]["regulations"] == []
     assert results[4]["frameworks"] == []
     assert results[4]["regulatory_bodies"] == []
+
+
+def _has_grc_content(text: str) -> bool:
+    return analyze_article_grc_content({"title": text, "summary": ""})["has_grc_content"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Clicky mechanical keyboard on sale",
+        "Blackboard paint for the kitchen",
+        "Shared clipboard and dashboard themes",
+        "Browse the photo directory",
+        "Two houses isolated by snow",
+        "Museum exhibit gets a new episode",
+        "Mark notes with an asterisk",
+        "Opera auditions fill the auditorium",
+        "New episode on garrisons in Afghanistan",
+        "PCIe slot layout for gamers",
+        "Weekend trip to Lucerne in spring",
+        "Museum night in the city of Basel",
+        "Theatre group earns plaudits",
+        "Brisk trade at the frisky puppy stall",
+        "Surfboarding season opens",
+        "Bioethanol pump opens",
+    ],
+)
+def test_words_that_only_contain_a_grc_term_are_not_grc_content(text):
+    assert _has_grc_content(text) is False
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Risks grow",
+        "Boardroom dispute",
+        "Subcommittee report",
+        "Policymakers meet",
+        "Deregulatory agenda for AI announced",
+        "Auditees refuse",
+        "Hiring a vCISO for small firms",
+        "NISTCSF mapping",
+        "#third_party_risk survey",
+        "Joint security advisory",
+        # These hold a term only by accident, but they are often enforcement news.
+        "Federal Aviation Administration fines Boeing",
+        "Communications ministry fines search firm",
+        "Administrative law judge upholds fine on broker",
+        "EU supervisors designate critical ICT providers",
+        "Proxy advisors sue Texas over new law",
+        "Market admin gets nine years in prison",
+        "Airline adopts poison pill to fend off takeover",
+        "Benchmark administrators face new EU regime",
+        "Exchange fined for disorderly trading",
+        "Investors oppose over-boarded chairs",
+        "21CFR Section 11 deadline nears",
+        "Investors vote against overboarded chairs",
+        "Banks rebuild client onboarding after fines",
+        "MiFID III: what brokers should expect",
+        "Brokers fined for MiFID infringements",
+        "UK delays Basel implementation by a year",
+        "Lenders push back on Basel\nIndustry groups object",
+        "US scales back Basel | Banking news",
+        "Which SOC 2 type is right for a startup",
+        "SOC 2 Type III explained",
+        "Starboard wins three seats at drug maker",
+        "Colorado passes neurodata protection law",
+        # An unrelated word does not hide a term beside it.
+        "Keyboard maker's board resigns",
+        "Directory audit published",
+    ],
+)
+def test_a_term_inside_any_other_word_is_still_grc_content(text):
+    assert _has_grc_content(text) is True
+
+
+def test_a_word_containing_a_grc_term_does_not_override_a_model_rejection():
+    article = _article("Clicky keyboard on sale", "An asterisk marks isolated directory listings.")
+    entity, risk = local_overrides(article)
+    assert workflow_selected(entity=entity, risk=risk, model=False) is False
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "EU policymakers agree AI liability law",
+        "Insurer tells policyholders of record exposure",
+        "Unaudited AI models used in lending",
+        "Bank fined for misreporting trades",
+        "Supervisory authorities fine retailer",
+        "Agencies publish deregulatory agenda for AI rules",
+        "Small firms hire a vCISO",
+        "Remote administration advisory",
+    ],
+)
+def test_a_governance_compound_keeps_an_article_the_model_rejects(title):
+    entity, risk = local_overrides(_article(title, ""))
+    assert (entity, risk) == (True, False)
+    assert workflow_selected(entity=entity, risk=risk, model=False) is True
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Basel III and MiFID II rules", ["BASEL III", "MIFID II"]),
+        ("A SOC 2 Type II report", ["SOC 2 TYPE II"]),
+        ("A SOC 2 Type I report", ["SOC 2 TYPE I"]),
+        ("Offices in Basel include a museum", []),
+    ],
+)
+def test_framework_levels_are_read_as_whole_numerals(text, expected):
+    assert [item.upper() for item in extract_frameworks(text)] == expected
+
+
+def test_retail_is_not_read_from_inside_another_word():
+    assert extract_industries("Firetail nesting season") == []
+    assert extract_industries("A retailer closed") == ["Retail"]
+
+
+def test_regulation_type_is_read_as_a_whole_numeral():
+    (found,) = extract_regulations("SOC 2 Type II report")
+    assert found.split()[-1] == "II"
+    assert extract_regulations("SOC 2 Type Investigation") == []
+
+
+def test_risk_levels_and_requirements_are_not_read_from_inside_other_words():
+    assert extract_risk_levels("An insignificant risk and a flow risk") == []
+    assert [item["level"] for item in extract_risk_levels("Significant risks remain")] == [
+        "Significant"
+    ]
+    assert extract_compliance_requirements("Annual risk assessments") == ["Risk Assessment"]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Phone accessories", []),
+        ("Convicted as an accessory to fraud", ["Identity and access security"]),
+        ("Flawless finish", []),
+        ("Accessing accounts", ["Identity and access security"]),
+        ("Patches released", ["Vulnerability and patch management"]),
+        ("Patchwork of state AI laws grows", ["Vulnerability and patch management"]),
+        ("Patchwork hackers target ministries", ["Vulnerability and patch management"]),
+        ("Flaws found", ["Vulnerability and patch management"]),
+    ],
+)
+def test_risk_categories_skip_other_words_with_the_same_opening(text, expected):
+    assert detect_risk_categories(text) == expected

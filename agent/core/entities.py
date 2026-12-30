@@ -27,10 +27,19 @@ _EXACT_RISK_KEYWORDS = frozenset(
 )
 
 
+# Risk keywords match as stems. These endings turn a stem into an unrelated word.
+_UNRELATED_RISK_ENDINGS: dict[str, str] = {
+    "access": r"ories",
+    "flaw": r"less(?:ly)?",
+}
+
+
 def _risk_keyword_pattern(keyword: str) -> re.Pattern[str]:
     """Compile a boundary-aware pattern so short acronyms and IDs do not match inside words."""
     escaped = r"[ \t]+".join(re.escape(part) for part in keyword.split())
     trailing = r"(?!\w)" if keyword[-1].isdigit() or keyword in _EXACT_RISK_KEYWORDS else ""
+    if keyword in _UNRELATED_RISK_ENDINGS:
+        trailing = rf"(?!(?:{_UNRELATED_RISK_ENDINGS[keyword]})\b)"
     return re.compile(rf"(?<!\w){escaped}{trailing}", re.IGNORECASE)
 
 
@@ -72,13 +81,13 @@ def extract_entities(text: str) -> Dict[str, Any]:
 
 _REGULATION_PATTERNS: tuple[re.Pattern[str], ...] = (
     # Common regulation patterns
-    re.compile(r"SOX\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-    re.compile(r"Sarbanes[-\s]?Oxley\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-    re.compile(r"GDPR\s+(?:Article\s+)?(\d+)", re.IGNORECASE),
-    re.compile(r"CCPA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-    re.compile(r"HIPAA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
-    re.compile(r"PCI\s+DSS\s+(?:v)?(\d+\.\d+)", re.IGNORECASE),
-    re.compile(r"SOC\s+(\d+)\s+Type\s+([I|II])", re.IGNORECASE),
+    re.compile(r"\bSOX\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"\bSarbanes[-\s]?Oxley\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"\bGDPR\s+(?:Article\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"\bCCPA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"\bHIPAA\s+(?:Section\s+)?(\d+)", re.IGNORECASE),
+    re.compile(r"\bPCI\s+DSS\s+(?:v)?(\d+\.\d+)", re.IGNORECASE),
+    re.compile(r"\bSOC\s+(\d+)\s+Type\s+(II|I)\b", re.IGNORECASE),
     # General regulation pattern
     re.compile(r"([A-Z]{2,})\s+(?:Section|Article|Rule)\s+(\d+(?:\.\d+)?)", re.IGNORECASE),
 )
@@ -86,23 +95,23 @@ _REGULATION_PATTERNS: tuple[re.Pattern[str], ...] = (
 _FRAMEWORK_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
     re.compile(pattern, re.IGNORECASE)
     for pattern in (
-        r"ISO\s+27001(?::\d{4})?",
-        r"ISO\s+27002(?::\d{4})?",
-        r"NIST\s+(?:CSF|Cybersecurity\s+Framework)",
+        r"\bISO\s+27001(?::\d{4})?",
+        r"\bISO\s+27002(?::\d{4})?",
+        r"\bNIST\s+(?:CSF|Cybersecurity\s+Framework)",
         r"\b(?:NIST[ \t]+)?SP[ \t]+800-\d+\b",
         r"\bCNSA[ \t]+(?:Suite[ \t]+)?2\.0\b",
         r"\bFIPS[ \t]+(?:PUB[ \t]+)?\d{3}(?:-\d+)?\b",
         r"\bML-KEM(?:-\d+)?\b",
         r"\bML-DSA(?:-\d+)?\b",
         r"\bSLH-DSA(?:-(?:SHA2|SHAKE)-\d+[sf])?\b",
-        r"COBIT\s+(?:\d+(?:\.\d+)?)?",
-        r"COSO\s+(?:ERM|Internal\s+Control)?",
-        r"ITIL\s+(?:v?\d+)?",
-        r"SOC\s+\d+\s+Type\s+[I|II]",
-        r"PCI\s+DSS\s+v?\d+\.\d+",
+        r"\bCOBIT\s+(?:\d+(?:\.\d+)?)?",
+        r"\bCOSO\s+(?:ERM|Internal\s+Control)?",
+        r"\bITIL\s+(?:v?\d+)?",
+        r"\bSOC\s+\d+\s+Type\s+(?:II|I)\b",
+        r"\bPCI\s+DSS\s+v?\d+\.\d+",
         r"FFIEC",
-        r"BASEL\s+[I|II|III]",
-        r"MiFID\s+[I|II]",
+        r"\bBASEL\s+(?:III|II|IV|I)\b",
+        r"\bMiFID\s+(?:III|II|I)\b",
     )
 )
 
@@ -140,7 +149,7 @@ _INDUSTRY_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
         r"utilities",
         r"telecommunications",
         r"manufacturing",
-        r"retail",
+        r"\bretail",
         r"technology",
         r"government",
         r"public\s+sector",
@@ -186,9 +195,9 @@ _REGULATORY_BODY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
 )
 
 _RISK_LEVEL_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"(high|medium|low|critical)\s+risk", re.IGNORECASE),
-    re.compile(r"risk\s+(?:level|rating):\s*(high|medium|low|critical)", re.IGNORECASE),
-    re.compile(r"(significant|material|immaterial)\s+(?:risk|impact)", re.IGNORECASE),
+    re.compile(r"\b(high|medium|low|critical)\s+risk(?=s?\b)", re.IGNORECASE),
+    re.compile(r"\brisk\s+(?:level|rating):\s*(high|medium|low|critical)\b", re.IGNORECASE),
+    re.compile(r"\b(significant|material|immaterial)\s+(?:risk|impact)(?=s?\b)", re.IGNORECASE),
 )
 
 _GRC_KEYWORDS_LOWER: tuple[str, ...] = tuple(
@@ -252,6 +261,30 @@ _GOVERNANCE_TERMS: tuple[str, ...] = (
     "officer",
     "committee",
     "oversight",
+)
+
+# These count as GRC content without a full version: "MiFID rules", "a SOC 2 type", "Basel
+# implementation", "Basel | Banking news". Basel alone is a city.
+_NAMED_FRAMEWORKS = re.compile(r"\bmifid\b|\bsoc\s+\d+\s+type\b|\bbasel\s+[i|]", re.IGNORECASE)
+
+# Ordinary words that only happen to contain a term: board, director, risk, audit, ISO, NIST
+# or PCI. A term inside any other word still counts, so "policymaker" and "vCISO" do.
+_UNRELATED_WORDS = re.compile(
+    r"(?<![\w-])(?:"
+    r"(?:a|bill|black|card|clip|cup|dash|key|leader|mother|out|score|skate|snow|story"
+    r"|surf|switch|white)board\w*"
+    r"|overboard|board(?:ed|ing)"
+    r"|director(?:y|ies)"
+    r"|asterisk\w*|brisk\w*|frisk\w*"
+    r"|audition\w*|auditori(?:um|ums|a)|auditory|plaudits?"
+    r"|isolat\w*|isotop\w*|isomer\w*|isometric\w*"
+    r"|comparisons?|episod\w*|garrisons?|liaisons?|unison|hypervisors?|disorient\w*"
+    r"|harrison|madison|morrison|unisoc"
+    r"|afghanistan|turkmenistan|antagonist\w*|protagonist\w*|feminist\w*"
+    r"|deterministic\w*|opportunistic\w*"
+    r"|pcie"
+    r")\b",
+    re.IGNORECASE,
 )
 
 
@@ -374,13 +407,15 @@ def analyze_article_grc_content(article: Dict[str, Any]) -> Dict[str, Any]:
     result["risk_levels"] = extract_risk_levels(text)
 
     # Check for GRC keywords
-    title_lower = article.get("title", "").lower()
-    content_lower = text.lower()
+    content_lower = _UNRELATED_WORDS.sub(" ", text).lower()
 
     for keyword in _GRC_KEYWORDS_LOWER:
-        if keyword in title_lower or keyword in content_lower:
+        if keyword in content_lower:
             result["has_grc_content"] = True
             break
+
+    if _NAMED_FRAMEWORKS.search(text):
+        result["has_grc_content"] = True
 
     # Additional checks for GRC content
     if result["regulations"] or result["frameworks"] or result["regulatory_bodies"]:
