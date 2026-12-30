@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import runpy
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -280,3 +281,370 @@ def test_contract_v7_plan_with_ai_governance_passes_eligible_plan_and_renders():
     assert "Findings span 1 of 10 control areas" in html
     assert '<th scope="row">AI and agentic governance</th>' in html
     assert "ISO/IEC 42001:2023" in html
+
+
+def test_compact_vertical_rhythm_full_width_finding_body_and_zero_radius():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+
+    app_header = _css_block(css, ".app-header")
+    assert "padding: 22px 0 18px;" in app_header
+    header_title = _css_block(css, ".app-header .title")
+    assert "clamp(30px, 3.6vw, 42px)" in header_title
+    assert "62px" not in header_title
+
+    card = _css_block(css, ".card")
+    assert "padding: 24px 0 28px;" in card
+    sidebar = _css_block(css, ".sidebar")
+    assert "padding: 24px 0;" in sidebar
+    assert "gap: 26px;" in _css_block(css, ".review-map")
+
+    finding = _css_block(css, ".finding")
+    assert "margin: 20px 0 0;" in finding
+    assert "padding: 18px 0 4px;" in finding
+
+    finding_body = _css_block(css, ".finding-body")
+    assert "margin: 16px 0 0;" in finding_body
+    assert "82px" not in finding_body
+
+    for selector in (
+        ".glance-breakdown",
+        ".glance-bar",
+        ".glance-bar-segment",
+        ".glance-swatch",
+        ".archive-control-chip",
+    ):
+        assert "border-radius: 0;" in _css_block(css, selector)
+
+
+def test_sentence_case_micro_headers_and_muted_monospace_model_slugs():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+
+    uppercase_selectors: list[str] = []
+    for match in re.finditer(r"([^{}@]+)\{([^{}]+)\}", css):
+        selector_text = " ".join(match.group(1).split())
+        body = match.group(2)
+        if re.search(r"text-transform\s*:\s*uppercase\b", body):
+            uppercase_selectors.extend(
+                part.strip() for part in selector_text.split(",") if part.strip()
+            )
+    assert sorted(uppercase_selectors) == [".brand-kicker", ".exhibit-label"]
+
+    micro_group = _css_block(
+        css,
+        ".small-caps-label, .key-messages-title, .glance-label, "
+        ".finding-evidence figcaption, .finding-actions dt, "
+        ".findings-table th, .coverage-table thead th",
+    )
+    assert "font: 650 13px/1.3" in micro_group
+    assert "text-transform: none;" in micro_group
+
+    for selector in (
+        ".report-meta dt",
+        ".control-activity-table thead th",
+        ".archive-field label",
+    ):
+        block = _css_block(css, selector)
+        assert "font-weight: 650;" in block
+        assert "text-transform: none;" in block
+
+    model_dd = _css_block(css, ".report-meta-model dd")
+    assert "color: var(--muted);" in model_dd
+    assert "font-size: 13px;" in model_dd
+    assert "monospace" in model_dd
+
+    sample_meta = (
+        '<div class="report-meta-item"><dt>Source</dt><dd>SentryDigest</dd></div>'
+        '<div class="report-meta-item"><dt>Authoring model</dt><dd>vendor/model-a</dd></div>'
+        '<div class="report-meta-item"><dt>Requested route</dt><dd>openrouter/route-b</dd></div>'
+    )
+    marked = BUILDER["_mark_model_route_meta_html"](sample_meta)
+    assert '<div class="report-meta-item"><dt>Source</dt><dd>SentryDigest</dd></div>' in marked
+    assert (
+        '<div class="report-meta-item report-meta-model"><dt>Authoring model</dt>'
+        "<dd>vendor/model-a</dd></div>"
+    ) in marked
+    assert (
+        '<div class="report-meta-item report-meta-model"><dt>Requested route</dt>'
+        "<dd>openrouter/route-b</dd></div>"
+    ) in marked
+
+    committed_index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert '<div class="report-meta-item report-meta-model"><dt>Authoring model</dt>' in committed_index
+    assert '<div class="report-meta-item report-meta-model"><dt>Requested route</dt>' in committed_index
+
+
+def test_glance_priority_micro_bar_and_zero_finding_safety():
+    bar_fn = BUILDER["glance_priority_bar_html"]
+    assert bar_fn(0, 0, 0) == ""
+    assert bar_fn(-1, 2, 0) == ""
+
+    bar = bar_fn(3, 2, 1)
+    assert "NaN" not in bar
+    assert 'class="glance-breakdown"' in bar
+    assert 'role="img"' in bar
+    assert 'style="width: 50%"' in bar
+    assert 'style="width: 33.33%"' in bar
+    assert 'style="width: 16.67%"' in bar
+    assert "3 high" in bar and "2 medium" in bar and "1 low" in bar
+
+    html, _rows = briefing()
+    enhanced = BUILDER["_enhance_glance_html"](html)
+    summary = section(enhanced, "Executive Summary")
+    figures = re.findall(
+        r'<div class="glance-item"><dt class="glance-label">([^<]+)</dt><dd class="glance-value">(\d+)</dd></div>',
+        summary,
+    )
+    assert figures == [
+        ("Findings", "4"),
+        ("High priority", "2"),
+        ("Control areas", "4"),
+        ("Sources reviewed", "12"),
+    ]
+    assert '<div class="glance-breakdown">' in summary
+    assert 'style="width: 50%"' in summary
+    assert "2 high" in summary and "2 medium" in summary
+
+    committed_index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert '<div class="glance-breakdown">' in committed_index
+    assert "NaN%" not in committed_index
+
+
+def test_prerendered_nested_toc_tree_and_app_js_hydration():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+    toc_findings_css = _css_block(css, ".toc-findings")
+    assert "border-left: 1px solid var(--rule);" in toc_findings_css
+
+    report_html, rows = briefing()
+    template = (
+        '<time class="subtitle" id="generated">Loading</time>'
+        '<nav id="toc"></nav>'
+        "<!-- PUBLICATION_NOTICE_START --><!-- PUBLICATION_NOTICE_END -->"
+        "<!-- REPORT_CONTENT_START --><!-- REPORT_CONTENT_END -->"
+    )
+    markdown = (
+        "# GRC Intelligence Report - 2026-12-23\n"
+        "**Generated:** 2026-12-23T19:00:00Z\n\n"
+        "## Executive Summary\nText."
+    )
+    built = BUILDER["current_index_html"](template, markdown, report_html=report_html)
+    toc_match = re.search(r'<nav id="toc"[^>]*>([\s\S]*?)</nav>', built)
+    assert toc_match is not None
+    toc_html = toc_match.group(0)
+    assert 'data-prerendered="true"' in toc_html
+    assert '<span class="toc-num">01</span><span class="toc-label">Executive Summary</span>' in toc_html
+    assert '<span class="toc-num">02</span><span class="toc-label">Findings at a glance</span>' in toc_html
+    assert '<span class="toc-num">03</span><span class="toc-label">Evidence and Decisions</span>' in toc_html
+    assert '<ol class="toc-findings">' in toc_html
+    for idx in range(1, len(rows) + 1):
+        assert f'class="toc-finding-link" href="#finding-{idx}"' in toc_html
+        assert f'<span class="toc-finding-num">{idx:02d}</span>' in toc_html
+
+    # Every pre-rendered #toc href resolves to a unique id in the built document.
+    all_ids = re.findall(r'\bid="([^"]+)"', built)
+    assert len(all_ids) == len(set(all_ids)), "duplicate element ids found in built index.html"
+    for href in re.findall(r'href="#([^"]+)"', toc_html):
+        assert href in all_ids
+
+    # Committed site/index.html ships the pre-rendered nested #toc tree.
+    committed_index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert '<nav id="toc" data-prerendered="true"' in committed_index
+    assert '<ol class="toc-findings">' in committed_index
+
+    # Verify app.js preserves the pre-rendered #toc tree and tracks active sections + findings.
+    script = r"""
+const fs = require('fs');
+const vm = require('vm');
+const source = fs.readFileSync(process.argv[1], 'utf8');
+
+function makeNode(tag, opts = {}) {
+  const attrs = { ...(opts.attrs || {}) };
+  const classes = new Set((opts.className || '').split(/\s+/).filter(Boolean));
+  const children = [];
+  const node = {
+    tagName: tag.toUpperCase(),
+    id: opts.id || attrs.id || '',
+    textContent: opts.textContent || '',
+    dataset: { ...(opts.dataset || {}) },
+    parentElement: null,
+    children,
+    classList: {
+      add(name) { classes.add(name); },
+      remove(name) { classes.delete(name); },
+      contains(name) { return classes.has(name); },
+      toggle(name, force) {
+        const active = force === undefined ? !classes.has(name) : Boolean(force);
+        if (active) classes.add(name); else classes.delete(name);
+        return active;
+      },
+    },
+    appendChild(child) {
+      child.parentElement = node;
+      children.push(child);
+      return child;
+    },
+    setAttribute(name, val) {
+      attrs[name] = String(val);
+      if (name === 'id') node.id = String(val);
+    },
+    getAttribute(name) {
+      if (name === 'id' && node.id) return node.id;
+      return name in attrs ? attrs[name] : null;
+    },
+    addEventListener() {},
+    querySelector(sel) { return node.querySelectorAll(sel)[0] || null; },
+    querySelectorAll(sel) {
+      const out = [];
+      function matches(el) {
+        if (sel === '.card') return el.classList.contains('card');
+        if (sel === '.card h2') return el.tagName === 'H2';
+        if (sel === 'h3[id^="finding-"]') return el.tagName === 'H3' && el.id.startsWith('finding-');
+        if (sel === 'a') return el.tagName === 'A';
+        return false;
+      }
+      function walk(el) {
+        for (const child of el.children) {
+          if (matches(child)) out.push(child);
+          walk(child);
+        }
+      }
+      walk(node);
+      return out;
+    },
+  };
+  return node;
+}
+
+const report = makeNode('div', { id: 'report', dataset: { prerendered: 'true' } });
+const summarySection = makeNode('section', { id: 'executive-summary', className: 'card' });
+const summaryH2 = makeNode('h2', { textContent: 'Executive Summary' });
+summarySection.appendChild(summaryH2);
+const evidenceSection = makeNode('section', { id: 'evidence-and-decisions', className: 'card evidence-section' });
+const evidenceH2 = makeNode('h2', { textContent: 'Evidence and Decisions' });
+const finding1 = makeNode('h3', { id: 'finding-1', textContent: 'First finding' });
+evidenceSection.appendChild(evidenceH2);
+evidenceSection.appendChild(finding1);
+report.appendChild(summarySection);
+report.appendChild(evidenceSection);
+
+const toc = makeNode('nav', { id: 'toc', attrs: { 'data-prerendered': 'true' } });
+let innerHtmlWrites = 0;
+Object.defineProperty(toc, 'innerHTML', {
+  get() { return '<ol class="toc-list">...</ol>'; },
+  set() { innerHtmlWrites += 1; },
+});
+const linkSummary = makeNode('a', { className: 'toc-section-link', attrs: { href: '#executive-summary' } });
+const linkEvidence = makeNode('a', { className: 'toc-section-link', attrs: { href: '#evidence-and-decisions' } });
+const linkFinding1 = makeNode('a', { className: 'toc-finding-link', attrs: { href: '#finding-1' } });
+toc.appendChild(linkSummary);
+toc.appendChild(linkEvidence);
+toc.appendChild(linkFinding1);
+
+let observerCallback = null;
+const observed = [];
+const ctx = {
+  URLSearchParams,
+  IntersectionObserver: function (cb) {
+    observerCallback = cb;
+    return {
+      observe(el) { observed.push(el); },
+      disconnect() {},
+    };
+  },
+  window: { addEventListener() {} },
+  document: {
+    body: makeNode('body'),
+    getElementById: id => ({ report, toc }[id] || null),
+    querySelector: () => null,
+  },
+  localStorage: { getItem: () => null, setItem: () => {} },
+  fetch: () => { throw new Error('unexpected fetch'); },
+};
+
+vm.runInNewContext(source, ctx);
+
+if (innerHtmlWrites !== 0) throw new Error('app.js wiped pre-rendered #toc');
+if (summaryH2.id !== '') throw new Error('app.js created duplicate id on h2');
+if (observed.length !== 3) throw new Error(`expected 3 observed headings, got ${observed.length}`);
+
+observerCallback([{ target: summaryH2, isIntersecting: true }]);
+if (!linkSummary.classList.contains('active')) throw new Error('expected summary link active');
+
+observerCallback([{ target: finding1, isIntersecting: true }]);
+if (!linkFinding1.classList.contains('active') || linkSummary.classList.contains('active')) {
+  throw new Error('expected finding-1 link active and summary cleared');
+}
+"""
+    result = subprocess.run(
+        ["node", "-e", script, str(ROOT / "site" / "static" / "app.js")],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_de_echoed_archive_rows_lead_with_timestamp_summary_and_quiet_controls():
+    css = (ROOT / "site" / "static" / "style.css").read_text(encoding="utf-8")
+    chip_css = _css_block(css, ".archive-control-chip")
+    assert "border: 0;" in chip_css
+    assert "background: transparent;" in chip_css
+    assert "padding: 0;" in chip_css
+    row_link_target = _css_block(css, ".archive-list a::after")
+    assert 'content: "";' in row_link_target
+    assert "position: absolute;" in row_link_target
+
+    manifest = {
+        "schema_version": 3,
+        "report_contract_version": 7,
+        "sources": [{"title": "Advisory A", "url": "https://example.test/a"}],
+        "report_plan": {
+            "control_implications": [
+                {
+                    "control_id": "data_protection",
+                    "priority": "high",
+                    "source_ids": [1],
+                    "focus": "Hosted service credentials",
+                    "headline": "Hosted service exposes customer credentials",
+                },
+                {
+                    "control_id": "incident_response",
+                    "priority": "medium",
+                    "source_ids": [1],
+                    "focus": "Response readiness",
+                    "headline": "Incident response escalation update",
+                },
+            ]
+        },
+    }
+    modern_entry = BUILDER["archive_report_entry"](
+        "2026-12-30T00-28-33Z",
+        "GRC Intelligence Report - 2026-12-30",
+        "2026-12-30T00:28:33Z",
+        "December 30, 2026 at 12:28:33 AM UTC",
+        "# GRC Intelligence Report - 2026-12-30\n",
+        manifest,
+    )
+    legacy_tuple = (
+        "2026-08-14T03-10-14Z",
+        "GRC Intelligence Report - 2026-08-14",
+        "2026-08-14T03:10:14Z",
+        "August 14, 2026 at 3:10:14 AM UTC",
+    )
+    archive_html = BUILDER["archive_index_html"]([modern_entry, legacy_tuple])
+
+    assert '<span class="archive-date-day">2026-12-30</span>' in archive_html
+    assert '<span class="archive-date-time">00:28 UTC</span>' in archive_html
+    assert (
+        '<span class="archive-row-summary">Hosted service exposes customer credentials</span>'
+        in archive_html
+    )
+    assert "2 findings" in archive_html and "1 high" in archive_html
+    assert '<span class="archive-meta-sep" aria-hidden="true">&middot;</span>' in archive_html
+    assert '<span class="archive-row-summary">Archived compliance briefing</span>' in archive_html
+    assert "<span>GRC Intelligence Report -" not in archive_html
+    assert '<span class="archive-row-summary">GRC Intelligence Report' not in archive_html
+
+    committed_archive = (ROOT / "site" / "archive" / "index.html").read_text(encoding="utf-8")
+    assert "<span>GRC Intelligence Report -" not in committed_archive
+    assert '<span class="archive-row-summary">GRC Intelligence Report' not in committed_archive
+    assert 'class="archive-row-date"' in committed_archive
+    assert 'class="archive-meta-sep"' in committed_archive

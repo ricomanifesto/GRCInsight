@@ -543,6 +543,187 @@ def _review_map_controls_html(report_html: str) -> str:
     return report_html.replace(marker, marker + controls_html, 1)
 
 
+_MODEL_META_PATTERN = re.compile(
+    r'<div class="report-meta-item">(<dt>(?:Authoring model|Requested route|Model)</dt><dd>)'
+)
+_CARD_SECTION_PATTERN = re.compile(
+    r'(<section\b[^>]*\bclass="[^"]*\bcard\b[^"]*"[^>]*>)\s*'
+    r'(<h2(?:\s+id="([^"]*)")?[^>]*>(.*?)</h2>)',
+    re.DOTALL,
+)
+_FINDING_HEADING_PATTERN = re.compile(
+    r'<h3\b[^>]*\bid="finding-(\d+)"[^>]*>(.*?)</h3>',
+    re.DOTALL,
+)
+_TOC_NAV_PATTERN = re.compile(r'<nav\b[^>]*\bid="toc"[^>]*>.*?</nav>', re.DOTALL)
+_ECHO_TITLE_PATTERN = re.compile(
+    r"^GRC Intelligence Report(?:\s*-\s*\d{4}-\d{2}-\d{2})?$",
+    re.IGNORECASE,
+)
+
+
+def glance_priority_bar_html(high: int, medium: int, low: int) -> str:
+    """Render a sharp-edged proportional priority breakdown micro-bar inside .glance."""
+    if high < 0 or medium < 0 or low < 0:
+        return ""
+    total = high + medium + low
+    if total <= 0:
+        return ""
+    levels = (
+        ("high", "High", high),
+        ("medium", "Medium", medium),
+        ("low", "Low", low),
+    )
+    active = [(slug, label, count) for slug, label, count in levels if count > 0]
+    segments: list[str] = []
+    legend_parts: list[str] = []
+    remaining = 100.0
+    for index, (slug, label, count) in enumerate(active):
+        if index == len(active) - 1:
+            pct = round(remaining, 2)
+        else:
+            pct = round((count / total) * 100.0, 2)
+            remaining = max(0.0, remaining - pct)
+        segments.append(
+            f'<span class="glance-bar-segment priority-{slug}" '
+            f'style="width: {pct:g}%" '
+            f'title="{label}: {count} of {total}"></span>'
+        )
+        legend_parts.append(
+            f'<span class="glance-legend-item priority-{slug}">'
+            f'<span class="glance-swatch" aria-hidden="true"></span>'
+            f"{count} {label.lower()}</span>"
+        )
+    summary_text = ", ".join(f"{count} {label.lower()}" for _slug, label, count in active)
+    aria_label = f"Inferred priority breakdown across {total} findings: {summary_text}"
+    return (
+        '<div class="glance-breakdown">'
+        '<dt class="glance-label">Priority mix</dt>'
+        '<dd class="glance-breakdown-body">'
+        f'<div class="glance-bar" role="img" aria-label="{escape(aria_label, quote=True)}">'
+        f'{"".join(segments)}</div>'
+        f'<div class="glance-legend">{"".join(legend_parts)}</div>'
+        "</dd></div>"
+    )
+
+
+def _enhance_glance_html(report_html: str) -> str:
+    """Append the proportional priority breakdown micro-bar inside .glance."""
+    if 'class="glance"' not in report_html or 'class="glance-breakdown"' in report_html:
+        return report_html
+    table_match = re.search(
+        r'<table class="findings-table">.*?<tbody>(.*?)</tbody></table>',
+        report_html,
+        re.DOTALL,
+    )
+    if table_match is None:
+        return report_html
+    counts = {"high": 0, "medium": 0, "low": 0}
+    for level in re.findall(
+        r'<tr\b[^>]*class="[^"]*\bpriority-(high|medium|low)\b',
+        table_match.group(1),
+    ):
+        counts[level] += 1
+    bar_html = glance_priority_bar_html(
+        counts["high"], counts["medium"], counts["low"]
+    )
+    if not bar_html:
+        return report_html
+    return re.sub(
+        r'(<dl class="glance"[^>]*>.*?)(</dl>)',
+        lambda match: f"{match.group(1)}{bar_html}{match.group(2)}",
+        report_html,
+        count=1,
+        flags=re.DOTALL,
+    )
+
+
+def _mark_model_route_meta_html(report_html: str) -> str:
+    """Tag model/route provenance items so raw identifiers render in muted monospace."""
+    return _MODEL_META_PATTERN.sub(
+        r'<div class="report-meta-item report-meta-model">\1',
+        report_html,
+    )
+
+
+def _slugify_heading(text: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9\s-]", "", text.strip().lower())
+    return re.sub(r"\s+", "-", cleaned) or "section"
+
+
+def _prerender_toc_and_anchors(report_html: str) -> tuple[str, str]:
+    """Ensure every rendered report card has a stable anchor and build a static nested #toc."""
+    used_ids: set[str] = set(re.findall(r'\bid="([^"]+)"', report_html))
+    sections: list[tuple[str, str, bool]] = []
+
+    def attach_section_id(match: re.Match[str]) -> str:
+        section_tag, heading_html, heading_id, raw_heading = match.groups()
+        heading_text = unescape(re.sub(r"<[^>]+>", "", raw_heading)).strip()
+        is_evidence = (
+            "evidence-section" in section_tag
+            or heading_text == "Evidence and Decisions"
+        )
+        section_id_match = re.search(r'\bid="([^"]+)"', section_tag)
+        if heading_id:
+            target_id = heading_id
+            updated_section = section_tag
+        elif section_id_match:
+            target_id = section_id_match.group(1)
+            updated_section = section_tag
+        else:
+            base = _slugify_heading(heading_text)
+            target_id = base
+            suffix = 2
+            while target_id in used_ids:
+                target_id = f"{base}-{suffix}"
+                suffix += 1
+            used_ids.add(target_id)
+            updated_section = f'{section_tag[:-1]} id="{escape(target_id, quote=True)}">'
+        sections.append((target_id, heading_text, is_evidence))
+        return f"{updated_section}{heading_html}"
+
+    anchored_html = _CARD_SECTION_PATTERN.sub(attach_section_id, report_html)
+    if not sections:
+        return anchored_html, '<nav id="toc"></nav>'
+
+    findings = [
+        (int(number), unescape(re.sub(r"<[^>]+>", "", raw_title)).strip())
+        for number, raw_title in _FINDING_HEADING_PATTERN.findall(anchored_html)
+    ]
+    evidence_idx = next(
+        (idx for idx, (_tid, _title, is_ev) in enumerate(sections) if is_ev),
+        -1,
+    )
+
+    items_html: list[str] = []
+    for index, (target_id, heading_text, _is_evidence) in enumerate(sections, start=1):
+        nested_html = ""
+        if findings and index - 1 == evidence_idx:
+            finding_links = "".join(
+                f'<li><a class="toc-finding-link" href="#finding-{num}">'
+                f'<span class="toc-finding-num">{num:02d}</span>'
+                f'<span class="toc-finding-label">{escape(title)}</span>'
+                "</a></li>"
+                for num, title in findings
+            )
+            nested_html = f'<ol class="toc-findings">{finding_links}</ol>'
+        item_class = "toc-item has-children" if nested_html else "toc-item"
+        items_html.append(
+            f'<li class="{item_class}">'
+            f'<a class="toc-section-link" href="#{escape(target_id, quote=True)}">'
+            f'<span class="toc-num">{index:02d}</span>'
+            f'<span class="toc-label">{escape(heading_text)}</span>'
+            f"</a>{nested_html}</li>"
+        )
+
+    toc_html = (
+        '<nav id="toc" data-prerendered="true" aria-label="Report contents">'
+        f'<ol class="toc-list">{"".join(items_html)}</ol>'
+        "</nav>"
+    )
+    return anchored_html, toc_html
+
+
 def current_index_html(
     template: str,
     markdown: str,
@@ -558,7 +739,13 @@ def current_index_html(
     if report_html is None:
         report_html = render_report(markdown, manifest)
     report_html = _review_map_controls_html(report_html)
+    report_html = _enhance_glance_html(report_html)
+    report_html = _mark_model_route_meta_html(report_html)
     report_html, after_report = with_earlier_coverage(report_html, history_html)
+    has_toc = _TOC_NAV_PATTERN.search(template) is not None
+    toc_html = ""
+    if has_toc:
+        report_html, toc_html = _prerender_toc_and_anchors(report_html)
     report_node = (
         f"{REPORT_START}\n"
         f'          <div id="report" class="report" data-prerendered="true" '
@@ -574,6 +761,8 @@ def current_index_html(
     # Windows paths). A callable replacement keeps re.sub from interpreting
     # them as replacement-string escapes or group references.
     built = region.sub(lambda _match: report_node, template)
+    if has_toc:
+        built = _TOC_NAV_PATTERN.sub(lambda _match: toc_html, built, count=1)
     generated_node = (
         f'<time class="subtitle" id="generated" '
         f'datetime="{escape(generated_raw, quote=True)}">'
@@ -1058,6 +1247,9 @@ class ArchiveReportEntry(NamedTuple):
     label: str
     controls: tuple[str, ...] = ()
     search_text: str = ""
+    finding_count: int = 0
+    high_priority_count: int = 0
+    lead_headline: str = ""
 
 
 def _normalize_search_text(parts: Sequence[str]) -> str:
@@ -1094,6 +1286,9 @@ def archive_report_entry(
     control_ids: set[str] = set()
     focus_terms: list[str] = []
     cited_source_ids: set[int] = set()
+    finding_count = 0
+    high_priority_count = 0
+    lead_headline = ""
     sources = (
         manifest["sources"]
         if isinstance(manifest, dict) and isinstance(manifest.get("sources"), list)
@@ -1101,6 +1296,11 @@ def archive_report_entry(
     )
 
     if plan is not None:
+        groups = report_finding_groups(plan)
+        finding_count = len(groups)
+        high_priority_count = sum(1 for group in groups if group[0].priority == "high")
+        if groups:
+            lead_headline = (groups[0][0].headline or groups[0][0].focus).strip()
         for row in plan.control_implications:
             if row.control_id not in CONTROLS:
                 continue
@@ -1115,12 +1315,14 @@ def archive_report_entry(
     elif isinstance(manifest, dict) and isinstance(manifest.get("report_plan"), dict):
         raw_controls = manifest["report_plan"].get("control_implications")
         if isinstance(raw_controls, list):
+            valid_rows: list[dict[str, object]] = []
             for row in raw_controls:
                 if not isinstance(row, dict):
                     continue
                 control_id = row.get("control_id")
                 if not isinstance(control_id, str) or control_id not in CONTROLS:
                     continue
+                valid_rows.append(row)
                 control_ids.add(control_id)
                 for field_name in ("focus", "headline"):
                     value = row.get(field_name)
@@ -1129,6 +1331,23 @@ def archive_report_entry(
                 for source_id in row.get("source_ids") or []:
                     if type(source_id) is int and 1 <= source_id <= len(sources):
                         cited_source_ids.add(source_id)
+            finding_count = len(valid_rows)
+            high_priority_count = sum(
+                1 for row in valid_rows if row.get("priority") == "high"
+            )
+            priority_rank = {"high": 0, "medium": 1, "low": 2}
+            ordered_rows = sorted(
+                valid_rows,
+                key=lambda row: priority_rank.get(str(row.get("priority", "")), 3),
+            )
+            for row in ordered_rows:
+                candidate = (
+                    str(row.get("headline") or "").strip()
+                    or str(row.get("focus") or "").strip()
+                )
+                if candidate:
+                    lead_headline = candidate
+                    break
     elif markdown and sources:
         cited_source_ids = _extract_legacy_cited_source_ids(markdown, sources)
 
@@ -1164,6 +1383,9 @@ def archive_report_entry(
         label=label,
         controls=sorted_controls,
         search_text=_normalize_search_text(search_parts),
+        finding_count=finding_count,
+        high_priority_count=high_priority_count,
+        lead_headline=lead_headline,
     )
 
 
@@ -1189,6 +1411,9 @@ def _coerce_archive_entry(
             entry.label,
             controls,
             search_text,
+            entry.finding_count,
+            entry.high_priority_count,
+            entry.lead_headline,
         )
     report_key, title, generated_at, label = entry
     return ArchiveReportEntry(
@@ -1199,6 +1424,29 @@ def _coerce_archive_entry(
         controls=(),
         search_text=_normalize_search_text([report_key, generated_at[:10], title, label]),
     )
+
+
+def _archive_row_summary(entry: ArchiveReportEntry) -> str:
+    if entry.lead_headline:
+        return entry.lead_headline
+    cleaned_title = entry.title.strip()
+    if cleaned_title and not _ECHO_TITLE_PATTERN.fullmatch(cleaned_title):
+        return cleaned_title
+    if entry.finding_count > 0:
+        noun = "finding" if entry.finding_count == 1 else "findings"
+        return f"{entry.finding_count} compliance {noun}"
+    return "Archived compliance briefing"
+
+
+def _archive_row_counts_html(entry: ArchiveReportEntry) -> str:
+    if entry.finding_count <= 0:
+        return ""
+    noun = "finding" if entry.finding_count == 1 else "findings"
+    parts = [f"{entry.finding_count} {noun}"]
+    if entry.high_priority_count > 0:
+        parts.append(f"{entry.high_priority_count} high")
+    sep = ' <span class="archive-meta-sep" aria-hidden="true">&middot;</span> '
+    return f'<span class="archive-item-counts">{sep.join(parts)}</span>'
 
 
 def _secondary_page_json_ld(
@@ -1302,22 +1550,36 @@ def archive_index_html(
         ]
     )
     rendered_items: list[str] = []
+    meta_sep = ' <span class="archive-meta-sep" aria-hidden="true">&middot;</span> '
     for entry in entries:
-        chips = ""
+        edition_dt = parse_generated(entry.generated_at)
+        edition_date = edition_dt.strftime("%Y-%m-%d")
+        edition_time = edition_dt.strftime("%H:%M UTC")
+        summary_text = _archive_row_summary(entry)
+        counts_html = _archive_row_counts_html(entry)
+        controls_html = ""
         if entry.controls:
-            chip_spans = "".join(
+            control_spans = meta_sep.join(
                 f'<span class="archive-control-chip">{escape(CONTROLS[cid][0])}</span>'
                 for cid in entry.controls
             )
-            chips = f'<div class="archive-item-controls" aria-label="Control areas">{chip_spans}</div>'
+            controls_html = (
+                f'<div class="archive-item-controls" aria-label="Control areas">'
+                f"{control_spans}</div>"
+            )
         rendered_items.append(
-            f'<li data-report-key="{escape(entry.report_key, quote=True)}" '
+            f'<li class="archive-row" data-report-key="{escape(entry.report_key, quote=True)}" '
             f'data-controls="{escape(",".join(entry.controls), quote=True)}" '
             f'data-search="{escape(entry.search_text, quote=True)}">'
-            f'<a href="{escape(entry.report_key, quote=True)}/">'
-            f"<span>{escape(entry.title)}</span>"
-            f'<time datetime="{escape(entry.generated_at, quote=True)}">{escape(entry.label)}</time>'
-            f"</a>{chips}</li>"
+            f'<a class="archive-row-link" href="{escape(entry.report_key, quote=True)}/">'
+            f'<time class="archive-row-date" datetime="{escape(entry.generated_at, quote=True)}" '
+            f'title="{escape(entry.label, quote=True)}">'
+            f'<span class="archive-date-day">{edition_date}</span>'
+            f'<span class="archive-date-time">{edition_time}</span>'
+            f"</time>"
+            f'<span class="archive-row-summary">{escape(summary_text)}</span>'
+            f"{counts_html}"
+            f"</a>{controls_html}</li>"
         )
     items = "\n".join(rendered_items)
     if not items:
@@ -1585,6 +1847,9 @@ def _build_cached_report(
     *,
     archive_controls: tuple[str, ...] = (),
     archive_search_text: str = "",
+    archive_finding_count: int = 0,
+    archive_high_priority_count: int = 0,
+    archive_lead_headline: str = "",
 ) -> CachedReport:
     if plan is None:
         return CachedReport(
@@ -1596,6 +1861,9 @@ def _build_cached_report(
             regulatory_rows=0,
             archive_controls=archive_controls,
             archive_search_text=archive_search_text,
+            archive_finding_count=archive_finding_count,
+            archive_high_priority_count=archive_high_priority_count,
+            archive_lead_headline=archive_lead_headline,
         )
     findings = source_history.findings_from_plan(report_finding_groups(plan), manifest["sources"])
     anchors = frozenset(
@@ -1610,6 +1878,9 @@ def _build_cached_report(
         regulatory_rows=len(plan.regulatory_changes),
         archive_controls=archive_controls,
         archive_search_text=archive_search_text,
+        archive_finding_count=archive_finding_count,
+        archive_high_priority_count=archive_high_priority_count,
+        archive_lead_headline=archive_lead_headline,
     )
 
 
@@ -1966,6 +2237,9 @@ def expected_outputs(
                     0,
                     derived_archive.controls,
                     derived_archive.search_text,
+                    derived_archive.finding_count,
+                    derived_archive.high_priority_count,
+                    derived_archive.lead_headline,
                 )
             )
             continue
@@ -1977,6 +2251,9 @@ def expected_outputs(
                     html,
                     archive_controls=derived_archive.controls,
                     archive_search_text=derived_archive.search_text,
+                    archive_finding_count=derived_archive.finding_count,
+                    archive_high_priority_count=derived_archive.high_priority_count,
+                    archive_lead_headline=derived_archive.lead_headline,
                 )
             )
         except Exception as error:  # noqa: BLE001 - optional projection, never a publication gate
@@ -1992,6 +2269,9 @@ def expected_outputs(
                     0,
                     derived_archive.controls,
                     derived_archive.search_text,
+                    derived_archive.finding_count,
+                    derived_archive.high_priority_count,
+                    derived_archive.lead_headline,
                 )
             )
 
@@ -2080,6 +2360,9 @@ def expected_outputs(
                 label=label,
                 controls=entry.archive_controls,
                 search_text=entry.archive_search_text,
+                finding_count=entry.archive_finding_count,
+                high_priority_count=entry.archive_high_priority_count,
+                lead_headline=entry.archive_lead_headline,
             )
         )
     outputs[ARCHIVE_DIR / "index.html"] = archive_index_html(archive_entries, archive_history)
