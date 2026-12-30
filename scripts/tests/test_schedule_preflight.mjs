@@ -309,6 +309,29 @@ test('schedule runs generation when an unresolved invocation is present without 
   assert.equal(result.unresolved_key, 'digest:in-flight');
 });
 
+test('schedule leaves a generation that ended unresolved to admission, which reports the hold', async () => {
+  let fetchCalled = false;
+  const result = await evaluateSchedulePreflight({
+    eventName: 'schedule',
+    fetchUrl: async () => {
+      fetchCalled = true;
+      return { status: 200, body: makeDescriptor({ digest_content_digest: DIGEST_A }) };
+    },
+    admissionFactory: fakeAdmissionFactory([
+      { stage: 'admitted', admission_key: 'digest:held', digest_content_digest: DIGEST_A },
+      { stage: 'invoked', admission_key: 'digest:held' },
+      { stage: 'unresolved', admission_key: 'digest:held', outcome: 'failed' },
+    ]),
+    readConfig: fakeConfig,
+    now: FIXED_NOW,
+  });
+
+  assert.equal(fetchCalled, false);
+  assert.equal(result.should_run, true);
+  assert.equal(result.reason, 'unresolved_invocation_present');
+  assert.equal(result.unresolved_key, 'digest:held');
+});
+
 test('schedule fails open on descriptor network error, non-200 status, or invalid payload', async () => {
   const records = [
     {
