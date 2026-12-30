@@ -82,15 +82,6 @@ RENDERER_JS = SITE_DIR / "static" / "renderer.js"
 STYLE_CSS = SITE_DIR / "static" / "style.css"
 SOCIAL_PREVIEW_PNG = SITE_DIR / "static" / "social-preview.png"
 ASSETS_IMAGES_DIR = REPO_ROOT / "assets" / "images"
-SITE_ICON_SVG = SITE_DIR / "static" / "icon.svg"
-ASSET_ICON_SVG = ASSETS_IMAGES_DIR / "icon.svg"
-SITE_FAVICON_ICO = SITE_DIR / "static" / "favicon.ico"
-ASSET_FAVICON_ICO = ASSETS_IMAGES_DIR / "favicon.ico"
-SITE_APPLE_TOUCH_ICON_PNG = SITE_DIR / "static" / "apple-touch-icon.png"
-ASSET_APPLE_TOUCH_ICON_PNG = ASSETS_IMAGES_DIR / "apple-touch-icon.png"
-ASSET_SOCIAL_PREVIEW_PNG = ASSETS_IMAGES_DIR / "social-preview.png"
-ASSET_LOCKUP_LIGHT_PNG = ASSETS_IMAGES_DIR / "logo-lockup-light.png"
-ASSET_LOCKUP_DARK_PNG = ASSETS_IMAGES_DIR / "logo-lockup-dark.png"
 ICO_THREE_FRAME_HEADER = b"\x00\x00\x01\x00\x03\x00"
 SOCIAL_PREVIEW_WIDTH = 1280
 SOCIAL_PREVIEW_HEIGHT = 640
@@ -1601,43 +1592,22 @@ def _read_png_ihdr(path: Path) -> tuple[int, int, int, int]:
 
 
 def validate_brand_assets(
-    *,
-    site_icon_svg: Path | None = None,
-    asset_icon_svg: Path | None = None,
-    site_favicon_ico: Path | None = None,
-    asset_favicon_ico: Path | None = None,
-    site_apple_touch_icon: Path | None = None,
-    asset_apple_touch_icon: Path | None = None,
-    lockup_light: Path | None = None,
-    lockup_dark: Path | None = None,
-    site_social_preview: Path | None = None,
-    asset_social_preview: Path | None = None,
-    assets_images_dir: Path | None = None,
+    static_dir: Path = SITE_DIR / "static", assets_dir: Path = ASSETS_IMAGES_DIR
 ) -> None:
-    resolved_site_icon_svg = (
-        site_icon_svg if site_icon_svg is not None else SITE_ICON_SVG
-    )
-    resolved_site_favicon_ico = (
-        site_favicon_ico if site_favicon_ico is not None else SITE_FAVICON_ICO
-    )
-    resolved_site_apple_touch_icon = (
-        site_apple_touch_icon
-        if site_apple_touch_icon is not None
-        else SITE_APPLE_TOUCH_ICON_PNG
-    )
-    resolved_site_social_preview = (
-        site_social_preview if site_social_preview is not None else SOCIAL_PREVIEW_PNG
-    )
+    site_icon_svg = static_dir / "icon.svg"
+    site_favicon_ico = static_dir / "favicon.ico"
+    site_apple_touch_icon = static_dir / "apple-touch-icon.png"
+    site_social_preview = static_dir / "social-preview.png"
 
     for path in (
-        resolved_site_icon_svg,
-        resolved_site_favicon_ico,
-        resolved_site_apple_touch_icon,
+        site_icon_svg,
+        site_favicon_ico,
+        site_apple_touch_icon,
     ):
         if not path.is_file():
             fail(f"missing brand asset: {path.name}")
 
-    site_svg_bytes = resolved_site_icon_svg.read_bytes()
+    site_svg_bytes = site_icon_svg.read_bytes()
     try:
         svg_text = site_svg_bytes.decode("utf-8")
     except UnicodeDecodeError:
@@ -1660,100 +1630,59 @@ def validate_brand_assets(
         if forbidden_token in svg_text:
             fail(f"icon.svg contains forbidden token: {forbidden_token}")
 
-    site_ico_bytes = resolved_site_favicon_ico.read_bytes()
+    site_ico_bytes = site_favicon_ico.read_bytes()
     if not site_ico_bytes.startswith(ICO_THREE_FRAME_HEADER):
         fail("favicon.ico must be a 3-image ICO header")
 
-    site_apple_bytes = resolved_site_apple_touch_icon.read_bytes()
-    apple_ihdr = _read_png_ihdr(resolved_site_apple_touch_icon)
+    site_apple_bytes = site_apple_touch_icon.read_bytes()
+    apple_ihdr = _read_png_ihdr(site_apple_touch_icon)
     if apple_ihdr != (180, 180, 8, 2):
         fail(
             "apple-touch-icon.png must have 180x180 8-bit RGB IHDR "
             f"(got {apple_ihdr})"
         )
 
-    explicit_asset_overrides = any(
-        override is not None
-        for override in (
-            asset_icon_svg,
-            asset_favicon_ico,
-            asset_apple_touch_icon,
-            lockup_light,
-            lockup_dark,
-            asset_social_preview,
-        )
-    )
-    resolved_assets_dir = (
-        assets_images_dir if assets_images_dir is not None else ASSETS_IMAGES_DIR
-    )
-    if not explicit_asset_overrides and not resolved_assets_dir.is_dir():
+    if not assets_dir.is_dir():
         return
 
-    resolved_asset_icon_svg = (
-        asset_icon_svg
-        if asset_icon_svg is not None
-        else resolved_assets_dir / "icon.svg"
-    )
-    resolved_asset_favicon_ico = (
-        asset_favicon_ico
-        if asset_favicon_ico is not None
-        else resolved_assets_dir / "favicon.ico"
-    )
-    resolved_asset_apple_touch_icon = (
-        asset_apple_touch_icon
-        if asset_apple_touch_icon is not None
-        else resolved_assets_dir / "apple-touch-icon.png"
-    )
-    resolved_lockup_light = (
-        lockup_light
-        if lockup_light is not None
-        else resolved_assets_dir / "logo-lockup-light.png"
-    )
-    resolved_lockup_dark = (
-        lockup_dark
-        if lockup_dark is not None
-        else resolved_assets_dir / "logo-lockup-dark.png"
-    )
-    resolved_asset_social_preview = (
-        asset_social_preview
-        if asset_social_preview is not None
-        else resolved_assets_dir / "social-preview.png"
-    )
+    asset_icon_svg = assets_dir / "icon.svg"
+    asset_favicon_ico = assets_dir / "favicon.ico"
+    asset_apple_touch_icon = assets_dir / "apple-touch-icon.png"
+    lockup_light = assets_dir / "logo-lockup-light.png"
+    lockup_dark = assets_dir / "logo-lockup-dark.png"
+    asset_social_preview = assets_dir / "social-preview.png"
 
     for path in (
-        resolved_asset_icon_svg,
-        resolved_asset_favicon_ico,
-        resolved_asset_apple_touch_icon,
-        resolved_lockup_light,
-        resolved_lockup_dark,
-        resolved_site_social_preview,
-        resolved_asset_social_preview,
+        asset_icon_svg,
+        asset_favicon_ico,
+        asset_apple_touch_icon,
+        lockup_light,
+        lockup_dark,
+        site_social_preview,
+        asset_social_preview,
     ):
         if not path.is_file():
             fail(f"missing brand asset: {path.name}")
 
-    if site_svg_bytes != resolved_asset_icon_svg.read_bytes():
+    if site_svg_bytes != asset_icon_svg.read_bytes():
         fail("site/static/icon.svg does not match assets/images/icon.svg")
-    if site_ico_bytes != resolved_asset_favicon_ico.read_bytes():
+    if site_ico_bytes != asset_favicon_ico.read_bytes():
         fail("site/static/favicon.ico does not match assets/images/favicon.ico")
-    if site_apple_bytes != resolved_asset_apple_touch_icon.read_bytes():
+    if site_apple_bytes != asset_apple_touch_icon.read_bytes():
         fail(
             "site/static/apple-touch-icon.png does not match "
             "assets/images/apple-touch-icon.png"
         )
 
     for label, lockup_path in (
-        ("logo-lockup-light.png", resolved_lockup_light),
-        ("logo-lockup-dark.png", resolved_lockup_dark),
+        ("logo-lockup-light.png", lockup_light),
+        ("logo-lockup-dark.png", lockup_dark),
     ):
         lockup_ihdr = _read_png_ihdr(lockup_path)
         if lockup_ihdr != (880, 176, 8, 6):
             fail(f"{label} must have 880x176 8-bit RGBA IHDR (got {lockup_ihdr})")
 
-    if (
-        resolved_site_social_preview.read_bytes()
-        != resolved_asset_social_preview.read_bytes()
-    ):
+    if site_social_preview.read_bytes() != asset_social_preview.read_bytes():
         fail(
             "assets/images/social-preview.png does not match "
             "site/static/social-preview.png"

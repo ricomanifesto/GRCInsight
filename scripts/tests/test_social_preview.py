@@ -166,101 +166,77 @@ def test_rejects_wrong_dimensions_palette_mode_and_interlace(tmp_path: Path):
 
 
 def test_brand_asset_contract_rejects_drift_and_invalid_formats(tmp_path: Path):
-    base_kwargs = {
-        "site_icon_svg": tmp_path / "site-icon.svg",
-        "asset_icon_svg": tmp_path / "asset-icon.svg",
-        "site_favicon_ico": tmp_path / "site-favicon.ico",
-        "asset_favicon_ico": tmp_path / "asset-favicon.ico",
-        "site_apple_touch_icon": tmp_path / "site-apple.png",
-        "asset_apple_touch_icon": tmp_path / "asset-apple.png",
-        "lockup_light": tmp_path / "lockup-light.png",
-        "lockup_dark": tmp_path / "lockup-dark.png",
-        "site_social_preview": tmp_path / "site-preview.png",
-        "asset_social_preview": tmp_path / "asset-preview.png",
-    }
+    source_static = check_site_report.SITE_DIR / "static"
+    source_assets = check_site_report.ASSETS_IMAGES_DIR
+    static_dir = tmp_path / "static"
+    assets_dir = tmp_path / "images"
+    static_dir.mkdir()
+    assets_dir.mkdir()
 
     def reset_valid() -> None:
-        icon_bytes = check_site_report.SITE_ICON_SVG.read_bytes()
-        base_kwargs["site_icon_svg"].write_bytes(icon_bytes)
-        base_kwargs["asset_icon_svg"].write_bytes(icon_bytes)
-        ico_bytes = check_site_report.SITE_FAVICON_ICO.read_bytes()
-        base_kwargs["site_favicon_ico"].write_bytes(ico_bytes)
-        base_kwargs["asset_favicon_ico"].write_bytes(ico_bytes)
-        apple_bytes = check_site_report.SITE_APPLE_TOUCH_ICON_PNG.read_bytes()
-        base_kwargs["site_apple_touch_icon"].write_bytes(apple_bytes)
-        base_kwargs["asset_apple_touch_icon"].write_bytes(apple_bytes)
-        base_kwargs["lockup_light"].write_bytes(
-            check_site_report.ASSET_LOCKUP_LIGHT_PNG.read_bytes()
-        )
-        base_kwargs["lockup_dark"].write_bytes(
-            check_site_report.ASSET_LOCKUP_DARK_PNG.read_bytes()
-        )
-        preview_bytes = check_site_report.SOCIAL_PREVIEW_PNG.read_bytes()
-        base_kwargs["site_social_preview"].write_bytes(preview_bytes)
-        base_kwargs["asset_social_preview"].write_bytes(preview_bytes)
+        for name in ("icon.svg", "favicon.ico", "apple-touch-icon.png", "social-preview.png"):
+            content = (source_static / name).read_bytes()
+            (static_dir / name).write_bytes(content)
+            (assets_dir / name).write_bytes(content)
+        for name in ("logo-lockup-light.png", "logo-lockup-dark.png"):
+            (assets_dir / name).write_bytes((source_assets / name).read_bytes())
 
     reset_valid()
-    check_site_report.validate_brand_assets(**base_kwargs)
+    check_site_report.validate_brand_assets(static_dir, assets_dir)
 
     bad_ico = b"\x00\x00\x01\x00\x01\x00"
-    base_kwargs["site_favicon_ico"].write_bytes(bad_ico)
-    base_kwargs["asset_favicon_ico"].write_bytes(bad_ico)
+    (static_dir / "favicon.ico").write_bytes(bad_ico)
+    (assets_dir / "favicon.ico").write_bytes(bad_ico)
     with pytest.raises(SystemExit, match="3-image ICO header"):
-        check_site_report.validate_brand_assets(**base_kwargs)
+        check_site_report.validate_brand_assets(static_dir, assets_dir)
 
     reset_valid()
     rgba_apple = _build_synthetic_preview_png(
         width=180, height=180, color_type=6, pad_bytes=0
     )
-    base_kwargs["site_apple_touch_icon"].write_bytes(rgba_apple)
-    base_kwargs["asset_apple_touch_icon"].write_bytes(rgba_apple)
+    (static_dir / "apple-touch-icon.png").write_bytes(rgba_apple)
+    (assets_dir / "apple-touch-icon.png").write_bytes(rgba_apple)
     with pytest.raises(SystemExit, match="180x180 8-bit RGB IHDR"):
-        check_site_report.validate_brand_assets(**base_kwargs)
+        check_site_report.validate_brand_assets(static_dir, assets_dir)
 
     reset_valid()
     bad_lockup = _build_synthetic_preview_png(
         width=440, height=88, color_type=6, pad_bytes=0
     )
-    base_kwargs["lockup_light"].write_bytes(bad_lockup)
+    (assets_dir / "logo-lockup-light.png").write_bytes(bad_lockup)
     with pytest.raises(SystemExit, match="880x176 8-bit RGBA IHDR"):
-        check_site_report.validate_brand_assets(**base_kwargs)
+        check_site_report.validate_brand_assets(static_dir, assets_dir)
 
     reset_valid()
-    base_kwargs["asset_social_preview"].write_bytes(b"stale")
+    (assets_dir / "social-preview.png").write_bytes(b"stale")
     with pytest.raises(SystemExit, match="social-preview.png does not match"):
-        check_site_report.validate_brand_assets(**base_kwargs)
+        check_site_report.validate_brand_assets(static_dir, assets_dir)
 
 
-def test_brand_assets_validates_staged_site_only_layout(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-):
+def test_brand_assets_validates_staged_site_only_layout(tmp_path: Path):
     staged_static = tmp_path / "site" / "static"
     staged_static.mkdir(parents=True)
     staged_icon = staged_static / "icon.svg"
     staged_ico = staged_static / "favicon.ico"
     staged_apple = staged_static / "apple-touch-icon.png"
 
-    staged_icon.write_bytes(check_site_report.SITE_ICON_SVG.read_bytes())
-    staged_ico.write_bytes(check_site_report.SITE_FAVICON_ICO.read_bytes())
-    staged_apple.write_bytes(check_site_report.SITE_APPLE_TOUCH_ICON_PNG.read_bytes())
+    source_static = check_site_report.SITE_DIR / "static"
+    staged_icon.write_bytes((source_static / "icon.svg").read_bytes())
+    staged_ico.write_bytes((source_static / "favicon.ico").read_bytes())
+    staged_apple.write_bytes((source_static / "apple-touch-icon.png").read_bytes())
 
     missing_assets_dir = tmp_path / "assets" / "images"
     assert not missing_assets_dir.exists()
 
-    monkeypatch.setattr(check_site_report, "ASSETS_IMAGES_DIR", missing_assets_dir)
-    monkeypatch.setattr(check_site_report, "SITE_ICON_SVG", staged_icon)
-    monkeypatch.setattr(check_site_report, "SITE_FAVICON_ICO", staged_ico)
-    monkeypatch.setattr(check_site_report, "SITE_APPLE_TOUCH_ICON_PNG", staged_apple)
-
-    check_site_report.validate_brand_assets()
+    check_site_report.validate_brand_assets(staged_static, missing_assets_dir)
 
     staged_icon.write_text(
         '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#ef4444"/></svg>',
         encoding="utf-8",
     )
     with pytest.raises(SystemExit, match="missing required brand mark token"):
-        check_site_report.validate_brand_assets()
+        check_site_report.validate_brand_assets(staged_static, missing_assets_dir)
 
     staged_icon.unlink()
     with pytest.raises(SystemExit, match="missing brand asset: icon.svg"):
-        check_site_report.validate_brand_assets()
+        check_site_report.validate_brand_assets(staged_static, missing_assets_dir)
