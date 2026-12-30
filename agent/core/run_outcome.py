@@ -105,8 +105,6 @@ class GenerationRunOutcome:
             status="completed",
             analysis_mode="model",
             resolved_model=resolved_model.strip(),
-            refusal_category=None,
-            fallback_reason=None,
         )
 
     @classmethod
@@ -115,9 +113,6 @@ class GenerationRunOutcome:
             kind=GenerationOutcomeKind.EVIDENCE_UNCHANGED,
             status="completed",
             analysis_mode="unchanged",
-            resolved_model="",
-            refusal_category=None,
-            fallback_reason=None,
         )
 
     @classmethod
@@ -126,8 +121,6 @@ class GenerationRunOutcome:
             kind=GenerationOutcomeKind.NO_ELIGIBLE_EVIDENCE,
             status="completed",
             analysis_mode="fallback",
-            resolved_model="",
-            refusal_category=None,
             fallback_reason=fallback_reason,
         )
 
@@ -139,7 +132,6 @@ class GenerationRunOutcome:
             kind=GenerationOutcomeKind.FALLBACK_REFUSED,
             status="completed",
             analysis_mode="fallback",
-            resolved_model="",
             refusal_category=refusal_category,
             fallback_reason=fallback_reason,
         )
@@ -161,20 +153,6 @@ def classify_http_status_category(status_code: int) -> RefusalCategory:
     if status_code == 429:
         return RefusalCategory.PROVIDER_RATE_LIMIT
     if status_code in {408, 504}:
-        return RefusalCategory.PROVIDER_DEADLINE
-    return RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE
-
-
-def classify_provider_error_category(raw_code: object, error_type: str) -> RefusalCategory:
-    """Map a provider error payload code and error_type to a typed RefusalCategory."""
-    int_code = raw_code if type(raw_code) is int else None
-    if int_code == 401 or error_type in {"authentication_error", "invalid_api_key"}:
-        return RefusalCategory.PROVIDER_AUTHENTICATION
-    if int_code == 402 or error_type in {"insufficient_quota", "quota_exceeded"}:
-        return RefusalCategory.PROVIDER_QUOTA
-    if int_code == 429 or error_type == "rate_limit_exceeded":
-        return RefusalCategory.PROVIDER_RATE_LIMIT
-    if int_code in {408, 504} or error_type == "timeout":
         return RefusalCategory.PROVIDER_DEADLINE
     return RefusalCategory.UNCLASSIFIED_PROVIDER_FAILURE
 

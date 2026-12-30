@@ -823,7 +823,7 @@ class OpenRouterClient:
                     observation.record_failure("signal_conflict", "refusal")
                 else:
                     observation.record_failure("completion_shape", "invalid_choice")
-            failures = [self._provider_error(error) for error in errors]
+            failures = [self._analyze_provider_error(error)[0] for error in errors]
             for failure in failures:
                 if not failure.retryable:
                     raise failure
@@ -947,22 +947,6 @@ class OpenRouterClient:
             "OpenRouter response did not include text output",
             retryable=True,
         )
-
-    def _provider_error(
-        self,
-        error: Any,
-        status: int | None = None,
-        *,
-        envelope: dict[str, Any] | None = None,
-        retry_after: float | None = None,
-    ) -> OpenRouterError:
-        """Use only known signals. A denial or unknown field defeats a retry hint."""
-        return self._analyze_provider_error(
-            error,
-            status,
-            envelope=envelope,
-            retry_after=retry_after,
-        )[0]
 
     def _analyze_provider_error(
         self,

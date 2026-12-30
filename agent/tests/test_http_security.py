@@ -338,7 +338,7 @@ def test_enrichment_fetches_concurrently_within_bound_preserving_order_and_isola
 )
 def test_provider_errors_are_typed_bounded_and_application_owned(error):
     client = OpenRouterClient(api_key="synthetic", max_tokens=256)
-    failure = client._provider_error(error)
+    failure = client._analyze_provider_error(error)[0]
     assert isinstance(failure, OpenRouterError)
     assert str(failure) == "OpenRouter generation failed: unknown"
     assert not failure.retryable
@@ -346,8 +346,10 @@ def test_provider_errors_are_typed_bounded_and_application_owned(error):
 
 def test_provider_retry_codes_remain_usable():
     client = OpenRouterClient(api_key="synthetic", max_tokens=256)
-    assert client._provider_error({"code": 429}).retryable
-    assert client._provider_error({"metadata": {"error_type": "provider_overloaded"}}).retryable
+    assert client._analyze_provider_error({"code": 429})[0].retryable
+    assert client._analyze_provider_error({"metadata": {"error_type": "provider_overloaded"}})[
+        0
+    ].retryable
 
 
 def test_model_failure_does_not_reflect_provider_text(monkeypatch):
