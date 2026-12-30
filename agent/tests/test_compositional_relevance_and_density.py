@@ -38,7 +38,6 @@ from services.relevance_selection import (
     plan_selection,
     rescue_co_mentioned_selections,
     selection_records,
-    selection_summary,
 )
 
 GOLDEN_CORPUS_PATH = Path(__file__).parent / "fixtures" / "report_plan_eval" / "golden_traces.json"
@@ -342,16 +341,6 @@ def test_compositional_rescue_is_order_independent_for_both_input_orders(anchor_
     records_keep_first = selection_records(order_keep_first, plan_keep_first)
     assert keep_violations(records_keep_first, 0.95) == ()
 
-    # Content-free diagnostic summary carries rescued_co_mention_count and zero article text.
-    summary = selection_summary(plan_keep_first, records_keep_first)
-    assert summary["rescued_co_mention_count"] == 1
-    assert summary["positions"] == 2
-    assert summary["selected_positions"] == 2
-    assert summary["dropped_positions"] == 0
-    serialized = json.dumps(summary)
-    for leaked in ("Northgate", "CVE-2026", "BOD 26-04", "Primary control", "example.test"):
-        assert leaked not in serialized
-
 
 def test_compositional_rescue_never_rescues_promotional_virtual_events():
     kept = _article(
@@ -470,11 +459,6 @@ def test_keep_uncertain_v2_all_uncertain_batch_and_noise_only_fail_closed():
     assert noise_plan.dispositions == (ACCEPTED_IRRELEVANT, ACCEPTED_IRRELEVANT)
     assert noise_plan.model_selected == (False, False)
     assert noise_plan.rescued_co_mention_count == 0
-    noise_records = selection_records(batch, noise_plan)
-    noise_summary = selection_summary(noise_plan, noise_records)
-    assert noise_summary["selected_positions"] == 0
-    assert noise_summary["dropped_positions"] == 2
-    assert noise_summary["rescued_co_mention_count"] == 0
 
     # Even shared CVEs across an all-irrelevant batch trigger zero model rescues.
     cve_noise = [

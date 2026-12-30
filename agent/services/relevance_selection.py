@@ -12,10 +12,9 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 import hashlib
 import re
-from typing import Any
 
 from core.article_selection import (
     analyze_selected,
@@ -318,13 +317,11 @@ def extract_co_mention_anchors(article: ArticleInput) -> frozenset[str]:
 def rescue_co_mentioned_selections(
     plan: SelectionPlan,
     articles: Sequence[ArticleInput],
-    *,
-    max_anchor_frequency: int = MAX_ANCHOR_BATCH_FREQUENCY,
 ) -> SelectionPlan:
     """Order-independently rescue non-promotional drops sharing kept-item anchors.
 
     Anchors are extracted only from non-promotional kept (accepted_relevant)
-    items and capped at ``max_anchor_frequency`` across the batch so ubiquitous
+    items and capped at ``MAX_ANCHOR_BATCH_FREQUENCY`` across the batch so ubiquitous
     topics never cause runaway promotion. All-uncertain batches keep their
     ``keep-uncertain-v2`` dispositions unchanged, and noise-only batches with
     zero kept items rescue zero items.
@@ -353,15 +350,13 @@ def rescue_co_mentioned_selections(
         batch_frequency.update(anchors)
 
     allowed_anchors = {
-        anchor for anchor, frequency in batch_frequency.items() if frequency <= max_anchor_frequency
+        anchor
+        for anchor, frequency in batch_frequency.items()
+        if frequency <= MAX_ANCHOR_BATCH_FREQUENCY
     }
     seed_profiles = [
-        (article_anchors[index] & allowed_anchors, article_cves[index])
-        for index in kept_indices
-        if article_anchors[index] & allowed_anchors
+        (article_anchors[index] & allowed_anchors, article_cves[index]) for index in kept_indices
     ]
-    if not seed_profiles:
-        return plan
 
     dispositions = list(plan.dispositions)
     model_selected = list(plan.model_selected)
@@ -445,25 +440,6 @@ def plan_selection(
     return plan
 
 
-def selection_summary(
-    plan: SelectionPlan,
-    records: Sequence[SelectionRecord] | None = None,
-) -> dict[str, Any]:
-    """Build a content-free, storage-safe diagnostic summary for one selection plan."""
-    summary: dict[str, Any] = {
-        "policy": SELECTION_POLICY,
-        "route": plan.route,
-        "reason": plan.reason,
-        "rescued_co_mention_count": plan.rescued_co_mention_count,
-    }
-    if records is not None:
-        summary["positions"] = len(records)
-        summary["selected_positions"] = sum(record.workflow_selected is True for record in records)
-        summary["dropped_positions"] = sum(record.workflow_selected is False for record in records)
-        summary["undecided_positions"] = sum(record.workflow_selected is None for record in records)
-    return summary
-
-
 def article_key(url: str) -> str:
     """A stable article identity that carries no article text."""
     return hashlib.sha256(url.encode("utf-8")).hexdigest()
@@ -486,9 +462,6 @@ class SelectionRecord:
     risk_override: bool
     workflow_selected: bool | None
     analyze_selected: bool | None
-
-    def as_dict(self) -> dict[str, Any]:
-        return asdict(self)
 
 
 def selection_records(

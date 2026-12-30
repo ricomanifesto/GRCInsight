@@ -1,5 +1,5 @@
 import asyncio
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -579,7 +579,7 @@ def test_records_and_logs_hold_no_article_text(monkeypatch):
         asyncio.run(model.analyze_articles_for_grc(articles()))
     finally:
         logger.remove(handler)
-    serialized = json.dumps([record.as_dict() for record in model.last_selection_records])
+    serialized = json.dumps([asdict(record) for record in model.last_selection_records])
     for text in ("garden", "Same title", "example.com"):
         assert text not in serialized
         assert not any(text in message for message in messages)
