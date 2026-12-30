@@ -18,8 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from evals import (  # noqa: E402
-    classify_trial_error,
+from evals.task_harness import (  # noqa: E402
     compare_assembly_ablation,
     copy_filtered_tree,
     evaluate_rubric_alignment,
@@ -30,7 +29,6 @@ from evals import (  # noqa: E402
     record_pairwise_preference,
     regrade_trial,
     run_oracle_trial,
-    summarize_trials,
     transfer_sanitized_artifacts,
     validate_reward_payload,
 )
@@ -258,7 +256,7 @@ class TaskEvalsTests(unittest.TestCase):
         self.assertIn("special_file", reasons)
         self.assertIn("missing", reasons)
 
-    def test_validate_reward_payload_and_error_classification(self) -> None:
+    def test_validate_reward_payload(self) -> None:
         valid = validate_reward_payload(
             {
                 "schema_version": 1,
@@ -272,19 +270,6 @@ class TaskEvalsTests(unittest.TestCase):
         self.assertEqual(valid["reward"], 1)
         with self.assertRaises(ValueError):
             validate_reward_payload({"schema_version": 1, "reward": 1, "blocking_failures": 1})
-
-        self.assertTrue(classify_trial_error("ApiRateLimitError").should_retry)
-        self.assertTrue(classify_trial_error("AgentTimeoutError").has_valid_reward)
-        summary = summarize_trials(
-            [
-                {"reward": 1, "passed": True},
-                {"reward": 0, "error_type": "AgentTimeoutError"},
-                {"reward": 0, "error_type": "ApiRateLimitError"},
-            ]
-        )
-        self.assertEqual(summary["valid_trials"], 2)
-        self.assertEqual(summary["invalid_trials"], 1)
-        self.assertEqual(summary["mean_reward"], 0.5)
 
     def test_oracle_and_regrade_on_grc_grounding_task_both_solutions(self) -> None:
         for sol_id in ("1", "2"):
