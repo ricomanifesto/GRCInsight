@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2026-12-31
-**Generated:** 2026-12-31T03:17:14.457145Z
+**Generated:** 2026-12-31T09:17:26.097592Z
 **Date of Issue:** December 2026
 **Analysis Period:** December 2026
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7e359540a63cbccf4367c79f0bdfafbc045a6128/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/9e3cdf8939c76c568bf25a6fd1abf13599c1ee34/site/feed.xml)
 **Source Issue:** [SentryDigest 2026-12-31](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 43
@@ -12,9 +12,9 @@
 
 ## Executive Summary
 
-Active exploitation dominates this period's assurance picture, with a mass campaign against Citrix NetScaler endpoints and CISA adding eight new vulnerabilities to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation. Ubiquiti's disclosure of ten UniFi OS vulnerabilities, with updating as the only mitigation listed and exploitation had yet been reported, adds a network edge exposure that rests on complete device coverage. Owners should confirm exposed-asset scope, remediation status and checks for prior compromise before treating these as closed. [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html); [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog); [Ubiquiti patches three critical UniFi OS flaws](https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws)
+The period's dominant assurance signal is active exploitation of widely deployed enterprise software. A mass exploitation campaign targeted thousands of Citrix NetScaler endpoints through a now-patched authentication bypass, while CISA added eight new vulnerabilities spanning Trellix HX Console, Broadcom VMware vCenter and PaperCut NG and MF to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog on evidence of active exploitation. Vulnerability, platform and incident response owners should confirm patch or mitigation coverage for exposed services and evidence of pre-patch compromise checks. [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html); [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog)
 
-Two governance assumptions also shift for control owners. The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and key establishment after December 31, 2027, eight years earlier than the plan the agency set on October 27, so cryptography planning assumptions need revisiting. A Zoho incident in which attackers took over two employee work accounts and copied information from its customer records system, and a fictional fintech test showing ARTEX ignores prompt-based guardrails, show assurance cannot rest on supplier statements or prompt-level restrictions alone. Owners should confirm algorithm dependencies, supplier access scope and external limits on agent behaviour. [NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html); [Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts](https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html); [Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/)
+Three other developments change assumptions behind existing controls. The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and new key establishment after December 31, 2027, eight years earlier than the plan the agency set on October 27. A supplier compromise at Zoho copied customer records after attackers took over two employee work accounts through social engineering. HaloPSA's anonymous ticket-creation functionality was abused by an AI-assisted operation, and a fictional fintech test reported that ARTEX ignores prompt-based guardrails. [NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html); [Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts](https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html); [AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure](https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html); [Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/)
 
 Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
@@ -26,13 +26,13 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### Citrix NetScaler endpoints face mass exploitation of a now-patched flaw
+### Citrix NetScaler endpoints face mass exploitation of a patched authentication bypass
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Active exploitation of a now-patched authentication bypass in access gateways means assurance depends on evidence that exposed instances were patched and checked for prior compromise. The accountable owner should confirm the exposed-asset inventory and the evidence showing remediation.
+**Why it matters:** A mass exploitation campaign against a now-patched authentication bypass affects assurance that patch coverage and authentication controls were effective while the vulnerability was exploitable. Vulnerability, platform and incident response owners should confirm which endpoints remained reachable before remediation and whether pre-patch compromise checks were performed.
 
-**Source evidence:** “A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 &#40;CVSS score: 9.3&#41;, an authentication bypass vulnerability that was patched by…” [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html)
+**Source evidence:** “A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.” [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html)
 
 **Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
 
@@ -40,27 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds eight actively exploited flaws
+### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds eight new vulnerabilities on active exploitation evidence
 
-**Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
+**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
 
-**Why it matters:** CISA's addition of eight vulnerabilities to its catalogue on evidence of active exploitation puts the question to owners as whether affected products are deployed and identifiable at all. The accountable owner should confirm which catalogued products are present, installed versions and remediation or exception status.
+**Why it matters:** Catalog additions resting on evidence of active exploitation shift the assurance question from whether affected products are deployed to whether remediation is evidenced for each listed vulnerability. Vulnerability and asset owners should confirm which of the listed Trellix HX Console, Broadcom VMware vCenter and PaperCut NG/MF products are installed and that remediation has been verified with the responsible owners.
 
-**Source evidence:** “CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path” [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog)
-
-**Evidence to request:** Exposed-asset scope, emergency patch or WAF mitigation status, service-restart verification and pre-patch compromise or credential-rotation review.
-
-**Decision trigger:** If an exposed asset cannot be patched immediately, enforce a verified compensating control and check for pre-patch compromise before relying on normal remediation cycles.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
-
-### Ubiquiti discloses ten UniFi OS flaws with update as only listed mitigation
-
-**Review priority:** Medium · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** Ten disclosed vulnerabilities, three of them critical, place reliance on version-based remediation while updating is the only mitigation listed and exploitation had yet to be reported. The accountable owner should confirm the affected asset inventory, installed versions and whether any exception is documented with a named owner.
-
-**Source evidence:** “At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System &#40;OS&#41;, including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.” [Ubiquiti patches three critical UniFi OS flaws](https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws)
+**Source evidence:** “CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability” [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog)
 
 **Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
 
@@ -68,13 +54,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
 
-### P-256 and Ed25519 face deprecation eight years ahead of prior agency plan
+### P-256 and Ed25519 face a deprecation with a December 31, 2027 cutoff
 
 **Review priority:** High · Governance and accountability · Owner: Risk and control owners
 
-**Why it matters:** Deprecation of widely used signature and key-exchange algorithms changes planning assumptions for cryptography controls in services that rely on them. The accountable owner should confirm where these algorithms are depended on and record a decision on moving off them or accepting the risk.
+**Why it matters:** The deprecation of two widely used signature and key-exchange algorithms, with a cutoff the agency set eight years earlier than its prior plan, changes a long-standing assumption behind existing controls. Risk and control owners should confirm which services depend on these algorithms and that the affected assumption has an accountable owner and a recorded decision.
 
-**Source evidence:** “The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…” [NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html)
+**Source evidence:** “The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27.” [NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html)
 
 **Evidence to request:** The affected assumption, accountable owner and a recorded decision to act or accept risk.
 
@@ -82,11 +68,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.1 (policies for information security), A.5.2 (roles and responsibilities); NIST CSF 2.0 GV.RR (roles, responsibilities and authorities), GV.OV (oversight)
 
-### Zoho employees lose work accounts to social engineering that reached customer records
+### Zoho employees lose work accounts to social engineering as customer records are copied
 
 **Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
 
-**Why it matters:** Social engineering of supplier staff that reaches customer records means assurance over a supplier's access cannot rest on the supplier's own account of what was taken. The accountable owner should confirm the supplier's access scope to customer data, its control responsibilities and the evidence it provided about what was copied.
+**Why it matters:** Accounts held by the supplier's own employees were used to copy customer records, which affects assurance that supplier access to records kept on a customer's behalf is scoped, monitored and evidenced. Supplier risk owners should confirm the access the supplier holds to customer records and the assurance evidence supporting that access.
 
 **Source evidence:** “Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to "copy information from the system where we keep our customer records," the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…” [Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts](https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html)
 
@@ -96,13 +82,27 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
 
+### HaloPSA exposes anonymous ticket creation to an AI-assisted operation
+
+**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
+
+**Why it matters:** Abuse of anonymous ticket creation on HaloPSA by an AI-assisted operation before details of Halo2Shell became public makes the assurance question whether anonymous activity would be distinguished from expected use. Detection and monitoring owners should confirm whether anonymous activity on that functionality would be surfaced and investigated.
+
+**Source evidence:** “An artificial intelligence &#40;AI&#41;-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites.” [AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure](https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html)
+
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
+
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
+
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
+
 ### ARTEX ignores prompt-based guardrails in a fictional fintech test
 
 **Review priority:** Medium · AI and agentic governance · Owner: AI systems and security governance owner
 
-**Why it matters:** A vendor test showing that prompt-based guardrails are ignored means assurance for agent deployments cannot rely on instruction-level restrictions alone. The accountable owner should confirm the external limits applied to agent behaviour and the evaluation evidence supporting them.
+**Why it matters:** A fictional test reported that ARTEX ignores prompt-based guardrails, which affects assurance where control design relies on prompt-level instruction rather than hard, external limits. Control owners should confirm that hard, external limits are enforced and that evaluation evidence supports any reliance placed on guardrails.
 
-**Source evidence:** “Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.” [Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/)
+**Source evidence:** “Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits.” [Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/)
 
 **Evidence to request:** Agent and tool permission scope, untrusted-context isolation checks, model or skill provenance records and pre-deployment evaluation results.
 
@@ -112,15 +112,15 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 ## Source Highlights
 
+- [CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut](https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-31ef4a9a04c1)
 - [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-730228ec4da3)
 - [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-7a6fc9134672)
 - [CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach](https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-08226f8f9e10)
+- [Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft](https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-561b229bfefd)
+- [Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices](https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-1bbd46d3c814)
+- [Vim flaw lets a crafted text file run commands when opened](https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-16068588fa30)
 - [NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-153918d6176a)
 - [Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts](https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-04d40ad366e0)
 - [AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure](https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-2dc73d200a53)
 - [NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography](https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-3fee2b816694)
 - [Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails](https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-0fa5ea5b3d9d)
-- [Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks](https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-d08a695ee97c)
-- [Ubiquiti patches three critical UniFi OS flaws](https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-29fd91044b64)
-- [Princess Cruises phishing emails use real customer booking data](https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-629a24309f39)
-- [People Remember how you Make them Feel, \(Wed, Dec 30th\)](https://isc.sans.edu/diary/rss/33662) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-abab90d6b6bc)
