@@ -8,105 +8,129 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          3
+          1
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "focus": "Halo Service Solutions HaloPSA",
         "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds eight flaws on active exploitation evidence",
-        "significance": "The listing moves these exposures into confirmed active exploitation, so vulnerability and platform owners should treat remediation as a priority rather than a backlog item. Accountable owners should confirm affected asset scope, emergency remediation or mitigation status and pre-patch exposure checks."
+        "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.",
+        "headline": "Halo Service Solutions HaloPSA joins Known Exploited Vulnerabilities Catalog",
+        "significance": "A catalog entry based on evidence of active exploitation changes how quickly platform and identity owners need verified remediation evidence for an authentication bypass. The accountable owner should confirm affected asset scope, patch status and any compensating mitigation held for deployed systems."
       },
       {
         "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          2
-        ],
-        "focus": "Citrix NetScaler endpoints",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
-        "headline": "Citrix NetScaler endpoints face mass exploitation of now-patched authentication bypass",
-        "significance": "A patched flaw still scanned across thousands of endpoints in 69 countries means patch status alone does not evidence that an exposed endpoint was clean. Access and vulnerability owners should confirm installed versions, session revocation for exposed endpoints and evidence of pre-patch compromise review."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
-          7
+          9
         ],
         "focus": "Legacy Central platform",
         "evidence_origin": "summary",
         "evidence_excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.",
-        "headline": "Legacy Central platform breach reaches ZeroTier internal network and billing data",
-        "significance": "A supplier compromise that touches network, database and billing data shifts assurance onto the provider's investigation and notification path. Supplier risk owners should confirm which customer data and code repositories were reachable, what assurance the provider will supply and the escalation contacts for the incident."
+        "headline": "Legacy Central platform exposes ZeroTier internal network and billing data",
+        "significance": "A supplier breach traced to a suspected zero-day in a networking platform changes the assurance evidence owners should expect where that platform carries connectivity or account dependencies. The accountable owner should confirm the disclosed incident scope, the data affected and what assurance exists that unauthorized access has ended."
       },
       {
-        "control_id": "access_management",
+        "control_id": "governance",
         "priority": "medium",
         "source_ids": [
-          9
+          5
         ],
-        "focus": "Zoho",
+        "focus": "Virginia Governor Abigail Spanberger",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
-        "headline": "Zoho discloses data breach after social engineering compromises employee work accounts",
-        "significance": "Compromised employee work accounts show that verification and account recovery controls are the exposure path into a provider's internal systems. Access owners should confirm revocation of affected sessions, the verification steps used for account recovery and what access the compromised accounts held."
+        "evidence_excerpt": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence",
+        "headline": "Virginia Governor Abigail Spanberger declares a state of emergency over AI cyberattacks",
+        "significance": "An emergency declaration over cyber threats fueled by artificial intelligence signals that public-sector risk assumptions and oversight expectations may shift during the period. Risk and control owners should confirm whether the assumptions behind current threat assessments and assurance reporting still hold and record a decision to act or accept the risk."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "Gemini AI models",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models",
+        "headline": "Gemini AI models suffer code theft in Google breach",
+        "significance": "Theft of model code at a provider, alongside unsuccessful cyberattacks reported by another, shows that AI supply assurance rests on evidence providers are willing to share. The accountable owner should confirm model and skill provenance records and pre-deployment evaluation evidence for capabilities sourced from affected providers."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "EtherHiding blockchain C2 smart contracts",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale.",
+        "headline": "EtherHiding blockchain C2 smart contracts challenge network monitoring coverage",
+        "significance": "Command-and-control that moves through blockchain smart contracts removes the indicators conventional detection relies on, so telemetry coverage and alert ownership need review. The detection and monitoring owner should confirm whether current log coverage and a detection test would distinguish this activity from expected use."
       },
       {
         "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
-          6
+          11
         ],
-        "focus": "Vail Resorts' systems",
+        "focus": "Zoho",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
-        "headline": "Vail Resorts' systems leak nearly 9 million email addresses after gang publication",
-        "significance": "Publication of stolen contact data turns an extortion event into a confirmed personal data exposure that accountability owners should be able to size and evidence. Data owners should confirm affected record counts, retained access logs and the assessment supporting any customer communication."
-      },
-      {
-        "control_id": "ai_and_agentic_governance",
-        "priority": "low",
-        "source_ids": [
-          5
-        ],
-        "focus": "Anthropic",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
-        "headline": "Anthropic confirms unsuccessful cyberattacks alongside theft of Gemini AI model code",
-        "significance": "Attempts against one AI provider and reported code theft from another show that AI development assets attract direct adversary attention. AI governance owners should confirm access boundaries around model code, supplier assurance for AI platforms and evaluation evidence for deployed models."
+        "evidence_excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack",
+        "headline": "Zoho discloses data breach after employee accounts are compromised",
+        "significance": "A social engineering attack against employee accounts preceding a disclosed data breach puts identity-based access paths ahead of other controls in the assurance review. The data and privacy owners should confirm the data inventory, access restrictions and audit logs for accounts reachable through such attacks."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation dominates the period's evidence for control owners: the Known Exploited Vulnerabilities (KEV) Catalog added eight vulnerabilities covering Trellix HX Console, Broadcom VMware vCenter and PaperCut products on evidence of active exploitation, and a mass exploitation campaign scanned thousands of Citrix NetScaler endpoints through a now-patched authentication bypass. Emergency remediation and pre-patch exposure checks become the review priority for these products. Accountable owners should confirm affected asset scope, remediation or mitigation status and retained evidence, since the reported bypass was now-patched yet still under mass exploitation.",
+          "text": "Actively exploited vulnerabilities and supplier compromise lead the review queue for this period. CISA added a Halo Service Solutions HaloPSA authentication bypass to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation, and ZeroTier disclosed a breach of its internal network, databases and limited billing data traced to a suspected zero-day in its Legacy Central platform. Emergency remediation and access evidence now turn on owners confirming affected asset scope, patch or mitigation status, and what assurance suppliers provide that unauthorized access has ended.",
           "source_ids": [
-            3,
-            2
+            1,
+            9
           ]
         },
         {
-          "text": "Supplier and data exposure filled out the period. ZeroTier disclosed a breach involving a suspected zero-day in its Legacy Central platform that targeted internal network, databases and limited billing data. Zoho disclosed a data breach after work accounts of two employees were compromised through social engineering, and Vail Resorts' systems leaked nearly 9 million email addresses after the Inception extortion gang published stolen data. Anthropic also confirmed unsuccessful cyberattacks around the time hackers breached Google and stole code from two Gemini AI models. Supplier, access and data owners should confirm exposure assessments, revocation evidence and the assurance each provider supplies.",
+          "text": "Governance and assurance assumptions also moved. Virginia Governor Abigail Spanberger declared a state of emergency over escalating cyber threats and ongoing cyberattacks targeting state agencies fueled by artificial intelligence, while Anthropic confirmed unsuccessful cyberattacks around the time hackers breached Google and stole Gemini AI model code. Elsewhere, EtherHiding blockchain C2 smart contracts change what detection can rely on, and Zoho linked a disclosed data breach to compromised employee accounts. Owners should confirm threat assumptions, model provenance evidence, detection coverage and access logs for these exposures.",
           "source_ids": [
+            5,
             7,
-            9,
-            6,
-            5
+            10,
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-31T18:17:05.642570Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8920e573a53f09386d284ad911ba042eade9ffaa/site/feed.xml",
+  "generated_at": "2026-12-31T21:14:21.089495Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2b87c90f4c946da8ec4122bd5d79a6288aad76cb/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-31",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
+    {
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-c0218c200557",
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "snippet": "CISA Adds One Known Exploited Vulnerability to Catalog CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requir",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
       "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
@@ -187,25 +211,45 @@
       "effective_date_evidence": null
     },
     {
-      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-08226f8f9e10",
-      "cves": [
-        "CVE-2020-15175"
-      ],
-      "snippet": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (K",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-5fa0e04f46ae",
+      "cves": [],
+      "snippet": "Virginia declares state of emergency over escalating AI cyberattacks Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence… Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
-          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+          "raw_text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
+          "text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
-          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+          "raw_text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
+          "text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-b3539e622f7b",
+      "cves": [],
+      "snippet": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog. AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
+          "text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
+          "text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog."
         }
       ],
       "effective_date_evidence": null
@@ -338,50 +382,6 @@
           "extraction_version": 1,
           "raw_text": "No summary available",
           "text": "No summary available"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "The Good News: Cybersecurity's Bright Spots in 2026",
-      "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-8efbc82d3bb2",
-      "cves": [],
-      "snippet": "The Good News: Cybersecurity's Bright Spots in 2026 Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year. Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
-          "text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
-          "text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Trellix HX and VMware vCenter Flaws Are Under Active Exploitation",
-      "url": "https://socradar.io/blog/trellix-hx-vmware-vcenter-exploited-flaws-cisa-kev/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-6f5c0c9717a1",
-      "cves": [],
-      "snippet": "Trellix HX and VMware vCenter Flaws Are Under Active Exploitation Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already… Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalo",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…",
-          "text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…",
-          "text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…"
         }
       ],
       "effective_date_evidence": null
