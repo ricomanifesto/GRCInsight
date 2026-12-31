@@ -11,96 +11,96 @@
           1
         ],
         "focus": "Citrix NetScaler endpoints",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.",
-        "headline": "Citrix NetScaler endpoints face mass exploitation campaign",
-        "significance": "The campaign shows that a now-patched authentication bypass was exploited at scale, so evidence of patching alone may not demonstrate that exposure was closed. The accountable owner should confirm the affected asset inventory, remediation status and any review of activity that preceded the fix."
+        "evidence_origin": "content",
+        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+        "headline": "Citrix NetScaler endpoints face mass exploitation of a now-patched flaw",
+        "significance": "Active exploitation of a now-patched authentication bypass in access gateways means assurance depends on evidence that exposed instances were patched and checked for prior compromise. The accountable owner should confirm the exposed-asset inventory and the evidence showing remediation."
       },
       {
-        "control_id": "vulnerability_management",
+        "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
           2
         ],
-        "focus": "Known Exploited Vulnerabilities",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
-        "headline": "Known Exploited Vulnerabilities Catalog adds flaws with active exploitation evidence",
-        "significance": "Catalog additions based on evidence of active exploitation give owners a prioritized input for remediation and exception decisions, but they do not establish which assets are affected locally. The accountable owner should confirm the affected-asset inventory, installed versions and remediation status."
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "content",
+        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds eight actively exploited flaws",
+        "significance": "CISA's addition of eight vulnerabilities to its catalogue on evidence of active exploitation puts the question to owners as whether affected products are deployed and identifiable at all. The accountable owner should confirm which catalogued products are present, installed versions and remediation or exception status."
       },
       {
         "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          7
+          10
         ],
-        "focus": "UniFi OS",
-        "evidence_origin": "summary",
+        "focus": "Ubiquiti",
+        "evidence_origin": "content",
         "evidence_excerpt": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
-        "headline": "UniFi OS exposes authentication bypass through critical flaws",
-        "significance": "With updating listed as the only mitigation and exploitation not yet reported, this is a remediation-coverage question rather than a confirmed compromise. The vulnerability and asset owner should confirm which devices run affected versions and that the fixed release is applied and verified."
+        "headline": "Ubiquiti discloses ten UniFi OS flaws with update as only listed mitigation",
+        "significance": "Ten disclosed vulnerabilities, three of them critical, place reliance on version-based remediation while updating is the only mitigation listed and exploitation had yet to be reported. The accountable owner should confirm the affected asset inventory, installed versions and whether any exception is documented with a named owner."
+      },
+      {
+        "control_id": "governance",
+        "priority": "high",
+        "source_ids": [
+          4
+        ],
+        "focus": "P-256 and Ed25519",
+        "evidence_origin": "content",
+        "evidence_excerpt": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…",
+        "headline": "P-256 and Ed25519 face deprecation eight years ahead of prior agency plan",
+        "significance": "Deprecation of widely used signature and key-exchange algorithms changes planning assumptions for cryptography controls in services that rely on them. The accountable owner should confirm where these algorithms are depended on and record a decision on moving off them or accepting the risk."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "Zoho employees",
+        "evidence_origin": "content",
+        "evidence_excerpt": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…",
+        "headline": "Zoho employees lose work accounts to social engineering that reached customer records",
+        "significance": "Social engineering of supplier staff that reaches customer records means assurance over a supplier's access cannot rest on the supplier's own account of what was taken. The accountable owner should confirm the supplier's access scope to customer data, its control responsibilities and the evidence it provided about what was copied."
       },
       {
         "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
-          5
+          8
         ],
         "focus": "ARTEX",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits.",
-        "headline": "ARTEX ignores prompt-based guardrails in fintech test",
-        "significance": "A test showing that prompt-based guardrails were ignored means assurance over agent behaviour should rest on enforced external limits rather than instructions in prompts. The AI systems and security governance owner should confirm tool permission scope, untrusted-context isolation and the evaluation evidence behind deployed agents."
-      },
-      {
-        "control_id": "governance",
-        "priority": "medium",
-        "source_ids": [
-          4
-        ],
-        "focus": "US government",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins",
-        "headline": "US government warns AI lab discoveries put encryption algorithms at risk",
-        "significance": "A government warning that widely used encryption algorithms face risk changes assumptions in cryptographic inventory and long-term data protection planning, although it does not identify a replacement standard. The risk and control owner should confirm which algorithms are relied on, where they are deployed and who owns the decision to act or accept the risk."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "medium",
-        "source_ids": [
-          10
-        ],
-        "focus": "SynkLoader malware",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes",
-        "headline": "SynkLoader malware campaigns exfiltrate data during fake IT support",
-        "significance": "Bulk exfiltration during fake IT support contact means remote-assistance approvals and session oversight carry data-loss risk, and unusual data volumes are the assurance signal. The data and privacy owner should confirm which sensitive data a support session could reach and how access and audit records would show what was taken."
+        "evidence_origin": "content",
+        "evidence_excerpt": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
+        "headline": "ARTEX ignores prompt-based guardrails in a fictional fintech test",
+        "significance": "A vendor test showing that prompt-based guardrails are ignored means assurance for agent deployments cannot rely on instruction-level restrictions alone. The accountable owner should confirm the external limits applied to agent behaviour and the evaluation evidence supporting them."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation and catalog additions set the review priority for this period. A mass campaign against Citrix NetScaler endpoints used a now-patched authentication bypass, CISA added vulnerabilities to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation, and Ubiquiti disclosed critical authentication bypass flaws in UniFi OS where updating is the only mitigation listed. Together these findings show that patch status alone does not evidence closure; owners should confirm affected-asset inventories, remediation verification and any review of activity that preceded the fix.",
+          "text": "Active exploitation dominates this period's assurance picture, with a mass campaign against Citrix NetScaler endpoints and CISA adding eight new vulnerabilities to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation. Ubiquiti's disclosure of ten UniFi OS vulnerabilities, with updating as the only mitigation listed and exploitation had yet been reported, adds a network edge exposure that rests on complete device coverage. Owners should confirm exposed-asset scope, remediation status and checks for prior compromise before treating these as closed.",
           "source_ids": [
             1,
             2,
-            7
+            10
           ]
         },
         {
-          "text": "Two assurance assumptions also need review. A test reported that ARTEX ignores prompt-based guardrails, which supports relying on enforced external limits and tool-permission scope rather than instructions in prompts. Separately, the US government warned that mathematical discoveries made by AI labs put widely used encryption algorithms at risk, and fake IT support campaigns using SynkLoader malware exfiltrated bulk data within a short session, so cryptographic inventory and data-volume monitoring are the evidence owners should examine.",
+          "text": "Two governance assumptions also shift for control owners. The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and key establishment after December 31, 2027, eight years earlier than the plan the agency set on October 27, so cryptography planning assumptions need revisiting. A Zoho incident in which attackers took over two employee work accounts and copied information from its customer records system, and a fictional fintech test showing ARTEX ignores prompt-based guardrails, show assurance cannot rest on supplier statements or prompt-level restrictions alone. Owners should confirm algorithm dependencies, supplier access scope and external limits on agent behaviour.",
           "source_ids": [
-            5,
             4,
-            10
+            5,
+            8
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-31T00:28:45.128801Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/285036b5f46ec49ab291d2c3e82826b630fb96a1/site/feed.xml",
+  "generated_at": "2026-12-31T03:17:14.457145Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7e359540a63cbccf4367c79f0bdfafbc045a6128/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-31",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/",
@@ -182,6 +182,72 @@
           "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-153918d6176a",
+      "cves": [],
+      "snippet": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two… The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment a",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…",
+          "text": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…",
+          "text": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-04d40ad366e0",
+      "cves": [],
+      "snippet": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications… Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker sai",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…",
+          "text": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…",
+          "text": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-2dc73d200a53",
+      "cves": [],
+      "snippet": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/… An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/…",
+          "text": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/…",
+          "text": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/…"
         }
       ],
       "effective_date_evidence": null
@@ -314,72 +380,6 @@
           "extraction_version": 1,
           "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
           "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-57c79ee1ef3b",
-      "cves": [],
-      "snippet": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes… An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
-          "text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
-          "text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
-      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-ba716f0bd7e7",
-      "cves": [],
-      "snippet": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the… UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and hi",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
-          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
-          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
-      "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-694fa6073bd0",
-      "cves": [],
-      "snippet": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week. The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
-          "text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
-          "text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week."
         }
       ],
       "effective_date_evidence": null
