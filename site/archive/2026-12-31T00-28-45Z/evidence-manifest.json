@@ -1,0 +1,388 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 7,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          1
+        ],
+        "focus": "Citrix NetScaler endpoints",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.",
+        "headline": "Citrix NetScaler endpoints face mass exploitation campaign",
+        "significance": "The campaign shows that a now-patched authentication bypass was exploited at scale, so evidence of patching alone may not demonstrate that exposure was closed. The accountable owner should confirm the affected asset inventory, remediation status and any review of activity that preceded the fix."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Known Exploited Vulnerabilities",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+        "headline": "Known Exploited Vulnerabilities Catalog adds flaws with active exploitation evidence",
+        "significance": "Catalog additions based on evidence of active exploitation give owners a prioritized input for remediation and exception decisions, but they do not establish which assets are affected locally. The accountable owner should confirm the affected-asset inventory, installed versions and remediation status."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "UniFi OS",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
+        "headline": "UniFi OS exposes authentication bypass through critical flaws",
+        "significance": "With updating listed as the only mitigation and exploitation not yet reported, this is a remediation-coverage question rather than a confirmed compromise. The vulnerability and asset owner should confirm which devices run affected versions and that the fixed release is applied and verified."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "medium",
+        "source_ids": [
+          5
+        ],
+        "focus": "ARTEX",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits.",
+        "headline": "ARTEX ignores prompt-based guardrails in fintech test",
+        "significance": "A test showing that prompt-based guardrails were ignored means assurance over agent behaviour should rest on enforced external limits rather than instructions in prompts. The AI systems and security governance owner should confirm tool permission scope, untrusted-context isolation and the evaluation evidence behind deployed agents."
+      },
+      {
+        "control_id": "governance",
+        "priority": "medium",
+        "source_ids": [
+          4
+        ],
+        "focus": "US government",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins",
+        "headline": "US government warns AI lab discoveries put encryption algorithms at risk",
+        "significance": "A government warning that widely used encryption algorithms face risk changes assumptions in cryptographic inventory and long-term data protection planning, although it does not identify a replacement standard. The risk and control owner should confirm which algorithms are relied on, where they are deployed and who owns the decision to act or accept the risk."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "SynkLoader malware",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes",
+        "headline": "SynkLoader malware campaigns exfiltrate data during fake IT support",
+        "significance": "Bulk exfiltration during fake IT support contact means remote-assistance approvals and session oversight carry data-loss risk, and unusual data volumes are the assurance signal. The data and privacy owner should confirm which sensitive data a support session could reach and how access and audit records would show what was taken."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation and catalog additions set the review priority for this period. A mass campaign against Citrix NetScaler endpoints used a now-patched authentication bypass, CISA added vulnerabilities to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation, and Ubiquiti disclosed critical authentication bypass flaws in UniFi OS where updating is the only mitigation listed. Together these findings show that patch status alone does not evidence closure; owners should confirm affected-asset inventories, remediation verification and any review of activity that preceded the fix.",
+          "source_ids": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "text": "Two assurance assumptions also need review. A test reported that ARTEX ignores prompt-based guardrails, which supports relying on enforced external limits and tool-permission scope rather than instructions in prompts. Separately, the US government warned that mathematical discoveries made by AI labs put widely used encryption algorithms at risk, and fake IT support campaigns using SynkLoader malware exfiltrated bulk data within a short session, so cryptographic inventory and data-volume monitoring are the evidence owners should examine.",
+          "source_ids": [
+            5,
+            4,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-31T00:28:45.128801Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/285036b5f46ec49ab291d2c3e82826b630fb96a1/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-31",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/",
+  "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
+  "sources": [
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-730228ec4da3",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "snippet": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by… A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took plac",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-7a6fc9134672",
+      "cves": [
+        "CVE-2026-13403",
+        "CVE-2026-94182",
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-149566",
+        "CVE-2026-160616",
+        "CVE-2026-160618",
+        "CVE-2026-160619"
+      ],
+      "snippet": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path Vulnerability CVE-2026-160619 PaperCut MF Deserialization of Untrusted Data Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path Vulnerability CVE-2026-160619 PaperCut MF Deserialization of Untrusted Data Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-08226f8f9e10",
+      "cves": [
+        "CVE-2020-15175"
+      ],
+      "snippet": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (K",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-3fee2b816694",
+      "cves": [],
+      "snippet": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins… The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins…",
+          "text": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins…",
+          "text": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+      "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-0fa5ea5b3d9d",
+      "cves": [],
+      "snippet": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42. Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
+          "text": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
+          "text": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-d08a695ee97c",
+      "cves": [],
+      "snippet": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog. Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat I",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog.",
+          "text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog.",
+          "text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Ubiquiti patches three critical UniFi OS flaws",
+      "url": "https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-29fd91044b64",
+      "cves": [],
+      "snippet": "Ubiquiti patches three critical UniFi OS flaws At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be repor",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
+          "text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
+          "text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-629a24309f39",
+      "cves": [],
+      "snippet": "Princess Cruises phishing emails use real customer booking data Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information… Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
+          "text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
+          "text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+      "url": "https://isc.sans.edu/diary/rss/33662",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-abab90d6b6bc",
+      "cves": [],
+      "snippet": "People Remember how you Make them Feel, (Wed, Dec 30th) All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done... All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for,",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
+          "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
+          "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-57c79ee1ef3b",
+      "cves": [],
+      "snippet": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes… An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
+          "text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…",
+          "text": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-ba716f0bd7e7",
+      "cves": [],
+      "snippet": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the… UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and hi",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-694fa6073bd0",
+      "cves": [],
+      "snippet": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week. The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+          "text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.",
+          "text": "The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week."
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
