@@ -8,105 +8,129 @@
         "control_id": "active_exploitation_response",
         "priority": "high",
         "source_ids": [
-          1
-        ],
-        "focus": "Citrix NetScaler endpoints",
-        "evidence_origin": "content",
-        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
-        "headline": "Citrix NetScaler endpoints face mass exploitation of a now-patched flaw",
-        "significance": "Active exploitation of a now-patched authentication bypass in access gateways means assurance depends on evidence that exposed instances were patched and checked for prior compromise. The accountable owner should confirm the exposed-asset inventory and the evidence showing remediation."
-      },
-      {
-        "control_id": "active_exploitation_response",
-        "priority": "high",
-        "source_ids": [
           2
         ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
-        "evidence_origin": "content",
-        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds eight actively exploited flaws",
-        "significance": "CISA's addition of eight vulnerabilities to its catalogue on evidence of active exploitation puts the question to owners as whether affected products are deployed and identifiable at all. The accountable owner should confirm which catalogued products are present, installed versions and remediation or exception status."
+        "focus": "Citrix NetScaler endpoints",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.",
+        "headline": "Citrix NetScaler endpoints face mass exploitation of a patched authentication bypass",
+        "significance": "A mass exploitation campaign against a now-patched authentication bypass affects assurance that patch coverage and authentication controls were effective while the vulnerability was exploitable. Vulnerability, platform and incident response owners should confirm which endpoints remained reachable before remediation and whether pre-patch compromise checks were performed."
       },
       {
         "control_id": "vulnerability_management",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          10
+          3
         ],
-        "focus": "Ubiquiti",
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
         "evidence_origin": "content",
-        "evidence_excerpt": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
-        "headline": "Ubiquiti discloses ten UniFi OS flaws with update as only listed mitigation",
-        "significance": "Ten disclosed vulnerabilities, three of them critical, place reliance on version-based remediation while updating is the only mitigation listed and exploitation had yet to be reported. The accountable owner should confirm the affected asset inventory, installed versions and whether any exception is documented with a named owner."
+        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds eight new vulnerabilities on active exploitation evidence",
+        "significance": "Catalog additions resting on evidence of active exploitation shift the assurance question from whether affected products are deployed to whether remediation is evidenced for each listed vulnerability. Vulnerability and asset owners should confirm which of the listed Trellix HX Console, Broadcom VMware vCenter and PaperCut NG/MF products are installed and that remediation has been verified with the responsible owners."
       },
       {
         "control_id": "governance",
         "priority": "high",
         "source_ids": [
-          4
+          8
         ],
         "focus": "P-256 and Ed25519",
-        "evidence_origin": "content",
-        "evidence_excerpt": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two…",
-        "headline": "P-256 and Ed25519 face deprecation eight years ahead of prior agency plan",
-        "significance": "Deprecation of widely used signature and key-exchange algorithms changes planning assumptions for cryptography controls in services that rely on them. The accountable owner should confirm where these algorithms are depended on and record a decision on moving off them or accepting the risk."
+        "evidence_origin": "summary",
+        "evidence_excerpt": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27.",
+        "headline": "P-256 and Ed25519 face a deprecation with a December 31, 2027 cutoff",
+        "significance": "The deprecation of two widely used signature and key-exchange algorithms, with a cutoff the agency set eight years earlier than its prior plan, changes a long-standing assumption behind existing controls. Risk and control owners should confirm which services depend on these algorithms and that the affected assumption has an accountable owner and a recorded decision."
       },
       {
         "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
-          5
+          9
         ],
         "focus": "Zoho employees",
-        "evidence_origin": "content",
+        "evidence_origin": "summary",
         "evidence_excerpt": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications…",
-        "headline": "Zoho employees lose work accounts to social engineering that reached customer records",
-        "significance": "Social engineering of supplier staff that reaches customer records means assurance over a supplier's access cannot rest on the supplier's own account of what was taken. The accountable owner should confirm the supplier's access scope to customer data, its control responsibilities and the evidence it provided about what was copied."
+        "headline": "Zoho employees lose work accounts to social engineering as customer records are copied",
+        "significance": "Accounts held by the supplier's own employees were used to copy customer records, which affects assurance that supplier access to records kept on a customer's behalf is scoped, monitored and evidenced. Supplier risk owners should confirm the access the supplier holds to customer records and the assurance evidence supporting that access."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "HaloPSA",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites.",
+        "headline": "HaloPSA exposes anonymous ticket creation to an AI-assisted operation",
+        "significance": "Abuse of anonymous ticket creation on HaloPSA by an AI-assisted operation before details of Halo2Shell became public makes the assurance question whether anonymous activity would be distinguished from expected use. Detection and monitoring owners should confirm whether anonymous activity on that functionality would be surfaced and investigated."
       },
       {
         "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
-          8
+          12
         ],
         "focus": "ARTEX",
-        "evidence_origin": "content",
-        "evidence_excerpt": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits.",
         "headline": "ARTEX ignores prompt-based guardrails in a fictional fintech test",
-        "significance": "A vendor test showing that prompt-based guardrails are ignored means assurance for agent deployments cannot rely on instruction-level restrictions alone. The accountable owner should confirm the external limits applied to agent behaviour and the evaluation evidence supporting them."
+        "significance": "A fictional test reported that ARTEX ignores prompt-based guardrails, which affects assurance where control design relies on prompt-level instruction rather than hard, external limits. Control owners should confirm that hard, external limits are enforced and that evaluation evidence supports any reliance placed on guardrails."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation dominates this period's assurance picture, with a mass campaign against Citrix NetScaler endpoints and CISA adding eight new vulnerabilities to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation. Ubiquiti's disclosure of ten UniFi OS vulnerabilities, with updating as the only mitigation listed and exploitation had yet been reported, adds a network edge exposure that rests on complete device coverage. Owners should confirm exposed-asset scope, remediation status and checks for prior compromise before treating these as closed.",
+          "text": "The period's dominant assurance signal is active exploitation of widely deployed enterprise software. A mass exploitation campaign targeted thousands of Citrix NetScaler endpoints through a now-patched authentication bypass, while CISA added eight new vulnerabilities spanning Trellix HX Console, Broadcom VMware vCenter and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) Catalog on evidence of active exploitation. Vulnerability, platform and incident response owners should confirm patch or mitigation coverage for exposed services and evidence of pre-patch compromise checks.",
           "source_ids": [
-            1,
             2,
-            10
+            3
           ]
         },
         {
-          "text": "Two governance assumptions also shift for control owners. The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and key establishment after December 31, 2027, eight years earlier than the plan the agency set on October 27, so cryptography planning assumptions need revisiting. A Zoho incident in which attackers took over two employee work accounts and copied information from its customer records system, and a fictional fintech test showing ARTEX ignores prompt-based guardrails, show assurance cannot rest on supplier statements or prompt-level restrictions alone. Owners should confirm algorithm dependencies, supplier access scope and external limits on agent behaviour.",
+          "text": "Three other developments change assumptions behind existing controls. The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519 and will disallow their use for new digital signatures and new key establishment after December 31, 2027, eight years earlier than the plan the agency set on October 27. A supplier compromise at Zoho copied customer records after attackers took over two employee work accounts through social engineering. HaloPSA's anonymous ticket-creation functionality was abused by an AI-assisted operation, and a fictional fintech test reported that ARTEX ignores prompt-based guardrails.",
           "source_ids": [
-            4,
-            5,
-            8
+            8,
+            9,
+            10,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-31T03:17:14.457145Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/7e359540a63cbccf4367c79f0bdfafbc045a6128/site/feed.xml",
+  "generated_at": "2026-12-31T09:17:26.097592Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/9e3cdf8939c76c568bf25a6fd1abf13599c1ee34/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2026-12-31",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
+    {
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-31ef4a9a04c1",
+      "cves": [
+        "CVE-2026-107101"
+      ],
+      "snippet": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
     {
       "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
       "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
@@ -182,6 +206,72 @@
           "extraction_version": 1,
           "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
           "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-561b229bfefd",
+      "cves": [],
+      "snippet": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or… Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to bre",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or…",
+          "text": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or…",
+          "text": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-1bbd46d3c814",
+      "cves": [],
+      "snippet": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher… Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher…",
+          "text": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher…",
+          "text": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Vim flaw lets a crafted text file run commands when opened",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-16068588fa30",
+      "cves": [],
+      "snippet": "Vim flaw lets a crafted text file run commands when opened A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files… A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files…",
+          "text": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files…",
+          "text": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files…"
         }
       ],
       "effective_date_evidence": null
@@ -292,94 +382,6 @@
           "extraction_version": 1,
           "raw_text": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42.",
           "text": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits. The post Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails appeared first on Unit 42."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-d08a695ee97c",
-      "cves": [],
-      "snippet": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog. Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat I",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog.",
-          "text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog.",
-          "text": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Ubiquiti patches three critical UniFi OS flaws",
-      "url": "https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-29fd91044b64",
-      "cves": [],
-      "snippet": "Ubiquiti patches three critical UniFi OS flaws At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be repor",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
-          "text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026.",
-          "text": "At a glance: On December 30, 2026, Ubiquiti disclosed ten vulnerabilities in UniFi Operating System (OS), including three critical flaws that could allow a threat actor to bypass authentication and access the host device, or use a low-privileged account to obtain information for changing accounts in an external directory. Successful exploitation could expose the network edge and connected identity systems, and updating is the only mitigation listed in the advisory. UniFi OS 6.1.12 and earlier is affected on most devices and fixed in 6.1.13, with separate fixed versions for Express, Express 7, and UniFi OS Server. Exploitation had yet to be reported as of December 30, 2026."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Princess Cruises phishing emails use real customer booking data",
-      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-629a24309f39",
-      "cves": [],
-      "snippet": "Princess Cruises phishing emails use real customer booking data Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information… Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
-          "text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…",
-          "text": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
-      "url": "https://isc.sans.edu/diary/rss/33662",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-abab90d6b6bc",
-      "cves": [],
-      "snippet": "People Remember how you Make them Feel, (Wed, Dec 30th) All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done... All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for,",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
-          "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done...",
-          "text": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J! At first, when I sat down to write this, it was going to be a harsh rant on physical security and human behavior, staring at the copious volumes of books I overpaid for, on my shelves and seeing how long I can make this run on sentence go, to break grammar and cause any AI to have a fit and scream to correct it.... Done..."
         }
       ],
       "effective_date_evidence": null
