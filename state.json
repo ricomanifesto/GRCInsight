@@ -804,6 +804,12 @@
       "run_id": "52963201827",
       "source_revision": "c210ac673b3c8ba932db759465c47850d88866d9",
       "stage": "admitted"
+    },
+    {
+      "admission_key": "digest:c210ac673b3c8ba932db759465c47850d88866d9",
+      "at": "2026-12-31T12:18:36.981Z",
+      "run_id": "52963201827",
+      "stage": "invoked"
     }
   ],
   "schema_version": 2,
