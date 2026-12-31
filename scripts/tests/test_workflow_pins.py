@@ -1,7 +1,9 @@
 """PR tokens are bounded and workflow dependencies are immutable."""
 
 import ast
+import fnmatch
 from importlib.metadata import packages_distributions
+import json
 import os
 from pathlib import Path
 import re
@@ -364,3 +366,109 @@ def test_publisher_requires_current_main_before_selecting_source(tmp_path):
         )
         assert (result.returncode == 0) == (revision == trusted)
         assert git("rev-parse", "HEAD") == trusted
+
+
+def _node_test_globs(script: str) -> list[str]:
+    globs: list[str] = []
+    for match in re.finditer(r"node\s+--test\b([^&|;]+)", script):
+        for token in re.findall(r"'[^']+'|\"[^\"]+\"|\S+", match.group(1)):
+            if not token.startswith("-"):
+                globs.append(token.strip("'\""))
+    return globs
+
+
+def _verify_js_and_eval_test_reachability(
+    tracked: list[str],
+    package_scripts: dict[str, str],
+    makefile: str,
+    task_evals_source: str,
+    playwright_config: str,
+) -> None:
+    pub_tests = [p for p in tracked if p.startswith("publication/test/") and p.endswith(".test.js")]
+    assert pub_tests, "Expected tracked publication/test/*.test.js files"
+    pub_globs = _node_test_globs(package_scripts["test"])
+    unreached_pub = [p for p in pub_tests if not any(fnmatch.fnmatch(p, g) for g in pub_globs)]
+    assert not unreached_pub, f"Unreached publication tests: {unreached_pub}"
+    assert "scripts/tests/test_publication.py::test_shared_publication_kit" in makefile
+
+    schedule_tests = [
+        p
+        for p in tracked
+        if p.startswith("scripts/tests/") and (p.endswith(".mjs") or p.endswith(".test.js"))
+    ]
+    assert schedule_tests, "Expected tracked JS/MJS tests under scripts/tests/"
+    schedule_globs = _node_test_globs(package_scripts["test:schedule"])
+    unreached_schedule = [
+        p for p in schedule_tests if not any(fnmatch.fnmatch(p, g) for g in schedule_globs)
+    ]
+    assert not unreached_schedule, f"Unreached scripts/tests JS/MJS tests: {unreached_schedule}"
+    assert "npm run test:schedule" in makefile
+
+    artifact_specs = [
+        p
+        for p in tracked
+        if p.startswith("scripts/tests/artifact_browser/") and p.endswith(".spec.js")
+    ]
+    assert artifact_specs, "Expected Playwright artifact specs"
+    assert "testDir: __dirname" in playwright_config
+
+    eval_tasks = sorted(
+        {
+            Path(p).parts[2]
+            for p in tracked
+            if p.startswith("evals/tasks/") and len(Path(p).parts) >= 4
+        }
+    )
+    assert eval_tasks, "Expected tracked evals/tasks packages"
+    missing_eval_tasks = [name for name in eval_tasks if name not in task_evals_source]
+    assert (
+        not missing_eval_tasks
+    ), f"Eval tasks not wired into test_task_evals.py: {missing_eval_tasks}"
+
+    selftests = [
+        p
+        for p in tracked
+        if p.startswith("evals/tasks/") and p.endswith("/tests/selftest_verifier.py")
+    ]
+    assert len(selftests) == len(eval_tasks)
+    assert "selftest_verifier.py" in task_evals_source
+
+    stray_js_tests = [
+        p
+        for p in tracked
+        if re.search(r"(?:^|/)(?:test_[^/]+|[^/]+\.(?:test|spec))\.(?:js|mjs|cjs|ts)$", p)
+        and p not in set(pub_tests) | set(schedule_tests) | set(artifact_specs)
+    ]
+    assert not stray_js_tests, f"Unreached JS/TS test files: {stray_js_tests}"
+
+
+def test_every_js_ts_playwright_and_eval_test_is_reached_by_ci():
+    tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    package_scripts = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["scripts"]
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    task_evals_source = (ROOT / "scripts/tests/test_task_evals.py").read_text(encoding="utf-8")
+    playwright_config = (ROOT / "scripts/tests/artifact_browser/playwright.config.js").read_text(
+        encoding="utf-8"
+    )
+    _verify_js_and_eval_test_reachability(
+        tracked, package_scripts, makefile, task_evals_source, playwright_config
+    )
+
+
+def test_js_and_eval_reachability_rejects_unwired_test_file():
+    tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    package_scripts = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["scripts"]
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    task_evals_source = (ROOT / "scripts/tests/test_task_evals.py").read_text(encoding="utf-8")
+    playwright_config = (ROOT / "scripts/tests/artifact_browser/playwright.config.js").read_text(
+        encoding="utf-8"
+    )
+
+    with pytest.raises(AssertionError, match="unwired.test.mjs"):
+        _verify_js_and_eval_test_reachability(
+            [*tracked, "scripts/tests/unwired.test.mjs"],
+            package_scripts,
+            makefile,
+            task_evals_source,
+            playwright_config,
+        )

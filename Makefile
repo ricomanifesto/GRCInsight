@@ -20,6 +20,8 @@ test-agent-site:
 lint-agent:
 	cd agent && uv run --locked ruff check .
 	cd agent && uv run --locked vulture
+	cd agent && uv run --locked pip-audit
+	$(PYTHON) scripts/check_file_growth.py
 
 format-agent:
 	cd agent && uv run --locked black --check .

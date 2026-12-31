@@ -19,6 +19,7 @@ dev = [
     "black>=26.10.1",
     "coverage>=7",
     "mypy>=1.16",
+    "pip-audit>=2.10.1",
     "vulture>=2",
     "pytest==9.2.0",
     "ruff==0.17.8",

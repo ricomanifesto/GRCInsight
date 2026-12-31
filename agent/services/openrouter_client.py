@@ -39,6 +39,26 @@ EXTENDED_PLAN_TOKENS = 32000
 RETRY_BASE_DELAY_SECONDS = 0.5
 MAX_RETRY_DELAY_SECONDS = 30.0
 MIN_RETRY_ATTEMPT_MARGIN_SECONDS = 1.0
+POLICY_REFUSAL_STOP_REASONS = frozenset(
+    {
+        "content_filter",
+        "safety",
+        "refusal",
+        "recitation",
+        "prohibited_content",
+    }
+)
+
+
+def _policy_refusal_stop_reason(part: Mapping[str, Any]) -> str | None:
+    """Return a normalized deterministic policy/safety refusal stop reason, if any."""
+    for field in ("finish_reason", "native_finish_reason"):
+        value = part.get(field)
+        if isinstance(value, str):
+            normalized = value.strip().casefold()
+            if normalized in POLICY_REFUSAL_STOP_REASONS:
+                return normalized
+    return None
 
 
 def _default_retry_jitter(base_delay: float) -> float:
@@ -783,8 +803,8 @@ class OpenRouterClient:
         has_refusal = bool(payload.get("refusal"))
         has_choice_error = False
         has_message_error = False
-        has_content_filter = False
-        invalid = has_refusal
+        has_content_filter = _policy_refusal_stop_reason(payload) is not None
+        invalid = has_refusal or has_content_filter
         choices = payload.get("choices", [])
         if isinstance(choices, list):
             for choice in choices:
@@ -806,7 +826,9 @@ class OpenRouterClient:
                 if "error" in choice or choice.get("finish_reason") == "error":
                     has_choice_error = True
                     errors.append(choice.get("error"))
-                if choice.get("finish_reason") == "content_filter":
+                if _policy_refusal_stop_reason(choice) is not None or (
+                    isinstance(message, dict) and _policy_refusal_stop_reason(message) is not None
+                ):
                     has_content_filter = True
                     invalid = True
         if errors or invalid:
