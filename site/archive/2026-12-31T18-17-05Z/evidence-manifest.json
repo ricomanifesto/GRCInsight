@@ -1,0 +1,390 @@
+{
+  "schema_version": 3,
+  "report_contract_version": 7,
+  "report_plan": {
+    "regulatory_changes": [],
+    "control_implications": [
+      {
+        "control_id": "active_exploitation_response",
+        "priority": "high",
+        "source_ids": [
+          3
+        ],
+        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path",
+        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds eight flaws on active exploitation evidence",
+        "significance": "The listing moves these exposures into confirmed active exploitation, so vulnerability and platform owners should treat remediation as a priority rather than a backlog item. Accountable owners should confirm affected asset scope, emergency remediation or mitigation status and pre-patch exposure checks."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          2
+        ],
+        "focus": "Citrix NetScaler endpoints",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+        "headline": "Citrix NetScaler endpoints face mass exploitation of now-patched authentication bypass",
+        "significance": "A patched flaw still scanned across thousands of endpoints in 69 countries means patch status alone does not evidence that an exposed endpoint was clean. Access and vulnerability owners should confirm installed versions, session revocation for exposed endpoints and evidence of pre-patch compromise review."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "Legacy Central platform",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.",
+        "headline": "Legacy Central platform breach reaches ZeroTier internal network and billing data",
+        "significance": "A supplier compromise that touches network, database and billing data shifts assurance onto the provider's investigation and notification path. Supplier risk owners should confirm which customer data and code repositories were reachable, what assurance the provider will supply and the escalation contacts for the incident."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          9
+        ],
+        "focus": "Zoho",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
+        "headline": "Zoho discloses data breach after social engineering compromises employee work accounts",
+        "significance": "Compromised employee work accounts show that verification and account recovery controls are the exposure path into a provider's internal systems. Access owners should confirm revocation of affected sessions, the verification steps used for account recovery and what access the compromised accounts held."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "medium",
+        "source_ids": [
+          6
+        ],
+        "focus": "Vail Resorts' systems",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
+        "headline": "Vail Resorts' systems leak nearly 9 million email addresses after gang publication",
+        "significance": "Publication of stolen contact data turns an extortion event into a confirmed personal data exposure that accountability owners should be able to size and evidence. Data owners should confirm affected record counts, retained access logs and the assessment supporting any customer communication."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "low",
+        "source_ids": [
+          5
+        ],
+        "focus": "Anthropic",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
+        "headline": "Anthropic confirms unsuccessful cyberattacks alongside theft of Gemini AI model code",
+        "significance": "Attempts against one AI provider and reported code theft from another show that AI development assets attract direct adversary attention. AI governance owners should confirm access boundaries around model code, supplier assurance for AI platforms and evaluation evidence for deployed models."
+      }
+    ],
+    "industry_impacts": [],
+    "executive_brief": {
+      "paragraphs": [
+        {
+          "text": "Active exploitation dominates the period's evidence for control owners: the Known Exploited Vulnerabilities (KEV) Catalog added eight vulnerabilities covering Trellix HX Console, Broadcom VMware vCenter and PaperCut products on evidence of active exploitation, and a mass exploitation campaign scanned thousands of Citrix NetScaler endpoints through a now-patched authentication bypass. Emergency remediation and pre-patch exposure checks become the review priority for these products. Accountable owners should confirm affected asset scope, remediation or mitigation status and retained evidence, since the reported bypass was now-patched yet still under mass exploitation.",
+          "source_ids": [
+            3,
+            2
+          ]
+        },
+        {
+          "text": "Supplier and data exposure filled out the period. ZeroTier disclosed a breach involving a suspected zero-day in its Legacy Central platform that targeted internal network, databases and limited billing data. Zoho disclosed a data breach after work accounts of two employees were compromised through social engineering, and Vail Resorts' systems leaked nearly 9 million email addresses after the Inception extortion gang published stolen data. Anthropic also confirmed unsuccessful cyberattacks around the time hackers breached Google and stole code from two Gemini AI models. Supplier, access and data owners should confirm exposure assessments, revocation evidence and the assurance each provider supplies.",
+          "source_ids": [
+            7,
+            9,
+            6,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-31T18:17:05.642570Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/8920e573a53f09386d284ad911ba042eade9ffaa/site/feed.xml",
+  "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
+  "digest_issue_date": "2026-12-31",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/",
+  "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
+  "sources": [
+    {
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-31ef4a9a04c1",
+      "cves": [
+        "CVE-2026-107101"
+      ],
+      "snippet": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-730228ec4da3",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "snippet": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by… A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took plac",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
+          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-7a6fc9134672",
+      "cves": [
+        "CVE-2026-13403",
+        "CVE-2026-94182",
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-149566",
+        "CVE-2026-160616",
+        "CVE-2026-160618",
+        "CVE-2026-160619"
+      ],
+      "snippet": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path Vulnerability CVE-2026-160619 PaperCut MF Deserialization of Untrusted Data Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path Vulnerability CVE-2026-160619 PaperCut MF Deserialization of Untrusted Data Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-08226f8f9e10",
+      "cves": [
+        "CVE-2020-15175"
+      ],
+      "snippet": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external… The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (K",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…",
+          "text": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-58c9aaacdb16",
+      "cves": [],
+      "snippet": "Anthropic confirms failed cyberattacks amid Google AI breach Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models… Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
+          "text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
+          "text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-58bff2b70227",
+      "cves": [],
+      "snippet": "Vail Resorts data breach exposed personal info of 8.9 million guests Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data… Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
+          "text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
+          "text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-dfc2bca2489a",
+      "cves": [],
+      "snippet": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In… ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutio",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…",
+          "text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…",
+          "text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+      "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-80a4534e9dc7",
+      "cves": [],
+      "snippet": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42. Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42.",
+          "text": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42.",
+          "text": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-016367f8df8f",
+      "cves": [],
+      "snippet": "Zoho confirms data breach after hackers compromise employee accounts Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack… Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
+          "text": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
+          "text": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-cf5d08209ee4",
+      "cves": [],
+      "snippet": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security No summary available No summary available",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "No summary available",
+          "text": "No summary available"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "No summary available",
+          "text": "No summary available"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+      "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-8efbc82d3bb2",
+      "cves": [],
+      "snippet": "The Good News: Cybersecurity's Bright Spots in 2026 Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year. Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+          "text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+          "text": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Trellix HX and VMware vCenter Flaws Are Under Active Exploitation",
+      "url": "https://socradar.io/blog/trellix-hx-vmware-vcenter-exploited-flaws-cisa-kev/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-6f5c0c9717a1",
+      "cves": [],
+      "snippet": "Trellix HX and VMware vCenter Flaws Are Under Active Exploitation Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already… Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalo",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…",
+          "text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…",
+          "text": "Attackers are exploiting flaws in Trellix HX appliances and VMware vCenter servers, which manage endpoint security and virtual infrastructure. On December 30, 2026, CISA added three Trellix flaws and one vCenter flaw to its Known Exploited Vulnerabilities (KEV) catalog and gave U.S. federal civilian agencies until January 2, 2027 to fix them. Trellix had already…"
+        }
+      ],
+      "effective_date_evidence": null
+    }
+  ]
+}
