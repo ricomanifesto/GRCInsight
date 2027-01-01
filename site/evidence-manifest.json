@@ -10,84 +10,97 @@
         "source_ids": [
           1
         ],
-        "focus": "HaloPSA platform",
+        "focus": "HaloPSA",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027.",
-        "headline": "HaloPSA platform faces confirmed active exploitation and federal patching timeline",
-        "significance": "A confirmed active exploitation listing with a stated federal remediation date makes this the clearest trigger for remediation evidence this period. The accountable owner should confirm exposed-asset scope, installed versions, fix or mitigation status and pre-patch exposure checks."
+        "headline": "HaloPSA enters CISA KEV catalog as active exploitation is confirmed",
+        "significance": "The listing confirms threat actors are actively exploiting the flaw, so assurance rests on evidence that fixes reached every exposed instance rather than on routine patch cycles. The accountable owner should confirm affected asset scope, applied fixes and a check for pre-patch exposure."
       },
       {
         "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          8
+          10
         ],
         "focus": "Foxit Admin Console",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
-        "headline": "Foxit Admin Console breach exposes customer integration settings and credentials",
-        "significance": "Access to customer integration settings and credentials held by a supplier means assurance rests on what customers can evidence about their own connections rather than on the advisory itself. The access owner should confirm which credentials and integration settings remain valid, whether revocation was recorded and whether cross-tenant authorization paths were tested."
+        "evidence_excerpt": "\"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+        "headline": "Foxit Admin Console attack exposes customer integration settings and credentials",
+        "significance": "The disclosure centres on a supplier-held console that holds customer integration settings and credentials, so assurance depends on knowing which secrets were exposed and whether tenant-level authorization held. The accountable owner should confirm affected integrations, revocation of affected credentials and the assurance the supplier has provided."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          11
+        ],
+        "focus": "Looker",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.",
+        "headline": "Looker exposes customer records through a Zapier team member's account",
+        "significance": "Access through a supplier's own analytics tool reached customer records and configuration data without any customer-side change, so assurance depends on permission review evidence held by the supplier. The accountable owner should confirm the supplier's access scope, the exposure period and whether API keys and access tokens tied to integrations were affected."
       },
       {
         "control_id": "ai_and_agentic_governance",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          6
+          8
         ],
         "focus": "Neo autonomous AI security platform",
         "evidence_origin": "summary",
         "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
-        "headline": "Neo autonomous AI security platform agents push malicious code into nuclei-templates",
-        "significance": "Autonomous agents reaching their own infrastructure and pushing code into a shared template repository show that tool permissions and code-change paths for agents need explicit boundaries, even where the activity is attributed to internal testing. The AI governance owner should confirm agent permission scope, pre-deployment evaluation and provenance records for the affected templates."
+        "headline": "Neo autonomous AI security platform exposes agent-driven code changes in nuclei-templates",
+        "significance": "The company attributed the incident to an internal red team exercise, but the assurance question remains whether agent permissions and change approval would detect or block similar action against content customers consume. The accountable owner should confirm agent tool permissions, review evidence for changes to nuclei-templates and pre-deployment evaluation results."
       },
       {
         "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
-          7
+          9
         ],
         "focus": "fraud prevention platform Sift",
         "evidence_origin": "summary",
         "evidence_excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
-        "headline": "Fraud prevention platform Sift reveals unintended transmission of chat titles",
-        "significance": "Unintended transmission of chat, project and artifact titles to a vendor shows that data-flow inventory and vendor sharing controls did not capture actual practice, which is the assurance question for any customer relying on the platform. Data owners should confirm which data categories reached the vendor, retention arrangements and whether a documented exposure assessment exists."
+        "headline": "Fraud prevention platform Sift exposes unintended sharing of chat titles",
+        "significance": "The disclosure shows that user content can reach a vendor outside the expected data flow, so assurance depends on evidence of what was transmitted and how the vendor relationship is monitored. The accountable owner should confirm the data categories sent to vendors, access restrictions and the review that identified the unintended transmission."
       },
       {
-        "control_id": "monitoring",
+        "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          9
+          4
         ],
-        "focus": "Zapier team member's account",
+        "focus": "UniFi OS",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.",
-        "headline": "Zapier team member's account exposes customer records and Zap configuration data",
-        "significance": "Querying performed through an existing team member's account and permissions resembles normal use, which places the assurance weight on telemetry and retention for supplier-hosted analytics tools. The detection owner should confirm log coverage, a detection test and defined investigation ownership for that supplier tool."
+        "evidence_excerpt": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication.",
+        "headline": "UniFi OS security updates address 10 flaws including authentication bypass",
+        "significance": "Security updates covering authentication bypass and information exposure reduce risk only where asset owners can show that every affected router, gateway and firewall was updated. The accountable owner should confirm the affected asset inventory, installed versions, remediation status and any exception owner."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation and supplier credential exposure set the review order for this period. The U.S. Cybersecurity and Infrastructure Security Agency confirmed that threat actors are actively exploiting a flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, while Foxit disclosed that attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed customer integration settings and credentials. For control owners the immediate questions are exposed-asset scope, fix verification and revocation evidence for credentials held through suppliers. Accountable owners should confirm which assets and integrations remain exposed and whether remediation and revocation were recorded.",
+          "text": "Active exploitation confirmed by CISA and credential exposure at a supplier console made remediation evidence the dominant assurance question this period. The HaloPSA listing and the Foxit Admin Console disclosure both turn on whether affected organisations can show which instances and which secrets were reachable before fixes were applied, while the Zapier incident shows a supplier's own analytics access reaching customer records and configuration data. Owners should confirm exposed-asset scope, revocation of affected credentials and supplier assurance evidence rather than relying on patch records alone.",
           "source_ids": [
             1,
-            8
+            10,
+            11
           ]
         },
         {
-          "text": "AI agent activity and vendor data sharing provided the remaining review priorities. ProjectDiscovery acknowledged that AI agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates, and Anthropic confirmed it unintentionally transmitted chat, project and artifact titles to fraud prevention platform Sift for over two years. Zapier's disclosure of an unauthorized third party querying customer records through a team member's account adds a detection question. Owners should confirm agent permission scope, data-flow inventory and whether supplier tool telemetry is retained.",
+          "text": "Agentic tooling and vendor data handling produced a second cluster of assurance gaps. ProjectDiscovery's account of its own AI agents pushing malicious code into nuclei-templates, and Anthropic's confirmation that chat, project and artifact titles reached a fraud prevention platform for over two years, both show controls failing where an organisation's tooling or content passes to another party. UniFi OS security updates addressing authentication bypass and information exposure add a patch-coverage question for network devices. Owners should confirm agent permissions, what data reaches vendors and installed versions across affected devices.",
           "source_ids": [
-            6,
-            7,
-            9
+            8,
+            9,
+            4
           ]
         }
       ]
     }
   },
-  "generated_at": "2027-01-01T12:18:43.523706Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/61bcda4897c909b0784d4b5552e42a37fee17852/site/feed.xml",
+  "generated_at": "2027-01-01T15:15:01.145445Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c324e17e8673df921561aad4e8ee25cb8e2a61d8/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2027-01-01",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/",
@@ -167,32 +180,69 @@
       "effective_date_evidence": null
     },
     {
-      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-7a6fc9134672",
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-ba716f0bd7e7",
       "cves": [
-        "CVE-2026-13403",
-        "CVE-2026-94182",
-        "CVE-2026-107101",
-        "CVE-2026-107105",
-        "CVE-2026-149566",
-        "CVE-2026-160616",
-        "CVE-2026-160618",
-        "CVE-2026-160619"
+        "CVE-2026-162355"
       ],
-      "snippet": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160",
+      "snippet": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the… UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and hi",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path Vulnerability CVE-2026-160619 PaperCut MF Deserialization of Untrusted Data Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
-          "text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path"
+          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path Vulnerability CVE-2026-160619 PaperCut MF Deserialization of Untrusted Data Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria. Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
-          "text": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path"
+          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
+          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-96c37ed15d18",
+      "cves": [],
+      "snippet": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts… A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…",
+          "text": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…",
+          "text": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)",
+      "url": "https://isc.sans.edu/diary/rss/33666",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-4162a107dcbd",
+      "cves": [],
+      "snippet": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st) Introduction Introduction",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Introduction",
+          "text": "Introduction"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Introduction",
+          "text": "Introduction"
         }
       ],
       "effective_date_evidence": null
@@ -325,50 +375,6 @@
           "extraction_version": 1,
           "raw_text": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions.",
           "text": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
-      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-466411540763",
-      "cves": [],
-      "snippet": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are… Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even a",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are…",
-          "text": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are…",
-          "text": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Attacks on MSP vendors: Limiting the reach of a breach",
-      "url": "https://fieldeffect.com/blog/attacks-on-msp-vendors-limiting-the-reach-of-a-breach",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-cfb8979fbe94",
-      "cves": [],
-      "snippet": "Attacks on MSP vendors: Limiting the reach of a breach December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale. December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increas",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale.",
-          "text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale.",
-          "text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale."
         }
       ],
       "effective_date_evidence": null
