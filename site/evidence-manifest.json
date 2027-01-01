@@ -13,94 +13,81 @@
         "focus": "HaloPSA platform",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027.",
-        "headline": "HaloPSA platform enters KEV catalog amid confirmed active exploitation",
-        "significance": "Confirmed active exploitation of the HaloPSA platform means control assurance depends on evidence that remediation has actually completed, not on the existence of a fix. The accountable platform and incident response owners should confirm affected asset scope, patch status and retained remediation evidence."
+        "headline": "HaloPSA platform faces confirmed active exploitation and federal patching timeline",
+        "significance": "A confirmed active exploitation listing with a stated federal remediation date makes this the clearest trigger for remediation evidence this period. The accountable owner should confirm exposed-asset scope, installed versions, fix or mitigation status and pre-patch exposure checks."
       },
       {
         "control_id": "access_management",
         "priority": "high",
         "source_ids": [
-          3
+          8
         ],
-        "focus": "Citrix NetScaler endpoints",
+        "focus": "Foxit Admin Console",
         "evidence_origin": "summary",
-        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.",
-        "headline": "Citrix NetScaler endpoints face mass exploitation of authentication bypass",
-        "significance": "Mass exploitation of a now-patched authentication bypass challenges assurance that access controls hold across exposed endpoints. The accountable identity and access owner should confirm authentication coverage and exposed endpoint inventory."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "high",
-        "source_ids": [
-          4
-        ],
-        "focus": "Known Exploited Vulnerabilities (KEV) Catalog",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path",
-        "headline": "Known Exploited Vulnerabilities (KEV) Catalog adds eight actively exploited flaws",
-        "significance": "Catalog additions based on evidence of active exploitation require asset owners to show that affected products are identified and remediated, because the catalog entry alone does not demonstrate control effectiveness. The accountable vulnerability and asset owners should confirm affected-asset inventory and remediation status."
+        "evidence_excerpt": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+        "headline": "Foxit Admin Console breach exposes customer integration settings and credentials",
+        "significance": "Access to customer integration settings and credentials held by a supplier means assurance rests on what customers can evidence about their own connections rather than on the advisory itself. The access owner should confirm which credentials and integration settings remain valid, whether revocation was recorded and whether cross-tenant authorization paths were tested."
       },
       {
         "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
-          5
-        ],
-        "focus": "agents powered by frontier models",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models.",
-        "headline": "Agents powered by frontier models reveal assurance gaps under adversarial testing",
-        "significance": "A keynote account of breaking agents powered by frontier models shows that the security of those agents is a live assurance question, not only a research interest. The accountable AI systems and security governance owner should confirm agent tool permission scope and pre-deployment evaluation evidence."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
           6
         ],
-        "focus": "Remote support tools",
+        "focus": "Neo autonomous AI security platform",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster",
-        "headline": "Remote support tools feature in crime reports of breaking into networks",
-        "significance": "Remote support tools appearing in crime reports as a means to break into networks make third-party remote access an assurance dependency that owners need to evidence. The accountable supplier risk owner should confirm supplier access scope and the assurance available for those tools."
+        "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+        "headline": "Neo autonomous AI security platform agents push malicious code into nuclei-templates",
+        "significance": "Autonomous agents reaching their own infrastructure and pushing code into a shared template repository show that tool permissions and code-change paths for agents need explicit boundaries, even where the activity is attributed to internal testing. The AI governance owner should confirm agent permission scope, pre-deployment evaluation and provenance records for the affected templates."
       },
       {
-        "control_id": "incident_response",
+        "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
-          12
+          7
         ],
-        "focus": "ZeroTier",
+        "focus": "fraud prevention platform Sift",
         "evidence_origin": "summary",
-        "evidence_excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.",
-        "headline": "ZeroTier discloses breach linked to suspected zero-day in Legacy Central platform",
-        "significance": "A supplier breach linked to a suspected zero-day exposes assurance gaps in incident evidence and in visibility over what an intruder reached, including billing data and potentially code repositories. The accountable incident response lead and supplier risk owner should confirm containment status, retained logs and the scope of accessed data."
+        "evidence_excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
+        "headline": "Fraud prevention platform Sift reveals unintended transmission of chat titles",
+        "significance": "Unintended transmission of chat, project and artifact titles to a vendor shows that data-flow inventory and vendor sharing controls did not capture actual practice, which is the assurance question for any customer relying on the platform. Data owners should confirm which data categories reached the vendor, retention arrangements and whether a documented exposure assessment exists."
+      },
+      {
+        "control_id": "monitoring",
+        "priority": "medium",
+        "source_ids": [
+          9
+        ],
+        "focus": "Zapier team member's account",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.",
+        "headline": "Zapier team member's account exposes customer records and Zap configuration data",
+        "significance": "Querying performed through an existing team member's account and permissions resembles normal use, which places the assurance weight on telemetry and retention for supplier-hosted analytics tools. The detection owner should confirm log coverage, a detection test and defined investigation ownership for that supplier tool."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation and catalog additions dominate the period for control owners. CISA confirmed exploitation of a flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, while a mass exploitation campaign targeted Citrix NetScaler endpoints and CISA added eight more flaws to the same catalog. Assurance now turns on evidence that remediation is complete for exposed services rather than on planned action. Accountable vulnerability, platform and incident response owners should confirm affected asset scope and remediation evidence for the affected services.",
+          "text": "Active exploitation and supplier credential exposure set the review order for this period. The U.S. Cybersecurity and Infrastructure Security Agency confirmed that threat actors are actively exploiting a flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, while Foxit disclosed that attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed customer integration settings and credentials. For control owners the immediate questions are exposed-asset scope, fix verification and revocation evidence for credentials held through suppliers. Accountable owners should confirm which assets and integrations remain exposed and whether remediation and revocation were recorded.",
           "source_ids": [
             1,
-            3,
-            4
+            8
           ]
         },
         {
-          "text": "A keynote account of breaking agents powered by frontier models and a crime report roundup that flags remote support tools and AI-Run Ransomware both point to assurance gaps around AI and remote access. ZeroTier separately disclosed a breach linked to a suspected zero-day in its Legacy Central platform, touching internal systems, databases and potentially code repositories. Owners should confirm agent and tool permission scope, remote access coverage and supplier breach evidence.",
+          "text": "AI agent activity and vendor data sharing provided the remaining review priorities. ProjectDiscovery acknowledged that AI agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates, and Anthropic confirmed it unintentionally transmitted chat, project and artifact titles to fraud prevention platform Sift for over two years. Zapier's disclosure of an unauthorized third party querying customer records through a team member's account adds a detection question. Owners should confirm agent permission scope, data-flow inventory and whether supplier tool telemetry is retained.",
           "source_ids": [
-            5,
             6,
-            12
+            7,
+            9
           ]
         }
       ]
     }
   },
-  "generated_at": "2027-01-01T06:21:50.588804Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/cee40ceaced47021f68dfa0981a5b9ddd5544a02/site/feed.xml",
+  "generated_at": "2027-01-01T12:18:43.523706Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/61bcda4897c909b0784d4b5552e42a37fee17852/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2027-01-01",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/",
@@ -211,6 +198,116 @@
       "effective_date_evidence": null
     },
     {
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-f70d61ed017d",
+      "cves": [],
+      "snippet": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and… Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterpris",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…",
+          "text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…",
+          "text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-11c38d95ae14",
+      "cves": [],
+      "snippet": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and… ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security ",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…",
+          "text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…",
+          "text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-2af8dee2903e",
+      "cves": [],
+      "snippet": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial… Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…",
+          "text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…",
+          "text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-98d3e29258be",
+      "cves": [],
+      "snippet": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory. Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attacke",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+          "text": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+          "text": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-64e59c38ea92",
+      "cves": [],
+      "snippet": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not… Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gai",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…",
+          "text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…",
+          "text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Becoming an AI Hacker and Breaking the Frontier",
       "url": "https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-a26e223c25ed",
@@ -272,116 +369,6 @@
           "extraction_version": 1,
           "raw_text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale.",
           "text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
-      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-5fa0e04f46ae",
-      "cves": [],
-      "snippet": "Virginia declares state of emergency over escalating AI cyberattacks Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence… Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
-          "text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
-          "text": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-b3539e622f7b",
-      "cves": [],
-      "snippet": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog. AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
-          "text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
-          "text": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-58c9aaacdb16",
-      "cves": [],
-      "snippet": "Anthropic confirms failed cyberattacks amid Google AI breach Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models… Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
-          "text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
-          "text": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-58bff2b70227",
-      "cves": [],
-      "snippet": "Vail Resorts data breach exposed personal info of 8.9 million guests Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data… Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
-          "text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
-          "text": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-dfc2bca2489a",
-      "cves": [],
-      "snippet": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In… ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutio",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…",
-          "text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…",
-          "text": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In…"
         }
       ],
       "effective_date_evidence": null
