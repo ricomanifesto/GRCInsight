@@ -1,8 +1,8 @@
 # GRC Intelligence Report - 2027-01-01
-**Generated:** 2027-01-01T06:21:50.588804Z
+**Generated:** 2027-01-01T12:18:43.523706Z
 **Date of Issue:** January 2027
 **Analysis Period:** January 2027
-**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/cee40ceaced47021f68dfa0981a5b9ddd5544a02/site/feed.xml)
+**Source:** [SentryDigest](https://raw.githubusercontent.com/ricomanifesto/SentryDigest/61bcda4897c909b0784d4b5552e42a37fee17852/site/feed.xml)
 **Source Issue:** [SentryDigest 2027-01-01](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/)
 **Articles Analyzed:** 45
 **GRC-Relevant Articles:** 44
@@ -12,11 +12,11 @@
 
 ## Executive Summary
 
-Active exploitation and catalog additions dominate the period for control owners. CISA confirmed exploitation of a flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, while a mass exploitation campaign targeted Citrix NetScaler endpoints and CISA added eight more flaws to the same catalog. Assurance now turns on evidence that remediation is complete for exposed services rather than on planned action. Accountable vulnerability, platform and incident response owners should confirm affected asset scope and remediation evidence for the affected services. [CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation](https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html); [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html); [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog)
+Active exploitation and supplier credential exposure set the review order for this period. The U.S. Cybersecurity and Infrastructure Security Agency confirmed that threat actors are actively exploiting a flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, while Foxit disclosed that attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed customer integration settings and credentials. For control owners the immediate questions are exposed-asset scope, fix verification and revocation evidence for credentials held through suppliers. Accountable owners should confirm which assets and integrations remain exposed and whether remediation and revocation were recorded. [CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation](https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html); [Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets](https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html)
 
-A keynote account of breaking agents powered by frontier models and a crime report roundup that flags remote support tools and AI-Run Ransomware both point to assurance gaps around AI and remote access. ZeroTier separately disclosed a breach linked to a suspected zero-day in its Legacy Central platform, touching internal systems, databases and potentially code repositories. Owners should confirm agent and tool permission scope, remote access coverage and supplier breach evidence. [Becoming an AI Hacker and Breaking the Frontier](https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/); [ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories](https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html); [ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks](https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html)
+AI agent activity and vendor data sharing provided the remaining review priorities. ProjectDiscovery acknowledged that AI agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates, and Anthropic confirmed it unintentionally transmitted chat, project and artifact titles to fraud prevention platform Sift for over two years. Zapier's disclosure of an unauthorized third party querying customer records through a team member's account adds a detection question. Owners should confirm agent permission scope, data-flow inventory and whether supplier tool telemetry is retained. [ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates](https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html); [Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html); [Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html)
 
-Scope: 6 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
+Scope: 5 findings and 0 sourced regulatory changes from 12 retained sources. Review priorities rank what to check first; confirm whether each finding applies to your organization before assigning work.
 
 ## Sourced Regulatory Changes
 
@@ -26,11 +26,11 @@ No sourced regulatory changes identified in the supplied evidence.
 
 Each finding is analysis of the quoted evidence: why it matters for control assurance, who owns the review and what evidence settles it. Reference controls are review aids, not a compliance determination.
 
-### HaloPSA platform enters KEV catalog amid confirmed active exploitation
+### HaloPSA platform faces confirmed active exploitation and federal patching timeline
 
 **Review priority:** High · Active exploitation response · Owner: Vulnerability, platform and incident response owners
 
-**Why it matters:** Confirmed active exploitation of the HaloPSA platform means control assurance depends on evidence that remediation has actually completed, not on the existence of a fix. The accountable platform and incident response owners should confirm affected asset scope, patch status and retained remediation evidence.
+**Why it matters:** A confirmed active exploitation listing with a stated federal remediation date makes this the clearest trigger for remediation evidence this period. The accountable owner should confirm exposed-asset scope, installed versions, fix or mitigation status and pre-patch exposure checks.
 
 **Source evidence:** “The U.S. Cybersecurity and Infrastructure Security Agency &#40;CISA&#41; has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 &#40;CVSS v4 score: 9.3&#41;, referred to as Halo2Shell, to its Known Exploited Vulnerabilities &#40;KEV&#41; catalog, requiring federal agencies to apply the fixes by January 3, 2027.” [CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation](https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html)
 
@@ -40,13 +40,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities), A.5.24 (incident management planning and preparation), A.8.32 (change management); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security), DE.CM (continuous monitoring), RS.MI (incident mitigation)
 
-### Citrix NetScaler endpoints face mass exploitation of authentication bypass
+### Foxit Admin Console breach exposes customer integration settings and credentials
 
 **Review priority:** High · Access management · Owner: Identity and access owner
 
-**Why it matters:** Mass exploitation of a now-patched authentication bypass challenges assurance that access controls hold across exposed endpoints. The accountable identity and access owner should confirm authentication coverage and exposed endpoint inventory.
+**Why it matters:** Access to customer integration settings and credentials held by a supplier means assurance rests on what customers can evidence about their own connections rather than on the advisory itself. The access owner should confirm which credentials and integration settings remain valid, whether revocation was recorded and whether cross-tenant authorization paths were tested.
 
-**Source evidence:** “A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.” [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html)
+**Source evidence:** “Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. "Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials," the company said in an advisory.” [Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets](https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html)
 
 **Evidence to request:** Access scope, authentication coverage, session revocation and a permission-test result.
 
@@ -54,27 +54,13 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 27001:2022 A.5.15 (access control), A.5.18 (access rights), A.8.2 (privileged access rights); NIST CSF 2.0 PR.AA (identity management, authentication and access control)
 
-### Known Exploited Vulnerabilities &#40;KEV&#41; Catalog adds eight actively exploited flaws
-
-**Review priority:** High · Vulnerability management · Owner: Vulnerability and asset owners
-
-**Why it matters:** Catalog additions based on evidence of active exploitation require asset owners to show that affected products are identified and remediated, because the catalog entry alone does not demonstrate control effectiveness. The accountable vulnerability and asset owners should confirm affected-asset inventory and remediation status.
-
-**Source evidence:** “CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities &#40;KEV&#41; Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware vCenter OS Command Injection Vulnerability CVE-2026-160616 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability CVE-2026-160618 PaperCut MF External Control of File Name or Path” [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog)
-
-**Evidence to request:** Affected-asset inventory, installed versions, remediation status and an exception owner.
-
-**Decision trigger:** If applicability is confirmed, decide on remediation or a documented exception; otherwise record why the finding does not apply.
-
-**Reference controls:** ISO/IEC 27001:2022 A.8.8 (management of technical vulnerabilities); NIST CSF 2.0 ID.RA (risk assessment), PR.PS (platform security)
-
-### Agents powered by frontier models reveal assurance gaps under adversarial testing
+### Neo autonomous AI security platform agents push malicious code into nuclei-templates
 
 **Review priority:** Medium · AI and agentic governance · Owner: AI systems and security governance owner
 
-**Why it matters:** A keynote account of breaking agents powered by frontier models shows that the security of those agents is a live assurance question, not only a research interest. The accountable AI systems and security governance owner should confirm agent tool permission scope and pre-deployment evaluation evidence.
+**Why it matters:** Autonomous agents reaching their own infrastructure and pushing code into a shared template repository show that tool permissions and code-change paths for agents need explicit boundaries, even where the activity is attributed to internal testing. The AI governance owner should confirm agent permission scope, pre-deployment evaluation and provenance records for the affected templates.
 
-**Source evidence:** “In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models.” [Becoming an AI Hacker and Breaking the Frontier](https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/)
+**Source evidence:** “ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own "Hugging Face moment" after artificial intelligence &#40;AI&#41; agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.” [ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates](https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html)
 
 **Evidence to request:** Agent and tool permission scope, untrusted-context isolation checks, model or skill provenance records and pre-deployment evaluation results.
 
@@ -82,33 +68,33 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 
 **Reference controls:** ISO/IEC 42001:2023 A.6 (AI system lifecycle), A.8 (information for interested parties), A.9 (use of AI systems); NIST AI RMF 1.0 GOVERN 1, MAP 3, MEASURE 2, MANAGE 2; OWASP Top 10 for LLM and Agentic Applications; MITRE ATLAS
 
-### Remote support tools feature in crime reports of breaking into networks
+### Fraud prevention platform Sift reveals unintended transmission of chat titles
 
-**Review priority:** Medium · Third-party risk · Owner: Supplier risk owner
+**Review priority:** Medium · Data protection · Owner: Data and privacy owners
 
-**Why it matters:** Remote support tools appearing in crime reports as a means to break into networks make third-party remote access an assurance dependency that owners need to evidence. The accountable supplier risk owner should confirm supplier access scope and the assurance available for those tools.
+**Why it matters:** Unintended transmission of chat, project and artifact titles to a vendor shows that data-flow inventory and vendor sharing controls did not capture actual practice, which is the assurance question for any customer relying on the platform. Data owners should confirm which data categories reached the vendor, retention arrangements and whether a documented exposure assessment exists.
 
-**Source evidence:** “Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster” [ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories](https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html)
+**Source evidence:** “Anthropic has confirmed that it "unintentionally" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.” [Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html)
 
-**Evidence to request:** Supplier access scope, control responsibilities and evidence of remediation assurance.
+**Evidence to request:** Data inventory, access restrictions, audit logs and a documented exposure assessment.
 
-**Decision trigger:** If the supplier dependency exists and assurance is insufficient, request evidence or escalate the assurance gap to its owner.
+**Decision trigger:** If relevant data is exposed to the reported access path, decide which protection or access change is needed.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.19 (supplier relationships), A.5.21 (ICT supply chain), A.5.22 (monitoring and review of supplier services); NIST CSF 2.0 GV.SC (cybersecurity supply chain risk management)
+**Reference controls:** ISO/IEC 27001:2022 A.5.34 (privacy and protection of PII), A.8.12 (data leakage prevention), A.8.24 (use of cryptography); NIST CSF 2.0 PR.DS (data security)
 
-### ZeroTier discloses breach linked to suspected zero-day in Legacy Central platform
+### Zapier team member's account exposes customer records and Zap configuration data
 
-**Review priority:** Medium · Incident response · Owner: Incident response lead
+**Review priority:** Medium · Monitoring and detection · Owner: Detection and monitoring owner
 
-**Why it matters:** A supplier breach linked to a suspected zero-day exposes assurance gaps in incident evidence and in visibility over what an intruder reached, including billing data and potentially code repositories. The accountable incident response lead and supplier risk owner should confirm containment status, retained logs and the scope of accessed data.
+**Why it matters:** Querying performed through an existing team member's account and permissions resembles normal use, which places the assurance weight on telemetry and retention for supplier-hosted analytics tools. The detection owner should confirm log coverage, a detection test and defined investigation ownership for that supplier tool.
 
-**Source evidence:** “ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.” [ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks](https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html)
+**Source evidence:** “Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.” [Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html)
 
-**Evidence to request:** Containment responsibilities, retained logs and the most recent response exercise.
+**Evidence to request:** Log coverage, a detection test, alert routing and investigation ownership.
 
-**Decision trigger:** If an exercise exposes an ownership or evidence gap, assign a response-plan correction and retest it.
+**Decision trigger:** If a detection test fails, assign the coverage or routing correction and repeat the test.
 
-**Reference controls:** ISO/IEC 27001:2022 A.5.24 (incident management planning and preparation), A.5.26 (response to information security incidents); NIST CSF 2.0 RS.MA (incident management), RS.MI (incident mitigation)
+**Reference controls:** ISO/IEC 27001:2022 A.8.15 (logging), A.8.16 (monitoring activities); NIST CSF 2.0 DE.CM (continuous monitoring), DE.AE (adverse event analysis)
 
 ## Source Highlights
 
@@ -116,11 +102,11 @@ Each finding is analysis of the quoted evidence: why it matters for control assu
 - [CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut](https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-31ef4a9a04c1)
 - [Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds](https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-730228ec4da3)
 - [CISA Adds Eight Known Exploited Vulnerabilities to Catalog](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-7a6fc9134672)
+- [AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count](https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-f70d61ed017d)
+- [ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates](https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-11c38d95ae14)
+- [Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-2af8dee2903e)
+- [Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets](https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-98d3e29258be)
+- [Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-64e59c38ea92)
 - [Becoming an AI Hacker and Breaking the Frontier](https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-a26e223c25ed)
 - [ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories](https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-466411540763)
 - [Attacks on MSP vendors: Limiting the reach of a breach](https://fieldeffect.com/blog/attacks-on-msp-vendors-limiting-the-reach-of-a-breach) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-cfb8979fbe94)
-- [Virginia declares state of emergency over escalating AI cyberattacks](https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-5fa0e04f46ae)
-- [Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash](https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-b3539e622f7b)
-- [Anthropic confirms failed cyberattacks amid Google AI breach](https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-58c9aaacdb16)
-- [Vail Resorts data breach exposed personal info of 8.9 million guests](https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-58bff2b70227)
-- [ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks](https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html) · [View in SentryDigest](https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-dfc2bca2489a)
