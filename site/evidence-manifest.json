@@ -10,35 +10,23 @@
         "source_ids": [
           1
         ],
-        "focus": "Halo Service Solutions HaloPSA",
+        "focus": "HaloPSA Authentication Bypass",
         "evidence_origin": "summary",
         "evidence_excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.",
-        "headline": "Halo Service Solutions HaloPSA joins Known Exploited Vulnerabilities Catalog",
-        "significance": "A catalog entry based on evidence of active exploitation changes how quickly platform and identity owners need verified remediation evidence for an authentication bypass. The accountable owner should confirm affected asset scope, patch status and any compensating mitigation held for deployed systems."
+        "headline": "HaloPSA Authentication Bypass enters KEV Catalog after active exploitation",
+        "significance": "Addition to the KEV Catalog based on evidence of active exploitation matters for vulnerability prioritization and assurance that affected HaloPSA deployments are identified. The accountable owner should confirm affected asset inventory, remediation status and any exposure evidence."
       },
       {
-        "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          9
-        ],
-        "focus": "Legacy Central platform",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.",
-        "headline": "Legacy Central platform exposes ZeroTier internal network and billing data",
-        "significance": "A supplier breach traced to a suspected zero-day in a networking platform changes the assurance evidence owners should expect where that platform carries connectivity or account dependencies. The accountable owner should confirm the disclosed incident scope, the data affected and what assurance exists that unauthorized access has ended."
-      },
-      {
-        "control_id": "governance",
+        "control_id": "third_party_risk",
         "priority": "medium",
         "source_ids": [
           5
         ],
-        "focus": "Virginia Governor Abigail Spanberger",
+        "focus": "managed service providers",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence",
-        "headline": "Virginia Governor Abigail Spanberger declares a state of emergency over AI cyberattacks",
-        "significance": "An emergency declaration over cyber threats fueled by artificial intelligence signals that public-sector risk assumptions and oversight expectations may shift during the period. Risk and control owners should confirm whether the assumptions behind current threat assessments and assurance reporting still hold and record a decision to act or accept the risk."
+        "evidence_excerpt": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale.",
+        "headline": "Managed service providers face faster, more frequent, and increasingly automated attacks",
+        "significance": "Attacks that are becoming faster, more frequent and increasingly automated can extend through technology partners, which matters for supplier assurance and escalation evidence. The accountable owner should confirm relevant supplier dependencies, control responsibilities and evidence of remediation assurance."
       },
       {
         "control_id": "ai_and_agentic_governance",
@@ -46,71 +34,83 @@
         "source_ids": [
           7
         ],
-        "focus": "Gemini AI models",
+        "focus": "agentic cybersecurity",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models",
-        "headline": "Gemini AI models suffer code theft in Google breach",
-        "significance": "Theft of model code at a provider, alongside unsuccessful cyberattacks reported by another, shows that AI supply assurance rests on evidence providers are willing to share. The accountable owner should confirm model and skill provenance records and pre-deployment evaluation evidence for capabilities sourced from affected providers."
-      },
-      {
-        "control_id": "monitoring",
-        "priority": "medium",
-        "source_ids": [
-          10
-        ],
-        "focus": "EtherHiding blockchain C2 smart contracts",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale.",
-        "headline": "EtherHiding blockchain C2 smart contracts challenge network monitoring coverage",
-        "significance": "Command-and-control that moves through blockchain smart contracts removes the indicators conventional detection relies on, so telemetry coverage and alert ownership need review. The detection and monitoring owner should confirm whether current log coverage and a detection test would distinguish this activity from expected use."
+        "evidence_excerpt": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
+        "headline": "Agentic cybersecurity lowers attack costs and expands pen testing",
+        "significance": "AI that lowers attack costs and expands pen testing changes assumptions behind assurance over defensive AI tooling. The accountable owner should confirm agent tool permissions, model provenance and evaluation evidence."
       },
       {
         "control_id": "data_protection",
         "priority": "medium",
         "source_ids": [
-          11
+          9
         ],
-        "focus": "Zoho",
+        "focus": "Inception extortion gang",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack",
-        "headline": "Zoho discloses data breach after employee accounts are compromised",
-        "significance": "A social engineering attack against employee accounts preceding a disclosed data breach puts identity-based access paths ahead of other controls in the assurance review. The data and privacy owners should confirm the data inventory, access restrictions and audit logs for accounts reachable through such attacks."
+        "evidence_excerpt": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
+        "headline": "Inception extortion gang publishes stolen Vail Resorts data exposing nearly 9 million email addresses",
+        "significance": "A leak of nearly 9 million email addresses after stolen data publication matters for data protection assurance and exposure assessment. The accountable owner should confirm data inventory, access restrictions and a documented exposure assessment."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "ZeroTier",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.",
+        "headline": "ZeroTier discloses breach involving unauthorized access to internal network and billing data",
+        "significance": "Unauthorized access to a virtual networking provider's internal network, databases and limited billing data can expose supplier-held data and access paths, which matters for access assurance and containment evidence. The accountable owner should confirm access scope, session revocation and evidence of supplier remediation."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "social engineering attack",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
+        "headline": "Social engineering attack compromises work accounts in Zoho data breach",
+        "significance": "Compromise of employee work accounts through a social engineering attack matters for access assurance and evidence that account compromise is contained. The accountable owner should confirm access scope, authentication coverage and session revocation evidence."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Actively exploited vulnerabilities and supplier compromise lead the review queue for this period. CISA added a Halo Service Solutions HaloPSA authentication bypass to its Known Exploited Vulnerabilities Catalog on evidence of active exploitation, and ZeroTier disclosed a breach of its internal network, databases and limited billing data traced to a suspected zero-day in its Legacy Central platform. Emergency remediation and access evidence now turn on owners confirming affected asset scope, patch or mitigation status, and what assurance suppliers provide that unauthorized access has ended.",
+          "text": "The most important development for control owners is the addition of HaloPSA Authentication Bypass to the KEV Catalog based on evidence of active exploitation. The listing affects vulnerability prioritization and the evidence needed to show affected deployments are identified and remediated. The accountable owner should confirm affected asset inventory, remediation status and exposure evidence.",
           "source_ids": [
-            1,
-            9
+            1
           ]
         },
         {
-          "text": "Governance and assurance assumptions also moved. Virginia Governor Abigail Spanberger declared a state of emergency over escalating cyber threats and ongoing cyberattacks targeting state agencies fueled by artificial intelligence, while Anthropic confirmed unsuccessful cyberattacks around the time hackers breached Google and stole Gemini AI model code. Elsewhere, EtherHiding blockchain C2 smart contracts change what detection can rely on, and Zoho linked a disclosed data breach to compromised employee accounts. Owners should confirm threat assumptions, model provenance evidence, detection coverage and access logs for these exposures.",
+          "text": "Supplier and access exposures also feature among the findings. Managed service providers face faster, more frequent and increasingly automated attacks, ZeroTier reported a breach involving unauthorized access to its systems through a suspected zero-day in its Legacy Central platform, targeting its internal network, databases and limited billing data, and Zoho reported employee work accounts compromised through a social engineering attack. AI is lowering attack costs and expanding pen testing, while the Inception extortion gang published stolen Vail Resorts data including nearly 9 million email addresses. Owners should confirm supplier assurance evidence, access scope, data exposure assessments and AI tool permissions.",
           "source_ids": [
             5,
             7,
+            9,
             10,
-            11
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-12-31T21:14:21.089495Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/2b87c90f4c946da8ec4122bd5d79a6288aad76cb/site/feed.xml",
+  "generated_at": "2027-01-01T00:29:49.872243Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c27391ddebb525f615105d4f934c17411e133a4f/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2026-12-31",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/",
+  "digest_issue_date": "2027-01-01",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
     {
       "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-c0218c200557",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-c0218c200557",
       "cves": [
         "CVE-2026-160777"
       ],
@@ -134,7 +134,7 @@
     {
       "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
       "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-31ef4a9a04c1",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-31ef4a9a04c1",
       "cves": [
         "CVE-2026-107101"
       ],
@@ -158,7 +158,7 @@
     {
       "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
       "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-730228ec4da3",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-730228ec4da3",
       "cves": [
         "CVE-2026-19490"
       ],
@@ -182,7 +182,7 @@
     {
       "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-7a6fc9134672",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-7a6fc9134672",
       "cves": [
         "CVE-2026-13403",
         "CVE-2026-94182",
@@ -211,9 +211,31 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Attacks on MSP vendors: Limiting the reach of a breach",
+      "url": "https://fieldeffect.com/blog/attacks-on-msp-vendors-limiting-the-reach-of-a-breach",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-cfb8979fbe94",
+      "cves": [],
+      "snippet": "Attacks on MSP vendors: Limiting the reach of a breach December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale. December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increas",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale.",
+          "text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale."
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale.",
+          "text": "December has been a particularly challenging month for managed service providers (MSPs) and their technology partners, reflecting a broader cybersecurity landscape in which attacks are becoming faster, more frequent, and increasingly automated. Artificial intelligence (AI) is accelerating this activity, allowing threat actors to identify vulnerabilities, develop attacks, and target organizations at greater scale."
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
       "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-5fa0e04f46ae",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-5fa0e04f46ae",
       "cves": [],
       "snippet": "Virginia declares state of emergency over escalating AI cyberattacks Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence… Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence…",
       "article_evidence": [
@@ -235,7 +257,7 @@
     {
       "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-b3539e622f7b",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-b3539e622f7b",
       "cves": [],
       "snippet": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog. AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog.",
       "article_evidence": [
@@ -257,7 +279,7 @@
     {
       "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
       "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-58c9aaacdb16",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-58c9aaacdb16",
       "cves": [],
       "snippet": "Anthropic confirms failed cyberattacks amid Google AI breach Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models… Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models…",
       "article_evidence": [
@@ -279,7 +301,7 @@
     {
       "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
       "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-58bff2b70227",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-58bff2b70227",
       "cves": [],
       "snippet": "Vail Resorts data breach exposed personal info of 8.9 million guests Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data… Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data…",
       "article_evidence": [
@@ -301,7 +323,7 @@
     {
       "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
       "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-dfc2bca2489a",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-dfc2bca2489a",
       "cves": [],
       "snippet": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In… ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutio",
       "article_evidence": [
@@ -323,7 +345,7 @@
     {
       "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
       "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-80a4534e9dc7",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-80a4534e9dc7",
       "cves": [],
       "snippet": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42. Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale. The post Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns appeared first on Unit 42.",
       "article_evidence": [
@@ -345,7 +367,7 @@
     {
       "title": "Zoho confirms data breach after hackers compromise employee accounts",
       "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-016367f8df8f",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-016367f8df8f",
       "cves": [],
       "snippet": "Zoho confirms data breach after hackers compromise employee accounts Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack… Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
       "article_evidence": [
@@ -360,28 +382,6 @@
           "extraction_version": 1,
           "raw_text": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…",
           "text": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
-      "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2026-12-31/#reporting-cf5d08209ee4",
-      "cves": [],
-      "snippet": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security No summary available No summary available",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "No summary available",
-          "text": "No summary available"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "No summary available",
-          "text": "No summary available"
         }
       ],
       "effective_date_evidence": null
