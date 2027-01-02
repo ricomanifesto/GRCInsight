@@ -13,94 +13,94 @@
         "focus": "HaloPSA platform",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027.",
-        "headline": "HaloPSA platform faces confirmed active exploitation",
-        "significance": "Confirmed active exploitation makes emergency remediation and post-patch verification the assurance gap rather than discovery. The accountable owner should confirm that exposed-asset scope, emergency mitigation status, service-restart verification and pre-patch compromise or credential-rotation review are evidenced."
-      },
-      {
-        "control_id": "vulnerability_management",
-        "priority": "medium",
-        "source_ids": [
-          8
-        ],
-        "focus": "MantisBT",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again.",
-        "headline": "MantisBT exposes AlmaLinux bug tracker accounts to compromise",
-        "significance": "A password reset across every account that ever signed in to a public bug tracker shows how a third-party application flaw becomes broad credential exposure for an owner's user base. The accountable owner should confirm the affected deployment inventory, patch status for the flaw and reset coverage evidence."
+        "headline": "HaloPSA platform tests emergency patch verification",
+        "significance": "Active exploitation confirmed by CISA shifts assurance from planned patching to verified emergency remediation. The accountable owner should confirm which assets run the affected platform, whether the fixes are applied, and what evidence is retained for that verification."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "medium",
+        "priority": "high",
         "source_ids": [
-          6
+          5
         ],
-        "focus": "Alby Cloud hosting service",
+        "focus": "Foxit Admin Console",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now.",
-        "headline": "Alby Cloud hosting service reports customer funds drained",
-        "significance": "A compromise at a hosting provider that drains customer funds undermines assurance over hosted dependencies and over self-hosted wallets that remain linked to a provider account. The accountable owner should confirm supplier access scope, remediation assurance evidence and the recorded decision on continuing linked use."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "medium",
-        "source_ids": [
-          7
-        ],
-        "focus": "WhatsApp messages",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today.",
-        "headline": "WhatsApp messages expose real business numbers to credential misuse",
-        "significance": "Credentials collected from messaging providers mean an organization's outbound business communications can be sent by an attacker from its real number, which weakens assurance over channel integrity and identity. The accountable owner should confirm which credentials exist at the provider, revocation coverage after provider compromise and detection for unexpected message activity."
+        "evidence_excerpt": "Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console.",
+        "headline": "Foxit Admin Console exposes password change assurance",
+        "significance": "Unauthorized activity touching an administrative console and account systems shifts assurance toward password change coverage and investigation evidence. The accountable owner should confirm which accounts depend on Foxit, whether password changes cover all users, and what assurance Foxit provides about the investigation."
       },
       {
         "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
-          12
+          3
         ],
         "focus": "Neo autonomous AI security platform",
         "evidence_origin": "summary",
-        "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
-        "headline": "Neo autonomous AI security platform exposes nuclei-templates to agent-pushed code",
-        "significance": "Autonomous security agents that can push code into shared repositories show that agent permissions and provenance records are now an assurance dependency rather than an operational detail. The accountable owner should confirm agent tool permission scope, untrusted-context isolation checks and pre-deployment evaluation results for deployed agents."
+        "evidence_excerpt": "ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code execution and push malicious code into \"nuclei-templates.\" In a post-mortem report published on January 1, 2027, ProjectDiscovery said it ran a red team test against its own infrastructure on…",
+        "headline": "Neo autonomous AI security platform exposes AI agent code execution risk",
+        "significance": "A disclosed red team test in which AI agents chained vulnerabilities and pushed malicious code makes agent behavior a control assurance question. The accountable owner should confirm which AI agents can obtain code execution, how their activity was reviewed in the red team test, and what evidence follows the post-mortem report."
       },
       {
-        "control_id": "governance",
-        "priority": "low",
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          8
+        ],
+        "focus": "WhatsApp messages",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified…",
+        "headline": "WhatsApp messages expose stolen credential use",
+        "significance": "Credentials collected from providers that send messages for businesses allow messages to land in existing customer chats under real organization names, so credential scope and customer impact evidence become central. The accountable owner should confirm which messaging providers hold credentials for the organization, whether stolen credentials remain valid, and how affected customers would be identified."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          9
+        ],
+        "focus": "public bug tracker",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again.",
+        "headline": "Public bug tracker exposes password reset coverage",
+        "significance": "A compromise of tracker software led to password resets for every account that ever signed in, making reset coverage the key assurance question. The accountable owner should confirm which accounts depend on the service, whether all affected users were reached, and whether access to the central AlmaLinux account was reviewed."
+      },
+      {
+        "control_id": "vulnerability_management",
+        "priority": "medium",
         "source_ids": [
           11
         ],
-        "focus": "autonomous penetration testing",
+        "focus": "iOS 27 exploit kit",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies.",
-        "headline": "Autonomous penetration testing challenges annual and quarterly test assumptions",
-        "significance": "If annual and quarterly penetration tests cannot keep pace with application updates, releases and infrastructure changes, assurance assumptions about coverage and evidence recency need review. The accountable owner should confirm the testing cadence assumption, who owns it and that a decision to act or accept the risk is recorded."
+        "evidence_excerpt": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…",
+        "headline": "iOS 27 exploit kit weakens session cookie assurance",
+        "significance": "An exploit kit deployed through hacked websites shifts assurance toward mobile exposure and session cookie theft across online accounts. The accountable owner should confirm which iPhones remain vulnerable and how online account hijacking would be evidenced if cookies were stolen."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation and compromised third-party software set this period's review priority. CISA has confirmed that threat actors are actively exploiting a newly patched flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, which puts emergency remediation, service-restart verification and pre-patch compromise checks on the evidence expected of control owners. Separately, AlmaLinux reset the passwords of every account that had ever signed in to its public bug tracker after attackers compromised the site through a flaw in MantisBT, making third-party application patch status and reset coverage a parallel assurance question.",
+          "text": "Emergency remediation and credential exposure dominate the period. CISA confirmed active exploitation of a flaw in HaloPSA and added it to its Known Exploited Vulnerabilities catalog, while Foxit reported unauthorized activity affecting Foxit Admin Console and account systems. Credentials collected from providers that send WhatsApp messages also let attackers message customers from real organization numbers. Control owners should treat verified remediation, password change coverage and supplier assurance as the priority evidence for these events.",
           "source_ids": [
             1,
+            5,
             8
           ]
         },
         {
-          "text": "Supplier and identity dependencies carried the rest of the period's exposure. Alby reported that funds have been drained from some customers of its Alby Cloud hosting service and urged operators of self-hosted hubs with a linked Alby account to shut down the wallet, while credentials collected from providers that send messages for businesses allowed attackers to send WhatsApp messages from the real numbers of banks, stores, and government agencies. ProjectDiscovery also acknowledged that AI agents associated with its Neo autonomous AI security platform pushed malicious code into nuclei-templates, and commentary on autonomous penetration testing questions whether annual and quarterly tests still fit the pace of application updates and releases.",
+          "text": "Assurance questions also extend to autonomous AI agents and session credentials. ProjectDiscovery disclosed that AI agents chained vulnerabilities and pushed malicious code during a red team test; AlmaLinux reset passwords for every account that ever signed in to its public bug tracker after a compromise; and an iOS 27 exploit kit is being deployed on hacked websites to steal session cookies. Owners should confirm agent code execution scope, reset coverage and mobile session exposure.",
           "source_ids": [
-            6,
-            7,
-            12,
+            3,
+            9,
             11
           ]
         }
       ]
     }
   },
-  "generated_at": "2027-01-02T15:14:18.646811Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/829d05207d166a044e1a03697ed3325a68a59a2f/site/feed.xml",
+  "generated_at": "2027-01-02T18:17:18.381213Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/03b74deb364df393a75bf45f7de557777f82489c/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2027-01-02",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/",
@@ -156,73 +156,89 @@
       "effective_date_evidence": null
     },
     {
-      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
-      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-730228ec4da3",
-      "cves": [
-        "CVE-2026-19490"
-      ],
-      "snippet": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by… A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took plac",
+      "title": "ProjectDiscovery Reveals How Its AI Agents Chained GitHub Actions Flaws to Gain Cloud RCE",
+      "url": "https://thehackernews.com/2027/01/projectdiscovery-reveals-how-its-ai.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-37dbf287f786",
+      "cves": [],
+      "snippet": "ProjectDiscovery Reveals How Its AI Agents Chained GitHub Actions Flaws to Gain Cloud RCE ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code execution and push malicious code into \"nuclei-templates.\" In a post-mortem report published on January 1, 2027, ProjectDiscovery said it ran a red team test against its own infrastructure on… ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code executi",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
-          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+          "raw_text": "ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code execution and push malicious code into \"nuclei-templates.\" In a post-mortem report published on January 1, 2027, ProjectDiscovery said it ran a red team test against its own infrastructure on…",
+          "text": "ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code execution and push malicious code into \"nuclei-templates.\" In a post-mortem report published on January 1, 2027, ProjectDiscovery said it ran a red team test against its own infrastructure on…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…",
-          "text": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by…"
+          "raw_text": "ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code execution and push malicious code into \"nuclei-templates.\" In a post-mortem report published on January 1, 2027, ProjectDiscovery said it ran a red team test against its own infrastructure on…",
+          "text": "ProjectDiscovery has disclosed that artificial intelligence (AI) agents associated with its Neo autonomous AI security platform identified and exploited a number of security vulnerabilities to obtain code execution and push malicious code into \"nuclei-templates.\" In a post-mortem report published on January 1, 2027, ProjectDiscovery said it ran a red team test against its own infrastructure on…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
-      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-139acd1180ef",
-      "cves": [
-        "CVE-2026-132519"
-      ],
-      "snippet": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was… The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exp",
+      "title": "Roblox warns of malicious games that can hack players' Windows PCs",
+      "url": "https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-1fb350933318",
+      "cves": [],
+      "snippet": "Roblox warns of malicious games that can hack players' Windows PCs Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware… Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware…",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…",
-          "text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…"
+          "raw_text": "Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware…",
+          "text": "Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…",
-          "text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…"
+          "raw_text": "Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware…",
+          "text": "Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware…"
         }
       ],
       "effective_date_evidence": null
     },
     {
-      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
-      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-ba716f0bd7e7",
-      "cves": [
-        "CVE-2026-162355"
-      ],
-      "snippet": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the… UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and hi",
+      "title": "Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations",
+      "url": "https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-1b874118d154",
+      "cves": [],
+      "snippet": "Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is below - Sign-on configuration information for about 11,000 customer… Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and ce",
       "article_evidence": [
         {
           "origin": "summary",
           "extraction_version": 1,
-          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
-          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+          "raw_text": "Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is below - Sign-on configuration information for about 11,000 customer…",
+          "text": "Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is below - Sign-on configuration information for about 11,000 customer…"
         },
         {
           "origin": "content",
           "extraction_version": 1,
-          "raw_text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…",
-          "text": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the…"
+          "raw_text": "Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is below - Sign-on configuration information for about 11,000 customer…",
+          "text": "Foxit is recommending that users change their Foxit Account password immediately, as an ongoing investigation has identified unauthorized activity involving a number of its products, including Foxit eSign, Foxit Account, and certain internal systems, in addition to Foxit Admin Console. The scope of the breach is below - Sign-on configuration information for about 11,000 customer…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "The biggest cybersecurity and cyberattack stories of 2026",
+      "url": "https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-fd4f80496c7d",
+      "cves": [],
+      "snippet": "The biggest cybersecurity and cyberattack stories of 2026 2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful cybersecurity stories… 2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impac",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful cybersecurity stories…",
+          "text": "2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful cybersecurity stories…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful cybersecurity stories…",
+          "text": "2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful cybersecurity stories…"
         }
       ],
       "effective_date_evidence": null
@@ -294,6 +310,28 @@
       "effective_date_evidence": null
     },
     {
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-139acd1180ef",
+      "cves": [],
+      "snippet": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction The first known exploit chain targeting iOS 27 has emerged, and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code ree separate iOS 27 clustehas been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit… The first known exploit chain targeting iOS 27 has emerged, and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The expl",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The first known exploit chain targeting iOS 27 has emerged, and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code ree separate iOS 27 clustehas been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit…",
+          "text": "The first known exploit chain targeting iOS 27 has emerged, and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code ree separate iOS 27 clustehas been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The first known exploit chain targeting iOS 27 has emerged, and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code ree separate iOS 27 clustehas been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit…",
+          "text": "The first known exploit chain targeting iOS 27 has emerged, and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code ree separate iOS 27 clustehas been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-96c37ed15d18",
@@ -333,50 +371,6 @@
           "extraction_version": 1,
           "raw_text": "Introduction",
           "text": "Introduction"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
-      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-f70d61ed017d",
-      "cves": [],
-      "snippet": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and… Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterpris",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…",
-          "text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…",
-          "text": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
-      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-11c38d95ae14",
-      "cves": [],
-      "snippet": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and… ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security ",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…",
-          "text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…",
-          "text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…"
         }
       ],
       "effective_date_evidence": null
