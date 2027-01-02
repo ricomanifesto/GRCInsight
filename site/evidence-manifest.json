@@ -13,94 +13,94 @@
         "focus": "HaloPSA platform",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027.",
-        "headline": "HaloPSA platform enters the Known Exploited Vulnerabilities catalog with confirmed exploitation",
-        "significance": "Assurance over internet-facing service platforms now depends on evidence that emergency remediation was completed and verified, not merely announced, because exploitation was confirmed before the update. The accountable owner should confirm exposed-asset scope, mitigation status, service-restart verification and a pre-patch compromise review for the HaloPSA platform."
+        "headline": "HaloPSA platform faces confirmed active exploitation",
+        "significance": "Confirmed active exploitation makes emergency remediation and post-patch verification the assurance gap rather than discovery. The accountable owner should confirm that exposed-asset scope, emergency mitigation status, service-restart verification and pre-patch compromise or credential-rotation review are evidenced."
       },
       {
-        "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          3
-        ],
-        "focus": "Citrix NetScaler endpoints",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability",
-        "headline": "Citrix NetScaler endpoints face mass exploitation of an authentication bypass",
-        "significance": "A single authentication bypass supporting a mass campaign against thousands of endpoints means access assurance rests on evidence that the authentication boundary was restored and that sessions opened during the exposure were revoked. The identity and access owner should confirm authentication coverage, session revocation evidence and a permission-test result for Citrix NetScaler endpoints."
-      },
-      {
-        "control_id": "ai_and_agentic_governance",
-        "priority": "high",
-        "source_ids": [
-          9
-        ],
-        "focus": "nuclei-templates",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
-        "headline": "Nuclei-templates receives malicious code pushed by ProjectDiscovery AI agents",
-        "significance": "An autonomous security platform's own agents pushing code into shared scanner templates shows that agent permissions and template provenance are assurance dependencies for everyone who consumes that content. The AI systems and security governance owner should confirm agent and tool permission scope, untrusted-context isolation checks and release validation evidence for nuclei-templates."
-      },
-      {
-        "control_id": "data_protection",
+        "control_id": "vulnerability_management",
         "priority": "medium",
         "source_ids": [
-          10
+          8
         ],
-        "focus": "fraud prevention platform Sift",
+        "focus": "MantisBT",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
-        "headline": "Fraud prevention platform Sift receives unintended titles from Anthropic for over two years",
-        "significance": "Unintended transmission of chat, project, and artifact titles to a fraud prevention platform for over two years shows that data-flow oversight and vendor access scope need re-examination rather than reliance on stated intent. The data and privacy owners should confirm the data inventory for the affected fields, vendor access restrictions, audit logs and a documented exposure assessment."
+        "evidence_excerpt": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again.",
+        "headline": "MantisBT exposes AlmaLinux bug tracker accounts to compromise",
+        "significance": "A password reset across every account that ever signed in to a public bug tracker shows how a third-party application flaw becomes broad credential exposure for an owner's user base. The accountable owner should confirm the affected deployment inventory, patch status for the flaw and reset coverage evidence."
       },
       {
         "control_id": "third_party_risk",
-        "priority": "high",
+        "priority": "medium",
         "source_ids": [
-          11
+          6
         ],
-        "focus": "Foxit Admin Console",
+        "focus": "Alby Cloud hosting service",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
-        "headline": "Foxit Admin Console exposes customer integration settings and credentials",
-        "significance": "A supplier-side authorization weakness that reached customer integration settings and credentials moves assurance dependency onto the supplier's remediation and onto each customer's own credential hygiene. The supplier risk owner should confirm supplier access scope, control responsibilities, evidence of remediation assurance and whether affected credentials were revoked."
+        "evidence_excerpt": "Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now.",
+        "headline": "Alby Cloud hosting service reports customer funds drained",
+        "significance": "A compromise at a hosting provider that drains customer funds undermines assurance over hosted dependencies and over self-hosted wallets that remain linked to a provider account. The accountable owner should confirm supplier access scope, remediation assurance evidence and the recorded decision on continuing linked use."
       },
       {
-        "control_id": "monitoring",
+        "control_id": "access_management",
+        "priority": "medium",
+        "source_ids": [
+          7
+        ],
+        "focus": "WhatsApp messages",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today.",
+        "headline": "WhatsApp messages expose real business numbers to credential misuse",
+        "significance": "Credentials collected from messaging providers mean an organization's outbound business communications can be sent by an attacker from its real number, which weakens assurance over channel integrity and identity. The accountable owner should confirm which credentials exist at the provider, revocation coverage after provider compromise and detection for unexpected message activity."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
         "priority": "medium",
         "source_ids": [
           12
         ],
-        "focus": "Zapier team member's account",
+        "focus": "Neo autonomous AI security platform",
         "evidence_origin": "summary",
-        "evidence_excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.",
-        "headline": "Zapier team member's account exposes customer records and configuration data",
-        "significance": "An access window running from March 30 to July 27, 2026 without prompt detection puts monitoring coverage and over-permissioned accounts at the centre of assurance for customer records held in analytics tooling. The detection and monitoring owner should confirm log coverage, a detection test, alert routing and investigation ownership for Looker access by team member accounts."
+        "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+        "headline": "Neo autonomous AI security platform exposes nuclei-templates to agent-pushed code",
+        "significance": "Autonomous security agents that can push code into shared repositories show that agent permissions and provenance records are now an assurance dependency rather than an operational detail. The accountable owner should confirm agent tool permission scope, untrusted-context isolation checks and pre-deployment evaluation results for deployed agents."
+      },
+      {
+        "control_id": "governance",
+        "priority": "low",
+        "source_ids": [
+          11
+        ],
+        "focus": "autonomous penetration testing",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies.",
+        "headline": "Autonomous penetration testing challenges annual and quarterly test assumptions",
+        "significance": "If annual and quarterly penetration tests cannot keep pace with application updates, releases and infrastructure changes, assurance assumptions about coverage and evidence recency need review. The accountable owner should confirm the testing cadence assumption, who owns it and that a decision to act or accept the risk is recorded."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation of internet-facing service platforms is the dominant assurance signal this period, with the U.S. Cybersecurity and Infrastructure Security Agency confirming exploitation of a newly patched flaw in the HaloPSA platform and adding it to its Known Exploited Vulnerabilities catalog, alongside a mass exploitation campaign targeting thousands of Citrix NetScaler endpoints through an authentication bypass. Emergency patching alone is not sufficient evidence: control owners with exposed assets should confirm that affected services were restarted, that pre-patch compromise was checked, and that session credentials were revoked.",
+          "text": "Active exploitation and compromised third-party software set this period's review priority. CISA has confirmed that threat actors are actively exploiting a newly patched flaw in the HaloPSA platform and added it to its Known Exploited Vulnerabilities catalog, which puts emergency remediation, service-restart verification and pre-patch compromise checks on the evidence expected of control owners. Separately, AlmaLinux reset the passwords of every account that had ever signed in to its public bug tracker after attackers compromised the site through a flaw in MantisBT, making third-party application patch status and reset coverage a parallel assurance question.",
           "source_ids": [
             1,
-            3
+            8
           ]
         },
         {
-          "text": "Supplier and AI assurance carried the second theme. ProjectDiscovery acknowledged that artificial intelligence agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates; Anthropic confirmed it unintentionally transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years; Foxit disclosed a coordinated cyber attack exploiting a cross-tenant authorization vulnerability in Foxit Admin Console that accessed customer integration settings and credentials; and Zapier described an unauthorized third-party using a team member's account with existing permissions to query customer records and configuration data between March 30 and July 27, 2026. Owners should confirm agent tool permissions, vendor data flows and credential revocation.",
+          "text": "Supplier and identity dependencies carried the rest of the period's exposure. Alby reported that funds have been drained from some customers of its Alby Cloud hosting service and urged operators of self-hosted hubs with a linked Alby account to shut down the wallet, while credentials collected from providers that send messages for businesses allowed attackers to send WhatsApp messages from the real numbers of banks, stores, and government agencies. ProjectDiscovery also acknowledged that AI agents associated with its Neo autonomous AI security platform pushed malicious code into nuclei-templates, and commentary on autonomous penetration testing questions whether annual and quarterly tests still fit the pace of application updates and releases.",
           "source_ids": [
-            9,
-            10,
-            11,
-            12
+            6,
+            7,
+            12,
+            11
           ]
         }
       ]
     }
   },
-  "generated_at": "2027-01-02T13:08:45.476510Z",
-  "feed_url": "https://sentrydigest.ricomanifesto.com/feed.xml",
+  "generated_at": "2027-01-02T15:14:18.646811Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/829d05207d166a044e1a03697ed3325a68a59a2f/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
   "digest_issue_date": "2027-01-02",
   "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/",
@@ -228,6 +228,72 @@
       "effective_date_evidence": null
     },
     {
+      "title": "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down",
+      "url": "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-97a2372dda0b",
+      "cves": [],
+      "snippet": "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now. The company took its own services… Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it sai",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now. The company took its own services…",
+          "text": "Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now. The company took its own services…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now. The company took its own services…",
+          "text": "Attackers have broken into the systems of Alby, the company behind the self-custodial Alby Hub bitcoin Lightning wallet, and \"funds have been drained\" from some customers of its Alby Cloud hosting service, it said today. As a precaution, it also urged anyone who runs Alby Hub on their own hardware and has a linked Alby account to shut down the wallet for now. The company took its own services…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses",
+      "url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-e79470c85461",
+      "cves": [],
+      "snippet": "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified… Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cyberse",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified…",
+          "text": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified…",
+          "text": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
+      "title": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
+      "url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-9978571e905d",
+      "cves": [],
+      "snippet": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again. None of the tracker's… AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-ru",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again. None of the tracker's…",
+          "text": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again. None of the tracker's…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again. None of the tracker's…",
+          "text": "AlmaLinux has reset the passwords of every account that has ever signed in to its public bug tracker, after attackers compromised the site by exploiting a flaw in MantisBT, the software the tracker runs on, the community-run enterprise Linux distribution said yesterday. Those users must set a new password before they can sign in to their central AlmaLinux account again. None of the tracker's…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-96c37ed15d18",
@@ -311,72 +377,6 @@
           "extraction_version": 1,
           "raw_text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…",
           "text": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
-      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-2af8dee2903e",
-      "cves": [],
-      "snippet": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial… Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…",
-          "text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…",
-          "text": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
-      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-98d3e29258be",
-      "cves": [],
-      "snippet": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets Foxit has disclosed that it has been the target of a coordinated cyber attack aimed at its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory. Foxit has disclosed that it has been the target of a coordinated cyber attack aimed at its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Foxit has disclosed that it has been the target of a coordinated cyber attack aimed at its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
-          "text": "Foxit has disclosed that it has been the target of a coordinated cyber attack aimed at its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Foxit has disclosed that it has been the target of a coordinated cyber attack aimed at its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
-          "text": "Foxit has disclosed that it has been the target of a coordinated cyber attack aimed at its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory."
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
-      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-64e59c38ea92",
-      "cves": [],
-      "snippet": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not… Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gai",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…",
-          "text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…"
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…",
-          "text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…"
         }
       ],
       "effective_date_evidence": null
