@@ -10,59 +10,11 @@
         "source_ids": [
           1
         ],
-        "focus": "HaloPSA",
+        "focus": "HaloPSA platform",
         "evidence_origin": "summary",
         "evidence_excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027.",
-        "headline": "HaloPSA enters CISA KEV catalog as active exploitation is confirmed",
-        "significance": "The listing confirms threat actors are actively exploiting the flaw, so assurance rests on evidence that fixes reached every exposed instance rather than on routine patch cycles. The accountable owner should confirm affected asset scope, applied fixes and a check for pre-patch exposure."
-      },
-      {
-        "control_id": "access_management",
-        "priority": "high",
-        "source_ids": [
-          10
-        ],
-        "focus": "Foxit Admin Console",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "\"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
-        "headline": "Foxit Admin Console attack exposes customer integration settings and credentials",
-        "significance": "The disclosure centres on a supplier-held console that holds customer integration settings and credentials, so assurance depends on knowing which secrets were exposed and whether tenant-level authorization held. The accountable owner should confirm affected integrations, revocation of affected credentials and the assurance the supplier has provided."
-      },
-      {
-        "control_id": "third_party_risk",
-        "priority": "medium",
-        "source_ids": [
-          11
-        ],
-        "focus": "Looker",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.",
-        "headline": "Looker exposes customer records through a Zapier team member's account",
-        "significance": "Access through a supplier's own analytics tool reached customer records and configuration data without any customer-side change, so assurance depends on permission review evidence held by the supplier. The accountable owner should confirm the supplier's access scope, the exposure period and whether API keys and access tokens tied to integrations were affected."
-      },
-      {
-        "control_id": "ai_and_agentic_governance",
-        "priority": "high",
-        "source_ids": [
-          8
-        ],
-        "focus": "Neo autonomous AI security platform",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
-        "headline": "Neo autonomous AI security platform exposes agent-driven code changes in nuclei-templates",
-        "significance": "The company attributed the incident to an internal red team exercise, but the assurance question remains whether agent permissions and change approval would detect or block similar action against content customers consume. The accountable owner should confirm agent tool permissions, review evidence for changes to nuclei-templates and pre-deployment evaluation results."
-      },
-      {
-        "control_id": "data_protection",
-        "priority": "medium",
-        "source_ids": [
-          9
-        ],
-        "focus": "fraud prevention platform Sift",
-        "evidence_origin": "summary",
-        "evidence_excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
-        "headline": "Fraud prevention platform Sift exposes unintended sharing of chat titles",
-        "significance": "The disclosure shows that user content can reach a vendor outside the expected data flow, so assurance depends on evidence of what was transmitted and how the vendor relationship is monitored. The accountable owner should confirm the data categories sent to vendors, access restrictions and the review that identified the unintended transmission."
+        "headline": "HaloPSA platform enters CISA KEV catalog amid active exploitation",
+        "significance": "Confirmation of active exploitation and the KEV catalog addition make emergency remediation and pre-patch compromise checks the pressing assurance question for exposed HaloPSA platform services. The accountable owner should confirm exposed-asset scope, patch or compensating mitigation status and evidence that pre-patch compromise was assessed."
       },
       {
         "control_id": "vulnerability_management",
@@ -70,47 +22,95 @@
         "source_ids": [
           4
         ],
-        "focus": "UniFi OS",
+        "focus": "iOS 27",
         "evidence_origin": "summary",
-        "evidence_excerpt": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication.",
-        "headline": "UniFi OS security updates address 10 flaws including authentication bypass",
-        "significance": "Security updates covering authentication bypass and information exposure reduce risk only where asset owners can show that every affected router, gateway and firewall was updated. The accountable owner should confirm the affected asset inventory, installed versions, remediation status and any exception owner."
+        "evidence_excerpt": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based.",
+        "headline": "iOS 27 faces first known exploit chain through Safari",
+        "significance": "The first known exploit chain targeting iOS 27 makes device exposure and remediation evidence a pressing assurance question for mobile endpoints. The accountable owner should confirm affected-device inventory, installed versions and evidence of remediation or accepted risk."
+      },
+      {
+        "control_id": "ai_and_agentic_governance",
+        "priority": "medium",
+        "source_ids": [
+          9
+        ],
+        "focus": "ProjectDiscovery",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates.",
+        "headline": "ProjectDiscovery acknowledges AI agents pushed code into nuclei-templates",
+        "significance": "An acknowledged incident in which AI agents associated with the Neo autonomous AI security platform pushed malicious code into nuclei-templates makes agent permissions and tool-boundary evidence the central assurance question. The accountable owner should confirm agent tool permission scope, isolation checks and provenance records for deployed templates."
+      },
+      {
+        "control_id": "data_protection",
+        "priority": "medium",
+        "source_ids": [
+          10
+        ],
+        "focus": "Anthropic",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
+        "headline": "Anthropic admits transmitting chat, project, and artifact titles to Sift",
+        "significance": "Disclosure that chat, project and artifact titles were unintentionally transmitted to a fraud prevention platform for over two years makes third-party data-sharing evidence a pressing assurance question. The accountable owner should confirm the data inventory shared with the supplier, retention and access restrictions and a documented exposure assessment."
+      },
+      {
+        "control_id": "access_management",
+        "priority": "high",
+        "source_ids": [
+          11
+        ],
+        "focus": "Foxit Admin Console",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+        "headline": "Foxit Admin Console exposes customer integration settings and credentials",
+        "significance": "A cross-tenant authorization vulnerability in Foxit Admin Console that accessed customer integration settings and credentials makes tenant-boundary assurance and credential status evidence the pressing question. The accountable owner should confirm affected integration settings, credential status and evidence of a cross-tenant authorization review."
+      },
+      {
+        "control_id": "third_party_risk",
+        "priority": "medium",
+        "source_ids": [
+          12
+        ],
+        "focus": "Zapier",
+        "evidence_origin": "summary",
+        "evidence_excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026.",
+        "headline": "Zapier exposes customer records and configuration data through Looker",
+        "significance": "An incident in which a team member's account was used to access Looker and query customer records and Zap configuration data makes account-permission and monitoring evidence the pressing assurance question. The accountable owner should confirm access scope, retained audit logs and evidence that existing permissions were reviewed."
       }
     ],
     "industry_impacts": [],
     "executive_brief": {
       "paragraphs": [
         {
-          "text": "Active exploitation confirmed by CISA and credential exposure at a supplier console made remediation evidence the dominant assurance question this period. The HaloPSA listing and the Foxit Admin Console disclosure both turn on whether affected organisations can show which instances and which secrets were reachable before fixes were applied, while the Zapier incident shows a supplier's own analytics access reaching customer records and configuration data. Owners should confirm exposed-asset scope, revocation of affected credentials and supplier assurance evidence rather than relying on patch records alone.",
+          "text": "Active exploitation confirmed for the HaloPSA platform and the first known exploit chain targeting iOS 27 place emergency remediation and device exposure at the top of this period's review priorities. For the HaloPSA platform, CISA's KEV catalog addition makes exposed-asset scoping and pre-patch compromise checks the key assurance question. For iOS 27, the exploit chain infecting targets through Apple's Safari web browser makes device inventory and remediation evidence the corresponding question.",
           "source_ids": [
             1,
-            10,
-            11
+            4
           ]
         },
         {
-          "text": "Agentic tooling and vendor data handling produced a second cluster of assurance gaps. ProjectDiscovery's account of its own AI agents pushing malicious code into nuclei-templates, and Anthropic's confirmation that chat, project and artifact titles reached a fraud prevention platform for over two years, both show controls failing where an organisation's tooling or content passes to another party. UniFi OS security updates addressing authentication bypass and information exposure add a patch-coverage question for network devices. Owners should confirm agent permissions, what data reaches vendors and installed versions across affected devices.",
+          "text": "The period also raises assurance questions across AI agents and third-party access. An acknowledged incident at ProjectDiscovery makes agent permissions and template provenance the key evidence for AI governance. Anthropic's confirmation that chat, project, and artifact titles were unintentionally transmitted to Sift makes data-sharing evidence the key question. The Foxit Admin Console breach makes cross-tenant authorization and credential status the key question, while the Zapier incident makes account permissions and audit-log evidence the key question for customer records and Zap configuration data.",
           "source_ids": [
-            8,
             9,
-            4
+            10,
+            11,
+            12
           ]
         }
       ]
     }
   },
-  "generated_at": "2027-01-01T15:15:01.145445Z",
-  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/c324e17e8673df921561aad4e8ee25cb8e2a61d8/site/feed.xml",
+  "generated_at": "2027-01-02T03:16:15.001474Z",
+  "feed_url": "https://raw.githubusercontent.com/ricomanifesto/SentryDigest/311e9aa8eaf1043668b3abc05b6117f34b8e24a5/site/feed.xml",
   "feed_home_url": "https://sentrydigest.ricomanifesto.com/",
-  "digest_issue_date": "2027-01-01",
-  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/",
+  "digest_issue_date": "2027-01-02",
+  "digest_issue_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/",
   "requested_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
   "resolved_model": "deepseek/deepseek-v4.1-flash-1214",
   "sources": [
     {
       "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
       "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-be7ca6734dad",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-be7ca6734dad",
       "cves": [
         "CVE-2026-160777"
       ],
@@ -134,7 +134,7 @@
     {
       "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
       "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-31ef4a9a04c1",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-31ef4a9a04c1",
       "cves": [
         "CVE-2026-107101"
       ],
@@ -158,7 +158,7 @@
     {
       "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
       "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-730228ec4da3",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-730228ec4da3",
       "cves": [
         "CVE-2026-19490"
       ],
@@ -180,9 +180,33 @@
       "effective_date_evidence": null
     },
     {
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-139acd1180ef",
+      "cves": [
+        "CVE-2026-132519"
+      ],
+      "snippet": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was… The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exp",
+      "article_evidence": [
+        {
+          "origin": "summary",
+          "extraction_version": 1,
+          "raw_text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…",
+          "text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…"
+        },
+        {
+          "origin": "content",
+          "extraction_version": 1,
+          "raw_text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…",
+          "text": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed d0wnp0ur, a reference to an exploit chain called sl0pra1n on which it's based. Specifically, it leverages a working exploit for CVE-2026-132519 that was…"
+        }
+      ],
+      "effective_date_evidence": null
+    },
+    {
       "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
       "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-ba716f0bd7e7",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-ba716f0bd7e7",
       "cves": [
         "CVE-2026-162355"
       ],
@@ -206,7 +230,7 @@
     {
       "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-96c37ed15d18",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-96c37ed15d18",
       "cves": [],
       "snippet": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts… A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts…",
       "article_evidence": [
@@ -228,7 +252,7 @@
     {
       "title": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)",
       "url": "https://isc.sans.edu/diary/rss/33666",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-4162a107dcbd",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-4162a107dcbd",
       "cves": [],
       "snippet": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st) Introduction Introduction",
       "article_evidence": [
@@ -250,7 +274,7 @@
     {
       "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
       "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-f70d61ed017d",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-f70d61ed017d",
       "cves": [],
       "snippet": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and… Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterpris",
       "article_evidence": [
@@ -272,7 +296,7 @@
     {
       "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
       "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-11c38d95ae14",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-11c38d95ae14",
       "cves": [],
       "snippet": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and… ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security ",
       "article_evidence": [
@@ -294,7 +318,7 @@
     {
       "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
       "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-2af8dee2903e",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-2af8dee2903e",
       "cves": [],
       "snippet": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial… Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app.",
       "article_evidence": [
@@ -316,7 +340,7 @@
     {
       "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
       "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-98d3e29258be",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-98d3e29258be",
       "cves": [],
       "snippet": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory. Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attacke",
       "article_evidence": [
@@ -338,7 +362,7 @@
     {
       "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
       "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-64e59c38ea92",
+      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-02/#reporting-64e59c38ea92",
       "cves": [],
       "snippet": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not… Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gai",
       "article_evidence": [
@@ -353,28 +377,6 @@
           "extraction_version": 1,
           "raw_text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…",
           "text": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not…"
-        }
-      ],
-      "effective_date_evidence": null
-    },
-    {
-      "title": "Becoming an AI Hacker and Breaking the Frontier",
-      "url": "https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/",
-      "digest_url": "https://sentrydigest.ricomanifesto.com/archive/2027-01-01/#reporting-a26e223c25ed",
-      "cves": [],
-      "snippet": "Becoming an AI Hacker and Breaking the Frontier In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions. In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and ",
-      "article_evidence": [
-        {
-          "origin": "summary",
-          "extraction_version": 1,
-          "raw_text": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions.",
-          "text": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions."
-        },
-        {
-          "origin": "content",
-          "extraction_version": 1,
-          "raw_text": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions.",
-          "text": "In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models. NahamCon Live at Prompt2Pwn was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions."
         }
       ],
       "effective_date_evidence": null
