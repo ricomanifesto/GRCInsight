@@ -1176,6 +1176,14 @@
       "at": "2027-01-02T13:08:17.593Z",
       "run_id": "53301657241",
       "stage": "invoked"
+    },
+    {
+      "admission_key": "run:53301657241",
+      "at": "2027-01-02T13:09:09.996Z",
+      "binding": "none",
+      "outcome": "published",
+      "run_id": "53301657241",
+      "stage": "completed"
     }
   ],
   "schema_version": 2,
