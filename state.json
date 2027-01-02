@@ -1161,6 +1161,15 @@
       "release_key": "0a50fb08b9df85d166c1b3f1a64ca5cf37bf0230206fac3d0089f99c1f50d373",
       "run_id": "53296124202",
       "stage": "completed"
+    },
+    {
+      "admission_key": "run:53301657241",
+      "at": "2027-01-02T13:08:15.610Z",
+      "binding": "none",
+      "event": "schedule",
+      "run_attempt": "1",
+      "run_id": "53301657241",
+      "stage": "admitted"
     }
   ],
   "schema_version": 2,
